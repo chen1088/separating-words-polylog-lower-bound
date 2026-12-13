@@ -1,4 +1,4 @@
-# Positive identities and deterministic word separation
+# Superpolylogarithmic Lower Bound For the Separating Words Problem
 
 Lean 4.19.0 and Mathlib v4.19.0. Start with
 [Paper.lean](DFA/Paper.lean), the [axiom list](AXIOMS.md)
