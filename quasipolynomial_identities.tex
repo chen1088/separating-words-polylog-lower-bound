@@ -4874,6 +4874,12 @@ of Theorem~\ref{th:bounds}, and hence of Theorem~\ref{th:separation}.
 \end{proof}
 \section{Choice of witnesses and verification}\label{sec:verification}
 
+Theorem~\ref{th:separation} proves that a balanced pair of words
+witnessing the lower bound exists at every sufficiently large
+length $n$. How can we find such a pair given only $n$?
+Theorem~\ref{th:sequence} gives a rule that uses finite search
+and requires no knowledge of the constants in the bound.
+
 \subsection{One sequence for all exponents}
 For $n\ge2$ put $m=\lfloor n/2\rfloor$. Let $(u,v)$ be the
 lexicographically first ordered pair of distinct words of length
@@ -4883,8 +4889,7 @@ $m$ maximizing $\Sep(u,v)$, taking $x<y$. Define
     s_n=\Sep(U_n,V_n).
 \]
 The suffix $z$ is empty for even $n$ and is $x$ for odd $n$.
-The rule uses no asymptotic constants. It is a finite search.
-For each pair, enumerate transition tables in order of increasing
+To compute $\Sep(u,v)$ for each pair, enumerate transition tables in order of increasing
 size until the endpoints differ at some start. Relabeling covers
 every table. The prefix tree of the two words, completed by a
 sink for missing edges, uses at most $2(m+1)$ states.
