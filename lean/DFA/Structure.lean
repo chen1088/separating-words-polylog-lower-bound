@@ -3,11 +3,11 @@ import DFA.Classification
 import DFA.ScaledCalendar
 
 /-!
-# From standard subgroups and the order formulas to word separation
+# From standard subgroups and size estimates to word separation
 -/
 
-/-! The full proof from group orders, automorphism orders and standard
-subgroups. This version dispenses with minimum permutation degrees. -/
+/-! The proof from the estimates established by Coverage.standard.
+It uses no minimum permutation degree table. -/
 namespace DFA
 noncomputable section
 open Real Filter Verification

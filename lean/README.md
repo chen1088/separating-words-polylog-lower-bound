@@ -4,7 +4,7 @@ Lean 4.19.0 and Mathlib v4.19.0. Start with
 [Paper.lean](DFA/Paper.lean) and the [verification report](verification.txt).
 The accompanying documents are the
 [manuscript](../quasipolynomial_identities.tex) and the
-[group input note](../group_inputs.tex).
+[group verification note](../verification/group_inputs.tex).
 
 ## The statements
 
@@ -29,29 +29,56 @@ All logs in this statement are natural.
 ## External facts
 
 None of the statements above takes a group theorem as an argument.
-The project has two cited mathematical axioms. They are used in
-separate proofs. Each packages several published facts.
+[Audit.lean](Audit.lean) applies `DFA.separation_bound`, `DFA.superpolylog`
+and `DFA.identity_lengths` directly to the stated goals, with no
+extra premises. The project has two cited mathematical axioms, each
+packaging several published facts for a different proof.
 
 * **Main proof.** [`DFA.Cited.finiteSimpleGroups`](DFA/Cited.lean)
   has type [`DFA.Verification.Coverage`](DFA/Families.lean).
   Every nonabelian finite simple group is alternating of degree at
-  least nine or has one of the listed sets of data. These are the
-  group and outer automorphism orders and standard realizations
-  for the groups of Lie type. Section 6 of the note explains the
-  classification, models and sources.
+  least nine or has a family label. For a label, `Family.parameters`
+  gives the outer automorphism order and the field and rank data
+  where applicable. It specifies group orders for the finite list
+  and the exceptional families other than Suzuki. `Family.model` gives
+  standard realizations of the groups of Lie type. Section 6 of the
+  note explains the classification, models and sources.
 * **Independent comparison.** [`DFA.Cited.subgroupIndices`](DFA/IndexCited.lean)
   has type [`DFA.Verification.IndexCoverage`](DFA/IndexFormulas.lean).
-  This uses the classification and order data with lower bounds
+  This uses the classification and full order formulas with lower bounds
   on indices of proper subgroups in place of matrix models. See
   Appendices A and B of the note. `DFA.Paper` does not import this axiom.
 
-The kernel checks the deductions from the cited facts. Establishing
-the cited facts themselves and matching the Lean formulations to
-the original sources remain external to that check. For example,
+The kernel checks the deductions from the cited facts. The group
+note records the comparison with the sources. The classification
+and the cited data themselves remain external to Lean. For example,
 the main proof uses central quotients of classical groups, two root
 subgroups with a specified field action, two Ree direct products,
 and particular matrices in the Suzuki group. It does not assume a
 bound on a permutation degree, a diameter, or a word length.
+
+Intermediate lemmas state their inputs explicitly to make the
+dependencies visible. For example, `DFA.from_structure` takes
+`StandardData`. The main proof supplies this argument with
+`DFA.Cited.finiteSimpleGroups.standard`. The independent comparison
+derives `SimpleGroupData` from `DFA.Cited.subgroupIndices` via
+`IndexCoverage.actions` and `ActionData.tables`.
+
+### Where the inputs come from
+
+The statement `Coverage` collects facts in the notation of this project.
+The table identifies the sources for each clause.
+Section 6 of the group note spells out the field conventions and the
+choices of model.
+
+| Part of the main input | Source |
+| --- | --- |
+| Family labels and small isomorphisms | [Wilson, *The Finite Simple Groups*](https://doi.org/10.1007/978-1-84800-988-2), Chapters 2–4 |
+| Orders for the finite list and remaining exceptional types | *Atlas of Finite Groups*, Tables 5–6, [ATLAS online](https://brauer.maths.qmul.ac.uk/Atlas/v3/) and [Garge](https://doi.org/10.1007/BF02829803), p. 415 |
+| Outer automorphism factors | [Steinberg](https://doi.org/10.4153/CJM-1960-054-6), Sections 3.2–3.6, and [Broto, Møller and Oliver](https://arxiv.org/abs/1601.04566v1), Definition 3.3 and Theorem 3.4 |
+| Classical forms and projective quotients | [Cameron, Chapters 2–6](https://webspace.maths.qmul.ac.uk/p.j.cameron/class_gps/cg.pdf), and Kleidman and Liebeck, [Chapter 2](https://doi.org/10.1017/CBO9780511629235.004) and [Chapter 5](https://doi.org/10.1017/CBO9780511629235.007) |
+| Root embedding and field action | [Broto, Møller and Oliver](https://arxiv.org/abs/1601.04566v1), Notation 2.2(B), proof of Proposition 2.5 and Definition 3.1 |
+| Suzuki matrices and the two Ree subgroups | [Wilson](https://doi.org/10.1112/plms/pds091), Sections 4.2, 6.1, 8.1, 9.3 and 9.4 |
 
 To inspect just the main proof after building, run
 
@@ -60,7 +87,11 @@ lake env lean --stdin <<'LEAN'
 import DFA.Paper
 #check DFA.separation_bound
 #print axioms DFA.separation_bound
+#print axioms DFA.superpolylog
 #print DFA.Verification.Coverage
+#print DFA.Verification.Family.parameters
+#print DFA.Verification.Family.model
+#print DFA.Verification.Family.orders
 #print axioms DFA.Verification.Coverage.standard
 LEAN
 ```
@@ -79,14 +110,29 @@ LEAN
   two Ree cases. [SuzukiMatrices](DFA/SuzukiMatrices.lean) and
   [SuzukiModel](DFA/SuzukiModel.lean) construct a faithful affine
   subgroup from a root matrix and a torus.
-  [Families](DFA/Families.lean) proves `Coverage.standard`, which
-  supplies the intermediate statement `StandardData`.
-* [ClassicalOrders](DFA/ClassicalOrders.lean) contains the exact finite
-  list and the order formulas for classical groups. Appendix A of
-  the note links the finite cases to the ATLAS and GAP tables.
-  [ExceptionalOrders](DFA/ExceptionalOrders.lean) treats exceptional
-  groups. [Catalogue](DFA/Catalogue.lean) proves the two estimates
-  used in both degree inductions.
+* [ModelSize](DFA/ModelSize.lean) and [LinearSize](DFA/LinearSize.lean)
+  count matrices with a fixed entry even after projection by scalars.
+  For example, bordering a determinant-one matrix gives at least
+  $q^{d(d-1)}$ elements in a central quotient of $\mathrm{SL}_d(q)$.
+  [ThreeBlocks](DFA/ThreeBlocks.lean) and [OppositeBlocks](DFA/OppositeBlocks.lean)
+  count products of unipotent matrices with an intervening diagonal block.
+* [FieldTrace](DFA/FieldTrace.lean), [HyperbolicForm](DFA/HyperbolicForm.lean)
+  and [UnitaryCount](DFA/UnitaryCount.lean) establish the unitary bound
+  in every characteristic. [OrthogonalRadical](DFA/OrthogonalRadical.lean)
+  and [OrthogonalPairs](DFA/OrthogonalPairs.lean) construct elements of
+  the derived group. [TrialityCount](DFA/TrialityCount.lean) counts at
+  least $q^{16}$ elements in dimension eight for odd $q$. This handles
+  the outer automorphism factor from triality.
+* [MatrixEstimates](DFA/MatrixEstimates.lean) and [MatrixOuter](DFA/MatrixOuter.lean)
+  prove the size and outer automorphism inequalities for the classical
+  and Suzuki families without using their simple group order formulas.
+  [ClassicalOrders](DFA/ClassicalOrders.lean) checks the finite list
+  and [ExceptionalOrders](DFA/ExceptionalOrders.lean) handles the other
+  exceptional families. Appendix A links the finite cases to the ATLAS
+  and GAP tables.
+* [Families](DFA/Families.lean) combines the constructions and estimates
+  in `Family.estimates` and `Coverage.standard`. The intermediate result
+  `StandardData` suffices for the two estimates in [Catalogue](DFA/Catalogue.lean).
 * [OrbitIndex](DFA/OrbitIndex.lean) applies the orbit counting formula
   to the coset action on an arbitrary proper subgroup.
   [ConjugateRows](DFA/ConjugateRows.lean) and
@@ -135,12 +181,15 @@ scope needed here.
   for primitive actions on more than 64 points. It gives the strict
   order threshold $n^{1+\lfloor\log_2 n\rfloor}$ or an action on tuples
   of subsets containing all independent even permutations. The stronger
-  product bound in Maróti’s paper and small degrees lie outside this claim.
+  product bound in [Maróti’s Theorem 1.1](https://users.renyi.hu/~maroti/primitive.pdf)
+  and small degrees lie outside this claim.
 * [OuterReference](DFA/OuterReference.lean) defines `DFA.Reference.Kohl`
   as $2^{|\operatorname{Out}(T)|}<|T|$ for every nonabelian finite simple $T$.
+  This is Theorem 1 of [Kohl’s 2003 note](https://stefan-kohl.github.io/preprints/outbound.pdf).
 * [DiameterReference](DFA/DiameterReference.lean) defines
   `DFA.Reference.HelfgottSeress` for all sufficiently large alternating
-  degrees. Words can use generators and their inverses.
+  degrees. Words can use generators and their inverses. See the
+  [Main Theorem of Helfgott and Seress](https://doi.org/10.4007/annals.2014.179.2.4).
 
 [ClassicalIndices](DFA/ClassicalIndices.lean), [ExceptionalIndices](DFA/ExceptionalIndices.lean)
 and [OrderProducts](DFA/OrderProducts.lean) estimate the exact formulas.

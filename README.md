@@ -2,7 +2,7 @@
 
 **Chen Xu and Kenneth Regan · December 13, 2026**
 
-[Read the paper](pdf/quasipolynomial_identities.pdf) · [Group-theoretic inputs](pdf/group_inputs.pdf) · [Lean proof](lean/README.md) · [Verification report](lean/verification.txt)
+[Read the paper](pdf/quasipolynomial_identities.pdf) · [TeX source](quasipolynomial_identities.tex) · [Lean proof](lean/README.md)
 
 A deterministic finite automaton separates two words when it accepts
 exactly one of them. For every sufficiently large $n$, there are two
@@ -49,26 +49,35 @@ None of these statements takes group-theoretic arguments.
 
 **What the main proof trusts.** The one external mathematical axiom,
 [`DFA.Cited.finiteSimpleGroups`](lean/DFA/Cited.lean), collects the
-classification of nonabelian finite simple groups, group and outer
-automorphism orders, and standard realizations. Its
-[precise statement](lean/DFA/Families.lean) specifies each family.
-Section 6 of the [companion note](pdf/group_inputs.pdf) explains
-the sources and the matrix models. These cited facts remain external.
+classification of nonabelian finite simple groups, standard
+realizations and outer automorphism orders. It includes group orders
+for a finite list and for the exceptional families other than Suzuki.
+The [precise statement](lean/DFA/Families.lean) gives the data for
+each family. This is a collection of facts from several sources,
+including [Wilson’s book](https://doi.org/10.1007/978-1-84800-988-2),
+the [ATLAS](https://brauer.maths.qmul.ac.uk/Atlas/v3/) and
+[Steinberg’s automorphism theorem](https://doi.org/10.4153/CJM-1960-054-6).
+We checked how the cited results supply each input. Our
+[group verification note](verification/group_inputs.pdf) records
+these checks. The cited facts remain external to Lean.
 
-**What follows in Lean.** From the models Lean constructs the linear
-and affine subgroups used to count fixed points on cosets. It derives
-Kohl's outer automorphism inequality, a primitive action reduction
-and the alternating-group diameter estimate of Helfgott and Seress.
+**What follows in Lean.** For the classical and Suzuki families,
+Lean bounds the group orders directly by counting matrices. It
+constructs the linear and affine subgroups used to count fixed
+points on cosets. It derives [Kohl’s outer automorphism inequality](https://stefan-kohl.github.io/preprints/outbound.pdf),
+a primitive action reduction and the alternating-group diameter
+estimate of [Helfgott and Seress](https://doi.org/10.4007/annals.2014.179.2.4).
 It then proves the identity and DFA bounds. The transfer, the exact
 relationship between separation and identity length, and the finite
 witness search use only Lean's usual foundations.
 
 **Independent comparison.** [ReferenceResults.lean](lean/DFA/ReferenceResults.lean)
-derives the statements of Maróti, Kohl, and Helfgott and Seress in
-the forms used here, including the action on tuples of subsets.
+derives the form of [Maróti’s Theorem 1.1](https://users.renyi.hu/~maroti/primitive.pdf)
+used here, including the action on tuples of subsets. It also derives
+the outer automorphism and diameter bounds above.
 Its own [cited axiom](lean/DFA/IndexCited.lean) combines the
-classification and orders with [subgroup index bounds](lean/DFA/IndexFormulas.lean)
-from Appendices A and B. This comparison gives a second proof of the
+classification and full order formulas with [subgroup index bounds](lean/DFA/IndexFormulas.lean)
+from Appendices A and B of the verification note. This gives a second proof of the
 permutation estimate. The main proof uses no subgroup index tables.
 
 The [verification report](lean/verification.txt) lists the dependencies
@@ -95,18 +104,16 @@ correspondence with the paper. Running
 `python3 verify.py` in `lean/` just checks that the saved report
 matches the sources.
 
-To typeset the [paper](quasipolynomial_identities.tex) and the
-[companion note](group_inputs.tex) from the repository root, use a
-TeX distribution with pdfLaTeX, latexmk, Latin Modern, microtype and TikZ.
+To typeset the paper from the repository root, use pdfLaTeX,
+latexmk, Latin Modern, microtype and TikZ.
 
 ```sh
 mkdir -p build
-latexmk -pdf -halt-on-error -outdir=build quasipolynomial_identities.tex group_inputs.tex
+latexmk -pdf -halt-on-error -outdir=build quasipolynomial_identities.tex
 ```
 
-In Overleaf, select `quasipolynomial_identities.tex` as the main
-document for the paper or `group_inputs.tex` for the companion note.
-Both compile with pdfLaTeX and have their own bibliographies.
+For Overleaf, select `quasipolynomial_identities.tex` as the main
+document. It is self-contained and has its own bibliography.
 
 The paper and proof were developed with AI assistance, as described
 in the manuscript.

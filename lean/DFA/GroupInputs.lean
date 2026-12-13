@@ -3,7 +3,7 @@ import DFA.NaturalInverse
 import DFA.BoundedInverse
 
 /-!
-# Natural masks and the two remaining input hypotheses
+# Natural masks and the outer automorphism and diameter estimates
 -/
 
 /-! Reading signed names on the enlarged dictionary back into the
@@ -138,8 +138,9 @@ theorem natural_mask (pos : 0<R) (period : R≤2^r) (cut : 64*(r+1)≤c) (le : r
 end
 end DFA.Stream
 
-/-! External group inputs for the one-step construction. The
-primitive-action input is listed separately in PrimitiveInput. -/
+/-! The group estimates used in the one-step construction.
+The proofs in DFA.Paper supply them from the cited group data.
+The primitive-action condition is listed separately in PrimitiveInput. -/
 namespace DFA.Assembly
 noncomputable section
 open Classical Stream Sampling Phases

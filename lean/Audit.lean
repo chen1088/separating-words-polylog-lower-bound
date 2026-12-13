@@ -20,6 +20,29 @@ external dependencies of each public result and of every core module.
 #check DFA.kohl
 #check DFA.helfgott_seress
 
+-- These applications check the advertised types as a caller would.
+-- No group facts are supplied, even as implicit arguments.
+section
+open Real Filter
+universe u
+
+example : ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ n ≥ N, ∃ x y : List Bool,
+    x ≠ y ∧ x.length = n ∧ y.length = n ∧ (∀ b : Bool, x.count b = y.count b) ∧
+    ∀ (σ : Type u) [Fintype σ] (A : DFA Bool σ),
+      ¬ (x ∈ A.accepts ↔ y ∈ A.accepts) →
+      exp (c * (log n / log (log n)) ^ (1 / 4 : ℝ)) ≤ (Fintype.card σ : ℝ) :=
+  DFA.separation_bound
+
+example : ∀ a : ℝ,
+    Tendsto (fun n : ℕ => (DFA.separationNumber n : ℝ) / (log n)^a) atTop atTop :=
+  DFA.superpolylog
+
+example : ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, ∀ k ≥ N,
+    DFA.hS k ≤ DFA.hT k ∧ (DFA.hT k : ℝ) ≤ exp (C * log k ^ 4 * log (log k)) :=
+  DFA.identity_lengths
+
+end
+
 -- Alternative proof and the results in the forms used here.
 #check DFA.automorphism_index
 #check DFA.index_estimates
@@ -197,9 +220,12 @@ external dependencies of each public result and of every core module.
 #print DFA.Verification.Coverage
 #print DFA.Verification.Family
 #print DFA.Verification.Family.orders
+#print DFA.Verification.Family.parameters
 #print DFA.Verification.Family.model
 #print DFA.Verification.OverField
 #print DFA.Verification.Models.Projective
+#print DFA.Verification.Models.ScalarImage
+#print DFA.Verification.Models.HyperbolicPlane
 #print DFA.Verification.Models.Coord
 #print DFA.Verification.Models.width
 #print DFA.Verification.Models.Plane
@@ -244,12 +270,42 @@ external dependencies of each public result and of every core module.
 #check DFA.Verification.Suzuki.commute
 #check DFA.Verification.Suzuki.faithful
 #check DFA.Verification.Suzuki.Model.block
-#check DFA.Verification.Family.entry
+-- Size estimates obtained directly from the defining representations.
+#check DFA.Verification.Models.ScalarImage.projective
+#check DFA.Verification.Models.strict_power
+#check DFA.Verification.Models.Projective.upper
+#check DFA.Verification.Models.fixed_diagonal
+#check DFA.Verification.Models.border_injective
+#check DFA.Verification.Models.sl_count
+#check DFA.Verification.Models.linear_count
+#check DFA.Verification.Models.block_count
+#check DFA.Verification.Models.ScalarImage.count
+#check DFA.Verification.Models.trace_one
+#check DFA.Verification.Models.moved_element
+#check DFA.Verification.Models.frobenius_involution
+#check DFA.Verification.Models.skew_injective
+#check DFA.Verification.Models.above_pull
+#check DFA.Verification.Models.below_pull
+#check DFA.Verification.Models.unitary_lower
+#check DFA.Verification.Models.orthogonal_of_polar
+#check DFA.Verification.Models.opposite_elements
+#check DFA.Verification.Models.omega_middle
+#check DFA.Verification.Models.triality_count
+#check DFA.Verification.Models.Line.bounds
+#check DFA.Verification.Models.Linear.bounds
+#check DFA.Verification.Models.Unitary.bounds
+#check DFA.Verification.Models.Symplectic.upper
+#check DFA.Verification.Models.Omega.upper
+#check DFA.Verification.Models.Suzuki_bounds
+#check DFA.Verification.Models.outer_count
+#check DFA.Verification.Models.symplectic_outer
+#check DFA.Verification.Models.triality_outer
+#check DFA.Verification.Models.orthogonal_outer
+#check DFA.Verification.Family.estimates
 #check DFA.Verification.Coverage.standard
 
 -- The derived data without minimum degrees.
 #print DFA.Verification.StandardData
-#print DFA.Verification.Entry
 #print DFA.Verification.LinearBlock
 #print DFA.Verification.scalarAction
 #print DFA.Verification.AffineBlock
@@ -288,7 +344,6 @@ external dependencies of each public result and of every core module.
 #check DFA.Verification.Catalogue.orth_orders
 #check DFA.Verification.Catalogue.Exceptional.orders
 #check DFA.Verification.Catalogue.rank_one_orders
-#check DFA.Verification.Entry.checked
 #check DFA.Verification.StandardData.degree
 #check DFA.Verification.StandardData.kohl
 #check DFA.Verification.scaled_input

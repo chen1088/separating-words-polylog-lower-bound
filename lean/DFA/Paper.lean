@@ -24,7 +24,7 @@ theorem kohl : Reference.Kohl :=
   Cited.finiteSimpleGroups.standard.kohl
 
 /-- The transitive estimate used in the diameter recursion, proved
-from the same classification and order data. -/
+from the same models and classification data. -/
 theorem transitive_diameter : DiameterProof.TransitiveEstimate :=
   DiameterProof.transitive_estimate kohl simple_degree
 

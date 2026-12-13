@@ -19,6 +19,37 @@ variable {G H T K : Type} [Group G] [Group H] [Group T] [Field K]
 def Projective (G T : Type) [Group G] [Group T] : Prop :=
   ∃ p : G →* T, Surjective p ∧ p.ker ≤ Subgroup.center G
 
+variable {I J : Type} [Fintype I] [DecidableEq I]
+
+/-- The projection onto T has scalar kernel in the ambient matrices. -/
+def ScalarImage (ρ : G →* SL I K) (T : Type) [Group T] : Prop :=
+  ∃ p : G →* T, Surjective p ∧ ∀ a ∈ p.ker, ρ a ∈ Subgroup.center _
+
+lemma ScalarImage.projective {ρ : G →* SL I K} (h : ScalarImage ρ T)
+    (inj : Injective ρ) : Projective G T := by
+  obtain ⟨p,sur,z⟩ := h
+  refine ⟨p,sur,?_⟩
+  intro a ha
+  apply Subgroup.mem_center_iff.mpr
+  intro b
+  apply inj
+  rw [map_mul,map_mul]
+  exact Subgroup.mem_center_iff.mp (z a ha) (ρ b)
+
+/-- Relabel the coordinates of a determinant-one matrix. -/
+def relabel [Fintype J] [DecidableEq J] (e : I ≃ J) : SL I K →* SL J K where
+  toFun x := ⟨reindex e e x.val, by rw [det_reindex_self,x.prop]⟩
+  map_one' := by
+    apply Subtype.ext
+    ext a b
+    change (1 : Matrix I I K) (e.symm a) (e.symm b) = (1 : Matrix J J K) a b
+    simp [Matrix.one_apply]
+  map_mul' x y := Subtype.ext (submatrix_mul_equiv x.val y.val e.symm e.symm e.symm).symm
+
+lemma relabel_injective [Fintype J] [DecidableEq J] (e : I ≃ J) :
+    Injective (relabel (K:=K) e) := fun _ _ h =>
+  Subtype.ext ((reindex e e).injective (congrArg Subtype.val h))
+
 /-- Restricting a central quotient to an embedded subgroup can kill
 only central elements of that subgroup. -/
 lemma restrict_kernel (p : G →* T) (z : p.ker ≤ Subgroup.center G)
@@ -72,12 +103,12 @@ def Unitary (T K : Type) [Group T] [Field K] (q d : ℕ) : Prop :=
   ∃ (_ : K →+* L) (σ : L →+* L), (∀ x, σ x = x^q) ∧
     if d=3 then
       ∃ c : L, c≠0 ∧ σ c = -c ∧
-        Projective (isometries σ (fromBlocks (planeForm c) 0 0 (1 : Matrix Unit Unit L))) T
+        ScalarImage (isometries σ (fromBlocks (planeForm c) 0 0 (1 : Matrix Unit Unit L))).subtype T
     else
       let I := Coord (width d)
       let J := Fin (d%2)
       let B : Matrix (I ⊕ I) (I ⊕ I) L := fromBlocks 0 1 1 0
-      Projective (isometries σ (fromBlocks B 0 0 (1 : Matrix J J L))) T
+      ScalarImage (isometries σ (fromBlocks B 0 0 (1 : Matrix J J L))).subtype T
 
 def Symplectic (T K : Type) [Group T] [Field K] (t : ℕ) :=
   let I := Coord (t-1)
@@ -90,7 +121,8 @@ def Omega (T K : Type) [Group T] [Field K] (k r : ℕ) : Prop :=
   let I := Coord k
   let B : Matrix (I ⊕ I) (I ⊕ I) K := fromBlocks 0 1 0 0
   ∃ D : Matrix (Fin r) (Fin r) K,
-    Projective (commutator (orthogonal (fromBlocks B 0 0 D))) T
+    let H := orthogonal (fromBlocks B 0 0 D)
+    ScalarImage (H.subtype.comp (commutator H).subtype) T
 
 variable [Fintype K]
 
@@ -125,9 +157,13 @@ theorem Unitary.block (h : Unitary T K q d) (card : Fintype.card K=q) :
   · rename_i eq
     subst d
     obtain ⟨c,_,_,img⟩ := form
-    exact img.subblock card ((pad Unit).comp (SpecialLinearGroup.map e))
-      (pad_injective.comp (extension_injective e)) (unitary_plane fix c)
-  exact form.subblock card ((pad _).comp (dualPair.comp (SpecialLinearGroup.map e)))
+    let l : Plane ≃ HyperbolicPlane := Fintype.equivOfCardEq (by simp [Plane,HyperbolicPlane])
+    have ph := img.projective (Subgroup.subtype_injective _)
+    exact ph.subblock card ((pad Unit).comp ((SpecialLinearGroup.map e).comp (relabel l)))
+      (pad_injective.comp ((extension_injective e).comp (relabel_injective l)))
+      (fun A => unitary_plane fix c (relabel l A))
+  have ph := form.projective (Subgroup.subtype_injective _)
+  exact ph.subblock card ((pad _).comp (dualPair.comp (SpecialLinearGroup.map e)))
     (pad_injective.comp (dualPair_injective.comp (extension_injective e))) (unitary_pairs fix)
 
 theorem Symplectic.block (h : Symplectic T K t) (card : Fintype.card K=q) :
@@ -138,7 +174,8 @@ theorem Symplectic.block (h : Symplectic T K t) (card : Fintype.card K=q) :
 theorem Omega.block {r : ℕ} (h : Omega T K k r) (card : Fintype.card K=q) (big : 2≤k) :
     LinearBlock T q k := by
   obtain ⟨D,img⟩ := h
-  apply img.derived_block card big ((pad (Fin r)).comp dualPair)
+  have ph := img.projective ((Subgroup.subtype_injective _).comp (Subgroup.subtype_injective _))
+  apply ph.derived_block card big ((pad (Fin r)).comp dualPair)
     (pad_injective.comp dualPair_injective)
   intro A
   exact orthogonal_of_pull (pad_preserves (dualPair A) D (dual_preserves A (.inr (.inr rfl))))

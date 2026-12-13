@@ -7,7 +7,8 @@ import DFA.OuterReference
 
 /-! Coarse numerical data from finite simple group tables. Write o for
 the order, b for the outer order, and i for any proper subgroup index.
-These data are an alternative external input. They are not proved here.
+The numerical comparison derives these data in IndexDerivation.lean
+and IndexRows.lean from the cited order and subgroup index tables.
 The accompanying note identifies the families and the exceptions. -/
 namespace DFA.Verification
 noncomputable section
@@ -24,7 +25,8 @@ def linearLower (q d o : ℕ) : Prop :=
   (d=4 → q^6*(q^2-1)*(q^3-1)*(q^4-1) ≤ 4*o)
 
 /-- Family data used solely for the size of the outer automorphism group.
-Both routes to the diameter estimate use these same inequalities. -/
+The proof from matrix models handles the classical and Suzuki
+families directly. It uses these rows for the remaining cases. -/
 inductive OrderData (o b : ℕ) : Prop
   | small (bounds : (16<o ∧ b≤4) ∨ (256<o ∧ b≤8))
   | projectiveLine (q f : ℕ) (field : fieldSize q f) (start : 8≤q)
@@ -77,8 +79,8 @@ inductive Row (o b i : ℕ) : Prop
       (out : (b≤f ∧ q<o) ∨ (b≤6*f ∧ q^6<o))
       (idx : q^k ≤ i)
 
-/-- Alternative to the use of Maróti and Kohl. The content specific to
-the classification is the existence of the following data. -/
+/-- Intermediate estimates of the numerical comparison. Apply
+IndexCoverage.actions followed by ActionData.tables to obtain them. -/
 def SimpleGroupData : Prop :=
   ∀ T : Type, ∀ [Group T] [Fintype T] [IsSimpleGroup T],
     (∃ x y : T, x*y ≠ y*x) →

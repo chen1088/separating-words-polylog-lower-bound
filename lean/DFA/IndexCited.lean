@@ -3,11 +3,11 @@ import DFA.IndexFormulas
 /-!
 # Sources for the independent primitive action comparison
 
-The order and automorphism data are as in the main classification
-input, with the same small isomorphisms. See the ATLAS (1985), Tables
-5 and 6, Wilson, *The Finite Simple Groups* (2009), and Steinberg
-(1960), §§3.2–3.6. The subgroup degrees are those of Appendices A
-and B in the group note.
+This comparison uses the full order and automorphism formulas,
+including the classical and Suzuki orders omitted by the main proof.
+See the ATLAS (1985), Tables 5 and 6, Wilson, *The Finite Simple
+Groups* (2009), and Steinberg (1960), §§3.2–3.6. The subgroup
+degrees are those of Appendices A and B in the group note.
 
 * Finite rows — ATLAS and GAP Character Table Library 1.3.10,
   https://www.math.rwth-aachen.de/~Thomas.Breuer/ctbllib/ctbltoc/ .

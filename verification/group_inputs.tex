@@ -35,10 +35,12 @@
 \maketitle
 \begin{abstract}
 We check the three group theorems used for the DFA lower bound.
-We then derive the estimates we need from the classification of
-finite simple groups, order formulas and standard group models.
-Constructing subgroups and counting fixed points removes the need
-for tables of minimum permutation degrees. We prove the
+We derive the estimates we need from the classification of finite
+simple groups, standard models, outer automorphism orders and
+selected group orders. In the classical and Suzuki families we
+bound the group orders by counting matrices. Constructing subgroups
+and counting fixed points removes the need for tables of minimum
+permutation degrees. We prove the
 alternating-group diameter estimate by the method of Helfgott and
 Seress. In the step that produces many short words in a stabilizer
 it suffices to find five words whose common centralizer moves few
@@ -49,7 +51,7 @@ all three group results in the forms used in the main paper.
 We state the two sets of external facts as separate axioms in Lean.
 \end{abstract}
 
-\section{What has to be checked}
+\section{The three estimates}
 
 Write $\Sym_n$ and $\Alt_n$ for the symmetric and alternating groups on
 $n$ points. Use $\lb$ for binary logarithms and $\log$ for natural ones.
@@ -1371,10 +1373,12 @@ For the families, their models and the exceptional isomorphisms
 see \cite[Chapters 2--4]{WilsonBook}. The formal statement of the facts we use is
 \texttt{DFA.Verification.Coverage} in \texttt{Families.lean}.
 It gives a family for each $T$ outside the large alternating case,
-with the order formulas and the model specified below. From these
-data \texttt{Coverage.standard} constructs the subgroups in
-\texttt{StandardData}. No estimate on permutation degrees enters
-the cited facts.
+with the outer order and the model specified below. It gives the
+simple group orders for the finite list and the exceptional families
+other than Suzuki. From these data \texttt{Coverage.standard}
+constructs the subgroups in \texttt{StandardData} and proves the
+size estimates. No estimate on permutation degrees enters the cited
+facts.
 
 \subsection{A divisibility argument}
 
@@ -1437,10 +1441,10 @@ Groups & Range & $k$ & $w$\\
 \midrule
 $\PSL_d(q),\PSU_d(q)$ & $d\ge2$ &
 $\max(1,\lfloor d/2\rfloor-1)$ & $2d^2$\\
-$\PSp_{2t}(q),\PO_{2t+1}(q)$ & $t\ge2$ & $t-1$ & $3t^2$\\
-$\PO^\pm_{2t}(q)$ & $t\ge4$ & $t-2$ & $3t^2$\\
+$\PSp_{2t}(q),\PO_{2t+1}(q)$ & $t\ge2$ & $t-1$ & $7t^2$\\
+$\PO^\pm_{2t}(q)$ & $t\ge4$ & $t-2$ & $7t^2$\\
 Exceptional, except Suzuki and Tits & & $1$ & $249$\\
-Suzuki & $q\ge8$ & $1$ & $5$\\
+Suzuki & $q\ge8$ & $1$ & $16$\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1473,12 +1477,25 @@ groups in even characteristic. In all these constructions we have
 embeddings before taking the projective quotient. A central
 quotient can kill only central elements of the embedded subgroup.
 
-The external classical models are central quotients of the special
-linear group, the determinant-one isometries of the indicated
-Hermitian or symplectic form, or the derived group of the
-determinant-one isometries of the quadratic form
-\cite[Chapter~2]{KL}. The remaining orthogonal summand has
-dimension one or two. Its form does not enter the calculation.
+For the classical groups see \cite[Chapters 2 and 5]{KL}.
+We checked the models against the definitions in
+\cite[Sections 2.1, 4.2, 5.1 and 6]{Cameron}.
+Theorems 3.6 and 3.9 of \cite{Cameron} give the hyperbolic
+decompositions. The orthogonal summand left over has dimension one
+or two. In plus type we leave one hyperbolic pair in this summand.
+Proposition 4.3 of \cite{Cameron} puts the symplectic group inside
+the special linear group. In the unitary and orthogonal cases the
+projection to projective matrices has scalar kernel.
+
+There is a convention to check in the orthogonal case. Let $O$ be
+the full isometry group and $S$ its determinant-one subgroup.
+In \cite[p.~65]{Cameron}, $\Omega=O'$ and $T=\mathrm{P}\Omega$
+is its image modulo scalars. In \texttt{ClassicalModels.lean} the
+map to $T$ starts at $S'$. The determinant gives $O'\le S\le O$,
+so $O''\le S'\le O'$. The image of $O''$ is $T'=T$ by nonabelian
+simplicity. Restricting the projection to $S'$ therefore still
+gives a surjection with scalar kernel, exactly as required.
+
 The proofs of elementary generation and perfectness are in
 \texttt{Elementary.lean}. The form calculations are in
 \texttt{DualPairs.lean} and \texttt{Hermitian.lean}.
@@ -1541,9 +1558,121 @@ determines $b$. This embeds the affine group. The computations
 and the lift through the faithful representation are in
 \texttt{SuzukiMatrices.lean} and \texttt{SuzukiModel.lean}.
 
-\subsection{Checking the order formulas}
+\subsection{Order bounds from the matrices}\label{sec:matrixsizes}
 
-Here are the exact equations in \texttt{Entry}. We write $q=p^f$
+We now verify the last column for the classical and Suzuki families
+and prove $2^{|\Out(T)|}<o$ for them without their order formulas.
+Write $q=p^f$. Counting all matrices over the defining field gives
+the upper bounds. In particular $(2t+1)^2\le7t^2$ for $t\ge2$,
+and the Suzuki representation has degree four. For the lower bounds
+two observations are useful.
+\begin{itemize}
+\item Matrices with a specified diagonal entry equal to one stay
+distinct in a quotient by scalars. This also applies to any map
+with central kernel from $\mathrm{SL}_s(q)$. Commuting with each
+$I+E_{ab}$, $a\ne b$, forces a matrix to be diagonal with all
+diagonal entries equal.
+\item A bound $q^e\le o$ is automatically strict. A nontrivial
+$p$-group has nontrivial center and cannot be nonabelian simple.
+Thus $|\Out(T)|\le ef$ gives $2^{|\Out(T)|}\le q^e<o$.
+\end{itemize}
+
+\paragraph{Special linear blocks.}
+For $A\in\mathrm{SL}_{s-1}(q)$, a column $x$ and a row $y$, use
+\[
+       \begin{pmatrix}A+xy&x\\y&1\end{pmatrix}
+       =\begin{pmatrix}I&x\\0&1\end{pmatrix}
+        \begin{pmatrix}A&0\\y&1\end{pmatrix}.
+\]
+The determinant is one, and we can recover $A,x,y$ from the
+matrix. Induction therefore gives at least $q^{s(s-1)}$ elements
+in $\mathrm{SL}_s(q)$ and in any image with central kernel.
+For $\PSL_2(q)$ this gives exponent two. For $\PSL_d(q)$ with
+$d\ge3$ it gives at least $2d$. These suffice by
+Section~\ref{sec:outer}. For symplectic and odd orthogonal groups
+use $s=t$, so the exponent is at least two. For even orthogonal
+groups with $t\ge5$ use $s=t-1$, giving at least eight.
+When $t=4$ and $q$ is even, $\gcd(4,q^4\pm1)=1$ and the outer
+order is at most $6f$, so $s=3$ suffices. For Suzuki the $q$
+distinct translations above suffice since the outer order is $f$.
+
+\paragraph{Two opposite families.}
+The unitary groups and the remaining orthogonal case need a larger
+count. We use the same multiplication in both cases. In blocks of
+sizes $m,m,j$ consider determinant-one matrices
+\[
+ U=\begin{pmatrix} I&M&W\\0&I&0\\0&X&I\end{pmatrix},\quad
+ H=\operatorname{diag}(A,B,I),\quad
+ V=\begin{pmatrix} I&0&0\\N&I&Y\\S&0&I\end{pmatrix}.
+\]
+Suppose $B$ determines $H$ and has a specified diagonal entry
+equal to one. In $UHV$ the second block column is
+formed by stacking $MB$, $B$ and $XB$ in that order. Thus
+equality of two products in the projective quotient implies equality
+as matrices and determines $H,M,X$. In the families below $M,X$
+determine $U$. Cancellation then determines $V$. The three numbers
+of choices multiply.
+
+\paragraph{Unitary groups.}
+Put $d=2m+j$ with $j=0$ or $1$, and $d\ge3$. Write a bar for
+the $q$-power map on $\F_{q^2}$ and $X^*$ for conjugate transpose.
+The form has matrix
+\[
+  G=\begin{pmatrix}0&cI&0\\ \bar c I&0&0\\0&0&D\end{pmatrix},
+  \qquad D=I_j ,
+\]
+with $c=1$ for $d\ge4$ and with the choice above for $d=3$.
+Choose $b$ with $b+\bar b=1$ and $b\ne\bar b$. Indeed the polynomial
+$x^q-x$ has at most $q$ roots. Take a nonfixed element, add one
+if its trace is zero, and divide by its trace. In characteristic two
+a nonfixed element already has nonzero trace.
+
+Take $X$ arbitrary of size $j$ by $m$ over $\F_{q^2}$, and let
+$C$ range over the $m$ by $m$ matrices over $\F_q$. Set
+\[
+ Z=bC-\bar b C^{\mathsf T},\qquad
+ M=\bar c^{-1}(Z-bX^*DX),\qquad W=-\bar c^{-1}X^*D.
+\]
+Then $Z^*=-Z$, and $bZ+\bar b Z^{\mathsf T}=(b-\bar b)C$.
+Thus $M,X$ recover $C$ and $W$. The equations
+$\bar c M+c M^*+X^*DX=0$ and $\bar c W+X^*D=0$ give
+$U^*GU=G$. Interchanging the first two blocks and interchanging
+$c$ and $\bar c$ give the opposite family $V$. With $H=I$ we have
+\[
+                         o\ge q^{2m^2+4mj}\ge q^{2d}.
+\]
+For $d=3$ the exponent is six. For $m\ge2$ the last inequality
+follows from $2m^2\ge4m$ and $4mj\ge2j$.
+
+\paragraph{Dimension eight in odd characteristic.}
+Take $m=3$, $j=2$ and write the quadratic form as
+$x^{\mathsf T}y+z^{\mathsf T}D_0 z$. Its polar form has the
+matrix $G$ above with $c=1$ and $D=D_0+D_0^{\mathsf T}$. Use
+the identity field automorphism, $b=1/2$ and $Z=0$. The same
+equations produce isometries for each $2$ by $3$ matrix $X$ over
+$\F_q$. Preservation of the polar form suffices since $2$ is
+invertible. Conjugation by $\operatorname{diag}(-I,-I,I)$ inverts
+these isometries, as $2M=WX$. This diagonal matrix has determinant
+one. Thus the squares are commutators in the determinant-one
+isometry group. Their parameter in the lower block is $2X$, giving
+$q^6$ choices on each side inside the derived group.
+
+For the middle factor use $\operatorname{diag}(A,A^{-\mathsf T},I)$
+with $A$ the inverse of the bordered matrix above for $s=3$ and
+with its initial $2$ by $2$ matrix equal to the identity. The
+second block has last diagonal entry one. These $q^4$ choices
+belong to the derived group by perfectness of $\mathrm{SL}_3(q)$.
+Consequently $o\ge q^{6+4+6}=q^{16}$. Even with triality the outer
+order is at most $24f$. Since $p\ge3$ and $3^{16}>2^{24}$ this
+completes the comparison.
+
+\subsection{Checking the order formulas}\label{sec:orderformulas}
+
+Here are the equations in \texttt{Family.orders}, used in full for
+the independent comparison of Section~\ref{sec:tables}. The main
+proof uses \texttt{Family.parameters}. In the classical and Suzuki
+rows this keeps the field and rank data and the outer order, omitting
+the equation for $o$. We write $q=p^f$
 with $p$ prime and $f\ge1$, and use $b$ again for $|\Out(T)|$.
 Let $z$ be the denominator in the simple order formula. Write
 \[
@@ -1571,7 +1700,9 @@ The derived groups at small parameters are treated as in
 Section~\ref{sec:outer}. Different families need not be disjoint.
 
 \paragraph{Classical cases.}
-Put $P_j=\prod_{h=1}^j(q^{2h}-1)$. The following formulas use
+For the order calculations we used \cite[Theorems 2.2, 2.3 and 6.6,
+Propositions 4.3, 4.4 and 5.1]{Cameron}. Put
+$P_j=\prod_{h=1}^j(q^{2h}-1)$. The following formulas use
 $\epsilon=1$ for the linear or plus type and $\epsilon=-1$ for
 the unitary or minus type.
 \begin{itemize}
@@ -1627,6 +1758,28 @@ In the first two rows $o=q^a(q^a+1)(q-1)$ lies between $q$ and
 $q^{2a+1}$. In the other rows $a\ge6$, $P(q)\ge P(2)>3\ge z$ and
 $zg\le6$. Bounding each plus factor by $q^{h+1}$ and $\Delta$ by
 $q^9$ gives $o\le q^{249}$ in all cases.
+
+\paragraph{Checks on the two diagram twists.}
+For $\prescript{3}{}{D}_4(q)$ let $d=\gcd(2,q-1)$. The parabolic
+structure on pp.~13--14 of \cite{BEJ} gives order
+\[
+ q^9 d\,|\PSL_2(q^3)|\,\frac{q-1}{d}\,d
+          =q^{12}(q^6-1)(q-1),
+\]
+since $\gcd(2,q^3-1)=d$. Thus the extra $d$ in the expanded
+order on p.~14 cancels. Multiplying by the index $(q+1)\Delta$
+recovers the row of the table.
+
+For $\prescript{2}{}{E}_6(q)$ use the order formula in terms of
+the action on the Weyl group invariants
+\cite[proof of Lemma 6.1]{BMO}. The degrees in type $E_6$ are
+$2,5,6,8,9,12$. If $w_0$ is the longest Weyl group element, then
+$-w_0$ permutes the simple roots. It is nontrivial since $-1$
+cannot belong to the Weyl group in the presence of a nonzero
+odd-degree invariant. Hence it is the diagram involution. On an
+invariant of degree $h$ it acts by $(-1)^h$. This replaces just
+$q^5-1$ and $q^9-1$ by $q^5+1$ and $q^9+1$ before taking the
+central quotient.
 
 \paragraph{A check on the field parameter.}
 For $\prescript{3}{}{D}_4(q)$ and $\prescript{2}{}{E}_6(q)$,
@@ -1689,21 +1842,28 @@ the proofs leading to the final statements.
 The first axiom asserts \texttt{Coverage}. For each nonabelian
 finite simple $T$ it gives either an isomorphism with $\Alt_m$
 for $m\ge9$ or a family label satisfying both
-\texttt{Family.orders} and \texttt{Family.model}. The former
-records the equations of Section~\ref{sec:models}, including the
-outer orders. The latter gives the realizations used there.
+\texttt{Family.parameters} and \texttt{Family.model}. The former
+specifies the numerical data in Section~\ref{sec:orderformulas}.
+The latter gives the realizations in Section~\ref{sec:models}.
 The finite list requires only pairs of numbers. For classical
 groups the cited facts concern the ambient matrix groups and
 their central quotients. The exceptional cases use the pinned
 root groups, the two direct products for the Ree groups or
 the Suzuki matrices as specified in Section~\ref{sec:models}.
 
-From the realizations \texttt{Family.entry} constructs the linear
-or affine blocks. The order estimates are proved in
-\texttt{ClassicalOrders.lean} and \texttt{ExceptionalOrders.lean}.
-The fixed point argument is in \texttt{OrbitIndex.lean} and the
-calculations with conjugates are in \texttt{ConjugateRows.lean}
-and \texttt{LinearBlock.lean}. The file \texttt{Catalogue.lean}
+For each family, \texttt{Family.estimates} gives both the size
+bounds and the subgroups needed to count fixed points. The proofs
+of Section~\ref{sec:matrixsizes} are in \texttt{MatrixEstimates.lean}
+and \texttt{MatrixOuter.lean}. In particular, \texttt{LinearSize.lean}
+counts bordered matrices, \texttt{UnitaryCount.lean} handles the
+Hermitian form and \texttt{TrialityCount.lean} handles the extra
+factor in dimension eight. The finite list is checked in
+\texttt{ClassicalOrders.lean} and the remaining exceptional types
+in \texttt{ExceptionalOrders.lean}.
+
+The orbit count is proved in \texttt{OrbitIndex.lean}. The files
+\texttt{ConjugateRows.lean} and \texttt{LinearBlock.lean} supply
+the required rows of conjugate elements. The file \texttt{Catalogue.lean}
 proves \eqref{eq:kohl} as \texttt{StandardData.kohl} and
 Proposition~\ref{prop:weak} as \texttt{StandardData.degree}. The degree
 and diameter inductions now give the following results of
@@ -1776,9 +1936,10 @@ Section~\ref{sec:tables}.
 
 \paragraph{Deriving all three statements.}
 The second axiom asserts \texttt{IndexCoverage}. It uses the same
-alternating case and order formulas as the first. For the other
-families it gives \texttt{Family.indices} for every proper subgroup
-in place of the models. These are lower bounds on $[T:B]$ from
+large alternating case. In all other cases it gives the full data of
+\texttt{Family.orders}, including the classical and Suzuki orders,
+and \texttt{Family.indices} for every proper subgroup in place of
+the models. These are lower bounds on $[T:B]$ from
 Appendices~\ref{app:finite} and~\ref{app:indices}. The formulas in
 \texttt{IndexFormulas.lean} include the small isomorphisms and
 exceptions. For example $\PSL_2(9)$ uses the row of $\Alt_6$,
@@ -1817,14 +1978,18 @@ kernel. Apart from the standard foundations of Lean, the proofs
 in \texttt{Paper.lean} use only the first axiom and those in
 \texttt{ReferenceResults.lean} use only the second. The intervening
 lemmas prove the reductions without either axiom. Lean accepts
-the cited facts as inputs. The classification and the identification
-of the input clauses with results in the literature therefore
-remain matters for mathematical review. This note was prepared
-with AI assistance.
+the cited facts as inputs. We checked the translation from the
+literature to those inputs in Sections~\ref{sec:outer}
+and~\ref{sec:models} and Appendices~\ref{app:finite}
+and~\ref{app:indices}. These source checks are mathematical
+arguments outside the kernel. This note was prepared with AI
+assistance.
 
 \begin{thebibliography}{10}
 \small
-\setlength{\itemsep}{2pt}
+\setlength{\parsep}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\itemsep}{2.5pt}
 
 \bibitem{BEJ}
 A. Ballester-Bolinches, R. Esteban-Romero and P. Jim\'enez-Seral,
@@ -1853,6 +2018,12 @@ systems of finite simple groups of Lie type},
 \emph{Mem. Amer. Math. Soc.} \textbf{262} (2019), no.~1267.
 Numbering as in
 \href{https://arxiv.org/abs/1601.04566v1}{arXiv:1601.04566v1}.
+
+\bibitem{Cameron}
+P. J. Cameron,
+\href{https://webspace.maths.qmul.ac.uk/p.j.cameron/class_gps/cg.pdf}
+{\emph{Notes on Classical Groups}}, Queen Mary and Westfield College,
+London, 2000, Chapters 2--6.
 
 \bibitem{DM}
 J. D. Dixon and B. Mortimer, \emph{Permutation Groups},
@@ -2047,7 +2218,8 @@ the singular point count satisfies
 by dividing the even power minus one by $q^2-1$.
 When $q=2$ and $d\ge6$ is even use $2^{d-1}(2^d-1)/3\ge 2^d$
 instead. For $\PSp_{2t}(q)$ at $q\ge3$, use $[2t]_q$ except for
-$\PSp_4(3)\simeq\PSU_4(2)$, of index $27=3^3$. In odd orthogonal
+$\PSp_4(3)\simeq\PSU_4(2)$ \cite[Theorem 5.3]{Cameron},
+of index $27=3^3$. In odd orthogonal
 dimension $2t+1\ge7$ at odd $q$, use $[2t]_q$ for $q>3$ and
 $3^t(3^t-1)/2\ge3^{2t-1}$ for $q=3$.
 
