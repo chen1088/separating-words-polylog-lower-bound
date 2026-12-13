@@ -63,15 +63,16 @@ controls simple quotients with many different periods.
 A complete deterministic finite automaton (DFA) \emph{separates}
 two words if it accepts exactly one of them. For distinct binary
 words $u,v$ write $\Sep(u,v)$ for the least number of states of
-such an automaton. Put
+such an automaton \cite[Section~1]{BKSS} \cite[p.~67]{KS}. Put
 \[
  \Sep(n)=\max_{\substack{u\ne v\\|u|,|v|\le n}}\Sep(u,v),
  \qquad
  \Sep_{=}(n)=\max_{\substack{u\ne v\\|u|=|v|=n}}\Sep(u,v).
 \]
-Write $\Sepp$ for the corresponding quantities when both transition
-maps must be permutations. We use natural logarithms unless a base
-is displayed.
+In a \emph{permutation automaton} each letter must permute the
+states \cite[Section~1]{Robson}. Write $\Sepp$ for the corresponding
+quantities under this restriction, as in \cite[Section~1]{BKSS}. We use natural logarithms
+unless a base is displayed.
 
 \begin{theorem}\label{th:separation}
 There is an absolute $c>0$ such that for every sufficiently large
@@ -86,7 +87,11 @@ $\Sep_{=}(n)/(\log n)^a\to\infty$ as $n\to\infty$.
 \end{theorem}
 
 The lower bound holds for $\Sep(n)$ and for both permutation
-variants as well. Our argument concerns deterministic automata.
+variants as well. Equal letter counts are forced at this scale.
+If the counts of a letter differ, a prime of size $O(\log n)$
+distinguishes them modulo that prime. Counting the letter on a
+cycle then separates the words even by a permutation automaton
+\cite[Proposition~6]{DESW}.
 
 \subsection{Identities and the two length bounds}
 
@@ -94,15 +99,27 @@ Let $\mathcal T_k$ be the monoid of all maps on $[k]=\{1,\ldots,k\}$,
 and $\Sym_k,\A_k$ the symmetric and alternating groups. We write
 actions on the right, in reading order, so $p(uv)=(pu)v$. A
 \emph{positive binary identity} for a monoid $M$ consists of distinct
-words $u,v$ over $\{x,y\}$ such that
+words $u,v$ over $\{x,y\}$, with no inverse letters, such that
 \[
                          u(X,Y)=v(X,Y)\quad(X,Y\in M).
 \]
-We call it \emph{balanced} if $|u|_x=|v|_x$ and $|u|_y=|v|_y$.
+Here $|u|_x$ counts the occurrences of $x$ in $u$. Following
+\cite[Section~2]{BKSS}, we call the identity \emph{balanced} if
+$|u|_x=|v|_x$ and $|u|_y=|v|_y$.
 Let $h_T(k)$ and $h_S(k)$ be the least common lengths of equal-length
 identities for $\mathcal T_k$ and $\Sym_k$, respectively. These
 minima are finite, since only finitely many simultaneous evaluation
-tables are possible. We count lengths after all substitutions.
+tables are possible. In \cite[Section~1]{BKSS} the length of a general
+identity is the longer of its two sides. Here we require equal lengths
+and count them after all substitutions.
+Our $h_S(k)$ is the shortest length asked for in
+\cite[Section~8]{DESW}, denoted by $\ell_{+,2}(k)$ in \cite{XR}.
+
+For example, $x^3y=xy^3$ holds in $\mathcal T_2$ because every
+map $f$ on two points satisfies $f^3=f$. The two words have equal
+length but different letter counts. Swapping the two blocks gives
+the balanced pair $x^3y\,xy^3$ and $xy^3\,x^3y$ used in
+Section~\ref{sec:verification}.
 
 \begin{theorem}\label{th:bounds}
 For $k\ge2$ and $r=\lceil\log_2 k\rceil$,
@@ -119,7 +136,7 @@ common length at most $\exp(O((\log k)^4\log\log k))$.
 
 \begin{proof}[Deduction of Theorem~\ref{th:separation}]
 For distinct words $u,v$, agreement on $\mathcal T_k$ is equivalent
-to $\Sep(u,v)>k$. Indeed, all smaller tables extend by adjoining fixed
+to $\Sep(u,v)>k$ \cite[Fact~1]{BKSS}. Indeed, all smaller tables extend by adjoining fixed
 points, and differing transformations admit a start with distinct
 endpoints, one of which can be the sole accepting state. The same
 argument works for permutations. Appending a common suffix preserves
@@ -128,7 +145,9 @@ both agreement and distinctness. Consequently
      \Sep_{=}(n)>k\quad\Longleftrightarrow\quad h_T(k)\le n.
 \]
 Also any equal-length identity $u=v$ gives the balanced identity
-$uv=vu$ of twice the length, distinct by its first block.
+$uv=vu$ of twice the length, distinct by its first block. This
+is the half-turn case of Nicol's cyclic shift construction
+\cite[Proposition~3]{Nicol}.
 
 Set $k=\lfloor\exp(c(\log n/\log\log n)^{1/4})\rfloor$.
 For $0<c\le1$ fixed and large $n$,
@@ -141,29 +160,79 @@ $c(\log n/\log\log n)^{1/4}-a\log\log n\to\infty$, as
 $\log n/(\log\log n)^5\to\infty$.
 \end{proof}
 
-\subsection{Earlier work}
+\subsection{Earlier work and the role of positivity}
 
-The identity formulation of word separation appears in
-\cite{BKSS,DESW,KS}. Bulatov, Karpova, Shur and Startsev
-\cite[Corollary 17 in the preprint]{BKSS} proved a permutation lower bound of
-$(3/2-o(1))\log n$. Xu and Regan \cite[Theorems A.1 and A.2]{XR} obtained
-$(1-o(1))\log n\log\log n$. Howe, Huffman, Kohlmeyer and Kruer
-\cite[Theorem 1.1]{HH} transferred this bound to general DFAs by constructing a
-common word reaching minimum rank on suitable closed components.
+\paragraph{Separation bounds.}
+Goral\v{c}\'ik and Koubek \cite{GK} introduced the problem.
+For general DFAs the upper bounds of Robson \cite{Robson89} and
+Chase \cite[Theorem~1]{Chase} have powers $2/5$ and $1/3$ of $n$,
+respectively, up to logarithmic factors. A recent preprint of
+Bathie \cite[Theorem~1]{Bathie} gives
+$\Sep_{=}(n)=O(n^{1/4}\log^8 n)$. These results construct a small
+automaton \emph{after} seeing the pair.
 
-A difficulty with permutation identities is that a short group
-word may use inverses. Replacing each inverse by a fixed positive
-power can be expensive, since the exponent of $\Sym_k$ is
-$\operatorname{lcm}(1,\ldots,k)$. Section~\ref{sec:invert} gives
-a way to merge candidate inverses. We apply it both to generating
-lists and to blocks of a prescribed duration.
+For a lower bound one pair must defeat \emph{every} small automaton.
+Demaine et al.\ \cite[Theorem~1]{DESW} gave a logarithmic lower
+bound for equal lengths. For permutation automata, Bulatov,
+Karpova, Shur and Startsev \cite[Theorem~16 and Corollary~17]{BKSS}
+obtained $(3/2-o(1))\log n$. Xu and Regan
+\cite[Theorems~A.1 and~A.2]{XR} raised this to
+$(1-o(1))\log n\log\log n$ by covering the possible orders of
+permutations by divisors of a short list of integers. Howe, Huffman,
+Kohlmeyer and Kruer \cite[Theorem~1.1]{HH} transferred this last
+bound to general DFAs. We compare their minimum-rank construction
+with our return word in Section~\ref{sec:transfer}.
+
+\paragraph{A consequence for positive identities.}
+Karpova and Shur \cite{KS} conjectured that for all sufficiently
+large $k$ a shortest positive identity of $\Sym_k$ belongs to the
+class they call \emph{numerical}. One example is the order-cover
+construction of \cite[Lemma~3.6]{XR}. For each possible order $q$
+of $xy$, the two sides reduce to the same word by deleting copies
+of $(xy)^q$ and $(yx)^q$. The deletions are valid because $xy$ and
+$yx$ are conjugate.
+
+The conjecture would give
+an $O((\log n)^2/\log\log n)$ upper bound on word separation
+\cite[abstract]{KS}. Theorem~\ref{th:separation} rules this out,
+already for equal-length binary words. The obstruction can also
+be seen in the identity lengths. As recorded in \cite[Section~5.1]{XR},
+Proposition~14 of \cite{KS} gives a lower bound of half the largest
+element order of $\Sym_k$ for the length of a numerical identity.
+By Landau's theorem the logarithm of that order is asymptotic to $\sqrt{k\log k}$
+\cite[equation~(6)]{DNZ}, whereas \eqref{eq:permbound} gives
+$\log h_S(k)=o(\sqrt{k\log k})$.
+
+\paragraph{Signed laws.}
+A group law is a nontrivial reduced word in the generators and
+their inverses that always evaluates to $1$. Kozma and Thom
+\cite[Theorem~1.3]{KT} constructed laws for $\Sym_k$ of length
+$\exp(O((\log k)^4\log\log k))$. Our permutation bound has the
+same scale. The distinction is in the permitted words.
+A positive identity $u=v$ gives the law $uv^{-1}$
+\cite[Section~8]{DESW}. After free
+reduction all positive letters still precede all inverse letters.
+A general law need not have this form
+\cite[Section~1]{BKSS}. For instance, the nested commutators
+used to combine laws in \cite[Lemma~2.2]{KT} can interleave the signs.
+
+One can always spell an inverse as a positive power using the
+exponent $\operatorname{lcm}(1,\ldots,k)$ of $\Sym_k$, but this
+exponent grows exponentially in $k$ \cite[Section~5.1]{XR}.
+Instead we construct several candidate spellings of the inverses.
+A different candidate may work on each input. The formula in
+Section~\ref{sec:invert} combines them into one positive spelling
+that works wherever any candidate is correct.
 
 \subsection{Outline of the proof}
 
 The quantifiers matter throughout. At a given $k$ the same pair of
 binary words must work on every assignment of the two maps. A
 choice that depends on the assignment is useful only if we can
-implement it inside a fixed word.
+implement it inside a fixed word. In particular, when we say that
+a word \emph{tests} an equality, the letters of the word have
+already been fixed. It is the value of the product that depends on
+the outcome.
 
 \paragraph{Transformations.}
 Section~\ref{sec:transfer} constructs one short word $W$ such that
@@ -215,18 +284,25 @@ minimum permutation degrees (Section~\ref{sec:verification}).
 The length bounds concern the resulting words. The searches for
 common choices can take much longer.
 
+\paragraph{Reference conventions.}
+When the bibliography links an arXiv version, section, theorem
+and page numbers refer to that version. For other articles we
+use the linked text or the journal pagination.
+
 \begingroup
 \makeatletter
 \renewcommand*\l@section{\@dottedtocline{1}{0em}{1.8em}}
 \makeatother
-\setlength{\parskip}{2pt}
+\small
+\setlength{\parskip}{1pt}
 \tableofcontents
 \endgroup
 \clearpage
 \section{A common return word for transformations}\label{sec:transfer}
 
-Let $E$ be a nonempty finite set. The letters $x,y$ act by arbitrary maps $E\to
-E$, written on the right, so $p(uv)=(pu)v$. Write $EW$ for the image under a word
+A \emph{binary table} is a nonempty finite state set $E$ with two
+maps $x,y:E\to E$. It records the transitions of a complete DFA
+before we choose a start or an accepting set. We write $p(uv)=(pu)v$. Write $EW$ for the image under a word
 $W$ and $\eps$ for the empty word. Fix $k\ge 2$ and put $r=\lceil\log_2 k\rceil$.
 
 \begin{theorem}\label{th:regularizer}
@@ -236,6 +312,14 @@ There exists a single nonempty binary word $W$, of length at most
 \]
 such that $W,xW,yW$ all permute $EW$ on every binary table with at most $k$ states.
 \end{theorem}
+
+Howe et al.\ \cite[Propositions~4.5 and~5.1, Lemma~5.2]{HH} also
+use a prefix to reach an image on which two blocks act as permutations.
+They first work with a powered pair in which one letter is a permutation.
+They reach minimum rank on the sink components and use a cyclic encoding
+to pass to general tables. Here we work directly with the original
+table. The saving in length comes from asking for just three returns
+to the image.
 
 \begin{corollary}\label{cor:transfer}
 \[
@@ -254,12 +338,33 @@ is
 $|W|+(1+|W|)|u|\le (1+2|W|)|u|$, which gives the stated bound.
 \end{proof}
 
-\paragraph{Why the image matters.}
-A table might admit a word of very small image only after a rare pattern is read.
-Our word need only reach an image where the indicated three moves act bijectively.
-We can therefore change the available moves while keeping these three in view.
-First we make every strongly connected component of a new graph complete. Then we
-compare two counts on one unchanged fiber to force bijectivity.
+\paragraph{Why three returns suffice.}
+The \emph{rank} of $W$ on a table is $|EW|$. If this is the minimum
+rank of a word on the table, then for every word $a$,
+\[
+                 EWaW\subseteq EW,\qquad |EWaW|\ge |EW|.
+\]
+Thus $aW$ permutes $EW$. This is the minimum-image principle of
+Sauer and Stone \cite[p.~171 and Corollary~3.5]{SS}. P\"oschel
+et al.\ \cite{PSSSV} used words guaranteeing minimum image to obtain
+identities in full transformation monoids \cite[p.~2]{MPV}.
+For the structure of minimum-rank maps see
+\cite[Theorem~3.7 and Propositions~3.9--3.10]{BSteinberg}.
+
+Requiring minimum rank on \emph{all} tables is expensive.
+Margolis, Pin and Volkov \cite[Proposition~4.1 and Theorem~4.2]{MPV}
+give the following obstruction. For each binary pattern $z$ of length
+$k-1$, use its $k$ prefixes as states. Before a match, retain the
+longest suffix that is a prefix of $z$. Make the full match absorbing.
+Reading $z$ sends every state to the absorbing state, so the minimum
+rank is one. A word of rank one must send the empty prefix there too,
+and hence must contain $z$. A universal minimum-rank word must therefore
+contain all $2^{k-1}$ patterns and have length at least $2^{k-1}+k-2$.
+
+For the corollary we only need $a=x,y$. We keep $a=\eps$ as well
+to certify that the local images we find cover $EW$ exactly. This leaves us free to change the other moves. First
+we make every strongly connected component of a new graph complete.
+Then we compare two counts on one unchanged fiber to force bijectivity.
 
 \paragraph{Simultaneous choices.}
 Work on a fixed set of size $k$. All word lists will be chosen simultaneously for
@@ -269,6 +374,13 @@ points embed by adding fixed points. Injectivity on the larger image restricts t
 injectivity on the smaller image, which each of the three words preserves.
 
 \subsection{One list for all tables}
+
+The quantifiers are familiar from universal traversal sequences
+\cite{AKLLR} \cite[Example~3.8]{Vadhan}. One sequence of instructions
+must work on every graph and from every start. Our graphs are directed,
+and the local task changes with the current image. We use the method
+of conditional expectations \cite[Section~3.4]{Vadhan} to bound the
+length of the sequence. Finding the best next choice may be expensive.
 
 Suppose there are at most $2^q$ requirements. At each position a random choice
 from a common finite distribution meets each given requirement with probability at
@@ -304,7 +416,9 @@ edges. Use $m\ge|\cA|$ and set
   d=8k^2,\qquad \delta=1/d,\qquad s=8d^2(4m)^3,\qquad
   p=1/s,\qquad N=sd .
 \]
-Stop before each step with probability $p$. If the walk takes $N$ steps, force a
+A geometric stopping time averages over walk lengths
+\cite[Sections~2 and~5]{PS}. Here we truncate it to bound the length
+of every sampled word. Stop before each step with probability $p$. If the walk takes $N$ steps, force a
 stop there. Sample the binary word $v$ by this rule, using the same letters for
 all starting points of a table.
 
@@ -382,7 +496,8 @@ directions of a move.
 
 \subsection{Making each component complete}
 
-A set in one strongly connected component is \emph{separated} if no two distinct
+We use the following measure of missing edges. Call a set in one
+strongly connected component \emph{separated} if no two distinct
 points in it have edges in both directions. The width of a table is the largest
 size of such a set. Width one means that every two distinct points of a component
 have both directed edges.
@@ -469,7 +584,9 @@ $L\subseteq E$,
 \begin{proof}
 Let $f$ be a uniform independent walk of $md$ letters. On $C$ the oscillation of a
 function, its maximum minus its minimum, decreases under one averaging step by a
-factor at most $1-1/m$. From each point some letter reaches a minimizer, so the
+factor at most $1-1/m$. This is a special case of the
+Doeblin--Dobrushin contraction estimate for oscillation
+\cite[Section~1, (2) and (4)]{GQ}. From each point some letter reaches a minimizer, so the
 new maximum drops by at least $1/m$ of the old oscillation. The minimum cannot
 decrease. Applied to the indicator of $L$, this puts all $\Pr(af\in L)$, $a\in C$,
 in an interval $[\alpha,\alpha+\delta]$ since $(1-1/m)^{md}\le\delta$.
@@ -517,7 +634,11 @@ Lemma~\ref{lem:choose} there is a common string $U$ of blocks such that on each
 input some prefix $U_j$ gives an image $I=SU_j$ on which every block is injective.
 An extension after $U$ can only decrease this image size.
 
-Next form the common set of words
+For the second part we use the singleton-preimage argument for
+avoiding words \cite[Lemmas~7--8]{Szykula}. Prepending a word that
+misses a unique preimage removes its output. We can only omit points
+missed by a member of our common list, so we keep track of exactly
+those points. Form the common set of words
 \[
               \cH=\{U_j g:\ U_j\text{ a prefix in blocks of }U,\ g\in\cG\},
 \]
@@ -682,8 +803,9 @@ In particular $|\Sym_k|\le 2^R$. Our target is a positive identity
 of log length $O(\La^4\Lb)$, with absolute implied constants. Here and
 below a log length means the logarithm of a common upper bound on
 the expanded length, taken at least two. Write
-$\Ad_x(g)=xgx^{-1}$ and $[p,q]=p^{-1}q^{-1}pq$. The empty word
-is allowed in intermediate calculations.
+$\Ad_x(g)=xgx^{-1}$ and $[p,q]=p^{-1}q^{-1}pq$. The support $\supp(g)$ of a permutation consists of the points it
+moves. Our commutator and right action conventions agree with
+\cite[p.~620]{HS}. The empty word is allowed in intermediate calculations.
 
 \subsection{Differences and masks}
 
@@ -697,13 +819,15 @@ $x,y_1,\ldots,y_{m-1}$ denote the evaluated letters of this alphabet. Write
    H=\langle D_{i,j}:i\in\Z,\ 1\le j<m\rangle.
  \end{aligned}
 \]
-Then $H$ is normal in $\Gamma$ since $x$ normalizes it and $y_j=D_jx$. The
+Thus $H$ is the normal closure of the differences $D_j$ in $\Gamma$.
+Indeed, $x$ normalizes $H$ and $y_j=D_jx$, and all the displayed
+generators are conjugates of differences. The
 quotient $\Gamma/H$ is cyclic. Any $R$ consecutive time indices, with all $j$ at
 each time, generate $H$. Indeed use the first $s$ times starting at zero. An
 equality for successive $s$ implies invariance under $\alpha$ by finiteness. There
 can be at most $R$ strict increases by doubling. Translate by a power of $\alpha$.
 
-A mask $a$ of length $L$ has entries in $\{0,\ldots,m-1\}$. It chooses $x$ at a
+We call a list $a$ of length $L$ a \emph{mask} if it has entries in $\{0,\ldots,m-1\}$. It chooses $x$ at a
 zero and $y_j$ at a $j$. With $D_{i,0}=1$ the resulting word has value $W_a x^L$,
 where
 \[
@@ -719,6 +843,15 @@ comparison into many words of one length. Normality in the \emph{old} group is t
 reason for the extra words.
 
 \subsection{Short positive conjugators}
+
+To generate a normal closure we want to leave any subgroup that misses
+one of the conjugates. Sampling a nearly uniform conjugator could
+take too long. Instead we use the idea behind entropy estimates for
+random walks \cite[Section~2, Lemma~7 and Theorem~8]{BDKY}. The law
+after one more step is an average of translates of the current law.
+If averaging changes a convex potential very little, the translates
+must be close. Here a bounded rational potential plays the role of
+negative entropy. Near invariance under short translations will suffice.
 
 \begin{lemma}\label{lem:escape}
 Let $|\Gamma|\le2^R$, with $R\ge1$, and let $\Gamma$ be generated by an ordered
@@ -863,7 +996,9 @@ There is a unique automorphism $\beta$ of $G$ with
 \]
 
 In every case $h\le R$. For nonabelian simple $G$, epimorphisms with distinct
-kernels give a surjection onto the direct product of their targets. To see this,
+kernels give a surjection onto the direct product of their targets.
+This is the case of Scott's lemma \cite{Scott} with no diagonal
+identifications \cite[Lemma~4.1]{BPS}. To see this,
 adjoin a final factor to an already surjected product. The common kernel of the
 preceding maps goes to $G$ or $1$ by simplicity. In the latter case the map onto
 $G$ would factor through the earlier product and hence through a single
@@ -871,6 +1006,11 @@ coordinate, since different coordinate images commute and are normal in $G$. Tha
 repeats a kernel. Thus there are at most $\log_2|H|$ distinct kernels.
 
 \subsection{Preparing the first letter}\label{sec:prime}
+
+Howe et al.\ \cite[(2.1) and Lemma~2.1]{HH} take powers containing
+all prime powers up to $k$ on primes at most $\sqrt{k}$ to restrict
+the possible cycle lengths. We need a smaller cutoff, and we must
+also preserve $H$. The single-letter changes below do this.
 
 Before each nonabelian comparison we arrange that $\ord(x)$ has no prime factor at
 most $B$, where
@@ -893,9 +1033,12 @@ $k^{12}$, including just after preparation.
 In fact $h\,\ord(\beta)$ divides $\ord(x)$. The kernel orbit closes after
 $\ord(x)$ steps, so write $\ord(x)=ht$. Then $\beta^t\pi=\pi\alpha^{ht}=\pi$,
 which gives $\beta^t=1$ by surjectivity. In particular, after preparation neither
-$h$ nor $\ord(\beta)$ has a prime divisor at most $B$. In the bounded family
-Kohl's bound $|\operatorname{Out}(G)|<\log_2 |G|$ \cite{Kohl} implies that $\beta$
-is inner. In natural degree every automorphism is induced by a permutation, as
+$h$ nor $\ord(\beta)$ has a prime divisor at most $B$. Write
+$\operatorname{Out}(G)=\Aut(G)/\operatorname{Inn}(G)$, where the
+inner automorphisms are the conjugations by elements of $G$.
+In the bounded family Kohl's bound
+$|\operatorname{Out}(G)|<\log_2 |G|$ \cite[Theorem~1]{Kohl}
+makes the image of $\beta$ in this quotient trivial. In natural degree every automorphism is induced by a permutation, as
 recalled in Section~\ref{sec:read}. The square of any implementing permutation is
 even, so $\beta^2$ is inner. Since $\ord(\beta)$ is odd, $\beta$ is a power of
 $\beta^2$. A permutation centralizing every 3-cycle fixes each three-point set and
@@ -991,6 +1134,13 @@ distinctness. Empty families can simply be omitted.
 
 \subsection{Stages and subnormality}
 
+The proof of the signed law in \cite[Section~4]{KT} uses induction
+on permutation actions. For instance, one can first pass to the kernel
+of the action on blocks and then treat the actions within the blocks.
+Here the block systems vary with the assignment. We fix a sequence
+of comparisons in advance and bound how long each action survives
+along this same sequence.
+
 Number the stages $1,2,\ldots$. Begin each with $\La^2+1$ abelian
 comparisons. Then for each scale $g$ dividing the stage number, in
 increasing order, use the natural comparison and then the bounded
@@ -1007,6 +1157,8 @@ within $256\lfloor\log_2 n\rfloor$ further stages.
 
 A subgroup is \emph{subnormal} if it is the last term of a descending
 chain from the group in which each term is normal in its predecessor.
+If all successive quotients are simple and the chain ends in $1$,
+it is a \emph{composition series} \cite[p.~87]{Milne}.
 Every later group of differences is subnormal in the current one by
 Lemma~\ref{lem:normal}. Projecting such a chain gives a subnormal
 chain in the image. If the last term is contained in an intermediate
@@ -1036,6 +1188,10 @@ multiply to $|G|$. Thus at most $b+2b/\La\le2b$ stages suffice.
 
 \subsection{Solvable images and simple components}
 
+Recall that a group is solvable if repeatedly passing to the commutator
+subgroup eventually gives $1$. We use the derived series and closure
+of solvable groups under extensions \cite[Propositions~6.6, 6.9 and~6.10]{Milne}.
+
 For any homomorphism of the current $H$ to a finite solvable group $V$ of order at
 most $2^{\La^2}$, the first $\La^2$ abelian comparisons make the image trivial. In
 one step the image enters the commutator subgroup of $V$, by applying the abelian
@@ -1043,12 +1199,19 @@ comparison to the composition with the abelianization. Whenever $V\ne1$, that
 subgroup is proper and has order at most $|V|/2$. Repeat with this new target.
 This argument works even for a map whose image is a proper subgroup of $V$.
 
-For a finite group $G$ take a maximal solvable normal subgroup $V$ and put $\bar
-G=G/V$. Every solvable normal subgroup of $\bar G$ has solvable inverse image in
+We use the Babai--Beals filtration \cite{BB}, as described in
+\cite[Section~8.2, (9)]{GroQ}. For a finite group $G$ let $V$ be its
+\emph{solvable radical}, the largest solvable normal subgroup.
+It exists since the product of two solvable normal subgroups is
+again solvable, by closure under quotients and extensions. Put $\bar G=G/V$. Every solvable normal subgroup of $\bar G$ has solvable inverse image in
 $G$, so must be trivial. We give the elementary structure facts about $\bar G$
 needed below. Call $T$ a \emph{component} here if $T$ is minimal among nontrivial
 normal subgroups of $N$ for some $N$ minimal among nontrivial normal subgroups of
-$\bar G$.
+$\bar G$. These components are the simple direct factors of the
+\emph{socle} of $\bar G$, the subgroup generated by its minimal
+nontrivial normal subgroups. The order of the reductions below is
+to remove the permutation action on components, then the outer
+actions, the inner actions and finally the solvable radical.
 
 \begin{lemma}\label{lem:pieces}
 The components are nonabelian simple groups. There are at most $\lfloor\log_2|\bar
@@ -1078,6 +1241,12 @@ component normalizes all the others and acts on itself by its inner automorphism
 
 \subsection{Proof of Proposition~\ref{prop:stages}}
 
+A \emph{block} in a transitive action is a nonempty set whose
+translates are equal to it or disjoint from it. The action is
+\emph{primitive} if only singletons and the full set are blocks
+\cite[p.~620]{HS}. Otherwise the translates of a nontrivial block
+partition the points into smaller sets of equal size.
+
 We induct on $n$, with $n=1$ immediate. Replace the action by its
 faithful image $G\le\Sym_n$. For an intransitive group apply induction
 on all orbits in parallel. For a transitive imprimitive group with
@@ -1094,6 +1263,9 @@ Theorem~1.1 \cite{Maroti} gives
              \A_a^t\le G\le\Sym_a\wr\Sym_t,\qquad
                        n=\binom aj^t,\qquad 1\le j\le a/2.
 \]
+This is the product action \cite[Section~2]{BPS}. A point is a
+$t$-tuple of $j$-subsets of $[a]$. The base group acts independently
+on the entries and $\Sym_t$ permutes their positions.
 The Mathieu exceptions have smaller degree. We may replace subsets
 by their complements. If $t=j=1$, after one abelian comparison the
 image lies in $\A_n$ by the sign map. By subnormality it is then
@@ -1186,7 +1358,8 @@ Proposition~\ref{prop:control}.
 \section{Group words and positive inversion}\label{sec:tools}
 
 A \emph{signed} word may use inverses of the input letters. A
-\emph{mixed} word may also use constants from a specified group.
+\emph{mixed} word may also use constants from a specified group
+\cite[pp.~1--2]{ST}.
 The signed diameter of a generating list is the least $\Delta$
 such that every group element is represented by a signed word of
 length at most $\Delta$ in the list. We first give three tools for
@@ -1194,6 +1367,12 @@ building words. Then we explain the common step that removes
 inverses.
 
 \subsection{Products of groups, fixed positions and sampling}
+
+We will often have to prescribe a value in one coordinate while
+leaving all the others trivial. We use the coordinate isolation
+argument of Babai and Seress \cite[Lemma~5.4]{BS}, in the form
+developed in \cite[Lemmas~4.9--4.13]{Hel}. We keep track of which
+generators are available in each alternating factor.
 
 \begin{lemma}[Products of simple groups]\label{lem:product}
 Let a list of tuples project onto generating lists in $s$ nonabelian simple
@@ -1212,7 +1391,9 @@ Some signed generator $v$ and some $u$ satisfy
 \[
                 (w_u v w_{uv(j)}^{-1})(i)\ne 1.
 \]
-Otherwise $u\mapsto w_u(i)$ is an onto homomorphism respecting the markings and
+The word in parentheses is a Schreier generator for the kernel
+of projection onto $j$ \cite[Lemma~3.8]{HS}. If none survived at $i$,
+then $u\mapsto w_u(i)$ would be an onto homomorphism respecting the markings and
 thus an isomorphism. The displayed word is trivial at $j$.
 
 Combine the witnesses for all $j\ne i$ in a balanced commutator tree. Before
@@ -1233,6 +1414,12 @@ of four conjugates of $a$ and $a^{-1}$. Every desired 3-cycle is obtained by a
 further conjugation. All conjugators cost at most $\Delta$ each. Multiply the
 results over the coordinates.
 \end{proof}
+
+With one fixed generating set, replacing inverses by forward steps
+is the directed versus undirected Cayley diameter problem
+\cite{Babai06} \cite[Proposition~1.1 and Theorem~1.2]{Skresanov}.
+Here the allowed set may change at every position. The identity
+lets us wait for a desired generator within a block.
 
 \begin{lemma}[Consecutive choices]\label{lem:slots}
 Let $S_1,S_2,\ldots$ be subsets of a finite group $G$, each containing $1$.
@@ -1280,8 +1467,19 @@ translations gives the uniform law.
 
 \subsection{Merging inverse candidates}\label{sec:invert}
 
-We first show how to combine two possible spellings of the
-inverses of a generating list. For an alphabet $Y$ suppose we have
+Suppose that every element order divides at least one of $a,b$.
+Since $xy$ and $yx$ have the same order, at least one of
+$(xy)^a,(yx)^b$ equals $1$. Thus
+$(xy)^a(yx)^b=(yx)^b(xy)^a$ \cite[Proposition~15]{BKSS}. Xu and Regan
+\cite[Definition~3.3 and Lemmas~3.4--3.6]{XR} use positive spellings
+of inverses to combine such equalities successively. For signed laws,
+a balanced tree of commutators gives $1$ whenever one leaf gives $1$
+\cite[Lemma~2.2]{KT}.
+
+We need a tree whose output is the \emph{inverse itself} whenever
+one candidate works. The following construction only uses positive
+substitution after the initial choice of coefficients. For an alphabet
+$Y$ suppose we have
 signed coefficients
 $C_1,\ldots,C_L$ in $Y$ such that
 \begin{equation}\label{eq:template}
@@ -1297,8 +1495,9 @@ candidate word and write $C'_i$ for the results. The template
 satisfies $A(z)=z^{-1}$ at any assignment where the whole candidate
 is correct.
 
-For templates $A,B$ from two candidates take the next candidate to
-be the following word at each letter $z$ of $Y$,
+Even an incorrect template has a fixed value at $1$. We arrange
+for this unknown value to cancel when the other template is correct.
+For templates $A,B$ take the next candidate at each letter $z$ of $Y$ to be
 \begin{equation}\label{eq:merge-inv}
                          A(B(z)z)\,B(zA(1)).
 \end{equation}
@@ -1333,7 +1532,9 @@ length $a$.
 
 Suppose also that one letter $B_0$ has a degree-zero signed word $V$
 for its inverse. Then $B_0V^+$ gives an identity of length
-$b'\equiv 1\pmod a$. Every $s\ge(a-1)b'$ is a nonnegative combination
+$b'\equiv 1\pmod a$. This is the two-denomination Frobenius
+problem \cite[p.~3]{CGO}. The congruence gives a direct bound.
+Every $s\ge(a-1)b'$ is a nonnegative combination
 of $a,b'$. Indeed for $j=s\bmod a$ the difference $s-jb'$ is
 nonnegative and divisible by $a$. Any word can thus be padded to
 every prescribed length beyond its own length plus $(a-1)b'$.
@@ -1367,7 +1568,16 @@ that for all $g\in G$,
 We can use arbitrary even constants and their conjugates by writing them as
 products of triples.
 
-Here is a useful observation. Suppose some accessible signed words of length at
+The functional completeness theorem of Maurer and Rhodes \cite{MR}
+says that over a finite nonabelian simple group every function of
+group elements can be expressed by a word with constants. See
+\cite[Remark~6]{ST} for the attribution and \cite[Theorem~9]{HN}
+for quantitative bounds. We use diagonal
+constants as in \cite[Appendix, Theorem~2]{ST}. We need a cost
+polynomial in the number of possible labels and in $d$, since even
+a polynomial in $|\A_d|$ would be too expensive.
+
+Suppose some accessible signed words of length at
 most $m$ depend only on a label taking $r$ possible values, and distinguish the
 labels pairwise. Then any $G$-valued function of the label costs at most $m$ times
 a polynomial in $r,d$, taking $m\ge1$ and all constants at unit cost. Indeed use a
@@ -1417,8 +1627,20 @@ trivial elsewhere, since any signed word on identities is the identity.
 
 \subsection{An identity at any sufficiently large even length}
 
-We construct the mixed identity by prescribing a 3-cycle
-conditional on its image under conjugation by a long power.
+A \emph{mixed identity} is a nontrivial word with constants that
+always evaluates to $1$. Schneider and Thom \cite[pp.~1--3]{ST}
+call it \emph{strong} if deleting the constants from its reduced
+form causes no cancellation of variables. Their example
+$[g,\tau]^6$ for a transposition $\tau$ is an identity of $\Sym_d$
+since the commutator is a product of two transpositions. Removing
+$\tau$ makes the variable cancel.
+
+In \eqref{eq:template} every occurrence of the variable is forward.
+Deleting the constants leaves $g^L$, so the identity is strong and
+$L\ge d/2$ by \cite[Corollary~1]{ST}. Also $L$ must be even when
+all constants are even and $g$ may be odd. We obtain every even
+length beyond a polynomial threshold. The key is to prescribe a
+3-cycle conditional on its image under conjugation by a long power.
 
 \begin{proposition}\label{prop:mixed}
 For every even $L$ above a common threshold polynomial in $k$, there are constants
@@ -1533,6 +1755,15 @@ circuits have gates of fan-in at most two.
 
 \subsection{Enlarging a generating list once}
 
+Kozma and Thom \cite[proof of Theorem~1.3, pp.~11--12]{KT} use
+the diameter bound and random words to hit a full cycle for every
+generating pair of a symmetric group. For a different choice of
+quantifiers, Kassabov and Nikolov \cite[Theorem~2]{KN} give a word
+whose range on $\A_d$ is exactly the identity and the 3-cycles,
+as its arguments vary. Here the generating list is given. We need
+one list of positive words that produces \emph{all} the 3-cycles
+on each such input.
+
 \begin{lemma}\label{lem:dict}
 Let $X=(X_1,\ldots,X_m)$ be a generating list of $G$ with $m\le K$. There is one
 list $Y$ of $K^{O(1)}$ positive words in $X$, including $X$ itself, such that on
@@ -1549,7 +1780,12 @@ by the group order is a fixed constant. By Lemma~\ref{lem:walk} independent lazy
 positive walks can therefore sample within $K^{-10}$ of uniform at the stated
 costs.
 
-We will use one list of powers for three purposes. Choose $j=6t+1$ with $t$
+In constructive recognition one can obtain a 3-cycle by powering
+a permutation that also has a long cycle of length coprime to three
+\cite[p.~120 and Table~1, lines 6--9]{LNP}. We want a prescribed
+oriented 3-cycle. Taking the long cycle length congruent to $1$
+modulo $6$ makes the cycle even and preserves the orientation on
+taking that power. Choose $j=6t+1$ with $t$
 uniform on $\{0,\ldots,k\}$, independently of the walk. For $z=1$ or a prescribed
 3-cycle and $u$ uniform on $\A_d$ we claim
 \begin{equation}\label{eq:powerhit}
@@ -1656,6 +1892,12 @@ each child twice.
 
 \subsection{Boolean circuits in a guessed model}\label{sec:guess}
 
+We adapt Barrington's simulation of Boolean circuits by group
+products \cite[Theorem~1 and Lemmas~1--3]{Barrington}. There a
+true bit gives a prescribed 5-cycle and a false bit gives $1$.
+Here we use 3-cycles. The copy of $\A_5$ in which to compute is
+itself a guess, so even a negation must give $1$ on a failed guess.
+
 Take candidate names $T_f$ for a whole fixed simple model $F$, including a target
 set as above. We will use $\A_5$. Include in the errors all multiplication tests
 $T_f T_{f'}T_{ff'}^{-1}$. When these vanish, the map $f\mapsto T_f$ is a
@@ -1699,6 +1941,13 @@ with the required value. We therefore explain how the circuits are
 used inside a single signed expression.
 
 \subsubsection{Recognizing three-cycles}
+
+For comparison, Jambor et al.\
+\cite[Theorem~1.1, Algorithm~4.17 and Lemma~4.18]{JLNP} recover
+the degree and an isomorphism in a black-box group. Their fixed-point
+test uses intersections of supports of 3-cycles. We already have a
+list containing every 3-cycle. Once we recognize these entries we
+can name points by intersections and read their images in parallel.
 
 Filter the entries $t$ of $Y$ of order exactly three. For each such entry test whether
 \begin{equation}\label{eq:three}
@@ -1844,6 +2093,12 @@ nonabelian simple and that $|G|\le q$. In particular we need no
 list of the possible simple groups. This distinction is useful
 when we compute the same function in groups of different types.
 
+For a fixed nonsolvable group, Barrington
+\cite[proof of Theorem~5]{Barrington} uses products of commutators
+in a perfect subgroup. For Boolean functions over a fixed finite
+nonabelian simple group see also \cite[Theorem~7]{HN}. Our words
+have to work across groups without group-specific constants.
+
 A word can use a group element as a signal. When a condition holds, it returns
 that element. When the condition fails, it returns the identity. In a simple group
 one can combine two signals by a commutator, but two nonidentity elements can
@@ -1870,7 +2125,12 @@ inverse of each of the original letters.
 \end{proposition}
 
 The construction applies simultaneously to the labeled multiplication tables of
-all admissible sizes.
+all admissible sizes. A qualitative precedent is Lubotzky's
+observation \cite[Remark~1]{Lubotzky} that on a fixed
+nonabelian finite simple group every automorphism-equivariant
+function on generating pairs is given by a word. Here the list
+can have many entries, and the length bound in terms of circuit
+depth is essential.
 
 \subsection{Sampling without choosing a model}\label{raw:sample}
 
@@ -1948,7 +2208,9 @@ Each term is nonidentity with probability at least
                         \frac{1}{4^2}\frac{1}{2(b+1)}
                        =\frac{1}{32(b+1)}.
 \]
-The chance that some term is nonidentity is at least $1-e^{-1}>1/2$. For each term
+The chance that some term is nonidentity is at least $1-e^{-1}>1/2$.
+We now use the random subproduct argument of Babai, Luks and Seress
+\cite{BLS} \cite[proof of Lemma~4.3 and notes~9--10]{HS}. For each term
 independently keep or omit it by a fair coin. Condition on the terms and on all
 coins except that of the first nonidentity term, if present. The two resulting
 products are distinct by cancellation. At most one is $1$. This proves the
@@ -2241,7 +2503,10 @@ a second schedule satisfies
 \begin{equation}\label{eq:times}
                     (Z,t)(W,l)=(Z\,\sigma^t(W),t+l).
 \end{equation}
-For every integer $t$, including negative ones,
+This is multiplication in the semidirect product
+$K_0\rtimes_\sigma\Z$ \cite[Definition~3.1 and (3.3)]{ConradSD}.
+A shift by one advances the phase. Crossing the end of the period
+also conjugates by $v$. For every integer $t$, including negative ones,
 \begin{equation}\label{eq:shift}
            (\sigma^t Z)_j=
             v^{\lfloor(j+t)/h\rfloor}Z_{(j+t)\bmod h}
@@ -2254,6 +2519,8 @@ and ask the rest of the schedule for the tuple
 \begin{equation}\label{eq:first}
                               W=\sigma^{-1}(U^{-1}).
 \end{equation}
+Indeed, $(U,1)^{-1}=(W,-1)$ in the semidirect product. We need
+only its first coordinate, realized at a positive duration.
 The total product will then be $U\sigma(W)=1$ at every phase.
 Proposition~\ref{prop:control} will follow once we realize this
 request with the stated duration. The recursion will make further
@@ -2378,8 +2645,13 @@ from any starting phase. In particular we can do this for any
 power of $a$ with exponent prescribed by $(h,m)$.
 \section{A tree of possible periods}\label{sec:split}
 
-The remaining task is to realize these requests at actual positions using the same
-schedule for every period. Recall $r=\log_2 R$ and put $X=2^r$. The eligible
+In an order cover \cite[Definition~3.2 and Lemmas~3.4--3.6]{XR},
+a multiple of an element order makes the corresponding power trivial.
+Here $h$ is the orbit length of a kernel. A multiple of $h$ returns
+to the same phase, but the entries may still have been conjugated.
+Even at a leaf we must correct this inner automorphism. The purpose
+of the tree is to give us short common multiples at the leaves
+and a way to combine the resulting schedules. Recall $r=\log_2 R$ and put $X=2^r$. The eligible
 periods are positive integers at most $R$ with no prime divisor at most $B$.
 Recall that $B\ge64(r+1)$. We arrange the periods in a binary tree. At each split,
 copies of one word will occur at offsets that revisit the initial phase for one
@@ -2419,8 +2691,10 @@ p_{X+i}$, with the primes numbered starting at $p_0=2$. All new prime factors
 exceed $X$, giving both requirements.
 
 For completeness $p_j\le 2^{2u+5}$ when $j\le2^u$. Indeed with $n=2^{2u+4}$ each
-prime power contribution to $\binom{2n}n$ is at most $2n$ by the factorial
-valuation formula. If there were at most $2^u$ primes through $2n$ then
+prime $p$ contributes a factor at most $2n$ to $\binom{2n}n$.
+In the factorial valuation formula each term
+$\lfloor 2n/p^a\rfloor-2\lfloor n/p^a\rfloor$ is at most one
+and vanishes for $p^a>2n$ \cite[p.~196, (5)]{Erdos}. If there were at most $2^u$ primes through $2n$ then
 \[
            4^n\le 2n\binom{2n}n\le (2n)^{2^u+1}.
 \]
@@ -2480,6 +2754,19 @@ Fix one list achieving this last bound. Both child sizes are at most $511N/512$.
 
 \subsection{Offsets for the selected split}
 
+Different quadratic factors can supply different prime divisors.
+For example, to illustrate just the residue calculation, take
+\[
+                 f_i=((i+3)^2-2)((i+3)^2-3).
+\]
+At $i=35$ we have $38\equiv3\pmod7$ and $38\equiv5\pmod{11}$.
+Thus $7$ divides the first factor and $11$ the second, so
+$77\mid f_{35}$. Yet $5$ never divides $f_i$, since neither $2$
+nor $3$ is a square modulo $5$. Mishra \cite[Sections~2 and~4.2]{Mishra}
+uses lifting and the Chinese remainder theorem to obtain products
+of quadratics with roots modulo every positive integer. We need
+roots for the periods in $S$ and an obstruction for each period in $T$.
+
 For the split using the draws $D_1,\ldots,D_j$, put $C_0=2^{12r+2}$ and $e=\lfloor
 r/j\rfloor+1$. Use
 \begin{equation}\label{eq:coefficient}
@@ -2493,7 +2780,8 @@ avoidance for every $h\in T$.
 
 For $h\in S$ and $p\mid h$, some $D_l$ is a square modulo $p$. If $p\mid D_l$, the
 fixed coefficient is divisible by $p^e$. Otherwise a square root lifts through
-every power of $p$, since $p$ is odd. Explicitly, if $z^2\equiv D_l\bmod p^t$ and
+every power of $p$, since $p$ is odd. This is the simple-root
+case of Hensel's lemma \cite[Theorem~2.1]{Hensel}. Explicitly, if $z^2\equiv D_l\bmod p^t$ and
 $t\ge1$, choose $w$ modulo $p$ solving
 \[
                    2zw\equiv(D_l-z^2)/p^t\pmod p.
@@ -2516,6 +2804,12 @@ At each split a child is a leaf or has at most $511/512$ of the periods. Since
 $(511/512)^{512}\le1/2$ and we start with at most $2^r$ periods, the depth bound
 follows. This proves Lemma~\ref{lem:periodtree}.
 \section{Schedules at the leaves}\label{sec:leaves}
+
+We will use the tree in two directions. First reserve enough time
+at each leaf for any allowed request and compute durations up to
+the root. Then pass the actual requests from the root down to the
+leaves. This order lets a request depend on the starting positions
+of the words that will realize it.
 
 At each node of the tree we ask for a tuple $W$ on all inputs with
 a period at that node. The same mask must realize the requests
@@ -2745,7 +3039,10 @@ rows.
 
 \subsection{One value repeated across all rows}
 
-To choose $Z$ so that all $P$ rows give the parent request $W$,
+Repeating a row of relative value $Z$ gives the equation
+$(Z,\rho)^P=(W,\rho^P)$ in $K_0\rtimes\langle\rho\rangle$.
+We can take this root by inverting $P$ modulo a known multiple
+of the order of the right side. To see the calculation explicitly,
 consider the bijection $T(x)=W\rho^P(x)$ on $K_0$. Let $e_0=|G|$
 in natural degree and $e_0=m$ in the bounded family. All elements
 of $K_0$ have order dividing $e_0$. Hence $\rho^{he_0}=1$ and
@@ -2782,6 +3079,10 @@ Thus in coordinate $u$ we have
 \begin{equation}\label{eq:local}
                F(Q)_u=Q_u b_u((Q_w)_{w\ne u}),\qquad b_u(1)=1 .
 \end{equation}
+For example, if only $Q_u$ varies and the other entries stay
+at $1$, then $F(Q)_u=Q_u$ exactly. The other outputs can still
+change. The repeated gaps ensure that the same unknown functions
+$b_u$ occur for every choice of $Q$ across the rows.
 Only this condition will be used. In particular the functions $b_u$
 need not be homomorphisms. The aim is to use positive sequences
 of rows to give the parent request $W$ for any such hidden functions.
@@ -3125,8 +3426,9 @@ n/(\log\log n)^5$ does. Thresholds can depend on~$c$.
 
 \subsection{Formal statements}
 
-In the Lean~4 file \texttt{lean/DFA/Paper.lean}, both main
-theorems are stated without group-theoretic arguments.
+The formalization uses Lean~4 \cite{Lean} and Mathlib \cite{Mathlib}.
+Both main theorems in \texttt{lean/DFA/Paper.lean} are stated
+without group-theoretic hypotheses.
 Theorem~1.1 appears as \texttt{DFA.separation\_bound}, with
 Mathlib's \texttt{DFA.accepts} for arbitrary finite state types,
 starts and accepting sets. For Theorem~1.2,
@@ -3143,10 +3445,17 @@ the classification of nonabelian finite simple groups in the form
 needed here. It specifies standard realizations of the groups of Lie
 type and the orders of the outer automorphism groups. It also gives
 the group orders for a finite list and for the exceptional families
-other than Suzuki. The sources for these facts are in
-\texttt{Cited.lean} and Section~6 of the
-companion note \emph{The group-theoretic inputs to deterministic
-word separation}.
+other than Suzuki.
+
+For the classification and tables see \cite[Chapters~2--4]{WilsonBook}
+and \cite{Atlas}. The matrix models use the classical groups
+\cite[Chapters~2--6]{Cameron} and Wilson's description of the
+Suzuki groups \cite[Sections~4.2 and~6.1]{WilsonRee}.
+For automorphisms of groups of Lie type see
+\cite[Sections~3.2--3.6]{Steinberg} and
+\cite[Definition~3.3 and Theorem~3.4]{BMO}. The file
+\texttt{Cited.lean} and Section~6 of the verification note in
+\texttt{verification/} match the individual clauses to their sources.
 
 For the classical and Suzuki families Lean derives the required
 upper and lower bounds on group orders from the matrix models.
@@ -3197,44 +3506,188 @@ the proofs, the Lean formalization, the review of the group-theoretic
 inputs and preparation of this manuscript.
 \clearpage
 \begingroup
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\small
 \begin{thebibliography}{99}
-\setlength{\itemsep}{5pt}
+\setlength{\itemsep}{3.5pt}
+\setlength{\parsep}{0pt}
+
+\bibitem{AKLLR}
+R.~Aleliunas, R.~M.~Karp, R.~J.~Lipton, L.~Lov\'asz and C.~Rackoff.
+\newblock \href{https://doi.org/10.1109/SFCS.1979.34}{Random walks, universal traversal sequences, and the complexity of maze problems}.
+\newblock In \emph{20th Annual Symposium on Foundations of Computer Science}, 1979, pp.~218--223.
+
+\bibitem{Babai06}
+L.~Babai.
+\newblock \href{https://doi.org/10.1145/1109557.1109648}{On the diameter of Eulerian orientations of graphs}.
+\newblock In \emph{17th Annual ACM--SIAM Symposium on Discrete Algorithms}, 2006, pp.~822--831.
+
+\bibitem{BB}
+L.~Babai and R.~Beals.
+\newblock \href{https://doi.org/10.1017/CBO9781107360228.004}{A polynomial-time theory of black box groups I}.
+\newblock In \emph{Groups St Andrews 1997 in Bath, I}, London Math. Soc. Lecture Note Ser. 260, Cambridge University Press, 1999, pp.~30--64.
+
+\bibitem{BLS}
+L.~Babai, E.~M.~Luks and \'A.~Seress.
+\newblock \href{https://doi.org/10.1109/SFCS.1988.21943}{Fast management of permutation groups}.
+\newblock In \emph{29th Annual Symposium on Foundations of Computer Science}, 1988, pp.~272--282.
+
+\bibitem{BS}
+L.~Babai and \'A.~Seress.
+\newblock \href{https://doi.org/10.1016/S0195-6698(05)80029-0}{On the diameter of permutation groups}.
+\newblock \emph{European J. Combin.} \textbf{13} (1992), 231--243.
+
+\bibitem{BPS}
+R.~W.~Baddeley, C.~E.~Praeger and C.~Schneider.
+\newblock \href{https://doi.org/10.1090/S0002-9947-05-03750-5}{Innately transitive subgroups of wreath products in product action}.
+\newblock \emph{Trans. Amer. Math. Soc.} \textbf{358} (2006), 1619--1641.
+\href{https://arxiv.org/abs/math/0312352v1}{arXiv:math/0312352v1}.
+
+\bibitem{Barrington}
+D.~A.~Barrington.
+\newblock \href{https://doi.org/10.1016/0022-0000(89)90037-8}{Bounded-width polynomial-size branching programs recognize exactly those languages in $\mathrm{NC}^1$}.
+\newblock \emph{J. Comput. System Sci.} \textbf{38} (1989), 150--164.
+\href{https://people.cs.umass.edu/~barring/publications/bwbp.pdf}{Author's copy}.
+
+\bibitem{Bathie}
+G.~Bathie.
+\newblock Separating words with $O(n^{1/4+o(1)})$ states.
+\newblock Preprint, December 8, 2026.
+\href{https://arxiv.org/abs/2612.13417v1}{arXiv:2612.13417v1}.
+
+\bibitem{BDKY}
+I.~Benjamini, H.~Duminil-Copin, G.~Kozma and A.~Yadin.
+\newblock \href{https://doi.org/10.1214/14-AOP934}{Disorder, entropy and harmonic functions}.
+\newblock \emph{Annals of Probability} \textbf{43} (2015), 2332--2373.
+\href{https://arxiv.org/abs/1111.4853v2}{arXiv:1111.4853v2}.
+
+\bibitem{BMO}
+C.~Broto, J.~M.~M{\o}ller and B.~Oliver.
+\newblock \href{https://doi.org/10.1090/memo/1267}{Automorphisms of fusion systems of finite simple groups of Lie type}.
+\newblock \emph{Mem. Amer. Math. Soc.} \textbf{262} (2019), no.~1267.
+\href{https://arxiv.org/abs/1601.04566v1}{arXiv:1601.04566v1}.
 
 \bibitem{BKSS}
-A.~A.~Bulatov, O.~Karpova, A.~M.~Shur, and K.~Startsev.
-\newblock Lower Bounds on Words Separation: Are There Short Identities in
-Transformation Semigroups?
-\newblock \emph{Electronic Journal of Combinatorics}, 24(3), P3.35, 2017.
-\newblock \href{https://doi.org/10.37236/6450}{doi:10.37236/6450}.
-\href{https://arxiv.org/abs/1609.03199}{arXiv:1609.03199}.
+A.~A.~Bulatov, O.~Karpova, A.~M.~Shur and K.~Startsev.
+\newblock \href{https://doi.org/10.37236/6450}{Lower bounds on words separation: Are there short identities in transformation semigroups?}
+\newblock \emph{Electronic Journal of Combinatorics} \textbf{24}(3) (2017), P3.35.
+\href{https://arxiv.org/abs/1609.03199v1}{arXiv:1609.03199v1}.
+
+\bibitem{Cameron}
+P.~J.~Cameron.
+\newblock \href{https://webspace.maths.qmul.ac.uk/p.j.cameron/class_gps/cg.pdf}{\emph{Notes on Classical Groups}}.
+\newblock Queen Mary and Westfield College, London, 2000.
+
+\bibitem{CGO}
+S.~Chapman, R.~Garcia and C.~O'Neill.
+\newblock \href{https://doi.org/10.1007/978-3-030-37853-0_6}{Beyond coins, stamps, and chicken McNuggets: an invitation to numerical semigroups}.
+\newblock In \emph{A Project-Based Guide to Undergraduate Research in Mathematics}, Springer, 2020, pp.~177--202.
+\href{https://arxiv.org/abs/1902.05848v1}{arXiv:1902.05848v1}.
+
+\bibitem{Chase}
+Z.~Chase.
+\newblock Separating words and trace reconstruction.
+\newblock In \emph{STOC 2021}, ACM, 2021, pp.~21--31.
+\href{https://doi.org/10.1145/3406325.3451118}{doi:10.1145/3406325.3451118}.
+Theorem~1 in \emph{A new upper bound for separating words},
+\href{https://arxiv.org/abs/2007.12097v3}{arXiv:2007.12097v3}.
+
+\bibitem{Hensel}
+K.~Conrad.
+\newblock \href{https://kconrad.math.uconn.edu/blurbs/gradnumthy/hensel.pdf}{Hensel's lemma}.
+\newblock Expository notes.
+
+\bibitem{ConradSD}
+K.~Conrad.
+\newblock \href{https://kconrad.math.uconn.edu/blurbs/grouptheory/semidirect-product.pdf}{Semidirect products}.
+\newblock Expository notes.
+
+\bibitem{Atlas}
+J.~H.~Conway, R.~T.~Curtis, S.~P.~Norton, R.~A.~Parker and R.~A.~Wilson.
+\newblock \emph{Atlas of Finite Groups}.
+\newblock Clarendon Press, Oxford, 1985.
+
+\bibitem{DNZ}
+M.~Del\'eglise, J.-L.~Nicolas and P.~Zimmermann.
+\newblock \href{https://doi.org/10.5802/jtnb.644}{Landau's function for one million billions}.
+\newblock \emph{J. Th\'eor. Nombres Bordeaux} \textbf{20} (2008), 625--671.
 
 \bibitem{DESW}
-E.~D.~Demaine, S.~Eisenstat, J.~Shallit, and D.~A.~Wilson.
-\newblock Remarks on separating words.
-\newblock In \emph{Descriptional Complexity of Formal Systems (DCFS 2011)},
-Lecture Notes in Computer Science 6808, Springer, 2011, pp.~147--157.
-\newblock \href{https://doi.org/10.1007/978-3-642-22600-7_12}
-{doi:10.1007/978-3-642-22600-7\_12}.
+E.~D.~Demaine, S.~Eisenstat, J.~Shallit and D.~A.~Wilson.
+\newblock \href{https://doi.org/10.1007/978-3-642-22600-7_12}{Remarks on separating words}.
+\newblock In \emph{Descriptional Complexity of Formal Systems (DCFS 2011)}, Lecture Notes in Computer Science 6808, Springer, 2011, pp.~147--157.
+\href{https://arxiv.org/abs/1103.4513v1}{arXiv:1103.4513v1}.
+
+\bibitem{Lean}
+L.~de Moura and S.~Ullrich.
+\newblock \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}.
+\newblock In \emph{Automated Deduction (CADE 28)}, Springer, 2021, pp.~625--635.
+
+\bibitem{Erdos}
+P.~Erd\H{o}s.
+\newblock \href{https://users.renyi.hu/~p_erdos/1932-01.pdf}{Beweis eines Satzes von Tschebyschef}.
+\newblock \emph{Acta Sci. Math. (Szeged)} \textbf{5} (1932), 194--198.
+
+\bibitem{GQ}
+S.~Gaubert and Z.~Qu.
+\newblock \href{https://doi.org/10.1007/s00020-014-2193-2}{Dobrushin's ergodicity coefficient for Markov operators on cones}.
+\newblock \emph{Integral Equations and Operator Theory} \textbf{81} (2015), 127--150.
+\href{https://arxiv.org/abs/1307.4649v3}{arXiv:1307.4649v3}.
+
+\bibitem{GK}
+P.~Goral\v{c}\'ik and V.~Koubek.
+\newblock On discerning words by automata.
+\newblock In \emph{Automata, Languages and Programming (ICALP 1986)},
+Lecture Notes in Computer Science 226, Springer, 1986, pp.~116--122.
+\href{https://doi.org/10.1007/3-540-16761-7_61}{doi:10.1007/3-540-16761-7\_61}.
+
+\bibitem{GroQ}
+J.~A.~Grochow and Y.~Qiao.
+\newblock \href{https://doi.org/10.1137/15M1009767}{Algorithms for group isomorphism via group extensions and cohomology}.
+\newblock \emph{SIAM J. Comput.} \textbf{46} (2017), 1153--1216.
+\href{https://arxiv.org/abs/1309.1776v2}{arXiv:1309.1776v2}.
+
+\bibitem{Hel}
+H.~A.~Helfgott.
+\newblock Growth in linear algebraic groups and permutation groups: towards a unified perspective.
+\newblock \href{https://arxiv.org/abs/1804.03049v4}{arXiv:1804.03049v4} (2018).
 
 \bibitem{HS}
 H.~A.~Helfgott and \'A.~Seress.
-\newblock On the diameter of permutation groups.
-\newblock \emph{Annals of Mathematics} 179(2) (2014), 611--658.
-\newblock \href{https://doi.org/10.4007/annals.2014.179.2.4}
-{doi:10.4007/annals.2014.179.2.4}.
+\newblock \href{https://doi.org/10.4007/annals.2014.179.2.4}{On the diameter of permutation groups}.
+\newblock \emph{Ann. of Math.} \textbf{179} (2014), 611--658.
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v179-n2-p04-p.pdf}{Publisher's text}.
+
+\bibitem{HN}
+G.~Horv\'ath and C.~L.~Nehaniv.
+\newblock \href{https://doi.org/10.1016/j.jcss.2015.05.002}{Length of polynomials over finite groups}.
+\newblock \emph{J. Comput. System Sci.} \textbf{81} (2015), 1614--1622.
+\href{https://real.mtak.hu/28036/1/pollength.pdf}{Author's manuscript}.
 
 \bibitem{HH}
-W.~Howe, G.~Huffman, J.~Kohlmeyer, and L.~Kruer.
+W.~Howe, G.~Huffman, J.~Kohlmeyer and L.~Kruer.
 \newblock A superlogarithmic lower bound for deterministic word separation.
 \newblock Preprint, November 7, 2026.
 \newblock \href{https://hexagonmath.org/pdf/2611.00314v1}{hexagon:2611.00314v1}.
 
+\bibitem{JLNP}
+S.~Jambor, M.~Leuner, A.~C.~Niemeyer and W.~Plesken.
+\newblock \href{https://doi.org/10.1016/j.jalgebra.2013.06.005}{Fast recognition of alternating groups of unknown degree}.
+\newblock \emph{J. Algebra} \textbf{392} (2013), 315--335.
+\href{https://arxiv.org/abs/1306.0767v2}{arXiv:1306.0767v2}.
+
 \bibitem{KS}
 O.~Karpova and A.~M.~Shur.
-\newblock Words separation and positive identities in symmetric groups.
-\newblock \emph{Journal of Automata, Languages and Combinatorics}
-26(1--2) (2021), 67--89.
-\newblock \href{https://doi.org/10.25596/jalc-2021-067}{doi:10.25596/jalc-2021-067}.
+\newblock \href{https://doi.org/10.25596/jalc-2021-067}{Words separation and positive identities in symmetric groups}.
+\newblock \emph{Journal of Automata, Languages and Combinatorics} \textbf{26}(1--2) (2021), 67--89.
+\href{https://jalc.de/issues/2021/issue_26_1-2/abs-067.pdf}{Publisher's abstract}.
+
+\bibitem{KN}
+M.~Kassabov and N.~Nikolov.
+\newblock \href{https://doi.org/10.1093/qmath/has018}{Words with few values in finite simple groups}.
+\newblock \emph{Q. J. Math.} \textbf{64} (2013), 1161--1166.
+\href{https://arxiv.org/abs/1112.5484v2}{arXiv:1112.5484v2}.
 
 \bibitem{Kohl}
 S.~Kohl.
@@ -3243,17 +3696,150 @@ S.~Kohl.
 simple group of given order}.
 \newblock Short note, 2003, Theorem~1.
 
+\bibitem{KT}
+G.~Kozma and A.~Thom.
+\newblock \href{https://doi.org/10.1007/s00208-015-1201-4}{Divisibility and laws in finite simple groups}.
+\newblock \emph{Math. Ann.} \textbf{364} (2016), 79--95.
+\href{https://arxiv.org/abs/1403.2324v3}{arXiv:1403.2324v3}.
+
+\bibitem{LNP}
+S.~Linton, A.~C.~Niemeyer and C.~E.~Praeger.
+\newblock \href{https://doi.org/10.13069/jacodesmath.28239}{Identifying long cycles in finite alternating and symmetric groups acting on subsets}.
+\newblock \emph{Journal of Algebra Combinatorics Discrete Structures and Applications} \textbf{2}(2) (2015), 117--149.
+
+\bibitem{Lubotzky}
+A.~Lubotzky.
+\newblock \href{https://doi.org/10.1017/S0017089513000396}{Images of word maps in finite simple groups}.
+\newblock \emph{Glasg. Math. J.} \textbf{56} (2014), 465--469.
+\href{https://arxiv.org/abs/1211.6575v1}{arXiv:1211.6575v1}.
+
+\bibitem{MPV}
+S.~W.~Margolis, J.-E.~Pin and M.~V.~Volkov.
+\newblock \href{https://www.irif.fr/~jep/PDF/MinimalImage.pdf}{Words guaranteeing minimum image}.
+\newblock \emph{International Journal of Foundations of Computer Science}
+15(2) (2004), 259--276.
+\href{https://doi.org/10.1142/S0129054104002406}{doi:10.1142/S0129054104002406}.
+
 \bibitem{Maroti}
 A.~Mar\'oti.
-\newblock \href{https://users.renyi.hu/~maroti/primitive.pdf}
-{On the orders of primitive groups}.
-\newblock \emph{Journal of Algebra} 258 (2002), 631--640, Theorem~1.1.
+\newblock \href{https://doi.org/10.1016/S0021-8693(02)00646-4}{On the orders of primitive groups}.
+\newblock \emph{J. Algebra} \textbf{258} (2002), 631--640.
+\href{https://users.renyi.hu/~maroti/primitive.pdf}{Author's text}.
+
+\bibitem{Mathlib}
+The mathlib Community.
+\newblock \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}.
+\newblock In \emph{Certified Programs and Proofs (CPP 2020)}, ACM, 2020, pp.~367--381.
+See \href{https://github.com/leanprover-community/mathlib4/blob/v4.19.0/Mathlib/Computability/DFA.lean}{\texttt{Mathlib/Computability/DFA.lean}} in version 4.19.0.
+
+\bibitem{MR}
+W.~D.~Maurer and J.~L.~Rhodes.
+\newblock \href{https://doi.org/10.1090/S0002-9939-1965-0175971-0}{A property of finite simple non-abelian groups}.
+\newblock \emph{Proc. Amer. Math. Soc.} \textbf{16} (1965), 552--554.
+
+\bibitem{Milne}
+J.~S.~Milne.
+\newblock \href{https://www.jmilne.org/math/CourseNotes/GT.pdf}{\emph{Group Theory}}.
+\newblock Course notes, version 4.01, 2025.
+
+\bibitem{Mishra}
+B.~Mishra.
+\newblock \href{https://doi.org/10.1080/00029890.2022.2005408}{Polynomials consisting of quadratic factors with roots modulo any positive integer}.
+\newblock \emph{Amer. Math. Monthly} \textbf{129} (2022), 178--182.
+\href{https://arxiv.org/abs/2102.08379v1}{arXiv:2102.08379v1}.
+
+\bibitem{Nicol}
+J.~W.~Nicol.
+\newblock Further remarks on separating words.
+\newblock Preprint, 2026.
+\href{https://arxiv.org/abs/2608.30928v1}{arXiv:2608.30928v1}.
+
+\bibitem{PS}
+Y.~Peres and P.~Sousi.
+\newblock \href{https://doi.org/10.1007/s10959-013-0497-9}{Mixing times are hitting times of large sets}.
+\newblock \emph{Journal of Theoretical Probability} \textbf{28} (2015), 488--519.
+\href{https://arxiv.org/abs/1108.0133v3}{arXiv:1108.0133v3}.
+
+\bibitem{PSSSV}
+R.~P\"oschel, M.~V.~Sapir, N.~W.~Sauer, M.~G.~Stone and M.~V.~Volkov.
+\newblock Identities in full transformation semigroups.
+\newblock \emph{Algebra Universalis} \textbf{31}(4) (1994), 580--588.
+\href{https://doi.org/10.1007/BF01236507}{doi:10.1007/BF01236507}.
+
+\bibitem{Robson89}
+J.~M.~Robson.
+\newblock Separating strings with small automata.
+\newblock \emph{Information Processing Letters} \textbf{30}(4) (1989), 209--214.
+\href{https://doi.org/10.1016/0020-0190(89)90215-9}{doi:10.1016/0020-0190(89)90215-9}.
+
+\bibitem{Robson}
+J.~M.~Robson.
+\newblock \href{https://www.numdam.org/item/ITA_1996__30_1_81_0/}{Separating words with machines and groups}.
+\newblock \emph{RAIRO Informatique th\'eorique et applications} \textbf{30}(1) (1996), 81--86.
+\href{https://doi.org/10.1051/ita/1996300100811}{doi:10.1051/ita/1996300100811}.
+
+\bibitem{SS}
+N.~Sauer and M.~G.~Stone.
+\newblock \href{https://combinatorialpress.com/ars-articles/volume-031-ars-articles/composing-functions-to-reduce-image-size/}{Composing functions to reduce image size}.
+\newblock \emph{Ars Combinatoria} \textbf{31} (1991), 171--176.
+
+\bibitem{ST}
+J.~Schneider and A.~Thom.
+\newblock \href{https://doi.org/10.1002/mana.202300152}{Word maps with constants on symmetric groups}.
+\newblock \emph{Math. Nachr.} \textbf{297} (2024), 165--173.
+\href{https://arxiv.org/abs/2206.11956v4}{arXiv:2206.11956v4}.
+
+\bibitem{Scott}
+L.~L.~Scott.
+\newblock \href{https://doi.org/10.1090/pspum/037/604599}{Representations in characteristic $p$}.
+\newblock In \emph{The Santa Cruz Conference on Finite Groups}, Proc. Sympos. Pure Math. 37, American Mathematical Society, 1981, pp.~319--331.
+
+\bibitem{Skresanov}
+S.~V.~Skresanov.
+\newblock \href{https://doi.org/10.1007/s00493-024-00120-4}{On directed and undirected diameters of vertex-transitive graphs}.
+\newblock \emph{Combinatorica} \textbf{44} (2024), 1353--1366.
+\href{https://arxiv.org/abs/2312.12943v1}{arXiv:2312.12943v1}.
+
+\bibitem{BSteinberg}
+B.~Steinberg.
+\newblock A theory of transformation monoids: Combinatorics and representation theory.
+\newblock \emph{Electronic Journal of Combinatorics} \textbf{17}(1) (2010), R164.
+\href{https://doi.org/10.37236/436}{doi:10.37236/436}.
+\href{https://arxiv.org/abs/1004.2982v1}{arXiv:1004.2982v1}.
+
+\bibitem{Steinberg}
+R.~Steinberg.
+\newblock \href{https://doi.org/10.4153/CJM-1960-054-6}{Automorphisms of finite linear groups}.
+\newblock \emph{Canad. J. Math.} \textbf{12} (1960), 606--615.
+
+\bibitem{Szykula}
+M.~Szyku\l a.
+\newblock Improving the upper bound on the length of the shortest reset words.
+\newblock In \emph{STACS 2018}, LIPIcs 96 (2018), 56:1--56:13.
+\href{https://doi.org/10.4230/LIPIcs.STACS.2018.56}{doi:10.4230/LIPIcs.STACS.2018.56}.
+
+\bibitem{Vadhan}
+S.~P.~Vadhan.
+\newblock \href{https://doi.org/10.1561/0400000010}{Pseudorandomness}.
+\newblock \emph{Foundations and Trends in Theoretical Computer Science} \textbf{7}(1--3) (2011), 1--336.
+\href{https://people.seas.harvard.edu/~salil/pseudorandomness/pseudorandomness-published-Dec12.pdf}{December 2012 edition}.
+
+\bibitem{WilsonBook}
+R.~A.~Wilson.
+\newblock \href{https://doi.org/10.1007/978-1-84800-988-2}{\emph{The Finite Simple Groups}}.
+\newblock Graduate Texts in Mathematics 251, Springer, 2009.
+
+\bibitem{WilsonRee}
+R.~A.~Wilson.
+\newblock \href{https://doi.org/10.1112/plms/pds091}{On the simple groups of Suzuki and Ree}.
+\newblock \emph{Proc. Lond. Math. Soc.} \textbf{107} (2013), 680--712.
+\href{https://webspace.maths.qmul.ac.uk/r.a.wilson/pubs_files/SuzReeLMS.pdf}{Author's text}.
 
 \bibitem{XR}
 C.~Xu and K.~Regan.
 \newblock An improved lower bound for separating words by permutation automata.
 \newblock Preprint, October 8, 2026.
-\newblock \href{https://arxiv.org/abs/2610.11098}{arXiv:2610.11098}.
+\newblock \href{https://arxiv.org/abs/2610.11098v1}{arXiv:2610.11098v1}.
 
 \end{thebibliography}
 \endgroup
