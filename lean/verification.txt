@@ -1,0 +1,1258 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Proof sources and verification files, SHA-256 a409821a6dec6be13f03beea1d9b857b2f52741f51bc36770d93449a679e956a
+Building DFA.Averages
+Building DFA.LogEstimates
+Building DFA.Word
+Building DFA.Mixing
+Building DFA.StoppedWalk
+Building DFA.Products
+Building DFA.LocalMoves
+Building DFA.Phases
+Building DFA.Reachability
+Building DFA.Regularizer
+Building DFA.PositiveInverse
+Building DFA.Transfer
+Building DFA.RowControl
+Building DFA.Search
+Building DFA.Inversion
+Building DFA.Queries
+Building DFA.Automata
+Building DFA.GrowthLimits
+Building DFA.IdentityBounds
+Building DFA.Tests
+Building DFA.Circuits
+Building DFA.Columns
+Building DFA.RowLayout
+Building DFA.Sampling
+Building DFA.Residues
+Building DFA.NaturalRead
+Building DFA.Splitting
+Building DFA.Frames
+Building DFA.Isolation
+Building DFA.SparseDescent
+Building DFA.CommonNames
+Building DFA.Differences
+Building DFA.Costs
+Building DFA.Recognition
+Building DFA.Abelian
+Building DFA.Stages
+Building DFA.Grid
+Building DFA.OpenDictionary
+Building DFA.Labels
+Building DFA.PrimitiveInput
+Building DFA.NaturalProducts
+Building DFA.Periods
+Building DFA.Requests
+Building DFA.MarotiReference
+Building DFA.NaturalMixed
+Building DFA.LocalSignals
+Building DFA.NaturalInverse
+Building DFA.RowCosts
+Building DFA.Preparation
+Building DFA.Signatures
+Building DFA.Coordinates
+Building DFA.Windows
+Building DFA.BoundedInverse
+Building DFA.Recurrence
+Building DFA.Avoidance
+Building DFA.Rows
+Building DFA.Sheets
+Building DFA.WindowTests
+Building DFA.WindowSelection
+Building DFA.Comparison
+Building DFA.GroupInputs
+Building DFA.SimpleRounds
+Building DFA.DiameterRecursion
+Building DFA.OuterReference
+Building DFA.Comparisons
+Building DFA.DiameterReference
+Building DFA.OrbitRounds
+Building DFA.Summation
+Building DFA.Automorphisms
+Building DFA.Calendar
+Building DFA.Socle
+Building DFA.Descent
+Building DFA.OrbitMixing
+Building DFA.ComponentOrbits
+Building DFA.SharpThree
+Building DFA.SupportSplit
+Building DFA.LargeFactors
+Building DFA.PrimitiveCheck
+Building DFA.InstructionPaths
+Building DFA.SmallSupport
+Building DFA.OrbitIndex
+Building DFA.ScaledCalendar
+Building DFA.SimpleGroupData
+Building DFA.ConjugateRows
+Building DFA.Centralizer
+Building DFA.TripleComponents
+Building DFA.TableChecks
+Building DFA.LinearBlock
+Building DFA.LocalAction
+Building DFA.ClassicalOrders
+Building DFA.MainResults
+Building DFA.LayerDescent
+Building DFA.ExceptionalOrders
+Building DFA.CoordinateBound
+Building DFA.LayerCreation
+Building DFA.Catalogue
+Building DFA.ExtendList
+Building DFA.ListAccounting
+Building DFA.DiameterReduction
+Building DFA.PowerDiameter
+Building DFA.PrimitiveOrders
+Building DFA.BlockIndex
+Building DFA.PrimitivePrice
+Building DFA.TransitiveDiameter
+Building DFA.IndexRows
+Building DFA.Classification
+Building DFA.ComponentOrders
+Building DFA.Structure
+Building DFA.LocalStabilizer
+Building DFA.SubsetCoordinates
+Building DFA.MarotiDerivation
+Building DFA
+DFA.separation_from_structure.{u} (data : DFA.Verification.StandardData) :
+  ∃ c,
+    0 < c ∧
+      ∃ N,
+        ∀ n ≥ N,
+          ∃ x y,
+            x ≠ y ∧
+              x.length = n ∧
+                y.length = n ∧
+                  (∀ (b : Bool), List.count b x = List.count b y) ∧
+                    ∀ (σ : Type u) [inst : Fintype σ] (A : DFA Bool σ),
+                      ¬(x ∈ A.accepts ↔ y ∈ A.accepts) →
+                        Real.exp (c * (Real.log ↑n / Real.log (Real.log ↑n)) ^ (1 / 4)) ≤ ↑(Fintype.card σ)
+DFA.superpolylog_from_structure (data : DFA.Verification.StandardData) (a : ℝ) :
+  Filter.Tendsto (fun n => ↑(DFA.Search.states n) / Real.log ↑n ^ a) Filter.atTop Filter.atTop ∧
+    Filter.Tendsto (fun n => ↑(DFA.separationNumber n) / Real.log ↑n ^ a) Filter.atTop Filter.atTop
+DFA.separation_from_classification.{u} (data : DFA.Verification.SimpleGroupData) :
+  ∃ c,
+    0 < c ∧
+      ∃ N,
+        ∀ n ≥ N,
+          ∃ x y,
+            x ≠ y ∧
+              x.length = n ∧
+                y.length = n ∧
+                  (∀ (b : Bool), List.count b x = List.count b y) ∧
+                    ∀ (σ : Type u) [inst : Fintype σ] (A : DFA Bool σ),
+                      ¬(x ∈ A.accepts ↔ y ∈ A.accepts) →
+                        Real.exp (c * (Real.log ↑n / Real.log (Real.log ↑n)) ^ (1 / 4)) ≤ ↑(Fintype.card σ)
+DFA.superpolylog_from_classification (data : DFA.Verification.SimpleGroupData) (a : ℝ) :
+  Filter.Tendsto (fun n => ↑(DFA.separationNumber n) / Real.log ↑n ^ a) Filter.atTop Filter.atTop
+DFA.separation_bound.{u} (m : DFA.Reference.Maroti) (k : DFA.Reference.Kohl) (h : DFA.Reference.HelfgottSeress) :
+  ∃ c,
+    0 < c ∧
+      ∃ N,
+        ∀ n ≥ N,
+          ∃ x y,
+            x ≠ y ∧
+              x.length = n ∧
+                y.length = n ∧
+                  (∀ (b : Bool), List.count b x = List.count b y) ∧
+                    ∀ (σ : Type u) [inst : Fintype σ] (A : DFA Bool σ),
+                      ¬(x ∈ A.accepts ↔ y ∈ A.accepts) →
+                        Real.exp (c * (Real.log ↑n / Real.log (Real.log ↑n)) ^ (1 / 4)) ≤ ↑(Fintype.card σ)
+DFA.superpolylog (m : DFA.Reference.Maroti) (k : DFA.Reference.Kohl) (h : DFA.Reference.HelfgottSeress) (a : ℝ) :
+  Filter.Tendsto (fun n => ↑(DFA.separationNumber n) / Real.log ↑n ^ a) Filter.atTop Filter.atTop
+@[reducible] def DFA.Word : Type :=
+List Bool
+def DFA.run : {E : Type} → DFA.Table E → E → DFA.Word → E :=
+fun {E} t x x_1 =>
+  List.brecOn (motive := fun x => E → E) x_1
+    (fun x f x_2 =>
+      (match (motive := (x : DFA.Word) → List.below (motive := fun x => E → E) x → E) x with
+        | [] => fun x => x_2
+        | a :: w => fun x => x.1 (t a x_2))
+        f)
+    x
+def DFA.TransformationLaw : ℕ → DFA.Word → DFA.Word → Prop :=
+fun k u v =>
+  ∀ (E : Type) [inst : Fintype E], Fintype.card E ≤ k → ∀ (t : DFA.Table E) (x : E), DFA.run t x u = DFA.run t x v
+def DFA.PermutationLaw : ℕ → DFA.Word → DFA.Word → Prop :=
+fun k u v =>
+  ∀ (E : Type) [inst : Fintype E],
+    Fintype.card E ≤ k →
+      ∀ (t : DFA.Table E), (∀ (a : Bool), Function.Bijective (t a)) → ∀ (x : E), DFA.run t x u = DFA.run t x v
+def DFA.AtLength : (DFA.Word → DFA.Word → Prop) → ℕ → Prop :=
+fun P n => ∃ u v, u ≠ v ∧ List.length u = n ∧ List.length v = n ∧ P u v
+def DFA.hT : ℕ → ℕ :=
+fun k => Nat.find ⋯
+def DFA.hS : ℕ → ℕ :=
+fun k => Nat.find ⋯
+def DFA.Hard : ℕ → ℕ → Prop :=
+fun k n =>
+  ∃ a b,
+    a ≠ b ∧
+      List.length a = n ∧
+        List.length b = n ∧
+          ∀ (E : Type) [inst : Fintype E],
+            Fintype.card E ≤ k →
+              ∀ (t : DFA.Table E) (x : E) (final : Set E), DFA.run t x a ∈ final ↔ DFA.run t x b ∈ final
+def DFA.separationNumber : ℕ → ℕ :=
+fun n => Nat.find ⋯
+DFA.law_iff_automata {k : ℕ} {x y : DFA.Word} :
+  DFA.TransformationLaw k x y ↔ ∀ (M : DFA Bool (Fin k)), x ∈ M.accepts ↔ y ∈ M.accepts
+DFA.separation_automata {k n : ℕ} :
+  k < DFA.separationNumber n ↔
+    ∃ x y, x ≠ y ∧ x.length = n ∧ y.length = n ∧ ∀ (M : DFA Bool (Fin k)), x ∈ M.accepts ↔ y ∈ M.accepts
+DFA.exact_extremum {n : ℕ} (pos : 0 < n) :
+  IsGreatest {j | ∃ x y, x ≠ y ∧ x.length = n ∧ y.length = n ∧ IsLeast {k | ∃ M, ¬(x ∈ M.accepts ↔ y ∈ M.accepts)} j}
+    (DFA.separationNumber n)
+DFA.separation_threshold {k n : ℕ} : k < DFA.separationNumber n ↔ DFA.hT k ≤ n
+def DFA.Regularizes : {E : Type} → [inst : Fintype E] → DFA.Table E → DFA.Word → Prop :=
+fun {E} [Fintype E] t W => DFA.Onto t (DFA.marks W) (DFA.out t Finset.univ W)
+def DFA.Universal : ℕ → DFA.Word → Prop :=
+fun k W => ∀ (E : Type) [inst : Fintype E], Fintype.card E ≤ k → ∀ (t : DFA.Table E), DFA.Regularizes t W
+def DFA.overhead : ℕ → ℕ :=
+fun k => k ^ (544 * (Nat.clog 2 k + 1) + 2)
+DFA.regularizer_bound {k : ℕ} (hk : 2 ≤ k) :
+  ∃ W, W ≠ [] ∧ List.length W ≤ k ^ (544 * (Nat.clog 2 k + 1)) ∧ DFA.Universal k W
+DFA.shortest_transfer {k : ℕ} (hk : 2 ≤ k) :
+  DFA.hS k ≤ DFA.hT k ∧ DFA.hT k ≤ k ^ (544 * (Nat.clog 2 k + 1) + 2) * DFA.hS k
+DFA.balanced (k : ℕ) :
+  ∃ u v,
+    u ≠ v ∧
+      List.length u = 2 * DFA.hT k ∧
+        List.length v = 2 * DFA.hT k ∧ (∀ (a : Bool), List.count a u = List.count a v) ∧ DFA.TransformationLaw k u v
+@[reducible] def DFA.Reference.Layer : ℕ → ℕ → Type :=
+fun m j => { S // S.card = j }
+@[reducible] def DFA.Reference.Grid : ℕ → ℕ → ℕ → Type :=
+fun m j s => Fin s → DFA.Reference.Layer m j
+def DFA.Reference.move : {m j : ℕ} → Equiv.Perm (Fin m) → DFA.Reference.Layer m j → DFA.Reference.Layer m j :=
+fun {m j} p X => ⟨Finset.map (Equiv.toEmbedding p) ↑X, ⋯⟩
+def DFA.Reference.Acts : {m j s n : ℕ} →
+  Fin n ≃ DFA.Reference.Grid m j s → Equiv.Perm (Fin n) → Equiv.Perm (Fin s) → (Fin s → Equiv.Perm (Fin m)) → Prop :=
+fun {m j s n} e u p a => ∀ (x : Fin n) (i : Fin s), e (u x) (p i) = DFA.Reference.move (a i) (e x i)
+def DFA.Reference.SubsetProduct : {m j s n : ℕ} →
+  Subgroup (Equiv.Perm (Fin n)) → Fin n ≃ DFA.Reference.Grid m j s → Prop :=
+fun {m j s n} U e =>
+  (∀ (u : ↥U), ∃ p a, DFA.Reference.Acts e (↑u) p a) ∧
+    ∀ (a : Fin s → ↥(alternatingGroup (Fin m))), ∃ u, DFA.Reference.Acts e (↑u) 1 fun i => ↑(a i)
+def DFA.Reference.Maroti : Prop :=
+∀ (n : ℕ),
+  64 < n →
+    ∀ (U : Subgroup (Equiv.Perm (Fin n))),
+      MulAction.IsPreprimitive (↥U) (Fin n) →
+        Fintype.card ↥U < n ^ (1 + Nat.log 2 n) ∨ ∃ m s j, 0 < s ∧ 0 < j ∧ j < m ∧ ∃ e, DFA.Reference.SubsetProduct U e
+@[reducible] def DFA.Reference.inner : (T : Type) → [inst : Group T] → Subgroup (MulAut T) :=
+fun T [Group T] => MulAut.conj.range
+def DFA.Reference.Kohl : Prop :=
+∀ (T : Type) [inst : Group T] [inst_1 : Fintype T] [inst_2 : IsSimpleGroup T],
+  (∃ x y, x * y ≠ y * x) → 2 ^ (DFA.Reference.inner T).index < Fintype.card T
+def DFA.Reference.HelfgottSeress : Prop :=
+∃ C,
+  0 < C ∧
+    ∃ N,
+      ∀ n ≥ N,
+        ∀ (X : Set ↥(alternatingGroup (Fin n))),
+          Subgroup.closure X = ⊤ →
+            ∀ (g : ↥(alternatingGroup (Fin n))),
+              ∃ w,
+                w.prod = g ∧
+                  ↑w.length ≤ Real.exp (C * Real.log ↑n ^ 4 * Real.log (Real.log ↑n)) ∧ ∀ x ∈ w, x ∈ X ∨ x⁻¹ ∈ X
+DFA.from_references (m : DFA.Reference.Maroti) (k : DFA.Reference.Kohl) (h : DFA.Reference.HelfgottSeress) :
+  DFA.SharpInput 4
+def DFA.Verification.ActionData : Prop :=
+∀ (T : Type) [inst : Group T] [inst_1 : Fintype T] [inst_2 : IsSimpleGroup T],
+  (∃ x y, x * y ≠ y * x) →
+    32 ≤ Nat.card T ∧
+      ((∃ m, 9 ≤ m ∧ Nonempty (T ≃* ↥(alternatingGroup (Fin m)))) ∨
+        ∀ (B : Subgroup T),
+          B ≠ ⊤ →
+            DFA.Verification.Row (Fintype.card T) (DFA.Reference.inner T).index B.index ∧
+              DFA.Verification.ActionRow (Nat.card (MulAut T)) B.index)
+inductive DFA.Verification.ActionRow : ℕ → ℕ → Prop
+number of parameters: 2
+constructors:
+DFA.Verification.ActionRow.finite : ∀ {A i : ℕ},
+  A ≤ 1440 ∧ 5 ≤ i ∨
+      A ≤ 40320 ∧ 7 ≤ i ∨
+        A ≤ 2 ^ 18 ∧ 11 ≤ i ∨
+          A ≤ 2 ^ 24 ∧ 22 ≤ i ∨ A ≤ 2 ^ 28 ∧ 24 ≤ i ∨ A ≤ 2 ^ 48 ∧ 256 ≤ i ∨ A ≤ 2 ^ 181 ∧ 2 ^ 14 ≤ i →
+    DFA.Verification.ActionRow A i
+DFA.Verification.ActionRow.projective : ∀ {A i : ℕ} (q : ℕ), 7 ≤ q → A ≤ q ^ 4 → q ≤ i → DFA.Verification.ActionRow A i
+DFA.Verification.ActionRow.binary : ∀ {A i : ℕ} (d : ℕ),
+  5 ≤ d → 32 * A ≤ 21 * 2 ^ d ^ 2 → 2 ^ d ≤ i + 1 → DFA.Verification.ActionRow A i
+DFA.Verification.ActionRow.linear : ∀ {A i : ℕ} (q d : ℕ),
+  3 ≤ q → 3 ≤ d → A ≤ q ^ d ^ 2 → q ^ (d - 1) ≤ i → DFA.Verification.ActionRow A i
+DFA.Verification.ActionRow.unitary : ∀ {A i : ℕ} (q d : ℕ),
+  2 ≤ q → 3 ≤ d → A ≤ q ^ d ^ 2 → q ^ d ≤ i → DFA.Verification.ActionRow A i
+DFA.Verification.ActionRow.symplectic : ∀ {A i : ℕ} (q t : ℕ),
+  3 ≤ q → 2 ≤ t → A ≤ q ^ (2 * t ^ 2 + t + 1) → q ^ (2 * t - 1) ≤ i → DFA.Verification.ActionRow A i
+DFA.Verification.ActionRow.binarySymplectic : ∀ {A i : ℕ} (t : ℕ),
+  3 ≤ t → A ≤ 2 ^ (2 * t ^ 2 + t) → 2 ^ (2 * t - 2) ≤ i → DFA.Verification.ActionRow A i
+DFA.Verification.ActionRow.orthogonal : ∀ {A i : ℕ} (q t : ℕ),
+  2 ≤ q → 4 ≤ t → A ≤ q ^ (2 * t ^ 2 - t + 4) → q ^ (2 * t - 2) ≤ i → DFA.Verification.ActionRow A i
+DFA.Verification.ActionRow.exceptionalType : ∀ {A i : ℕ} (q k w : ℕ),
+  2 ≤ q → DFA.Verification.exceptional q k w → A ≤ q ^ (w + 3) → q ^ k ≤ i → DFA.Verification.ActionRow A i
+def DFA.Verification.Primitive.Within : ℕ → ℕ → Prop :=
+fun a i => a < i ^ (Nat.log 2 i + 1) ∨ a ≤ 2 * i ^ 6
+DFA.Verification.affine_strict_or_reduced {n : ℕ} {U : Subgroup (Equiv.Perm (Fin n))}
+  (prim : MulAction.IsPreprimitive (↥U) (Fin n)) (x : Fin n) :
+  Fintype.card ↥U < n ^ (1 + Nat.log 2 n) ∨ DFA.Socle.Reduced ↥U
+DFA.Verification.automorphism_extension {m : ℕ} {G : Type} [Group G] (lo : 9 ≤ m)
+  (iso : G ≃* ↥(alternatingGroup (Fin m))) : ∃ f, Function.Injective ⇑f ∧ ∀ (g : G), f (MulAut.conj g) = ↑(iso g)
+DFA.Verification.Primitive.transitive_index {n : ℕ} {U : Subgroup (Equiv.Perm (Fin n))} (lo : 9 ≤ n)
+  (tr : DFA.Descent.Transitive U.subtype) (proper : ¬alternatingGroup (Fin n) ≤ U) :
+  4 * 2 ^ n * Nat.card ↥U ^ 2 ≤ n.factorial ^ 2
+DFA.Verification.ActionRow.price {A i : ℕ} (row : DFA.Verification.ActionRow A i) :
+  DFA.Verification.Primitive.Within A i
+DFA.Verification.ActionData.tables (h : DFA.Verification.ActionData) : DFA.Verification.SimpleGroupData
+DFA.Verification.Primitive.count_pieces {n : ℕ} {U : Subgroup (Equiv.Perm (Fin n))} (data : DFA.Verification.ActionData)
+  (red : DFA.Socle.Reduced ↥U) (tr : DFA.Verification.transitive (DFA.Socle.generated Finset.univ)) (x : Fin n) :
+  Fintype.card (DFA.Socle.Pieces ↥U) ≤ (4 * Nat.log 2 n + 3) / 9 + Nat.log 2 n / 5
+DFA.Verification.Primitive.tiny_case {n : ℕ} {U : Subgroup (Equiv.Perm (Fin n))} (data : DFA.Verification.ActionData)
+  (big : 64 < n) (red : DFA.Socle.Reduced ↥U) (tr : DFA.Verification.transitive (DFA.Socle.generated Finset.univ))
+  (x : Fin n) (tiny : ∀ (a : DFA.Socle.Pieces ↥U), Nat.card ↥↑a ≤ n) : Fintype.card ↥U < n ^ (1 + Nat.log 2 n)
+DFA.Verification.Primitive.many_total {i s n A : ℕ} (big : 64 < n) (many : 1 ≤ s) (five : 5 ≤ i) (budget : i ^ s ≤ n)
+  (order : DFA.Verification.Primitive.Within A i) : s.factorial * A ^ s < n ^ (1 + Nat.log 2 n)
+DFA.Verification.Primitive.least_return {n : ℕ} {U : Subgroup (Equiv.Perm (Fin n))}
+  (tr : DFA.Verification.transitive (DFA.Socle.generated Finset.univ)) (x : Fin n)
+  (huge : ∀ (b : DFA.Socle.Pieces ↥U), n < Nat.card ↥↑b) (a : DFA.Socle.Pieces ↥U) :
+  ∃ b s,
+    ∃ (fresh : b ∉ s),
+      DFA.Verification.returning ⋯ x ≠ ⊤ ∧
+        (DFA.Verification.returning ⋯ x).index ^ Fintype.card (DFA.Socle.Pieces ↥U) ≤ n
+DFA.Verification.Primitive.large_order {n : ℕ} {U : Subgroup (Equiv.Perm (Fin n))} {a : DFA.Socle.Pieces ↥U}
+  (big : 64 < n) (prim : MulAction.IsPreprimitive (↥U) (Fin n)) (red : DFA.Socle.Reduced ↥U) (x : Fin n)
+  (huge : n < Nat.card ↥↑a) {i : ℕ} (lo : 5 ≤ i) (budget : i ^ Fintype.card (DFA.Socle.Pieces ↥U) ≤ n)
+  (cost : DFA.Verification.Primitive.Within (Nat.card (MulAut ↥↑a)) i) : Fintype.card ↥U < n ^ (1 + Nat.log 2 n)
+DFA.Verification.Primitive.invariant_layer {m : ℕ} {B : Subgroup (Equiv.Perm (Fin m))} (lo : 9 ≤ m)
+  (no : ¬DFA.Descent.Transitive B.subtype) : ∃ j, 0 < j ∧ 2 * j ≤ m ∧ ∃ S, ∀ p ∈ B, DFA.Reference.move p S = S
+DFA.Verification.Primitive.layer_transitive {m j : ℕ} (lo : 9 ≤ m) (half : 2 * j ≤ m) (S T : DFA.Reference.Layer m j) :
+  ∃ p, DFA.Reference.move (↑p) S = T
+DFA.Verification.Primitive.contains_return {n m : ℕ} {U : Subgroup (Equiv.Perm (Fin n))} {a : DFA.Socle.Pieces ↥U}
+  {s : Finset (DFA.Socle.Pieces ↥U)} {iso : ↥↑a ≃* ↥(alternatingGroup (Fin m))} {f : MulAut ↥↑a →* Equiv.Perm (Fin m)}
+  (fresh : a ∉ s) (x : Fin n) (ext : ∀ (g : ↥↑a), f (MulAut.conj g) = ↑(iso g)) :
+  Nat.card ↥(DFA.Verification.returning ⋯ x) ≤ Nat.card ↥(DFA.Verification.Primitive.localImage x f)
+DFA.Verification.Primitive.local_proper {n m : ℕ} {U : Subgroup (Equiv.Perm (Fin n))} {a : DFA.Socle.Pieces ↥U}
+  {iso : ↥↑a ≃* ↥(alternatingGroup (Fin m))} {f : MulAut ↥↑a →* Equiv.Perm (Fin m)}
+  (tr : DFA.Verification.transitive (DFA.Socle.generated Finset.univ)) (x : Fin n) (huge : n < Nat.card ↥↑a)
+  (inj : Function.Injective ⇑f) (ext : ∀ (g : ↥↑a), f (MulAut.conj g) = ↑(iso g)) :
+  ¬alternatingGroup (Fin m) ≤ DFA.Verification.Primitive.localImage x f
+DFA.Verification.Primitive.local_price {n m : ℕ} {U : Subgroup (Equiv.Perm (Fin n))} {a : DFA.Socle.Pieces ↥U}
+  {s : Finset (DFA.Socle.Pieces ↥U)} {iso : ↥↑a ≃* ↥(alternatingGroup (Fin m))} {f : MulAut ↥↑a →* Equiv.Perm (Fin m)}
+  (tr : DFA.Verification.transitive (DFA.Socle.generated Finset.univ)) (fresh : a ∉ s) (x : Fin n)
+  (huge : n < Nat.card ↥↑a) (lo : 9 ≤ m) (inj : Function.Injective ⇑f) (ext : ∀ (g : ↥↑a), f (MulAut.conj g) = ↑(iso g))
+  (full : DFA.Descent.Transitive (DFA.Verification.Primitive.localImage x f).subtype) :
+  DFA.Verification.Primitive.Within (Nat.card (MulAut ↥↑a)) (DFA.Verification.returning ⋯ x).index
+DFA.Verification.Primitive.product_of_coordinates {n m j s : ℕ} {U : Subgroup (Equiv.Perm (Fin n))}
+  (prim : MulAction.IsPreprimitive (↥U) (Fin n)) (x : Fin n) (lo : 9 ≤ m) (start : 0 < j) (half : 2 * j ≤ m)
+  (pos : 0 < s) (E : Fin n → DFA.Reference.Grid m j s)
+  (action : ∀ (u : ↥U), ∃ p a, ∀ (y : Fin n) (i : Fin s), E (↑u y) (p i) = DFA.Reference.move (a i) (E y i))
+  (base : DFA.Verification.Primitive.AllCoordinates U E) : ∃ e, DFA.Reference.SubsetProduct U e
+DFA.Verification.Primitive.normalizer_label {n m j : ℕ} {U : Subgroup (Equiv.Perm (Fin n))} {a : DFA.Socle.Pieces ↥U}
+  {f : MulAut ↥↑a →* Equiv.Perm (Fin m)} (tr : DFA.Verification.transitive (DFA.Socle.generated Finset.univ))
+  (x : Fin n) (S : DFA.Reference.Layer m j)
+  (fixed : ∀ p ∈ DFA.Verification.Primitive.localImage x f, DFA.Reference.move p S = S) :
+  ∃ L, ∀ (g : ↥(↑a).normalizer) (y : Fin n), L (↑↑g y) = DFA.Reference.move (f ((↑a).normalizerMonoidHom g)) (L y)
+DFA.Verification.Primitive.tuple_action {n m j s : ℕ} {U : Subgroup (Equiv.Perm (Fin n))} {a : DFA.Socle.Pieces ↥U}
+  {f : MulAut ↥↑a →* Equiv.Perm (Fin m)} (e : Fin s ≃ DFA.Socle.Pieces ↥U) (r : Fin s → ↥U)
+  (hr : ∀ (i : Fin s), DFA.Socle.move (r i) ↑a = ↑(e i)) (L : Fin n → DFA.Reference.Layer m j)
+  (act : ∀ (g : ↥(↑a).normalizer) (y : Fin n), L (↑↑g y) = DFA.Reference.move (f ((↑a).normalizerMonoidHom g)) (L y))
+  (u : ↥U) :
+  ∃ p b,
+    ∀ (y : Fin n) (i : Fin s),
+      DFA.Verification.Primitive.tuple r L (↑u y) (p i) =
+        DFA.Reference.move (b i) (DFA.Verification.Primitive.tuple r L y i)
+DFA.Verification.Primitive.tuple_base {n m j s : ℕ} {U : Subgroup (Equiv.Perm (Fin n))} {a : DFA.Socle.Pieces ↥U}
+  {f : MulAut ↥↑a →* Equiv.Perm (Fin m)} {iso : ↥↑a ≃* ↥(alternatingGroup (Fin m))} (e : Fin s ≃ DFA.Socle.Pieces ↥U)
+  (r : Fin s → ↥U) (hr : ∀ (i : Fin s), DFA.Socle.move (r i) ↑a = ↑(e i)) (L : Fin n → DFA.Reference.Layer m j)
+  (act : ∀ (g : ↥(↑a).normalizer) (y : Fin n), L (↑↑g y) = DFA.Reference.move (f ((↑a).normalizerMonoidHom g)) (L y))
+  (ext : ∀ (t : ↥↑a), f (MulAut.conj t) = ↑(iso t)) :
+  DFA.Verification.Primitive.AllCoordinates U (DFA.Verification.Primitive.tuple r L)
+DFA.Verification.ActionData.maroti (data : DFA.Verification.ActionData) : DFA.Reference.Maroti
+DFA.references_from_indices (data : DFA.Verification.ActionData) :
+  DFA.Reference.Maroti ∧ DFA.Reference.Kohl ∧ DFA.Reference.HelfgottSeress
+def DFA.Descent.Primitive : {n : ℕ} → {G : Type} → [inst : Group G] → (G →* DFA.Descent.Sym n) → Prop :=
+fun {n} {G} [Group G] u => DFA.Descent.Transitive u ∧ ¬DFA.Descent.HasBlocks u
+def DFA.Descent.ProductAction : {n : ℕ} → Subgroup (DFA.Descent.Sym n) → Prop :=
+fun {n} U =>
+  ∃ m s j,
+    0 < s ∧
+      0 < j ∧
+        2 * j ≤ m ∧ n = m.choose j ^ s ∧ DFA.Descent.InBase (↥U) s m ∧ (s = 1 → j = 1 → alternatingGroup (Fin n) ≤ U)
+def DFA.Descent.Maroti : Prop :=
+∀ (n : ℕ),
+  64 < n →
+    ∀ (U : Subgroup (DFA.Descent.Sym n)),
+      DFA.Descent.Primitive U.subtype → Fintype.card ↥U ≤ n ^ (Nat.log 2 n + 1) ∨ DFA.Descent.ProductAction U
+def DFA.Assembly.OuterBound : Prop :=
+∀ (S : Type) [inst : Group S] [inst_1 : Fintype S] [inst_2 : IsSimpleGroup S],
+  DFA.Sampling.Nonabelian S →
+    ∀ (b : ℕ), Fintype.card S ≤ 2 ^ b → ∃ O x x_1, Fintype.card O ≤ 2 * b ∧ ∃ p, p.ker ≤ MulAut.conj.range
+def DFA.Sampling.Diameter : {G : Type} → [inst : Group G] → Set G → ℕ → Prop :=
+fun {G} [Group G] s d => ∀ (x : G), ∃ w, w.prod = x ∧ w.length ≤ d ∧ ∀ t ∈ w, t ∈ s ∨ t⁻¹ ∈ s
+def DFA.Stream.Diameters : ℕ → ℕ → Prop :=
+fun k s =>
+  ∀ (n : ℕ), 10 ≤ n → n ≤ k → ∀ (S : Set (DFA.Ranking.A n)), Subgroup.closure S = ⊤ → DFA.Sampling.Diameter S (2 ^ s)
+def DFA.Assembly.DiameterBound : ℕ → Prop :=
+fun c => ∀ (a : ℕ), DFA.Stream.Diameters (2 ^ a) (c * (a + 1) ^ 4 * (Nat.log 2 (a + 1) + 1))
+DFA.Reference.primitive_of_maroti (h : DFA.Reference.Maroti) : DFA.Descent.Maroti
+DFA.Reference.outer_of_kohl (h : DFA.Reference.Kohl) : DFA.Assembly.OuterBound
+DFA.Reference.diameter_of_helfgott_seress (h : DFA.Reference.HelfgottSeress) : ∃ c, DFA.Assembly.DiameterBound c
+def DFA.Verification.fieldSize : ℕ → ℕ → Prop :=
+fun q f => 0 < f ∧ 2 ^ f ≤ q
+def DFA.Verification.linearLower : ℕ → ℕ → ℕ → Prop :=
+fun q d o =>
+  q ^ (d * (d - 1) / 2) < o ∧
+    (d = 3 → 3 ≤ q ∧ q ^ 3 * (q ^ 2 - 1) * (q ^ 3 - 1) ≤ 3 * o) ∧
+      (d = 4 → q ^ 6 * (q ^ 2 - 1) * (q ^ 3 - 1) * (q ^ 4 - 1) ≤ 4 * o)
+def DFA.Verification.exceptional : ℕ → ℕ → ℕ → Prop :=
+fun q k w =>
+  k = 2 ∧ w = 6 ∧ 8 ≤ q ∨
+    k = 3 ∧ w = 8 ∨
+      k = 4 ∧ w = 15 ∨
+        k = 6 ∧ w = 29 ∨ k = 6 ∧ w = 27 ∨ k = 8 ∧ w = 53 ∨ k = 10 ∧ w = 79 ∨ k = 12 ∧ w = 134 ∨ k = 16 ∧ w = 249
+inductive DFA.Verification.Row : ℕ → ℕ → ℕ → Prop
+number of parameters: 3
+constructors:
+DFA.Verification.Row.small : ∀ {o b i : ℕ}, o ≤ 2 ^ 256 → 16 < o ∧ b ≤ 4 ∨ 256 < o ∧ b ≤ 8 → DFA.Verification.Row o b i
+DFA.Verification.Row.binaryLinear : ∀ {o b i : ℕ} (d : ℕ),
+  5 ≤ d → 16 < o ∧ o ≤ 2 ^ d ^ 2 → b ≤ 2 → 2 ^ d ≤ i + 1 → DFA.Verification.Row o b i
+DFA.Verification.Row.projectiveLine : ∀ {o b i : ℕ} (q f : ℕ),
+  DFA.Verification.fieldSize q f →
+    8 ≤ q → q * (q ^ 2 - 1) ≤ 2 * o ∧ o ≤ q ^ 3 → b ≤ 2 * f → q ≤ i → DFA.Verification.Row o b i
+DFA.Verification.Row.linear : ∀ {o b i : ℕ} (q f d : ℕ),
+  DFA.Verification.fieldSize q f →
+    3 ≤ d ∧ 4 ≤ q ∨ 5 ≤ d ∧ 3 ≤ q →
+      DFA.Verification.linearLower q d o ∧ o ≤ q ^ (d ^ 2 - 1) →
+        b ≤ 2 * d * f → q ^ (d - 1) ≤ i → DFA.Verification.Row o b i
+DFA.Verification.Row.unitary : ∀ {o b i : ℕ} (q f d : ℕ),
+  DFA.Verification.fieldSize q f →
+    3 ≤ d → DFA.Verification.linearLower q d o ∧ o ≤ q ^ d ^ 2 → b ≤ 2 * d * f → q ^ d ≤ i → DFA.Verification.Row o b i
+DFA.Verification.Row.symplectic : ∀ {o b i : ℕ} (q f t : ℕ),
+  DFA.Verification.fieldSize q f →
+    2 ≤ t →
+      3 ≤ q → q ^ t ^ 2 < o ∧ o ≤ q ^ (2 * t ^ 2 + t) → b ≤ 2 * f → q ^ (2 * t - 1) ≤ i → DFA.Verification.Row o b i
+DFA.Verification.Row.binarySymplectic : ∀ {o b i : ℕ} (t : ℕ),
+  4 ≤ t → 16 < o ∧ o ≤ 2 ^ (2 * t ^ 2 + t) → b ≤ 2 → 2 ^ (2 * t - 2) ≤ i → DFA.Verification.Row o b i
+DFA.Verification.Row.orthogonal : ∀ {o b i : ℕ} (q f t : ℕ),
+  DFA.Verification.fieldSize q f →
+    4 ≤ t →
+      q ^ (t * (t - 1)) < o ∧ o ≤ q ^ (2 * t ^ 2 - t + 1) →
+        b ≤ 8 * f ∨ t = 4 ∧ b ≤ 24 * f ∧ q ^ 12 * (q ^ 2 - 1) * (q ^ 4 - 1) ^ 2 * (q ^ 6 - 1) ≤ 4 * o →
+          q ^ (2 * t - 2) ≤ i → DFA.Verification.Row o b i
+DFA.Verification.Row.exceptionalType : ∀ {o b i : ℕ} (q f k w : ℕ),
+  DFA.Verification.fieldSize q f →
+    DFA.Verification.exceptional q k w →
+      o ≤ q ^ w → b ≤ f ∧ q < o ∨ b ≤ 6 * f ∧ q ^ 6 < o → q ^ k ≤ i → DFA.Verification.Row o b i
+def DFA.Verification.SimpleGroupData : Prop :=
+∀ (T : Type) [inst : Group T] [inst_1 : Fintype T] [inst_2 : IsSimpleGroup T],
+  (∃ x y, x * y ≠ y * x) →
+    (∃ m, 9 ≤ m ∧ Nonempty (T ≃* ↥(alternatingGroup (Fin m)))) ∨
+      ∀ (B : Subgroup T), B ≠ ⊤ → DFA.Verification.Row (Fintype.card T) (DFA.Reference.inner T).index B.index
+def DFA.Verification.degreeBits : ℕ → ℕ → ℕ :=
+fun c n => max 64 (c * Nat.log 2 n)
+def DFA.Verification.capacity : ℕ → ℕ → ℕ :=
+fun c n => 2 ^ (DFA.Verification.degreeBits c n + 1) ^ 2
+def DFA.Verification.DegreeBound : ℕ → Prop :=
+fun c =>
+  ∀ (T : Type) [inst : Group T] [inst_1 : Fintype T] [inst_2 : IsSimpleGroup T],
+    DFA.Sampling.Nonabelian T →
+      ∀ (B : Subgroup T),
+        B ≠ ⊤ →
+          Fintype.card T ≤ DFA.Verification.capacity c B.index ∨
+            ∃ m, 9 ≤ m ∧ Nonempty (T ≃* ↥(alternatingGroup (Fin m)))
+@[reducible] def DFA.Verification.SimpleDegree : Prop :=
+DFA.Verification.DegreeBound 1
+DFA.Verification.SimpleGroupData.degree (h : DFA.Verification.SimpleGroupData) : DFA.Verification.SimpleDegree
+DFA.Verification.SimpleGroupData.kohl (data : DFA.Verification.SimpleGroupData) : DFA.Reference.Kohl
+DFA.Verification.primitive_alternative {n : ℕ} {U : Subgroup (Equiv.Perm (Fin n))} {c : ℕ}
+  (data : DFA.Verification.DegreeBound c) (pos : 1 ≤ c) (lo : 2 ≤ n) (prim : DFA.Descent.Primitive U.subtype) :
+  Fintype.card ↥U ≤ DFA.Descent.smallOrder n ∨
+    64 < n ∧ DFA.Verification.Moderate c U ∨ 64 < n ∧ alternatingGroup (Fin n) ≤ U ∨ DFA.Descent.Reduces (↥U) n
+DFA.Verification.vanish {r : ℕ} (data : DFA.Verification.SimpleDegree) (out : DFA.Assembly.OuterBound) (big : 64 ≤ r)
+  {B : ℕ → Subgroup (DFA.Descent.Sym (2 ^ r))} (C : DFA.Descent.StrongCalendar r B) (t : ℕ) : B (t + 256 * r) = ⊥
+DFA.from_tables (data : DFA.Verification.SimpleGroupData) (h : DFA.Reference.HelfgottSeress) : DFA.SharpInput 4
+def DFA.DiameterProof.Covers : {G : Type} → [inst : Group G] → Set G → Subgroup G → ℕ → Prop :=
+fun {G} [Group G] S H d => ∃ l, 2 * l + 1 ≤ d ∧ ∀ (g : G), ∃ a, DFA.Sampling.Cost S l a ∧ a⁻¹ * g ∈ H
+def DFA.DiameterProof.CoordinateBound : (T : Type) → [inst : Group T] → ℕ → ℕ → Prop :=
+fun T [Group T] r d =>
+  ∀ (G : Type) [inst_1 : Group G] [inst_2 : Finite G] (S : Set G),
+    Subgroup.closure S = ⊤ →
+      ∀ (I : Type) [inst_3 : Fintype I],
+        Fintype.card I ≤ r →
+          ∀ (p : I → G →* T),
+            (∀ (i : I), DFA.Descent.Below ⊤ (p i).range) → DFA.DiameterProof.Covers S (DFA.DiameterProof.coords p).ker d
+def DFA.DiameterProof.TransitiveCase : ℕ → ℕ → Prop :=
+fun n B =>
+  ∀ (F : Type) [inst : Fintype F] [inst_1 : DecidableEq F] (P : Set (Equiv.Perm F)),
+    Fintype.card F ≤ n →
+      DFA.DiameterProof.Connects P →
+        20 * Fintype.card F ≤ 19 * n ∨ ¬DFA.DiameterProof.Rich P →
+          ∃ L,
+            DFA.DiameterProof.Smaller n L ∧
+              DFA.DiameterProof.Within P (2 ^ B * (List.map DFA.DiameterProof.worst L).prod)
+def DFA.DiameterProof.TransitiveEstimate : Prop :=
+∃ c N, ∀ n ≥ N, DFA.DiameterProof.TransitiveCase n (c * DFA.DiameterProof.bits n ^ 3)
+DFA.DiameterProof.sparse_descent {E : Type} [Fintype E] {Δ : Set E} [Fintype ↑Δ] (B : Set (Equiv.Perm E)) (Γ : Finset E)
+  (nonempty : 0 < Γ.card) (enough : 144 * (Nat.log 2 (Fintype.card E) + 1) ^ 2 ≤ Fintype.card ↑Δ)
+  (lift : ∀ (f : ↥(alternatingGroup ↑Δ)), ∃ g ∈ B, ∀ (x : ↑Δ), g ↑x = ↑(↑f x)) :
+  ∃ g ∈ Subgroup.closure B, (∃ x ∈ Δ, g x ≠ x) ∧ 4 * {x ∈ Γ | g x ≠ x}.card < Γ.card
+def DFA.DiameterProof.Recurrence : Prop :=
+∃ B N,
+  ∀ n ≥ N,
+    ∃ L,
+      (∀ d ∈ L, 5 ≤ d ∧ 20 * d ≤ 19 * n) ∧
+        L.prod ≤ n ∧
+          DFA.DiameterProof.worst n ≤ 2 ^ (B * DFA.DiameterProof.tax n) * (List.map DFA.DiameterProof.worst L).prod
+DFA.DiameterProof.diameter_of_recurrence (h : DFA.DiameterProof.Recurrence) : ∃ C, DFA.Assembly.DiameterBound C
+def DFA.DiameterProof.Refine : ℕ → (ℕ → ℕ → Prop) → ℕ → ℕ → Prop :=
+fun H P t m =>
+  ∃ Q,
+    Q 0 m ∧
+      (∀ (i d : ℕ), i ≤ H → Q i d → P (t + H ^ 2 + i * H) d) ∧
+        ∀ (i d : ℕ),
+          i < H →
+            m ≤ d → Q i d → H * (d - m) < m * Nat.log 2 m → ∃ e ≥ d, Q (i + 1) e ∧ m * Nat.log 2 m ≤ H ^ 2 * (e - d)
+def DFA.DiameterProof.ListAlternative : {n : ℕ} → ℕ → Set (DFA.Ranking.A n) → Prop :=
+fun {n} H X =>
+  ∃ P,
+    (∃ m ≥ 2, P (H ^ 3) m) ∧
+      (∀ (d : ℕ), Monotone fun u => P u d) ∧
+        (∀ (t m : ℕ), P t m → DFA.DiameterProof.Refine H P t m) ∧
+          ∀ (t m : ℕ), 2 ^ H ≤ m → P t m → DFA.DiameterProof.Closed X (t + H ^ 3)
+DFA.DiameterProof.finish_rounds {H m t : ℕ} {P : ℕ → ℕ → Prop} (p : 0 < H) (start : P t m) (big : 2 ≤ m)
+  (mono : ∀ (d : ℕ), Monotone fun u => P u d) (refine : ∀ (u d : ℕ), P u d → DFA.DiameterProof.Refine H P u d) :
+  ∃ d, 2 ^ H ≤ d ∧ P (t + DFA.DiameterProof.rounds H) d
+DFA.DiameterProof.diameter_of_lists {c : ℕ} (hc : 0 < c) {N : ℕ}
+  (h :
+    ∀ n ≥ N,
+      ∀ (X : Set (DFA.Ranking.A n)),
+        Subgroup.closure X = ⊤ → DFA.DiameterProof.ListAlternative (c * DFA.DiameterProof.rank n) X) :
+  ∃ C, DFA.Assembly.DiameterBound C
+DFA.DiameterProof.small_support {E : Type} [Fintype E] [DecidableEq E] {S : Set (Equiv.Perm E)} {u : Equiv.Perm E}
+  {l : ℕ} (rich : DFA.DiameterProof.Rich S) (big : 2000000 ≤ Fintype.card E) (pos : 0 < l)
+  (cost : DFA.Sampling.Cost S l u) (ne : u ≠ 1) (small : 40 * u.support.card ≤ 13 * Fintype.card E) (v : Equiv.Perm E) :
+  v ∈ alternatingGroup E → DFA.Sampling.Cost S (Fintype.card E ^ 653 * l) v
+DFA.DiameterProof.Paths.collision {E : Type} [Fintype E] [DecidableEq E] {M : DFA.Law (Equiv.Perm E)} {k : ℕ}
+  (a : DFA.DiameterProof.Samples M (2 * k)) (room : 2 * k + 2 ≤ Fintype.card E) (x : E) {u v : List Bool}
+  (lu : u.length ≤ k) (lv : v.length ≤ k) (ne : u ≠ v) :
+  (↑(Fintype.card E) *
+      DFA.DiameterProof.mass (DFA.DiameterProof.Paths.twice M) fun g =>
+        DFA.DiameterProof.Paths.run g x u = DFA.DiameterProof.Paths.run g x v) ≤
+    (2 * ↑k) ^ 2 + 2
+DFA.DiameterProof.central_words {E : Type} [Fintype E] [DecidableEq E] {S : Set (Equiv.Perm E)}
+  (rich : DFA.DiameterProof.Rich S) (big : 2 ^ 64 ≤ Fintype.card E) :
+  ∃ Y,
+    Y.card ≤ 5 ∧
+      (∀ y ∈ Y, DFA.Sampling.Cost S (DFA.DiameterProof.centralLength (Fintype.card E)) y) ∧
+        DFA.DiameterProof.CentralSmall Y
+DFA.DiameterProof.giant {E : Type} [Fintype E] [DecidableEq E] {P : Set (Equiv.Perm E)} (big : 2000 ≤ Fintype.card E)
+  (dense : DFA.DiameterProof.Dense P) :
+  ∃ D, 9 * Fintype.card E ≤ 10 * D.card ∧ ∀ x ∈ D, ∀ y ∈ D, DFA.DiameterProof.Linked (Subgroup.closure P) x y
+DFA.DiameterProof.component_short {E : Type} [Fintype E] [DecidableEq E] {P : Set (Equiv.Perm E)} {D : Finset E}
+  (big : 2000 ≤ Fintype.card E) (dense : DFA.DiameterProof.Dense P) (large : 9 * Fintype.card E ≤ 10 * D.card)
+  (all : ∀ x ∈ D, ∀ y ∈ D, DFA.DiameterProof.Linked (Subgroup.closure P) x y) (v : ↥(alternatingGroup { x // x ∈ D })) :
+  DFA.Sampling.Cost P (D.card * (2 * Fintype.card E ^ 3 + 8)) (Equiv.Perm.ofSubtype ↑v)
+DFA.DiameterProof.layer {E : Type} [Fintype E] [DecidableEq E] {S : Set (Equiv.Perm E)} {l : ℕ} {A : Finset E}
+  (h : DFA.DiameterProof.Chain S l A) (big : 2000 ≤ A.card) : ∃ D R, DFA.DiameterProof.Layer S l A D R
+DFA.DiameterProof.Layer.orbit {E : Type} [Fintype E] [DecidableEq E] {S R : Set (Equiv.Perm E)} {l : ℕ} {A : Finset E}
+  {D : Finset { x // x ∈ A }} (h : DFA.DiameterProof.Layer S l A D R) (pos : 0 < Fintype.card E) {x : E}
+  (step : DFA.DiameterProof.nextPoint S l A x) : ∃ Γ, DFA.DiameterProof.OrbitData A R Γ
+DFA.DiameterProof.Layer.descend {E : Type} [Fintype E] [DecidableEq E] {S R : Set (Equiv.Perm E)} {l d : ℕ}
+  {A Γ : Finset E} {D : Finset { x // x ∈ A }} (h : DFA.DiameterProof.Layer S l A D R)
+  (o : DFA.DiameterProof.OrbitData A R Γ) (big : 160 * (Nat.log 2 (Fintype.card E) + 1) ^ 2 ≤ A.card)
+  (cost : DFA.DiameterProof.Within o.alphabet d) :
+  DFA.DiameterProof.Witness S
+    (DFA.DiameterProof.layerCost (Fintype.card E) l + d * (3 * DFA.DiameterProof.layerCost (Fintype.card E) l))
+DFA.DiameterProof.Layer.create {E : Type} [Fintype E] [DecidableEq E] {S R : Set (Equiv.Perm E)} {l : ℕ}
+  {A Γ : Finset E} {D : Finset { x // x ∈ A }} (h : DFA.DiameterProof.Layer S l A D R)
+  (o : DFA.DiameterProof.OrbitData A R Γ)
+  (avoid : ¬DFA.DiameterProof.Witness S (2 * DFA.DiameterProof.layerCost (Fintype.card E) l))
+  (rich : DFA.DiameterProof.Rich o.alphabet) (big : 2 ^ 64 ≤ Γ.card) :
+  Fintype.card ↑R ≤
+    Fintype.card ↑(DFA.DiameterProof.fixedBall S (DFA.DiameterProof.creationCost (Fintype.card E) Γ.card l) A) ^ 5
+DFA.DiameterProof.extend_list {E : Type} [Fintype E] [DecidableEq E] {S R : Set (Equiv.Perm E)} {l m : ℕ}
+  {A Γ : Finset E} {D : Finset { x // x ∈ A }} (a : DFA.DiameterProof.Admissible S l A)
+  (h : DFA.DiameterProof.Layer S l A D R) (o : DFA.DiameterProof.OrbitData A R Γ) (big : 200 ≤ Fintype.card E)
+  (many : 19 * Fintype.card E < 20 * Γ.card) (rich : DFA.DiameterProof.Rich o.alphabet)
+  (avoid : ¬DFA.DiameterProof.Witness S (2 * l)) (le : l ≤ m)
+  (p : DFA.DiameterProof.splitLength Γ.card * (3 * DFA.DiameterProof.layerCost (Fintype.card E) l) ≤ m) :
+  ∃ C,
+    A ⊆ C ∧
+      DFA.DiameterProof.Admissible S m C ∧
+        Fintype.card ↑(DFA.DiameterProof.fixedBall S l A) ≤
+          Fintype.card E ^ ((C.card - A.card + 1) * (300 * (Nat.log 2 (Fintype.card E) + 1)))
+DFA.DiameterProof.surviving {E : Type} [Fintype E] [DecidableEq E] {S : Set (Equiv.Perm E)} {l m : ℕ} {A B : Finset E}
+  (ab : A ⊆ B) (le : 2 * l ≤ m) :
+  Fintype.card ↑(DFA.DiameterProof.fixedBall S l A) ≤
+    Fintype.card E ^ (B.card - A.card) * Fintype.card ↑(DFA.DiameterProof.fixedBall S m B)
+DFA.DiameterProof.Layer.inspect {E : Type} [Fintype E] [DecidableEq E] {S R : Set (Equiv.Perm E)} {H B t : ℕ}
+  {A Γ : Finset E} {D : Finset { x // x ∈ A }} (c : DFA.DiameterProof.Clock (Fintype.card E) H B)
+  (rich : DFA.DiameterProof.Rich S) (trans : DFA.DiameterProof.TransitiveCase (Fintype.card E) B)
+  (h : DFA.DiameterProof.Layer S (2 ^ t) A D R) (o : DFA.DiameterProof.OrbitData A R Γ)
+  (large : DFA.DiameterProof.seedSize (Fintype.card E) ≤ A.card) :
+  DFA.DiameterProof.Solved S (t + B + H) ∨
+    19 * Fintype.card E < 20 * Γ.card ∧
+      DFA.DiameterProof.Rich o.alphabet ∧
+        ¬DFA.DiameterProof.Witness S (2 * DFA.DiameterProof.layerCost (Fintype.card E) (2 ^ t))
+DFA.DiameterProof.refine_list {E : Type} [Fintype E] [DecidableEq E] {S : Set (Equiv.Perm E)} {H B t m : ℕ}
+  (c : DFA.DiameterProof.Clock (Fintype.card E) H B) (rich : DFA.DiameterProof.Rich S)
+  (trans : DFA.DiameterProof.TransitiveCase (Fintype.card E) B) (h : DFA.DiameterProof.reached H S t m) :
+  DFA.DiameterProof.Refine H (DFA.DiameterProof.reached H S) t m
+DFA.DiameterProof.all_lists {n H B : ℕ} {X : Set (DFA.Ranking.A n)} (gen : Subgroup.closure X = ⊤)
+  (c : DFA.DiameterProof.Clock n H B) (trans : DFA.DiameterProof.TransitiveCase n B) :
+  DFA.DiameterProof.ListAlternative H X
+DFA.DiameterProof.diameter_of_transitive (h : DFA.DiameterProof.TransitiveEstimate) : ∃ C, DFA.Assembly.DiameterBound C
+DFA.DiameterProof.Covers.join {G : Type} [Group G] {S : Set G} {H K : Subgroup G} {d e : ℕ}
+  (gen : Subgroup.closure S = ⊤) (first : DFA.DiameterProof.Covers S H d)
+  (second : ∀ (T : Set ↥H), Subgroup.closure T = ⊤ → DFA.DiameterProof.Covers T (Subgroup.comap H.subtype K) e) :
+  DFA.DiameterProof.Covers S K (d * e)
+DFA.DiameterProof.nonabelian_power {T : Type} [Group T] {b d : ℕ} [IsSimpleGroup T] (nonab : DFA.Sampling.Nonabelian T)
+  (cls : DFA.Sampling.ClassDiameter T b) (pos : 1 ≤ b) (le : b ≤ d)
+  (diam : ∀ (A : Set T), Subgroup.closure A = ⊤ → DFA.Sampling.Diameter A d) (r : ℕ) :
+  DFA.DiameterProof.CoordinateBound T r (64 * (r + 1) ^ 3 * b * d)
+DFA.DiameterProof.small_power (T : Type) [Group T] [Finite T] (r : ℕ) :
+  DFA.DiameterProof.CoordinateBound T r (2 ^ (16 * DFA.DiameterProof.bits r * Nat.log 2 (Nat.card T)))
+DFA.DiameterProof.sym_power {m : ℕ} (lo : 9 ≤ m) (r : ℕ) :
+  DFA.DiameterProof.CoordinateBound (Equiv.Perm (Fin m)) r
+    (2 ^ (16 * DFA.DiameterProof.bits r) * (64 * (r + 1) ^ 3 * (m * 4) * (m * 4 * DFA.DiameterProof.worst m)))
+DFA.DiameterProof.near_primitive {n m : ℕ} {U : Subgroup (Equiv.Perm (Fin n))}
+  (prim : MulAction.IsPreprimitive (↥U) (Fin n)) (big : 64 < n) (close : 19 * n < 20 * m)
+  (order : m.factorial ≤ 2 * Nat.card ↥U) : alternatingGroup (Fin n) ≤ U
+DFA.DiameterProof.primitive_orders {n : ℕ} {U : Subgroup (Equiv.Perm (Fin n))} (k : DFA.Reference.Kohl)
+  (data : DFA.Verification.DegreeBound 16) (lo : 2 ≤ n) (prim : DFA.Descent.Primitive U.subtype) :
+  Nat.card ↥U ≤ 2 ^ (10000 * Nat.log 2 n ^ 2) ∨ ∃ m, DFA.DiameterProof.AlternatingPieces U m
+DFA.DiameterProof.price_primitive {N n r : ℕ} {U : Subgroup (Equiv.Perm (Fin n))} (k : DFA.Reference.Kohl)
+  (data : DFA.Verification.DegreeBound 16) (lo : 2 ≤ n) (le : n ≤ N) (cap : r * n ≤ N)
+  (prim : DFA.Descent.Primitive U.subtype) (ok : 20 * n ≤ 19 * N ∨ ¬alternatingGroup (Fin n) ≤ U) :
+  DFA.DiameterProof.Priced N n (↥U) r
+DFA.DiameterProof.all_blocks {n d : ℕ} {G : Type} [Group G] {u : G →* DFA.Descent.Sym n} {p : G →* DFA.Descent.Sym d}
+  {b : Fin n → Fin d} (eq : DFA.Descent.Commutes u p b) (tr : DFA.Descent.Transitive u) (inj : Function.Injective ⇑u)
+  (onto : Function.Surjective b) (i : Fin d) {r m : ℕ}
+  (h : DFA.DiameterProof.CoordinateBound (↥(DFA.DiameterProof.onBlock eq i).range) (r * d) m) :
+  DFA.DiameterProof.CoordinateBound (↥p.ker) r m
+DFA.DiameterProof.price_transitive {N n r : ℕ} (k : DFA.Reference.Kohl) (data : DFA.Verification.DegreeBound 16)
+  (lo : 1 ≤ n) (le : n ≤ N) (cap : r * n ≤ N) {U : Subgroup (Equiv.Perm (Fin n))}
+  (tr : DFA.Descent.Transitive U.subtype) (ok : 20 * n ≤ 19 * N ∨ ¬alternatingGroup (Fin n) ≤ U) :
+  DFA.DiameterProof.Priced N n (↥U) r
+DFA.DiameterProof.transitive_estimate (k : DFA.Reference.Kohl) (data : DFA.Verification.DegreeBound 16) :
+  DFA.DiameterProof.TransitiveEstimate
+DFA.diameter_from_data (data : DFA.Verification.SimpleGroupData) : ∃ c, DFA.Assembly.DiameterBound c
+DFA.helfgott_seress_from_data (data : DFA.Verification.SimpleGroupData) : DFA.Reference.HelfgottSeress
+DFA.from_classification (data : DFA.Verification.SimpleGroupData) : DFA.SharpInput 4
+def DFA.Verification.StandardData : Prop :=
+∀ (T : Type) [inst : Group T] [inst_1 : Fintype T] [inst_2 : IsSimpleGroup T],
+  (∃ x y, x * y ≠ y * x) →
+    (∃ m, 9 ≤ m ∧ Nonempty (T ≃* ↥(alternatingGroup (Fin m)))) ∨
+      DFA.Verification.Entry T (Fintype.card T) (DFA.Reference.inner T).index
+inductive DFA.Verification.Entry : (T : Type) → [inst : Group T] → ℕ → ℕ → Prop
+number of parameters: 4
+constructors:
+DFA.Verification.Entry.finite : ∀ {T : Type} [inst : Group T] {o b : ℕ},
+  (o, b) ∈ DFA.Verification.Catalogue.finiteCases → DFA.Verification.Entry T o b
+DFA.Verification.Entry.line : ∀ {T : Type} [inst : Group T] {o b : ℕ} (q f : ℕ),
+  DFA.Verification.Catalogue.primePower q f →
+    8 ≤ q →
+      Nat.gcd 2 (q - 1) * o = q * (q ^ 2 - 1) →
+        b = Nat.gcd 2 (q - 1) * f → DFA.Verification.LinearBlock T q 1 → DFA.Verification.Entry T o b
+DFA.Verification.Entry.linear : ∀ {T : Type} [inst : Group T] {o b : ℕ} (q f d : ℕ) (tw : Bool),
+  DFA.Verification.Catalogue.primePower q f →
+    3 ≤ d →
+      (d = 3 → 3 ≤ q) →
+        DFA.Verification.Catalogue.linearCenter q tw d * o =
+            q ^ (d * (d - 1) / 2) * DFA.Verification.Catalogue.linearPart q tw d →
+          b = 2 * DFA.Verification.Catalogue.linearCenter q tw d * f →
+            DFA.Verification.LinearBlock T q (max 1 (d / 2 - 1)) → DFA.Verification.Entry T o b
+DFA.Verification.Entry.symplectic : ∀ {T : Type} [inst : Group T] {o b : ℕ} (q f t : ℕ),
+  DFA.Verification.Catalogue.primePower q f →
+    2 ≤ t →
+      Nat.gcd 2 (q - 1) * o = q ^ t ^ 2 * DFA.Verification.Catalogue.evenPart q t →
+        b = DFA.Verification.Catalogue.sympOuter q f t →
+          DFA.Verification.LinearBlock T q (t - 1) → DFA.Verification.Entry T o b
+DFA.Verification.Entry.orthogonal : ∀ {T : Type} [inst : Group T] {o b : ℕ} (q f t : ℕ) (minus : Bool),
+  DFA.Verification.Catalogue.primePower q f →
+    4 ≤ t →
+      DFA.Verification.Catalogue.orthCenter q t minus * o =
+          q ^ (t * (t - 1)) *
+            (DFA.Verification.Catalogue.orthFactor q t minus * DFA.Verification.Catalogue.evenPart q (t - 1)) →
+        b = DFA.Verification.Catalogue.orthOuter q f t minus →
+          DFA.Verification.LinearBlock T q (t - 2) → DFA.Verification.Entry T o b
+DFA.Verification.Entry.exceptionalType : ∀ {T : Type} [inst : Group T] {o b : ℕ} (q f : ℕ)
+  (e : DFA.Verification.Catalogue.Exceptional),
+  DFA.Verification.Catalogue.primePower q f →
+    DFA.Verification.Catalogue.Exceptional.center q e * o =
+        q ^ e.characteristic * DFA.Verification.Catalogue.value q e.factors →
+      b =
+          DFA.Verification.Catalogue.Exceptional.center q e * DFA.Verification.Catalogue.Exceptional.multiplier q e *
+            f →
+        DFA.Verification.LinearBlock T q 1 → DFA.Verification.Entry T o b
+DFA.Verification.Entry.smallRee : ∀ {T : Type} [inst : Group T] {o b : ℕ} (q f : ℕ),
+  DFA.Verification.Catalogue.primePower q f →
+    o = q ^ 3 * (q ^ 3 + 1) * (q - 1) → b = f → DFA.Verification.LinearBlock T q 1 → DFA.Verification.Entry T o b
+DFA.Verification.Entry.suzuki : ∀ {T : Type} [inst : Group T] {o b : ℕ} (q f : ℕ),
+  DFA.Verification.Catalogue.primePower q f →
+    o = q ^ 2 * (q ^ 2 + 1) * (q - 1) → b = f → DFA.Verification.AffineBlock T q → DFA.Verification.Entry T o b
+def DFA.Verification.LinearBlock : (G : Type) → [inst : Group G] → ℕ → ℕ → Prop :=
+fun G [Group G] q k =>
+  ∃ K x x_1, Fintype.card K = q ∧ ∃ p, p.ker ≤ Subgroup.center (Matrix.SpecialLinearGroup (Fin k ⊕ Unit) K)
+def DFA.Verification.scalarAction : (K : Type) → [inst : Field K] → Kˣ →* MulAut (Multiplicative K) :=
+fun K [Field K] =>
+  { toFun := fun u => AddEquiv.toMultiplicative ((DistribMulAction.toAddAut Kˣ K) u), map_one' := ⋯, map_mul' := ⋯ }
+def DFA.Verification.AffineBlock : (G : Type) → [inst : Group G] → ℕ → Prop :=
+fun G [Group G] q => ∃ K x x_1, Fintype.card K = q ∧ ∃ p, Function.Injective ⇑p
+def DFA.Verification.Catalogue.finiteCases : List (ℕ × ℕ) :=
+[(60, 2), (360, 4), (2520, 2), (20160, 2), (168, 2), (7920, 1), (95040, 2), (443520, 2), (10200960, 1), (244823040, 1),
+  (175560, 1), (604800, 2), (50232960, 2), (86775571046077562880, 1), (4157776806543360000, 1), (42305421312000, 1),
+  (495766656000, 1), (44352000, 2), (898128000, 2), (448345497600, 2), (4030387200, 2), (273030912000000, 2),
+  (90745943887872000, 1), (460815505920, 2), (145926144000, 1), (51765179004000000, 1), (64561751654400, 2),
+  (4089470473293004800, 1), (1255205709190661721292800, 2), (4154781481226426191177580544000000, 1),
+  (808017424794512875886459904961710757005754368000000000, 1), (17971200, 2)]
+def DFA.Verification.Catalogue.primePower : ℕ → ℕ → Prop :=
+fun q f => 0 < f ∧ ∃ p, Nat.Prime p ∧ q = p ^ f
+def DFA.Verification.Catalogue.linearCenter : ℕ → Bool → ℕ → ℕ :=
+fun q tw d => d.gcd (DFA.Verification.Catalogue.linearFactor q tw 1)
+def DFA.Verification.Catalogue.linearPart : ℕ → Bool → ℕ → ℕ :=
+fun q tw d => ∏ j ∈ Finset.range (d - 1), DFA.Verification.Catalogue.linearFactor q tw (j + 2)
+def DFA.Verification.Catalogue.linearFactor : ℕ → Bool → ℕ → ℕ :=
+fun q tw j => if tw = true ∧ j % 2 = 1 then q ^ j + 1 else q ^ j - 1
+def DFA.Verification.Catalogue.evenPart : ℕ → ℕ → ℕ :=
+fun q t => ∏ j ∈ Finset.range t, (q ^ (2 * (j + 1)) - 1)
+def DFA.Verification.Catalogue.sympOuter : ℕ → ℕ → ℕ → ℕ :=
+fun q f t => (if t = 2 ∧ 2 ∣ q then 2 else 1) * Nat.gcd 2 (q - 1) * f
+def DFA.Verification.Catalogue.orthCenter : ℕ → ℕ → Bool → ℕ :=
+fun q t minus => Nat.gcd 4 (DFA.Verification.Catalogue.orthFactor q t minus)
+def DFA.Verification.Catalogue.orthFactor : ℕ → ℕ → Bool → ℕ :=
+fun q t minus => if minus = true then q ^ t + 1 else q ^ t - 1
+def DFA.Verification.Catalogue.orthOuter : ℕ → ℕ → ℕ → Bool → ℕ :=
+fun q f t minus => (if t = 4 ∧ minus = false then 6 else 2) * DFA.Verification.Catalogue.orthCenter q t minus * f
+inductive DFA.Verification.Catalogue.Exceptional : Type
+number of parameters: 0
+constructors:
+DFA.Verification.Catalogue.Exceptional.G2 : DFA.Verification.Catalogue.Exceptional
+DFA.Verification.Catalogue.Exceptional.triality : DFA.Verification.Catalogue.Exceptional
+DFA.Verification.Catalogue.Exceptional.largeRee : DFA.Verification.Catalogue.Exceptional
+DFA.Verification.Catalogue.Exceptional.F4 : DFA.Verification.Catalogue.Exceptional
+DFA.Verification.Catalogue.Exceptional.E6 : DFA.Verification.Catalogue.Exceptional
+DFA.Verification.Catalogue.Exceptional.twistedE6 : DFA.Verification.Catalogue.Exceptional
+DFA.Verification.Catalogue.Exceptional.E7 : DFA.Verification.Catalogue.Exceptional
+DFA.Verification.Catalogue.Exceptional.E8 : DFA.Verification.Catalogue.Exceptional
+def DFA.Verification.Catalogue.Exceptional.characteristic : DFA.Verification.Catalogue.Exceptional → ℕ :=
+fun x =>
+  match x with
+  | DFA.Verification.Catalogue.Exceptional.G2 => 6
+  | DFA.Verification.Catalogue.Exceptional.triality => 12
+  | DFA.Verification.Catalogue.Exceptional.largeRee => 12
+  | DFA.Verification.Catalogue.Exceptional.F4 => 24
+  | DFA.Verification.Catalogue.Exceptional.E6 => 36
+  | DFA.Verification.Catalogue.Exceptional.twistedE6 => 36
+  | DFA.Verification.Catalogue.Exceptional.E7 => 63
+  | DFA.Verification.Catalogue.Exceptional.E8 => 120
+def DFA.Verification.Catalogue.Exceptional.factors : DFA.Verification.Catalogue.Exceptional →
+  List DFA.Verification.Catalogue.Factor :=
+fun x =>
+  match x with
+  | DFA.Verification.Catalogue.Exceptional.G2 =>
+    [DFA.Verification.Catalogue.Factor.sub 2, DFA.Verification.Catalogue.Factor.sub 6]
+  | DFA.Verification.Catalogue.Exceptional.triality =>
+    [DFA.Verification.Catalogue.Factor.sub 2, DFA.Verification.Catalogue.Factor.sub 6,
+      DFA.Verification.Catalogue.Factor.triality]
+  | DFA.Verification.Catalogue.Exceptional.largeRee =>
+    [DFA.Verification.Catalogue.Factor.sub 1, DFA.Verification.Catalogue.Factor.add 3,
+      DFA.Verification.Catalogue.Factor.sub 4, DFA.Verification.Catalogue.Factor.add 6]
+  | DFA.Verification.Catalogue.Exceptional.F4 =>
+    [DFA.Verification.Catalogue.Factor.sub 2, DFA.Verification.Catalogue.Factor.sub 6,
+      DFA.Verification.Catalogue.Factor.sub 8, DFA.Verification.Catalogue.Factor.sub 12]
+  | DFA.Verification.Catalogue.Exceptional.E6 =>
+    [DFA.Verification.Catalogue.Factor.sub 2, DFA.Verification.Catalogue.Factor.sub 5,
+      DFA.Verification.Catalogue.Factor.sub 6, DFA.Verification.Catalogue.Factor.sub 8,
+      DFA.Verification.Catalogue.Factor.sub 9, DFA.Verification.Catalogue.Factor.sub 12]
+  | DFA.Verification.Catalogue.Exceptional.twistedE6 =>
+    [DFA.Verification.Catalogue.Factor.sub 2, DFA.Verification.Catalogue.Factor.add 5,
+      DFA.Verification.Catalogue.Factor.sub 6, DFA.Verification.Catalogue.Factor.sub 8,
+      DFA.Verification.Catalogue.Factor.add 9, DFA.Verification.Catalogue.Factor.sub 12]
+  | DFA.Verification.Catalogue.Exceptional.E7 =>
+    [DFA.Verification.Catalogue.Factor.sub 2, DFA.Verification.Catalogue.Factor.sub 6,
+      DFA.Verification.Catalogue.Factor.sub 8, DFA.Verification.Catalogue.Factor.sub 10,
+      DFA.Verification.Catalogue.Factor.sub 12, DFA.Verification.Catalogue.Factor.sub 14,
+      DFA.Verification.Catalogue.Factor.sub 18]
+  | DFA.Verification.Catalogue.Exceptional.E8 =>
+    [DFA.Verification.Catalogue.Factor.sub 2, DFA.Verification.Catalogue.Factor.sub 8,
+      DFA.Verification.Catalogue.Factor.sub 12, DFA.Verification.Catalogue.Factor.sub 14,
+      DFA.Verification.Catalogue.Factor.sub 18, DFA.Verification.Catalogue.Factor.sub 20,
+      DFA.Verification.Catalogue.Factor.sub 24, DFA.Verification.Catalogue.Factor.sub 30]
+def DFA.Verification.Catalogue.value : ℕ → List DFA.Verification.Catalogue.Factor → ℕ :=
+fun q l => (List.map (DFA.Verification.Catalogue.Factor.eval q) l).prod
+def DFA.Verification.Catalogue.Factor.eval : ℕ → DFA.Verification.Catalogue.Factor → ℕ :=
+fun q x =>
+  match x with
+  | DFA.Verification.Catalogue.Factor.sub i => q ^ i - 1
+  | DFA.Verification.Catalogue.Factor.add i => q ^ i + 1
+  | DFA.Verification.Catalogue.Factor.triality => q ^ 8 + q ^ 4 + 1
+def DFA.Verification.Catalogue.Exceptional.center : ℕ → DFA.Verification.Catalogue.Exceptional → ℕ :=
+fun q x =>
+  match x with
+  | DFA.Verification.Catalogue.Exceptional.E6 => Nat.gcd 3 (q - 1)
+  | DFA.Verification.Catalogue.Exceptional.twistedE6 => Nat.gcd 3 (q + 1)
+  | DFA.Verification.Catalogue.Exceptional.E7 => Nat.gcd 2 (q - 1)
+  | x => 1
+def DFA.Verification.Catalogue.Exceptional.multiplier : ℕ → DFA.Verification.Catalogue.Exceptional → ℕ :=
+fun q x =>
+  match x with
+  | DFA.Verification.Catalogue.Exceptional.G2 => if 3 ∣ q then 2 else 1
+  | DFA.Verification.Catalogue.Exceptional.triality => 3
+  | DFA.Verification.Catalogue.Exceptional.largeRee => 1
+  | DFA.Verification.Catalogue.Exceptional.F4 => if 2 ∣ q then 2 else 1
+  | DFA.Verification.Catalogue.Exceptional.E6 => 2
+  | DFA.Verification.Catalogue.Exceptional.twistedE6 => 2
+  | DFA.Verification.Catalogue.Exceptional.E7 => 1
+  | DFA.Verification.Catalogue.Exceptional.E8 => 1
+inductive DFA.Verification.OrderData : ℕ → ℕ → Prop
+number of parameters: 2
+constructors:
+DFA.Verification.OrderData.small : ∀ {o b : ℕ}, 16 < o ∧ b ≤ 4 ∨ 256 < o ∧ b ≤ 8 → DFA.Verification.OrderData o b
+DFA.Verification.OrderData.projectiveLine : ∀ {o b : ℕ} (q f : ℕ),
+  DFA.Verification.fieldSize q f → 8 ≤ q → q * (q ^ 2 - 1) ≤ 2 * o → b ≤ 2 * f → DFA.Verification.OrderData o b
+DFA.Verification.OrderData.linearUnitary : ∀ {o b : ℕ} (q f d : ℕ),
+  DFA.Verification.fieldSize q f →
+    3 ≤ d → DFA.Verification.linearLower q d o → b ≤ 2 * d * f → DFA.Verification.OrderData o b
+DFA.Verification.OrderData.symplectic : ∀ {o b : ℕ} (q f t : ℕ),
+  DFA.Verification.fieldSize q f → 2 ≤ t → q ^ t ^ 2 < o → b ≤ 2 * f → DFA.Verification.OrderData o b
+DFA.Verification.OrderData.orthogonal : ∀ {o b : ℕ} (q f t : ℕ),
+  DFA.Verification.fieldSize q f →
+    4 ≤ t →
+      q ^ (t * (t - 1)) < o →
+        b ≤ 8 * f ∨ t = 4 ∧ b ≤ 24 * f ∧ q ^ 12 * (q ^ 2 - 1) * (q ^ 4 - 1) ^ 2 * (q ^ 6 - 1) ≤ 4 * o →
+          DFA.Verification.OrderData o b
+DFA.Verification.OrderData.exceptionalType : ∀ {o b : ℕ} (q f : ℕ),
+  DFA.Verification.fieldSize q f → b ≤ f ∧ q < o ∨ b ≤ 6 * f ∧ q ^ 6 < o → DFA.Verification.OrderData o b
+inductive DFA.Verification.GroupModel : (T : Type) → [inst : Group T] → ℕ → Prop
+number of parameters: 3
+constructors:
+DFA.Verification.GroupModel.small : ∀ {T : Type} [inst : Group T] {o : ℕ}, o ≤ 2 ^ 256 → DFA.Verification.GroupModel T o
+DFA.Verification.GroupModel.linearUnitary : ∀ {T : Type} [inst : Group T] {o : ℕ} (q d : ℕ),
+  2 ≤ q →
+    2 ≤ d → o ≤ q ^ (2 * d ^ 2) → DFA.Verification.LinearBlock T q (max 1 (d / 2 - 1)) → DFA.Verification.GroupModel T o
+DFA.Verification.GroupModel.symplectic : ∀ {T : Type} [inst : Group T] {o : ℕ} (q t : ℕ),
+  2 ≤ q → 2 ≤ t → o ≤ q ^ (3 * t ^ 2) → DFA.Verification.LinearBlock T q (t - 1) → DFA.Verification.GroupModel T o
+DFA.Verification.GroupModel.orthogonal : ∀ {T : Type} [inst : Group T] {o : ℕ} (q t : ℕ),
+  2 ≤ q → 4 ≤ t → o ≤ q ^ (3 * t ^ 2) → DFA.Verification.LinearBlock T q (t - 2) → DFA.Verification.GroupModel T o
+DFA.Verification.GroupModel.exceptionalType : ∀ {T : Type} [inst : Group T] {o : ℕ} (q : ℕ),
+  2 ≤ q → o ≤ q ^ 249 → DFA.Verification.LinearBlock T q 1 → DFA.Verification.GroupModel T o
+DFA.Verification.GroupModel.suzuki : ∀ {T : Type} [inst : Group T] {o : ℕ} (q : ℕ),
+  2 ≤ q → o ≤ q ^ 5 → DFA.Verification.AffineBlock T q → DFA.Verification.GroupModel T o
+DFA.Verification.ConjugateRows.degree {G X : Type} [Group G] {A : Subgroup G} {b d : ℕ}
+  (R : DFA.Verification.ConjugateRows A b d) [Fintype G] [Fintype X] [MulAction G X]
+  (faithful : Function.Injective ⇑(MulAction.toPermHom G X)) (hb : 0 < b) (hd : 0 < d) : d < Fintype.card X
+DFA.Verification.ConjugateRows.bound {G : Type} [Group G] {A : Subgroup G} {b d : ℕ} [Fintype G] [IsSimpleGroup G]
+  (R : DFA.Verification.ConjugateRows A b d) (hb : 0 < b) (small : b ≤ 2) (hd : 0 < d) {K : Subgroup G}
+  (proper : K ≠ ⊤) : Fintype.card ↥A ≤ 2 * K.index
+DFA.Verification.HasRows.capacity {q k w : ℕ} {G : Type} [Group G] [Fintype G] [IsSimpleGroup G]
+  (h : DFA.Verification.HasRows G (q ^ k)) (two : 2 ≤ q) (ord : Fintype.card G ≤ q ^ w) (pow : w ≤ k * (32 * k + 256))
+  {K : Subgroup G} (proper : K ≠ ⊤) : Fintype.card G ≤ DFA.Verification.capacity 16 K.index
+DFA.Verification.column_rows {G I K : Type} [Group G] [Field K] [Fintype I] [DecidableEq I] [Nontrivial I] [Fintype K]
+  [Fintype G] (A : Subgroup G) (e : (I → K) ≃ ↥A) (z : e 0 = 1) (h : DFA.Verification.Shears fun a => ↑(e a)) :
+  DFA.Verification.HasRows G (Fintype.card K ^ Fintype.card I)
+DFA.Verification.square_rows {G : Type} [Group G] [Fintype G] {A : Subgroup G} {K : Type} [Field K] [Fintype K]
+  (e : K ≃ ↥A) (h : e 0 = 1) (conj : ∀ (a : K) (t : Kˣ), IsConj ↑(e a) ↑(e (a * ↑t ^ 2))) :
+  DFA.Verification.HasRows G (Fintype.card K)
+DFA.Verification.AffineBlock.rows {G : Type} [Group G] [Fintype G] {q : ℕ} (h : DFA.Verification.AffineBlock G q) :
+  DFA.Verification.HasRows G q
+DFA.Verification.Columns.injective {I K G : Type} [Field K] [Fintype I] [DecidableEq I] [Group G]
+  {p : Matrix.SpecialLinearGroup (I ⊕ Unit) K →* G}
+  (h : p.ker ≤ Subgroup.center (Matrix.SpecialLinearGroup (I ⊕ Unit) K)) :
+  Function.Injective ⇑(p.comp DFA.Verification.Columns.columnHom)
+DFA.Verification.LinearBlock.rows {G : Type} [Group G] [Fintype G] {q k : ℕ} (b : DFA.Verification.LinearBlock G q k)
+  (pos : 1 ≤ k) : DFA.Verification.HasRows G (q ^ k)
+DFA.Verification.GroupModel.degree {T : Type} [Group T] [Fintype T] [IsSimpleGroup T]
+  (model : DFA.Verification.GroupModel T (Fintype.card T)) {B : Subgroup T} (proper : B ≠ ⊤) :
+  Fintype.card T ≤ DFA.Verification.capacity 16 B.index
+DFA.Verification.Catalogue.finite_bounds {o b : ℕ} (h : (o, b) ∈ DFA.Verification.Catalogue.finiteCases) :
+  DFA.Verification.OrderData o b ∧ o ≤ 2 ^ 256
+DFA.Verification.Catalogue.line_orders {q o b f : ℕ} (pp : DFA.Verification.Catalogue.primePower q f) (q8 : 8 ≤ q)
+  (size : Nat.gcd 2 (q - 1) * o = q * (q ^ 2 - 1)) (out : b = Nat.gcd 2 (q - 1) * f) :
+  DFA.Verification.OrderData o b ∧ o ≤ q ^ (2 * 2 ^ 2)
+DFA.Verification.Catalogue.linear_orders {q d o b f : ℕ} {tw : Bool} (pp : DFA.Verification.Catalogue.primePower q f)
+  (d3 : 3 ≤ d) (start : d = 3 → 3 ≤ q)
+  (size :
+    DFA.Verification.Catalogue.linearCenter q tw d * o =
+      q ^ (d * (d - 1) / 2) * DFA.Verification.Catalogue.linearPart q tw d)
+  (out : b = 2 * DFA.Verification.Catalogue.linearCenter q tw d * f) :
+  DFA.Verification.OrderData o b ∧ o ≤ q ^ (2 * d ^ 2)
+DFA.Verification.Catalogue.symp_orders {q f t o b : ℕ} (pp : DFA.Verification.Catalogue.primePower q f) (rank : 2 ≤ t)
+  (size : Nat.gcd 2 (q - 1) * o = q ^ t ^ 2 * DFA.Verification.Catalogue.evenPart q t)
+  (out : b = DFA.Verification.Catalogue.sympOuter q f t) : DFA.Verification.OrderData o b ∧ o ≤ q ^ (3 * t ^ 2)
+DFA.Verification.Catalogue.orth_orders {q f t o b : ℕ} {minus : Bool} (pp : DFA.Verification.Catalogue.primePower q f)
+  (rank : 4 ≤ t)
+  (size :
+    DFA.Verification.Catalogue.orthCenter q t minus * o =
+      q ^ (t * (t - 1)) *
+        (DFA.Verification.Catalogue.orthFactor q t minus * DFA.Verification.Catalogue.evenPart q (t - 1)))
+  (out : b = DFA.Verification.Catalogue.orthOuter q f t minus) : DFA.Verification.OrderData o b ∧ o ≤ q ^ (3 * t ^ 2)
+DFA.Verification.Catalogue.Exceptional.orders {q f o b : ℕ} (e : DFA.Verification.Catalogue.Exceptional)
+  (pp : DFA.Verification.Catalogue.primePower q f)
+  (size :
+    DFA.Verification.Catalogue.Exceptional.center q e * o =
+      q ^ e.characteristic * DFA.Verification.Catalogue.value q e.factors)
+  (out :
+    b = DFA.Verification.Catalogue.Exceptional.center q e * DFA.Verification.Catalogue.Exceptional.multiplier q e * f) :
+  DFA.Verification.OrderData o b ∧ o ≤ q ^ 249
+DFA.Verification.Catalogue.rank_one_orders {q f o b n : ℕ} (pos : 1 ≤ n)
+  (pp : DFA.Verification.Catalogue.primePower q f) (size : o = q ^ n * (q ^ n + 1) * (q - 1)) (out : b = f) :
+  DFA.Verification.OrderData o b ∧ o ≤ q ^ (n + (n + 1))
+DFA.Verification.Entry.checked {T : Type} [Group T] {o b : ℕ} (entry : DFA.Verification.Entry T o b) :
+  DFA.Verification.OrderData o b ∧ DFA.Verification.GroupModel T o
+DFA.Verification.StandardData.degree (data : DFA.Verification.StandardData) : DFA.Verification.DegreeBound 16
+DFA.Verification.StandardData.kohl (data : DFA.Verification.StandardData) : DFA.Reference.Kohl
+DFA.Verification.scaled_input {a : ℕ} (data : DFA.Verification.DegreeBound 16) (out : DFA.Assembly.OuterBound)
+  (diam : DFA.Assembly.DiameterBound a) : DFA.SharpInput 4
+DFA.diameter_from_structure (data : DFA.Verification.StandardData) : ∃ c, DFA.Assembly.DiameterBound c
+DFA.helfgott_seress_from_structure (data : DFA.Verification.StandardData) : DFA.Reference.HelfgottSeress
+DFA.from_structure (data : DFA.Verification.StandardData) : DFA.SharpInput 4
+DFA.DiameterProof.Rich.samples {E : Type} [Fintype E] [DecidableEq E] {S : Set (Equiv.Perm E)} {k : ℕ}
+  (h : DFA.DiameterProof.Rich S) (room : k + 2 ≤ Fintype.card E) :
+  ∃ M,
+    (∀ (g : Equiv.Perm E), M.ok g → DFA.Sampling.Cost S (Fintype.card E ^ (6 * k + 31)) g) ∧
+      DFA.DiameterProof.Samples M k
+DFA.DiameterProof.splitting {E : Type} [Fintype E] [DecidableEq E] {S : Set (Equiv.Perm E)} {B : Finset E}
+  (h : DFA.DiameterProof.Rich S) (big : 100 ≤ Fintype.card E)
+  (gap :
+    ∀ (a : E),
+      20 * (DFA.DiameterProof.targets S (DFA.DiameterProof.splitLength (Fintype.card E)) B a).card ≤
+        19 * Fintype.card E) :
+  Fintype.card ↑S ≤ Fintype.card E ^ (B.card * (300 * (Nat.log 2 (Fintype.card E) + 1)))
+def DFA.scale : ℕ → ℕ → ℕ :=
+fun e r => (r + 1) ^ e * (Nat.log 2 (r + 1) + 1)
+def DFA.SharpInput : ℕ → Prop :=
+fun e => ∃ a b, ∀ r ≥ b, DFA.hS (2 ^ r) ≤ 2 ^ (a * DFA.scale e r)
+def DFA.SharpConclusion : ℕ → Prop :=
+fun e => ∃ c N, ∀ n ≥ N, Nat.log 2 n < c * Nat.log 2 (DFA.separationNumber n) ^ e * (Nat.log 2 (Nat.log 2 n) + 1)
+def DFA.SuperPolylog : (ℕ → ℕ) → Prop :=
+fun f => ∀ (p M : ℕ), ∃ N, ∀ n ≥ N, M * (Nat.log 2 n + 1) ^ p < f n
+DFA.direct_input {a : ℕ} (mrt : DFA.Descent.Maroti) (out : DFA.Assembly.OuterBound)
+  (diam : DFA.Assembly.DiameterBound a) : DFA.SharpInput 4
+DFA.sharp_inverse {e : ℕ} (he : 2 ≤ e) (h : DFA.SharpInput e) : DFA.SharpConclusion e
+DFA.direct_separation {a : ℕ} (mrt : DFA.Descent.Maroti) (out : DFA.Assembly.OuterBound)
+  (diam : DFA.Assembly.DiameterBound a) : DFA.SharpConclusion 4
+DFA.direct_superpolylog {a : ℕ} (mrt : DFA.Descent.Maroti) (out : DFA.Assembly.OuterBound)
+  (diam : DFA.Assembly.DiameterBound a) : DFA.SuperPolylog DFA.separationNumber
+DFA.direct_balanced {a : ℕ} (mrt : DFA.Descent.Maroti) (out : DFA.Assembly.OuterBound)
+  (diam : DFA.Assembly.DiameterBound a) (p M : ℕ) : ∃ N, ∀ n ≥ N, DFA.BalancedHard (M * (Nat.log 2 n + 1) ^ p) n
+def DFA.Search.pair : ℕ → DFA.Word × DFA.Word :=
+fun n =>
+  let p := DFA.Search.worst (n / 2);
+  let z := List.replicate (n % 2) false;
+  (p.1 ++ p.2 ++ z, p.2 ++ p.1 ++ z)
+def DFA.Search.states : ℕ → ℕ :=
+fun n => DFA.Search.value (DFA.Search.pair n)
+DFA.Search.price_automata {x y : DFA.Word} (ne : x ≠ y) (len : List.length x = List.length y) :
+  IsLeast {k | ∃ M, ¬(x ∈ M.accepts ↔ y ∈ M.accepts)} (DFA.Search.price x y)
+DFA.Search.bounds {n : ℕ} (h : 2 ≤ n) :
+  DFA.separationNumber (n / 2) ≤ DFA.Search.states n ∧ DFA.Search.states n ≤ DFA.separationNumber n
+DFA.Search.le_card.{u} {n : ℕ} {σ : Type u} [Fintype σ] (M : DFA Bool σ) (hn : 2 ≤ n)
+  (h : ¬((DFA.Search.pair n).1 ∈ M.accepts ↔ (DFA.Search.pair n).2 ∈ M.accepts)) : DFA.Search.states n ≤ Fintype.card σ
+DFA.SharpInput.all_degrees.{u} (h : DFA.SharpInput 4) :
+  ∃ C N,
+    ∀ k ≥ N,
+      ∃ x y,
+        x ≠ y ∧
+          x.length = y.length ∧
+            (∀ (b : Bool), List.count b x = List.count b y) ∧
+              x.length ≤ 2 ^ (C * (Nat.clog 2 k + 1) ^ 4 * (Nat.log 2 (Nat.clog 2 k + 1) + 1)) ∧
+                ∀ (σ : Type u) [inst : Fintype σ] (A : DFA Bool σ), Fintype.card σ ≤ k → A.eval x = A.eval y
+DFA.SharpInput.real_identities.{u} (h : DFA.SharpInput 4) :
+  ∃ C,
+    0 < C ∧
+      ∃ N,
+        ∀ k ≥ N,
+          ∃ x y,
+            x ≠ y ∧
+              x.length = y.length ∧
+                (∀ (b : Bool), List.count b x = List.count b y) ∧
+                  ↑x.length ≤ Real.exp (C * Real.log ↑k ^ 4 * Real.log (Real.log ↑k)) ∧
+                    ∀ (σ : Type u) [inst : Fintype σ] (A : DFA Bool σ), Fintype.card σ ≤ k → A.eval x = A.eval y
+DFA.SharpInput.witnesses.{u} (h : DFA.SharpInput 4) :
+  ∃ c,
+    0 < c ∧
+      ∃ N,
+        ∀ n ≥ N,
+          ∃ x y,
+            x ≠ y ∧
+              x.length = n ∧
+                y.length = n ∧
+                  (∀ (b : Bool), List.count b x = List.count b y) ∧
+                    ∀ (σ : Type u) [inst : Fintype σ] (A : DFA Bool σ),
+                      ¬(x ∈ A.accepts ↔ y ∈ A.accepts) →
+                        Real.exp (c * (Real.log ↑n / Real.log (Real.log ↑n)) ^ (1 / 4)) ≤ ↑(Fintype.card σ)
+DFA.SharpInput.ratios (h : DFA.SharpInput 4) (a : ℝ) :
+  Filter.Tendsto (fun n => ↑(DFA.Search.states n) / Real.log ↑n ^ a) Filter.atTop Filter.atTop ∧
+    Filter.Tendsto (fun n => ↑(DFA.separationNumber n) / Real.log ↑n ^ a) Filter.atTop Filter.atTop
+'DFA.helfgott_seress_from_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFA.from_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFA.separation_from_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFA.superpolylog_from_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFA.exact_extremum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFA.shortest_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFA.Verification.ActionData.maroti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFA.references_from_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFA.from_references' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFA.from_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFA.helfgott_seress_from_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFA.from_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFA.separation_from_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFA.superpolylog_from_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFA.SharpInput.real_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFA.separation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFA.superpolylog' depends on axioms: [propext, Classical.choice, Quot.sound]
+Project module DFA.Averages: 52 theorem declarations
+Project module DFA.Mixing: 94 theorem declarations
+Project module DFA.Products: 69 theorem declarations
+Project module DFA.Phases: 24 theorem declarations
+Project module DFA.Reachability: 50 theorem declarations
+Project module DFA.PositiveInverse: 53 theorem declarations
+Project module DFA.RowControl: 79 theorem declarations
+Project module DFA.Queries: 40 theorem declarations
+Project module DFA.Tests: 91 theorem declarations
+Project module DFA.Circuits: 54 theorem declarations
+Project module DFA.Sampling: 52 theorem declarations
+Project module DFA.Columns: 41 theorem declarations
+Project module DFA.RowLayout: 61 theorem declarations
+Project module DFA.NaturalRead: 111 theorem declarations
+Project module DFA.Frames: 84 theorem declarations
+Project module DFA.Isolation: 66 theorem declarations
+Project module DFA.Differences: 43 theorem declarations
+Project module DFA.Stages: 64 theorem declarations
+Project module DFA.Word: 83 theorem declarations
+Project module DFA.PrimitiveInput: 72 theorem declarations
+Project module DFA.CommonNames: 31 theorem declarations
+Project module DFA.Recognition: 72 theorem declarations
+Project module DFA.Labels: 114 theorem declarations
+Project module DFA.Residues: 76 theorem declarations
+Project module DFA.Splitting: 137 theorem declarations
+Project module DFA.Costs: 61 theorem declarations
+Project module DFA.Grid: 85 theorem declarations
+Project module DFA.NaturalProducts: 104 theorem declarations
+Project module DFA.NaturalMixed: 57 theorem declarations
+Project module DFA.NaturalInverse: 38 theorem declarations
+Project module DFA.Preparation: 72 theorem declarations
+Project module DFA.Abelian: 80 theorem declarations
+Project module DFA.OpenDictionary: 30 theorem declarations
+Project module DFA.Requests: 45 theorem declarations
+Project module DFA.LocalSignals: 31 theorem declarations
+Project module DFA.RowCosts: 28 theorem declarations
+Project module DFA.Signatures: 95 theorem declarations
+Project module DFA.Coordinates: 69 theorem declarations
+Project module DFA.Windows: 42 theorem declarations
+Project module DFA.BoundedInverse: 32 theorem declarations
+Project module DFA.Recurrence: 61 theorem declarations
+Project module DFA.Avoidance: 53 theorem declarations
+Project module DFA.Rows: 27 theorem declarations
+Project module DFA.Periods: 33 theorem declarations
+Project module DFA.Sheets: 43 theorem declarations
+Project module DFA.WindowTests: 89 theorem declarations
+Project module DFA.WindowSelection: 46 theorem declarations
+Project module DFA.Comparison: 24 theorem declarations
+Project module DFA.SimpleRounds: 36 theorem declarations
+Project module DFA.GroupInputs: 13 theorem declarations
+Project module DFA.Comparisons: 40 theorem declarations
+Project module DFA.StoppedWalk: 47 theorem declarations
+Project module DFA.LocalMoves: 54 theorem declarations
+Project module DFA.Regularizer: 76 theorem declarations
+Project module DFA.Transfer: 62 theorem declarations
+Project module DFA.Search: 37 theorem declarations
+Project module DFA.Inversion: 61 theorem declarations
+Project module DFA.Summation: 32 theorem declarations
+Project module DFA.Calendar: 29 theorem declarations
+Project module DFA.Socle: 44 theorem declarations
+Project module DFA.Automorphisms: 18 theorem declarations
+Project module DFA.Descent: 24 theorem declarations
+Project module DFA.SharpThree: 15 theorem declarations
+Project module DFA.Automata: 14 theorem declarations
+Project module DFA.MarotiReference: 42 theorem declarations
+Project module DFA.OuterReference: 3 theorem declarations
+Project module DFA.ComponentOrbits: 27 theorem declarations
+Project module DFA.LargeFactors: 24 theorem declarations
+Project module DFA.PrimitiveCheck: 32 theorem declarations
+Project module DFA.SimpleGroupData: 0 theorem declarations
+Project module DFA.TableChecks: 54 theorem declarations
+Project module DFA.SparseDescent: 13 theorem declarations
+Project module DFA.DiameterRecursion: 29 theorem declarations
+Project module DFA.OrbitRounds: 26 theorem declarations
+Project module DFA.OrbitMixing: 44 theorem declarations
+Project module DFA.SupportSplit: 16 theorem declarations
+Project module DFA.LogEstimates: 10 theorem declarations
+Project module DFA.GrowthLimits: 10 theorem declarations
+Project module DFA.IdentityBounds: 4 theorem declarations
+Project module DFA.DiameterReference: 7 theorem declarations
+Project module DFA.MainResults: 8 theorem declarations
+Project module DFA.SmallSupport: 49 theorem declarations
+Project module DFA.InstructionPaths: 42 theorem declarations
+Project module DFA.Centralizer: 34 theorem declarations
+Project module DFA.TripleComponents: 52 theorem declarations
+Project module DFA.LocalAction: 35 theorem declarations
+Project module DFA.LayerDescent: 35 theorem declarations
+Project module DFA.LayerCreation: 7 theorem declarations
+Project module DFA.ExtendList: 14 theorem declarations
+Project module DFA.ListAccounting: 58 theorem declarations
+Project module DFA.DiameterReduction: 46 theorem declarations
+Project module DFA.CoordinateBound: 18 theorem declarations
+Project module DFA.PowerDiameter: 29 theorem declarations
+Project module DFA.PrimitiveOrders: 42 theorem declarations
+Project module DFA.PrimitivePrice: 19 theorem declarations
+Project module DFA.TransitiveDiameter: 33 theorem declarations
+Project module DFA.Classification: 8 theorem declarations
+Project module DFA.ScaledCalendar: 11 theorem declarations
+Project module DFA.OrbitIndex: 22 theorem declarations
+Project module DFA.ConjugateRows: 15 theorem declarations
+Project module DFA.ClassicalOrders: 67 theorem declarations
+Project module DFA.ExceptionalOrders: 60 theorem declarations
+Project module DFA.LinearBlock: 11 theorem declarations
+Project module DFA.Catalogue: 12 theorem declarations
+Project module DFA.Structure: 5 theorem declarations
+Project module DFA.BlockIndex: 27 theorem declarations
+Project module DFA.IndexRows: 31 theorem declarations
+Project module DFA.ComponentOrders: 56 theorem declarations
+Project module DFA.LocalStabilizer: 9 theorem declarations
+Project module DFA.SubsetCoordinates: 10 theorem declarations
+Project module DFA.MarotiDerivation: 5 theorem declarations
+Project module DFA: 0 theorem declarations
+Selected DFA.regularizer_bound
+Selected DFA.shortest_transfer
+Selected DFA.balanced
+Selected DFA.separation_threshold
+Selected DFA.lower_bound_of_permutation_input
+Selected DFA.sharp_inverse
+Selected DFA.NormalWords.normal_replacement
+Selected DFA.Sampling.positive_walk
+Selected DFA.Sampling.product_diameter
+Selected DFA.Mixed.mixed_schedule
+Selected DFA.Inverting.uniform_inverses
+Selected DFA.Alt.alt_simple
+Selected DFA.Ranking.natural_marking
+Selected DFA.Rows.avoiding_layout
+Selected DFA.Uniform.all_bounded
+Selected DFA.Descent.strong_vanish
+Selected DFA.Assembly.direct_cost
+Selected DFA.Assembly.direct_agreement
+Selected DFA.direct_input
+Selected DFA.direct_separation
+Selected DFA.direct_superpolylog
+Selected DFA.direct_balanced
+Selected DFA.Search.fixed_budget
+Selected DFA.Search.direct_family_sharp
+Selected DFA.Search.direct_family
+Selected DFA.Search.bounds
+Selected DFA.law_iff_automata
+Selected DFA.separation_automata
+Selected DFA.exact_extremum
+Selected DFA.Search.le_card
+Selected DFA.automata_budget
+Selected DFA.SharpInput.all_degrees
+Selected DFA.Reference.primitive_of_maroti
+Selected DFA.Reference.outer_of_kohl
+Selected DFA.TransformationLaw.accepts_iff
+Selected DFA.Search.price_automata
+Selected DFA.Search.pair_valid
+Selected DFA.Verification.component_count
+Selected DFA.Verification.product_orbit
+Selected DFA.Verification.automorphism_action
+Selected DFA.Verification.primitive_alternative
+Selected DFA.Verification.vanish
+Selected DFA.Verification.SimpleGroupData.degree
+Selected DFA.Verification.SimpleGroupData.kohl
+Selected DFA.Verification.input_from_tables
+Selected DFA.Verification.separation_from_tables
+Selected DFA.DiameterProof.sparse_descent
+Selected DFA.DiameterProof.diameter_of_recurrence
+Selected DFA.DiameterProof.Refine.repeat
+Selected DFA.DiameterProof.finish_rounds
+Selected DFA.DiameterProof.diameter_of_lists
+Selected DFA.DiameterProof.small_support
+Selected DFA.DiameterProof.Paths.collision
+Selected DFA.DiameterProof.central_words
+Selected DFA.DiameterProof.giant
+Selected DFA.DiameterProof.component_short
+Selected DFA.DiameterProof.layer
+Selected DFA.DiameterProof.Layer.orbit
+Selected DFA.DiameterProof.Layer.descend
+Selected DFA.DiameterProof.Layer.create
+Selected DFA.DiameterProof.extend_list
+Selected DFA.DiameterProof.surviving
+Selected DFA.DiameterProof.Layer.inspect
+Selected DFA.DiameterProof.refine_list
+Selected DFA.DiameterProof.all_lists
+Selected DFA.DiameterProof.diameter_of_transitive
+Selected DFA.DiameterProof.Covers.join
+Selected DFA.DiameterProof.nonabelian_power
+Selected DFA.DiameterProof.small_power
+Selected DFA.DiameterProof.sym_power
+Selected DFA.DiameterProof.near_primitive
+Selected DFA.DiameterProof.primitive_orders
+Selected DFA.DiameterProof.price_primitive
+Selected DFA.DiameterProof.all_blocks
+Selected DFA.DiameterProof.price_transitive
+Selected DFA.DiameterProof.transitive_estimate
+Selected DFA.diameter_from_data
+Selected DFA.helfgott_seress_from_data
+Selected DFA.from_classification
+Selected DFA.Verification.ConjugateRows.degree
+Selected DFA.Verification.ConjugateRows.bound
+Selected DFA.Verification.HasRows.capacity
+Selected DFA.Verification.column_rows
+Selected DFA.Verification.square_rows
+Selected DFA.Verification.AffineBlock.rows
+Selected DFA.Verification.Columns.injective
+Selected DFA.Verification.LinearBlock.rows
+Selected DFA.Verification.GroupModel.degree
+Selected DFA.Verification.Catalogue.finite_bounds
+Selected DFA.Verification.Catalogue.line_orders
+Selected DFA.Verification.Catalogue.linear_orders
+Selected DFA.Verification.Catalogue.symp_orders
+Selected DFA.Verification.Catalogue.orth_orders
+Selected DFA.Verification.Catalogue.Exceptional.orders
+Selected DFA.Verification.Catalogue.rank_one_orders
+Selected DFA.Verification.Entry.checked
+Selected DFA.Verification.StandardData.degree
+Selected DFA.Verification.StandardData.kohl
+Selected DFA.Verification.scaled_input
+Selected DFA.diameter_from_structure
+Selected DFA.helfgott_seress_from_structure
+Selected DFA.from_structure
+Selected DFA.separation_from_structure
+Selected DFA.superpolylog_from_structure
+Selected DFA.separation_from_classification
+Selected DFA.superpolylog_from_classification
+Selected DFA.DiameterProof.Rich.samples
+Selected DFA.DiameterProof.splitting
+Selected DFA.Reference.diameter_of_helfgott_seress
+Selected DFA.SuperPolylog.tendsto
+Selected DFA.real_lower_bound
+Selected DFA.SharpInput.real_identities
+Selected DFA.SharpInput.ratios
+Selected DFA.SharpInput.witnesses
+Selected DFA.from_references
+Selected DFA.Verification.affine_strict_or_reduced
+Selected DFA.Verification.automorphism_extension
+Selected DFA.Verification.Primitive.transitive_index
+Selected DFA.Verification.ActionRow.price
+Selected DFA.Verification.ActionData.tables
+Selected DFA.Verification.Primitive.count_pieces
+Selected DFA.Verification.Primitive.tiny_case
+Selected DFA.Verification.Primitive.many_total
+Selected DFA.Verification.Primitive.least_return
+Selected DFA.Verification.Primitive.large_order
+Selected DFA.Verification.Primitive.invariant_layer
+Selected DFA.Verification.Primitive.layer_transitive
+Selected DFA.Verification.Primitive.contains_return
+Selected DFA.Verification.Primitive.local_proper
+Selected DFA.Verification.Primitive.local_price
+Selected DFA.Verification.Primitive.product_of_coordinates
+Selected DFA.Verification.Primitive.normalizer_label
+Selected DFA.Verification.Primitive.tuple_action
+Selected DFA.Verification.Primitive.tuple_base
+Selected DFA.Verification.ActionData.maroti
+Selected DFA.references_from_indices
+Selected DFA.from_tables
+Selected DFA.separation_bound
+Selected DFA.superpolylog
+Combined axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Included 6791 project declarations.
+Replaying 30231 declarations beyond Init.Prelude
+Kernel replay accepted all 4771 theorem declarations in 112 project modules.
+Clean build and kernel replay passed.

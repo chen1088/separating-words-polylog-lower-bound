@@ -1,0 +1,2004 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The group-theoretic inputs to deterministic word separation},
+ pdfsubject={A proof audit of the three external inputs}}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=3000
+\setlength{\emergencystretch}{1.8em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Sym}{\mathfrak S}
+\newcommand{\Alt}{\mathfrak A}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Out}{\operatorname{Out}}
+\newcommand{\Inn}{\operatorname{Inn}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\lb}{\log_2}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\PSU}{\operatorname{PSU}}
+\newcommand{\PSp}{\operatorname{PSp}}
+\newcommand{\PO}{\mathrm{P}\Omega}
+\newcommand{\F}{\mathbb F}
+\title{The group-theoretic inputs to\\deterministic word separation}
+\date{December 13, 2026\\[3pt]\normalsize Verification note}
+\author{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We check the three group theorems used for the DFA lower bound.
+We then give a derivation from the classification of finite simple
+groups, order formulas and standard subgroups. Counting fixed points
+removes the need for the minimum permutation degrees. We prove the
+alternating-group diameter estimate by the method of Helfgott and
+Seress. In the step that produces many short words in a stabilizer
+it suffices to find five words whose common centralizer moves few
+points. Lean verifies the deduction from the stated simple group
+facts through the diameter argument to the automaton statement.
+Using minimum indices as well, it separately verifies all three
+group results in the forms used in the main paper.
+The classification and the simple group facts remain external.
+\end{abstract}
+
+\section{What has to be checked}
+
+Write $\Sym_n$ and $\Alt_n$ for the symmetric and alternating groups on
+$n$ points. Use $\lb$ for binary logarithms and $\log$ for natural ones.
+The three assumptions of \texttt{DFA.direct\_separation} in
+\texttt{SharpThree.lean} are the following. The same three suffice for
+\texttt{direct\_superpolylog} and \texttt{direct\_balanced}.
+
+\begin{enumerate}
+\item \textbf{Primitive actions.}
+If $n>64$ and $U\le\Sym_n$ is primitive, either
+$|U|\le n^{1+\lfloor\lb n\rfloor}$ or there exist $a,s,j$ with
+$s\ge1$, $1\le j\le a/2$, $n=\binom aj^s$, and a homomorphism
+$U\to\Sym_s$ whose kernel embeds in $\Sym_a^s$. In the latter case
+$s=j=1$ must imply $\Alt_n\le U$.
+\item \textbf{Outer automorphisms.}
+If $T$ is nonabelian finite simple and $|T|\le 2^b$, there is a homomorphism
+out of $\Aut(T)$ to a group of order at most $2b$, with kernel contained
+in $\Inn(T)$.
+\item \textbf{Diameter.}
+There is one integer $C$ such that for every $10\le d\le2^j$ and
+\emph{every} generating set $X$ of $\Alt_d$, each element has an
+expression of length at most
+\[
+                    2^{C(j+1)^4(1+\lfloor\lb(j+1)\rfloor)}
+\]
+in $X\cup X^{-1}$.
+\end{enumerate}
+
+The first two statements are weaker than the cited theorems. The third is
+the alternating group part of a worst-case diameter estimate. None of these
+statements concerns a simultaneous identity, a positive spelling, or a
+finite automaton. Those deductions take place after the three inputs.
+
+There are two ways to read this note. For a check against the cited
+statements, use the beginnings of Sections~\ref{sec:outer},
+\ref{sec:primitive} and~\ref{sec:diameter}, and
+Section~\ref{sec:interface}. For the proof from the simple group
+facts, start with Section~\ref{sec:models}. Use its order estimates
+in the component argument of Section~\ref{sec:tables} and the diameter
+proof of Section~\ref{sec:diameter}. This route dispenses with
+the primitive order theorem. To derive the three reference
+statements themselves, use the tables in Sections~\ref{sec:primitive}
+and~\ref{sec:tables}, which include bounds on minimum indices.
+
+\section{The outer quotient}\label{sec:outer}
+
+Kohl's Theorem~1 \cite{Kohl} states
+\begin{equation}\label{eq:kohl}
+                         |\Out(T)|<\lb|T|.
+\end{equation}
+The $2$ in $\prescript{}{2}{\log}$ is a left subscript. The calculation for
+the Suzuki groups in case (9) and the limit in Remark~2 both confirm the
+convention. Conjugation has normal image in $\Aut(T)$ because
+$\theta\operatorname{conj}_g\theta^{-1}=\operatorname{conj}_{\theta(g)}$.
+Take the quotient map to $\Aut(T)/\Inn(T)$. Its kernel is exactly the
+required image, and its codomain has order $<\lb|T|\le b\le2b$.
+The hypothesis $|T|\le2^b$ rules out $b=0$.
+
+There is a separate check that avoids the sharp constant in
+\eqref{eq:kohl}. Let $\mu(T)$ be the least index of a proper subgroup.
+Ballester-Bolinches, Esteban-Romero and Jim\'enez-Seral
+\cite[Theorem A(4)]{BEJ} give
+\[
+                \mu(T)^2<|T|,\qquad |\Out(T)|\le3\lb\mu(T).
+\]
+The second estimate also follows by applying
+\cite[Lemma 7.7]{GMP} to the coset action. Thus
+$|\Out(T)|<\tfrac32\lb|T|$, sufficient for the required inequality.
+These references share the classification input.
+
+\subsection{Checking the cases of Kohl's proof}
+
+Here are the calculations using the classification and the standard order
+and automorphism tables \cite{Atlas,KL}. Put $q=p^f$ with $p$ prime, so
+$f\le\lb q$. In the notation for twisted groups $q$ is the usual group
+parameter, so for example $\PSU_d(q)$ uses matrices over $\F_{q^2}$.
+We take the simple groups in the indicated families. Low-parameter derived
+groups are counted under their simple isomorphism types, including
+$\PSp_4(2)'\simeq\Alt_6$, $G_2(2)'\simeq\PSU_3(3)$,
+$\prescript{2}{}{G}_2(3)'\simeq\PSL_2(8)$ and the Tits group.
+
+For an alternating group $|\Out(T)|\le4<\lb60$.
+For the sporadic groups and the Tits group it is at most two.
+For $\PSL_2(q)$ with $q\ge4$, it is at most $2f$ and
+$|T|\ge q(q^2-1)/2>q^2$.
+
+For $\PSL_d(q)$ and $\PSU_d(q)$ with $d\ge3$ the outer order is at most
+$2df$. In degree three the order is
+\[
+          q^3(q^2-1)(q^3-\epsilon)/\gcd(3,q-\epsilon),
+          \qquad \epsilon=1\ \text{or}\ -1 .
+\]
+For $q\ge3$ it exceeds $q^6$, since
+$(q^2-1)(1-q^{-3})>3$. At $q=2$ only the linear simple case occurs
+and its order is $168>64$. In degree four the order is at least
+$q^6(q^2-1)(q^3-1)(q^4-1)/4>q^8$. For $d\ge5$ the characteristic
+part $q^{d(d-1)/2}$ is already at least $q^{2d}$, and the
+prime-to-$p$ part exceeds one.
+
+For the simple symplectic and odd orthogonal families of rank $t\ge2$
+the outer order is at most $2f$, while the order exceeds $q^{t^2}$.
+This includes the exceptional graph-field automorphism in rank two in
+even characteristic. In even orthogonal dimension $2t$, $t\ge4$, the
+characteristic part is $q^{t(t-1)}$, sufficient for the outer bound $8f$
+outside $\PO_8^+(q)$. In that last case the outer bound is $24f$. The
+actual order satisfies
+\[
+ |T|=\frac{q^{12}(q^2-1)(q^4-1)^2(q^6-1)}{\gcd(4,q^4-1)}>q^{24}.
+\]
+Indeed the ratio to $q^{24}$ is at least
+$2^4(1-2^{-2})(1-2^{-4})^2(1-2^{-6})/4>1$.
+
+For the Suzuki groups, $|\Out(T)|=f$ and $|T|=q^2(q^2+1)(q-1)>q$.
+The other exceptional families have outer order at most $6f$. The small
+Ree groups have order $q^3(q^3+1)(q-1)>q^6$. For $G_2$,
+$\prescript{3}{}{D}_4$, $\prescript{2}{}{F}_4$, $F_4$, $E_6$,
+$\prescript{2}{}{E}_6$, $E_7$ and $E_8$, the exponents of $q$ in the
+characteristic part are respectively $6,12,12,24,36,36,63,120$, and the
+remaining factor exceeds one. These estimates give \eqref{eq:kohl} in
+each case.
+
+\section{Primitive groups}\label{sec:primitive}
+
+\subsection{The immediate implication}
+
+In \texttt{PrimitiveInput.lean}, primitivity means transitivity with no
+equivariant surjection onto a set of size strictly between $1$ and $n$.
+The fibers are a system of blocks. Conversely a system of blocks gives
+this map by sending each point to its block. The action of a subgroup
+of $\Sym_n$ is faithful.
+
+In Mar\'oti's Theorem~1.1 \cite{Mar} the four Mathieu actions have degrees
+at most $24$. The numerical alternative is stronger than the required
+bound. In the remaining alternative, take complements of the subsets if
+necessary. The action has degree $\binom aj^s$ with $1\le j\le a/2$.
+Restrict the top projection of $\Sym_a\wr\Sym_s$ to $U$. Its kernel
+embeds in the base. If $s=j=1$ then $U$ contains $\Alt_n$ in the natural
+action, unchanged by relabeling. This checks all clauses, including
+the conditional clause in the product alternative.
+
+We give a second derivation below. It uses only the weaker numerical
+cutoff needed here. It avoids having to check Mar\'oti's sharper product
+of factors $n-2^i$, or the estimates of the prime counting function in
+the proof of his Lemma~2.1.
+
+\subsection{The numerical data on simple groups}
+
+Write $L(z)=\lfloor\lb z\rfloor$. We will use a comparison that
+keeps the rounding in Mar\'oti's exponent.
+
+\begin{lemma}\label{lem:mu}
+Let $T$ be nonabelian finite simple, excluding $\Alt_a$ with
+$a\ge9$. For any proper subgroup of index $i$, the number
+$A=|\Aut(T)|$ satisfies
+\begin{equation}\label{eq:within}
+               A<i^{1+L(i)} \quad\text{or}\quad A\le 2i^6 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We use the classification, the order and automorphism tables
+\cite{Atlas,KL}, and the minimum indices $\mu(T)$, for which see
+\cite{Maz,VM,Vas} and the case list in the proof of
+\cite[Theorem A]{BEJ}. Appendices~\ref{app:finite} and
+\ref{app:indices} detail the checks. In all cases $|T|\ge32$ and
+$i\ge5$, since the coset action is faithful and $4!<32$.
+
+For $q\ge2$ and $k\ge1$, suppose $A\le q^v$ and $i\ge q^k$.
+If $v\le6k$, the second inequality follows. If $2^v\le q^{k^2}$,
+then $v<k(1+L(i))$ by $q^k<2^{1+L(i)}$. This gives the first
+inequality. We apply these two tests below.
+
+\paragraph{Linear groups.}
+For $\PSL_d(q)$, with $q=p^f$, use
+\[
+ A\le2f q^{d^2-1}\prod_{r=2}^d(1-q^{-r})<q^{d^2}
+ \qquad(2f\le q).
+\]
+For $d=2$, after the alternating isomorphisms are removed, we have
+$q\ge7$ and $\mu\ge q$, including $q=7,11$. Thus $A\le i^4$.
+For $d\ge3$, the minimum is $(q^d-1)/(q-1)$ except for
+$\PSL_4(2)\simeq\Alt_8$. If $q\ge3$, take $k=d-1$, $v=d^2$.
+Use $v\le6k$ for $d=3,4$. For $d\ge5$ we have $16v\le25k^2$
+and $2^{25}<3^{16}$.
+
+The group $\PSL_3(2)$ is $\PSL_2(7)$. For $q=2$ and $d\ge5$,
+the factors at $r=2,3$ give $A\le(21/32)2^{d^2}$. But
+\[
+         i^d\ge(2^d-1)^d\ge (1-d/2^d)2^{d^2}\ge(3/4)2^{d^2}.
+\]
+Here $4d\le2^d$, and $d\le1+L(i)$ since $2^d\le i+1$.
+
+\paragraph{Unitary groups.}
+For $\PSU_d(q)$, $d\ge3$, we again have $A<q^{d^2}$.
+In the product replace $q^{-r}$ by $(-q)^{-r}$ and pair each
+even index with the following odd index, if present. Each pair
+has product below one. We have $\mu\ge q^d$ except for
+$\PSU_3(5)$, where $\mu=50$ and $A=756000$.
+
+\paragraph{Symplectic and orthogonal groups.}
+For $\PSp_{2t}(q)$ or $\PO_{2t+1}(q)$, $t\ge2$, $q\ge3$,
+we have $\mu\ge q^{2t-1}$ and $A\le q^{2t^2+t+1}$.
+The order is at most $q^{2t^2+t}$ and the outer factor at most
+$2f\le q$. Use $2(2t^2+t+1)\le3(2t-1)^2$ and $2^3\le3^2$.
+In characteristic two the odd orthogonal and symplectic groups agree.
+At $q=2$, $t\ge3$, use
+\[
+ \mu=2^{t-1}(2^t-1)\ge2^{2t-2},\qquad A\le2^{2t^2+t}.
+\]
+Take $k=2t-2$, $v=2t^2+t$. Then $v\le6k$ for $t=3$ and
+$v\le k^2$ for $t\ge4$.
+For $\PO^\pm_{2t}(q)$ with $t\ge4$, use
+$\mu\ge q^{2t-2}$ and $A\le12f q^{2t^2-t}$.
+The central denominator cancels the diagonal factor, the graph
+and field factor is at most $6f$, and $1+q^{-t}\le2$.
+Now $12f\le q^4$ and $2t^2-t+4\le(2t-2)^2$.
+
+\paragraph{Exceptional groups.}
+In the following table $\mu\ge q^u$ and
+$A\le 12 f q^w\le q^{w+4}$. The order estimate follows
+from the usual order polynomials and the outer factor at most $6f$.
+The product of the normalized factors in the order is less than two.
+For example the triality factor is $1+q^{-4}+q^{-8}$.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Family & $\,{}^2B_2$ & $\,{}^2G_2$ & $G_2$ & $\,{}^3D_4$ &
+$\,{}^2F_4$ & $F_4$ & $E_6$ & $\,{}^2E_6$ & $E_7$ & $E_8$\\
+\midrule
+Minimum $q$ & 8&27&3&2&8&2&2&2&2&2\\
+$u$ &2&3&4&6&6&8&10&10&12&16\\
+$w$ &5&7&14&28&26&52&78&78&133&248\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each column satisfies $w+4\le u^2\lb q$. In the $G_2$ column the
+small indices $351$ at $q=3$ and $416$ at $q=4$ both exceed $q^4$.
+
+\paragraph{The remaining finite list.}
+For $5\le a\le8$ the group $\Alt_a$ has minimum index $a$,
+by the order bound for a faithful action on fewer points. The
+automorphism orders are $120,1440,5040,40320$. The first two
+cases give $A\le1440$ with $i\ge5$, the last two $A\le40320$
+with $i\ge7$. For the sporadics and the Tits group the following
+coarse data suffice \cite{Atlas,AtlasOnline,Wilson}. For the
+Monster even the smallest nontrivial complex representation
+degree $196883$ suffices, by removing the constant subspace of
+a permutation representation.
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Groups & $\mu\ge$ & $A\le$\\
+\midrule
+$M_{11},M_{12}$ & 11 & $2^{18}$\\
+$M_{22},M_{23}$ & 22 & $2^{24}$\\
+$M_{24},J_2,\mathrm{HS}$ & 24 & $2^{28}$\\
+$J_1,J_3,\mathrm{McL},\mathrm{He},\mathrm{Ru},\mathrm{Suz},
+\mathrm{Co}_2,\mathrm{Co}_3,\mathrm{Fi}_{22}$, Tits & 256 & $2^{48}$\\
+$J_4,\mathrm{Co}_1,\mathrm{Fi}_{23},\mathrm{Fi}'_{24},
+\mathrm{HN},\mathrm{Ly},\mathrm{O'N},\mathrm{Th},\mathbb B,\mathbb M$
+& $2^{14}$ & $2^{181}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first three rows and the small alternating groups, use
+$A\le2i^6$. The last two rows satisfy the first inequality of
+\eqref{eq:within}. The exception $\PSU_3(5)$ above fits the
+second row's bounds.
+\end{proof}
+
+\subsection{The order estimate from component orbits}
+
+Let $U\le\Sym_n$ be primitive, $n>64$. Put $\ell=L(n)$ and fix
+a point $x$. We prove that either $|U|<n^{1+\ell}$ or $U$ has the
+indicated product action. We write the group actions on the left.
+Every nontrivial normal subgroup is transitive because its orbits
+are blocks. If there is a nontrivial solvable normal subgroup, a
+minimal nontrivial normal subgroup inside it is abelian, by taking
+the derived group. This abelian group is regular, since a point
+stabilizer fixes every point. It has a generating list of length
+at most $\ell$, by doubling. The image of $x$ and the conjugates of
+these generators determine an element of $U$. At least the choice
+sending all the generators to the identity is impossible. This
+gives the strict bound.
+
+Assume henceforth that the solvable radical is trivial. In each
+minimal nontrivial normal subgroup $N$ of $U$ take a minimal
+nontrivial normal subgroup of $N$ and all its $U$-conjugates.
+These generate $N$ by minimality in $U$. Distinct ones commute by
+minimality in $N$, so they are nonabelian, and each is simple
+since any normal subgroup of one is normal in $N$. Each meets the
+product of the others trivially, since it has trivial center.
+Thus $N$ is their direct product and these are exactly its minimal
+nontrivial normal subgroups. Distinct choices of $N$ commute as well.
+
+Call the resulting simple factors $T_1,\ldots,T_s$ the components
+and their product $P$. This is the socle, and $P$ is transitive.
+Its centralizer in $U$ is trivial, since a nontrivial centralizer
+would contain a minimal nontrivial normal subgroup of $U$, hence
+would meet $P$ in more than its center. Conjugation therefore gives
+\begin{equation}\label{eq:components}
+                  |U|\le s!\prod_{b=1}^s|\Aut(T_b)|.
+\end{equation}
+
+Let $D$ be the product of some components and let $T$ be a further
+one. The translates of $Dx$ by $T$ are $D$-orbits of the same size.
+Adjoining $T$ multiplies the current orbit size by $[T:J]$, where
+\[
+                J=J(T,D)=\{t\in T:tx\in Dx\}.
+\]
+This is the setwise stabilizer of $Dx$ in $T$. While $Dx$ is not
+the full set, some component enlarges it, and the multiplier is at
+least five. The unused components after reaching transitivity
+generate a group of order at most $n$, since an element centralizing
+a transitive group is determined by the image of $x$. Each component
+has order at least $32$. Using $5^4\ge2^9$ and $n<2^{\ell+1}$,
+we obtain
+\[
+       s\le s_0=\left\lfloor\frac{4\ell+3}{9}\right\rfloor
+                   +\left\lfloor\frac{\ell}{5}\right\rfloor ,
+                  \qquad 3s<2(\ell+1).
+\]
+
+If every component has order at most $n$, then \eqref{eq:kohl} gives
+$|\Aut(T_b)|\le\ell n$. We have $s!\ell^s<n^{\ell+1-s}$.
+For $\ell\ge16$ use $s!\ell^s\le\ell^{2s}\le n^{s/2}$,
+since $\ell^4\le2^\ell$. For $\ell=6,\ldots,15$, the successive
+values of $s_0$ are $4,4,4,5,6,7,7,8,8,10$.
+Direct substitution gives $s_0!\ell^{s_0}<2^{\ell(\ell+1-s_0)}$.
+Now \eqref{eq:components} gives the strict bound.
+
+Suppose some component has order greater than $n$. A second minimal
+nontrivial normal subgroup would be transitive and commute with
+this component, which is impossible. Thus the components are
+conjugate, all of order greater than $n$. Every $J(T,D)$ is proper.
+Indeed $T_x$ fixes $Dx$ pointwise. If $J=T$, this makes $T_x$
+normal in $T$. It is proper, since $T$ is normal in the transitive
+group $P$ and acts nontrivially. Simplicity would give $T_x=1$,
+contrary to $|T|>n$.
+
+Choose $T,D$ minimizing $i=[T:J(T,D)]$. Adjoining all components
+in any order gives $5\le i$ and $i^s\le n$. Write $A=|\Aut(T)|$.
+We claim that either inequality of \eqref{eq:within} suffices for
+$s!A^s<n^{1+\ell}$. Indeed $\ell\ge L(i)+2(s-1)$, and
+$s!\le s^s\le i^{s(s-1)}$. This proves the claim for the first
+inequality. For $A\le 2i^6$ and $s\le3$ use $s!2^s\le48<n$ and
+$\ell\ge6$. For $s\ge4$ use $2s<i^{s-1}$, giving
+\[
+        s!A^s\le s!2^s i^{6s}<(i^s)^{s-1+6}
+                         \le n^{1+\ell}.
+\]
+Together with Lemma~\ref{lem:mu} and \eqref{eq:components}, this
+leaves only $T\simeq\Alt_a$ for $a\ge9$.
+
+\subsection{Alternating components and the product action}
+
+Identify the chosen $T$ with $\Alt_a$. The reconstruction of the
+letters in the main paper gives $\Aut(T)\hookrightarrow\Sym_a$,
+sending conjugation by $t$ to the permutation $t$ itself. Write
+$\pi:N_U(T)\to\Sym_a$ for the resulting conjugation action and put
+\[
+                   B=\pi(N_U(T)\cap U_x).
+\]
+Then $J\le B$. For $t\in J$ take $d\in D$ with $tx=dx$. The element
+$d^{-1}t$ fixes $x$ and induces the same automorphism of $T$ as $t$.
+But $\Alt_a\not\le B$, since otherwise conjugation by every element
+of $T$ would preserve $T_x$. As above this contradicts $|T|>n$.
+
+\paragraph{Transitive case.}
+If $B$ is transitive, then
+\begin{equation}\label{eq:blockindex}
+                [\Sym_a:B]\ge 2\cdot 2^{a/2}.
+\end{equation}
+For a primitive $B$ we include the short base argument for
+Bochert's bound \cite[Theorem 3.3B]{DM}. A base is a set with
+trivial pointwise stabilizer. A smallest base $F$ has size at most
+$a/2$. Otherwise the complement is too small to be a base, so
+there is a nonidentity element supported on $F$. Choose a point
+$z$ it moves. There is a nonidentity element fixing
+$F\setminus\{z\}$ pointwise, necessarily moving $z$. The two
+supports meet in just $z$, so the commutator is a 3-cycle.
+Primitivity then gives $\Alt_a\le B$, a contradiction. Indeed the
+supports of 3-cycles give a partition into connected components,
+preserved by $B$, with all 3-cycles on each component, as in
+Lemma~\ref{lem:setup}. Counting images of $F$ now gives index
+at least $\lceil a/2\rceil!$. Use $k!\ge2^{k+1}$ for $k\ge5$.
+
+For $c$ blocks of size $d$, with $c,d\ge2$, the index is at least
+$I(c,d)=(cd)!/(c!(d!)^c)$. The ratio
+\[
+             I(c+1,d)/I(c,d)=\binom{(c+1)d}{d}/(c+1)
+                    \ge(c+1)^{d-1}\ge2^{d/2}
+\]
+follows by choosing one point from each of $d$ sets of size $c+1$.
+For $d\ge4$, start with $I(2,d)=\binom{2d}d/2\ge2^{d+1}$ by
+induction from $d=4$. For $d=2,3$, start respectively with
+$I(5,2)=945$ and $I(3,3)=280$. This proves \eqref{eq:blockindex}.
+
+Consequently $i\ge[\Sym_a:B]/2\ge2^{a/2}$. The inequality
+$(a!)^4<2^{a^2}$ follows by induction from $a=9$ using
+$(a+1)^4\le 2^{2a+1}$. Thus $A\le a!\le i^{\lb i}<i^{1+L(i)}$,
+as required.
+
+\paragraph{Intransitive case.}
+Take a $B$-orbit $S$ of size $1\le j\le a/2$. Write $\Delta$ for
+the set of $j$-subsets of the $a$ letters. The normalizer $N_U(T)$
+contains $P$ and is transitive. Hence we can label every point by
+\[
+            \lambda(gx)=\pi(g)S,\qquad g\in N_U(T).
+\]
+The choice of $g$ is immaterial precisely because $B$ fixes $S$.
+This label is equivariant for $N_U(T)$. Take representatives $r_b$
+with $r_bTr_b^{-1}=T_b$. Define
+\[
+               E(y)_b=\lambda(r_b^{-1}y)\qquad (1\le b\le s).
+\]
+If $u\in U$ sends component $b$ to $p(b)$ by conjugation, then
+$r_{p(b)}^{-1}u r_b$ normalizes $T$ and
+\[
+         E(uy)_{p(b)}=\pi(r_{p(b)}^{-1}u r_b)E(y)_b.
+\]
+Moreover, $r_b t r_b^{-1}$ with $t\in T$ acts by $t$ at $b$ and
+trivially on the other coordinates, since distinct components
+commute. This realizes all independent even permutations.
+They are transitive on $\Delta^s$ because a bijection between
+$j$-subsets extends to an even permutation using the two spare
+letters if needed. Thus $E$ is onto. Its fibers are blocks and
+$|\Delta|>1$, so primitivity makes $E$ injective. This is the
+required bijection and the full product action.
+
+The proof in \texttt{MarotiDerivation.lean} establishes this
+alternative from the numerical data. It includes the base and
+block estimates, so Bochert's bound is also checked within the proof.
+
+\section{The diameter theorem and the induction on degree}\label{sec:diameter}
+
+The Main Theorem of Helfgott and Seress \cite{HS} and the undirected
+part of their Theorem~6.6 give
+\begin{equation}\label{eq:HS}
+        \diam(\Alt_n)\le \exp\big(O((\log n)^4\log\log n)\big).
+\end{equation}
+The diameter here is the maximum over \emph{all} generating sets of the
+undirected Cayley diameter. Given $X$, we may work with the symmetric
+set $A=X\cup X^{-1}\cup\{1\}$. A path from $1$ to $g$ spells $g$.
+Delete the idle steps. The power bound holds for every $X$, with
+absolute constants and without a restriction on $|X|$.
+
+We give a derivation of \eqref{eq:HS} to check this important input.
+The method is that of \cite[Sections 3--6]{HS}. The growth of a
+chain of large orbits and the repeated use of splitting are essential
+to the fourth power. We derive the transitive-group estimate from
+the data of Section~\ref{sec:tables} or~\ref{sec:models},
+reduce small supports directly
+by commutators and obtain a large action on a list by counting
+3-cycles. For the conjugation step we need only a bound on the
+common centralizer of five short words. This avoids a separate
+generation theorem. The argument, including these variants, is
+formalized in Lean.
+
+To track products of diameters, set
+\[
+ D_n=\max\Big\{\prod_i\diam(\Alt_{d_i}):
+             5\le d_i\le0.95n,\quad\prod_i d_i\le n\Big\}.
+\]
+Include the empty list. We will bound this quantity by induction.
+All word lengths below are with respect
+to a symmetric generating set containing the identity. Write $A^r$
+for its ball of radius $r$ and round upper bounds on lengths up when
+necessary. Constants in $O(\cdot)$ are absolute. Actions in the
+diameter proof are on the left. A subscript $(S)$ denotes the
+pointwise stabilizer of $S$, and a subscript $S$ denotes its setwise
+stabilizer, in either a group or a set.
+
+We will prove, for all sufficiently large $n$, that
+\begin{equation}\label{eq:recursion}
+ \diam(\Alt_n)\le
+       \exp\big(O((\log n)^3\log\log n)\big)\,D_n.
+\end{equation}
+The single power of $D$ is important.
+
+\subsection{A diameter estimate for transitive groups}\label{sec:transitive}
+
+First recall the cost of descending to a normal subgroup. If a quotient
+has diameter at most $b$ for the image of the generators, its cosets
+have representatives of length at most $b$. For each generator and
+each representative, multiply and correct to the representative of
+the new coset. The resulting kernel elements have length at most
+$2b+1$ and generate the kernel, by telescoping along a word. We may
+include their inverses and $1$. If the kernel has diameter at most
+$c$ with respect to these elements, then the whole group has diameter
+at most $b+(2b+1)c$. In particular the quantity $2\diam+1$ is
+submultiplicative for such a series. The same representative argument
+applies to a point stabilizer using the orbit size in place of $b$.
+
+\begin{lemma}\label{lem:power}
+Let $V$ be a subgroup of $T^b$ projecting onto $T$ in each coordinate,
+with $b\le n$ and $T$ finite simple. For cyclic $T$, its diameter is
+at most $b|T|$. For nonabelian $T$, its diameter is at most
+$n^{O(1)}|T|^{O(1)}$. When $T=\Alt_a$, $5\le a\le n$, the latter
+bound can be replaced by $n^{O(1)}\diam(\Alt_a)$.
+\end{lemma}
+
+\begin{proof}
+In the cyclic case choose a basis from the generators. Otherwise
+choose a minimal set of coordinates whose joint projection is
+injective. For each surviving coordinate $i$ there is an element
+trivial on the others but nontrivial at $i$. Its conjugates generate
+the copy at $i$ by simplicity. Thus we have a full direct product on
+the surviving coordinates. Let $E$ be the maximum diameter of $T$.
+
+Fix a surviving coordinate $i$. For every other coordinate $j$, a word of
+length at most $2E+1$ kills $j$ and is nontrivial at $i$. Indeed the
+Schreier generators for the kernel of projection onto $j$ cannot all
+be trivial at $i$. Combine these words in pairs. Given two words
+nontrivial at $i$, conjugate the second by a word of length at most
+$E$ so that their values at $i$ do not commute. This is possible since
+the conjugates of any nonidentity element generate $T$ and $T$ has
+trivial center. The commutator kills every coordinate on which
+either was trivial and stays nontrivial at $i$. A balanced binary tree of
+height at most $\lceil\lb b\rceil$ therefore isolates $i$ at length
+$b^{O(1)}(E+1)$, by the recurrence $u\mapsto 4u+4E$. With just one
+coordinate take any nonidentity generator.
+
+Conjugating the isolated element and its inverse gives a generating
+set of the copy at $i$, with each conjugator costing at most $E$.
+The trivial diameter bound $|T|$ and multiplication over $i$ suffice
+for the general claim. For $\Alt_a$ and $a\ge8$, commute the isolated
+element with a 3-cycle that it does not centralize. This costs at most
+$E$ for the word giving the 3-cycle at $i$, and the commutator is
+isolated, nonidentity, with support at most six. Commute it with a
+3-cycle meeting that support in one point. Two permutations meeting
+in just one moved point have a 3-cycle as commutator, as one sees by
+tracking that point and its two neighbors. Every 3-cycle is a conjugate
+by an even permutation and every even permutation is a product of at
+most $a$ such cycles, by pairing transpositions. Thus each coordinate
+costs $n^{O(1)}\diam(\Alt_a)$, including the conjugations. Degrees below eight
+are covered by the general bound.
+\end{proof}
+
+\begin{proposition}\label{prop:transdiam}
+Suppose $U\le\Sym_r$ is transitive, $r\le n$, with $n$ sufficiently
+large. If $r>0.95n$ suppose also that $U$ does not contain $\Alt_r$.
+Then
+\[
+                     \diam(U)\le \exp(O((\log n)^3))D_n.
+\]
+\end{proposition}
+
+\begin{proof}
+We bound the diameter simultaneously for all subgroups $V$ of
+$U^b$ with subnormal images in $U$ and $br\le n$. This includes
+$V=U$ with $b=1$. More precisely, we find a list of integers
+$a_i\in[5,0.95n]$ with product at most $r$, depending only on $U$
+and the ambient parameters, such that
+\begin{equation}\label{eq:charge}
+       2\diam(V)+1\le
+       2^{C(1+\lfloor\lb n\rfloor)\lfloor\lb r\rfloor^2}
+       \prod_i\diam(\Alt_{a_i})
+\end{equation}
+for an absolute constant $C$. For $r=1$ take the empty list.
+
+We use two elementary rules for these estimates. First, if $K$
+is normal in $U$, the image in $(U/K)^b$ again has subnormal
+coordinate images. The kernel, viewed inside $K^b$, does too. Indeed
+its coordinate images are normal in the original coordinate images,
+so we can intersect the resulting subnormal chains with $K$.
+The representative argument lets us multiply the two estimates.
+Second, if $U$ embeds in a product of $s$ copies of $T$ with
+subnormal images, we can instead bound $bs$ coordinates in $T$,
+by mapping the chains and using transitivity of subnormality.
+
+In particular a target $T$ of order $M$ with at most $n$ coordinates
+costs $O((1+\lb n)\lb M)$ in $\lb(2\diam+1)$. Indeed, split along
+a composition series of $T$. In each simple factor the projections
+are trivial or full, so Lemma~\ref{lem:power} applies after discarding
+the trivial projections. The logs of factor orders sum to $\lb M$,
+and the number of factors is at most $\lb M$.
+
+If $U$ is imprimitive, take $d$ blocks of size $e$, $d,e>1$, $de=r$.
+The action on blocks is transitive. The action $P$ of the setwise
+stabilizer on a fixed block is also transitive. Transporting each
+block to this block by an element of $U$ embeds the kernel on blocks
+in $P^d$ with normal images. Apply induction first to the action on
+blocks with $b$ coordinates, then to $P$ with $bd$. Both degrees are
+at most $n/2$, and the coordinate caps hold. Concatenate the lists
+and use
+$\lfloor\lb d\rfloor^2+\lfloor\lb e\rfloor^2
+\le\lfloor\lb r\rfloor^2$.
+
+For primitive $U$ the order bound $|U|\le2^{O((\lb r)^2)}$ suffices
+with the empty list. This covers $r\le64$ and the abelian case in
+Section~\ref{sec:tables}. In the other cases let $T_1,\ldots,T_s$
+be the simple components there. We have $s\le2\lfloor\lb r\rfloor$,
+and the kernel on components embeds in $\prod_j\Aut(T_j)$.
+By \eqref{eq:kohl}, $|\Aut(T_j)|\le |T_j|^2$. If every component
+has order at most $r$, the desired order bound follows, since
+$\lb(s!)\le s^2$.
+
+If a component has order greater than $r$, all components are
+conjugate. On adjoining them one at a time to the orbit of a fixed
+point, the return subgroups $J_j<T_j$ of Section~\ref{sec:tables}
+are proper. Their indices $i_j$ have product at most $r$. Unless
+the components are large alternating groups,
+Proposition~\ref{prop:numerical} or~\ref{prop:weak} gives
+\[
+          \sum_j\lb|\Aut(T_j)|\le O\Big(\sum_j(\lb i_j)^2\Big)
+                 \le O((\lb r)^2).
+\]
+Here $i_j\ge2$ absorbs the fixed cutoff. This again gives the
+order bound.
+
+Finally suppose the components are copies of $\Alt_a$ with $a\ge9$.
+Then $as\le a^s\le r$ and $a!\le2|U|$. The action on components has
+order at most $s!$, so it fits the preceding cost estimate. The
+kernel embeds in $\Sym_a^s$ with projections containing $\Alt_a$,
+hence normal. There are now $bs\le n$ coordinates. Split off the
+sign quotient of order two and apply Lemma~\ref{lem:power} to the
+alternating part. This costs $O(\log n)+\log\diam(\Alt_a)$, with
+the diameter charged just once for all coordinates.
+
+It remains to justify $a\le0.95n$. Suppose otherwise, so $r>0.95n$
+and $a>0.95r$. Then
+\[
+          [\Sym_r:U]\le 2r!/a!\le 2r^{r-a}
+                          <\lceil r/2\rceil ! .
+\]
+For the last inequality, the last $2(r-a)+1$ factors of the factorial
+are at least $r/4>\sqrt r$ for $r>64$. Hence a smallest subset $D$
+with trivial pointwise stabilizer in $U$ has more than $r/2$ points,
+by counting restrictions. Some nonidentity $u\in U$ is supported on
+$D$, since its complement is smaller. For $x$ moved by $u$, minimality
+gives a nonidentity $v\in U$ fixing $D\setminus\{x\}$ pointwise.
+It must move $x$. The commutator is a 3-cycle, so by primitivity
+$\Alt_r\le U$, a contradiction. Indeed the connected components of
+the supports of 3-cycles are blocks, and all triples within each
+component occur, as detailed in Lemma~\ref{lem:setup}.
+This proves \eqref{eq:charge} with the one-entry list $(a)$.
+The files \texttt{CoordinateBound.lean}, \texttt{PowerDiameter.lean},
+\texttt{PrimitiveOrders.lean}, \texttt{PrimitivePrice.lean} and
+\texttt{TransitiveDiameter.lean} implement this induction.
+\end{proof}
+
+\subsection{Short words and small support}\label{sec:walk}
+
+We record the mixing estimate behind the next three arguments. Suppose
+a symmetric set generates a $t$-transitive group of degree $r$. On the
+$N\le r^t$ ordered $t$-tuples of distinct points, keep the generators
+labeling the edges of a spanning tree and their inverses. The resulting
+Schreier multigraph is symmetric, connected, and regular of valency
+$v\le2N$. At each step stay put with probability $1/2$ and otherwise
+choose a retained generator uniformly. After
+\[
+                  O\big(N^3\log(N/\epsilon)\big)
+\]
+steps, each tuple goes to each target with probability in
+$[(1-\epsilon)/N,(1+\epsilon)/N]$, for $0<\epsilon<1$. Indeed the
+lazy transition matrix $P$ is symmetric with eigenvalues in $[0,1]$.
+For a mean-zero vector $f$, the squared difference of its extreme
+values is at least $\|f\|_2^2/N$. A path of length at most $N$ between
+the extrema and Cauchy--Schwarz give
+\[
+     \langle f,(I-P)f\rangle\ge \|f\|_2^2/(2vN^2).
+\]
+Apply the resulting contraction to a point mass minus the uniform
+distribution. This gives the estimate. It also holds on fewer points
+by summing over completions. In particular, requiring any $t$ fixed
+distinct inputs to have prescribed distinct images has probability
+within relative error $\epsilon$ of the uniform permutation probability.
+The same is true for a transcript of at most $t$ adaptive image queries.
+Each consistent transcript specifies just such a partial bijection.
+
+The file \texttt{OrbitMixing.lean} gives a separate proof sufficient for
+the applications with $\langle A\rangle\ge\Alt_r$. For $t+2\le r$
+it gives relative error $r^{-2}$ on \emph{all} prescribed images of
+at most $t$ points, at length at most $r^{6t+31}$. It uses the
+approximately translation-invariant distribution of the word
+construction. For a tuple action of size $N\le r^t$, a word of length
+at most $N$ sends any target to any other. With parameter $R=r^{t+2}$
+the probabilities of two targets therefore differ by at most
+$7N/(16(R+1)^2)$. Summing over the targets gives the claim.
+
+\begin{lemma}\label{lem:small}
+For $A$ generating $\Alt_n$, a nonidentity element of $A^l$ moving
+at most $0.325 n$ points implies $\Alt_n\subseteq A^{l n^{O(1)}}$.
+\end{lemma}
+\begin{proof}
+Let $u$ be the element, $S$ its support, $s=|S|$, and $y=u(x)\ne x$.
+Choose $w\notin S$. Use the walk on triples with $\epsilon=n^{-2}$
+to choose $h$ conditioned on $h(x)=x,h(w)=y$. This conditioning event
+has positive probability. Then $v=huh^{-1}$ moves $x$ and fixes $y$,
+so it does not commute with $u$. Moreover,
+\[
+ \mathbb E|S\cap h(S)|\le
+  1+\frac{1+\epsilon}{1-\epsilon}\frac{(s-1)^2}{n-2}
+       \le 1+\frac{100s^2}{99n}
+\]
+for $n\ge 2\cdot10^6$. Indeed there are $s-1$ remaining source
+points and at most $s-1$ possible targets for each. Choose $h$ with
+intersection size at most the displayed bound. The commutator moves
+at most three times the intersection size, since $uv$ and $vu$ can
+differ only on the intersection or its inverse images under $u$ and $v$.
+
+For $s\ge1000$ we have $3+300s^2/(99n)\le0.99s$. Below $1000$ the
+intersection is exactly one, since it contains $x$ and has size
+less than two. The commutator is then a 3-cycle. These $O(\log n)$
+operations have length recurrence $u_0\mapsto 4u_0+4n^{49}$.
+Conjugation by words of length at most $n^3$ reaches every 3-cycle,
+by transitivity on ordered triples and a shortest path. Multiplying
+at most $n$ such cycles proves the claim. Bounded degrees are absorbed
+by increasing the exponent. The formal version in
+\texttt{SmallSupport.lean} gives the bound $ln^{653}$ for
+$n\ge 2\cdot10^6$.
+\end{proof}
+
+\begin{lemma}\label{lem:five}
+Suppose a symmetric set generates a group containing $\Alt_r$.
+For large $r$ there are at most five words of length
+$\exp(O((\log r)^2))$ such that every permutation commuting with all
+of them moves at most $r/10$ points.
+\end{lemma}
+
+\begin{proof}
+Put $k=1+\lfloor\lb r\rfloor$. Take two independent random words
+$g,h$ using the walk on $2k$ points with relative error
+$\epsilon=r^{-2}$. From a point $x$, each binary string of length
+$k$ specifies a path by applying $g$ for zero and $h$ for one.
+Write $L_x$ for the law of the endpoint for a uniform string
+with $g,h$ fixed, and put
+\[
+                  b_x=r\sum_z L_x(z)^2.
+\]
+Thus $b_x/r$ is the collision probability for two independent strings.
+
+For two distinct prescribed strings, merge their common initial
+segment into one path. The resulting tree has $j\le2k$ vertices
+besides the root. Assign distinct labels to these vertices from the
+$r-1$ points other than $x$. Each edge now prescribes one image under
+$g$ or $h$. For a given letter all sources are distinct, as are all
+targets. Hence the probability of realizing a prescribed labeling is
+at least $(1-\epsilon)^2r^{-j}$. Distinct labelings are disjoint
+events since all vertices are determined by the two words and the
+root. So the probability of distinct endpoints is at least
+\[
+     (1-\epsilon)^2\prod_{i=1}^j(1-i/r)
+             \ge 1-(4k^2+2)/r .
+\]
+Identical strings contribute at most $r2^{-k}\le1$ to the expected
+value of $b_x$. Averaging first over the words and then over $x$
+gives a choice of $g,h$ with
+\[
+             \frac1r\sum_y b_y\le B:=4k^2+3.
+\]
+Fix such a pair and an $x$ with $b_x\le B$.
+
+Draw a third word $T$ from the same walk. Say $y$ is linked to $x$
+if some endpoint from $x$ is carried by $T$ to some endpoint from
+$y$. For each $y$ consider
+\[
+           Z=r\sum_{u,v} L_x(u)L_y(v)\,\mathbf 1_{\{T(u)=v\}} .
+\]
+The one- and two-point estimates give
+\[
+       r\,\mathbb E Z\ge r-1,\qquad
+       r\,\mathbb E Z^2\le r+3+2b_xb_y .
+\]
+Indeed the contribution of equal ordered pairs in the square is at
+most $r^3 (1+\epsilon)r^{-1}(b_x/r)(b_y/r)$. For distinct pairs the
+joint probability is either zero or at most
+$(1+\epsilon)/(r(r-1))$. This proves the two estimates. Thus
+\[
+   r\Pr(y\text{ is unlinked})=r\Pr(Z=0)
+        \le r\,\mathbb E(1-Z)^2\le5+2b_xb_y .
+\]
+The expected number of unlinked points is at most $5+2B^2$, which
+is below $r/10$ for large $r$. Fix $T$ achieving this bound.
+
+Two further words fixing $x$ can be chosen with no other common
+fixed point. Indeed, conditioning on fixing $x$, the expected number
+of other fixed points is at most $(1+\epsilon)/(1-\epsilon)<3/2$.
+Take a word with at most one other fixed point. Move that point, if
+present, by a word fixing $x$ of length at most $r^2$, using the
+action on ordered pairs.
+
+A permutation commuting with these last two words fixes $x$.
+If it commutes also with $g,h,T$ it fixes every linked $y$, by
+following a path from $x$, applying $T$, then reversing a path from
+$y$. This proves the lemma. The files \texttt{InstructionPaths.lean}
+and \texttt{Centralizer.lean} use $r\ge2^{64}$ and the length bound
+$r^{12k+31}$.
+\end{proof}
+
+\subsection{From a chain to a large alternating action}
+
+For a symmetric subset $E$ containing $1$, call a list of $m$ points
+$\Sigma=(\alpha_1,\dots,\alpha_m)$ admissible if
+\begin{equation}\label{eq:chain}
+   |E_{(\alpha_1,\ldots,\alpha_{i-1})}\alpha_i|\ge 0.9n
+                    \qquad(1\le i\le m)
+\end{equation}
+and there is one further point satisfying the same condition at
+$i=m+1$. The points are distinct. Only the existence of this extra
+point is required. We use $\Sigma$ for its first $m$ points as a set
+as well. The following argument is a version of \cite[Lemma 3.18]{HS}.
+
+\begin{lemma}\label{lem:setup}
+For large $m$ there is a set $\Delta\subseteq\Sigma$ with
+$|\Delta|\ge0.9m$ and a symmetric set
+\[
+    E_{(\Sigma)}\subseteq B^+\subseteq
+    (E^{n^{O(1)}})_\Sigma\cap(\Sym_n)_{(\Sigma\setminus\Delta)},
+       \qquad B^+|_\Delta=\Alt(\Delta).
+\]
+If $B^- = ((B^+)^3)_{(\Delta)}$, then
+\[
+      E_{(\Sigma)}\subseteq B^-\subseteq(\Sym_n)_{(\Sigma)},\qquad
+      H^-:=\langle B^-\rangle=\langle B^+\rangle_{(\Delta)}
+                                  \ \trianglelefteq\ H^+:=\langle B^+\rangle .
+\]
+The group $H^-$ has an orbit $\Gamma$ of size at least $0.9n$, also
+an orbit of $H^+$.
+\end{lemma}
+
+\begin{proof}
+The number of restrictions to $\Sigma$ realized by $E^m$ is at
+least $(0.9n)^m$. Build a product by successively multiplying on
+the right by elements fixing earlier points. Different choices of
+the next image keep the previous images and give distinct restrictions.
+There are at most $n^m/m!$ possible image sets. Choose a largest
+fiber and multiply it on the left by the inverse of one representative.
+Thus $P=(E^{2m})_\Sigma|_\Sigma$ has size at least $0.9^m m!$.
+
+Here is an elementary way of finding a large alternating action and
+a short 3-cycle in it. Put $j=\lfloor m/10\rfloor$. Every subset
+$U\subseteq\Sigma$ with $|U|\ge j$ supports a 3-cycle in $P^8$.
+To prove this choose $D\subseteq U$ of minimum cardinality such that
+the only member of $P^2$ supported on $U\setminus D$ is the identity.
+Put $t=|U\setminus D|$. Restriction to the other $m-t$ points is
+injective on $P$, whence
+\[
+                       t!\le m!/|P|\le (10/9)^m<4^j .
+\]
+For large $m$ this implies $t<j/2$, since $t!\ge16^t$ for large $t$.
+Thus $U\setminus D$ is smaller than $D$. By minimality a nonidentity
+$u\in P^2$ is supported on $D$. Choose $x$ moved by $u$. Again by
+minimality there is a nonidentity $v\in P^2$ supported on
+$(U\setminus D)\cup\{x\}$, and it must move $x$. The commutator
+is a 3-cycle in $P^8$ supported on $U$.
+
+Consider the hypergraph on $\Sigma$ given by the supports of all
+3-cycles in $\langle P\rangle$. Its components are permuted by
+$\langle P\rangle$. All triples on a component occur. Indeed, if
+the alternating group is available on a set of at least three
+points, a triple meeting it in two points adds the third by
+conjugation, since the old group is transitive on unordered pairs
+and both orientations are available. For an intersection of size
+one, conjugate the triple by an old permutation moving the common
+point. The two triples now share the two new points, and conjugating
+one cycle by the other gives a triple with two old points and one
+new point. This proves the assertion by adjoining intersecting triples.
+
+There are fewer than $j$ components, by taking one point from each
+and using the preceding short-cycle conclusion. If none has size
+at least $0.9m$, there is a union of components of size $k$ between
+$j$ and $m-j$. Indeed take one component in this range, or add
+smaller ones until reaching $j$. Its image under $P$ has fewer than
+$2^j$ possibilities. Hence
+\[
+               |P|\le2^j k!(m-k)!,
+       \qquad \binom{m}{k}\ge\binom{m}{j}\ge8^j ,
+\]
+where the last inequality follows by choosing one point from each
+of $j$ disjoint sets of size eight. This contradicts
+$m!/|P|<4^j$. Thus there is a component $\Delta$ of size $d\ge0.9m$.
+It supports a 3-cycle in $P^8$.
+
+The action on ordered triples now reaches all triples in at most $d^3$
+steps using $P$, so all 3-cycles on $\Delta$ can be realized by short
+conjugations, still fixing the complement in $\Sigma$. Products of at
+most $d$ such cycles suffice. Lifting to the setwise stabilizer of
+$\Sigma$ gives the power $E^{n^8}$ for large $n$. Take all its
+elements fixing $\Sigma\setminus\Delta$ with even restriction on
+$\Delta$ as $B^+$.
+
+This set meets every coset of the kernel on $\Delta$, hence the
+statement about $H^-$ follows by the representative argument. The
+extra point in \eqref{eq:chain} gives the large orbit of $H^-$.
+Normality forces $H^+$ to preserve it, since no second orbit can
+have that size. See \texttt{TripleComponents.lean},
+\texttt{LocalAction.lean} and \texttt{LayerDescent.lean}.
+\end{proof}
+
+\subsection{Descent or creation}
+
+Let $A$ generate $\Alt_n$ and let $E\subseteq A^l$ contain $1$ and
+be symmetric, with an admissible list of length $m\ge160(1+\lfloor\lb n\rfloor)^2$.
+Use the sets and groups of Lemma~\ref{lem:setup}. There are two cases.
+
+\paragraph{Descent.}
+Suppose $|\Gamma|\le0.95n$ or $H^-|_\Gamma$ does not contain
+$\Alt(\Gamma)$. By Proposition~\ref{prop:transdiam}, every element of
+$H^-|_\Gamma$ is a word in $B^-|_\Gamma$ of length at most
+$\exp(O((\log n)^3))D_n$. We will only need this for one element.
+
+There is a $g\in H^+$ nontrivial on $\Delta$ moving fewer than
+$|\Gamma|/4$ points of $\Gamma$. Here is a proof using just the
+central binomial coefficient and divisibility. Set
+$t=4(1+\lfloor\lb n\rfloor)$. On $\Delta$ take two disjoint cycles of
+each length $2,3,\ldots,2t$, fixing the remaining points. They fit
+since
+\[
+            2(2t+1)2t\le9t^2\le0.9m\le|\Delta|.
+\]
+The permutation is even, so lift it to $h\in B^+$. The order $Q$ of
+its restriction to $\Delta$ satisfies
+\[
+   Q=\operatorname{lcm}(1,\ldots,2t)
+       \ \ge\ \binom{2t}{t}\ >\ 2^t\ >\ n^4 .
+\]
+Indeed each power of a prime contributes at most one to the
+corresponding valuation of the binomial coefficient by the factorial
+formula. Thus the coefficient divides $Q$. For the strict inequality
+use $\binom{2t}{t}\ge 4^t/(2t+1)$ and $2^t>2t+1$ for $t\ge4$.
+
+Write $l_y$ for the cycle length of $h$ at $y\in\Gamma$. Since
+\[
+           Q^{|\Gamma|}>\Bigl(\prod_{y\in\Gamma}l_y\Bigr)^4,
+\]
+some prime $p$ has $|\Gamma|v_p(Q)>4\sum_{y\in\Gamma}v_p(l_y)$.
+Set $e=v_p(Q)>0$. Fewer than $|\Gamma|/4$ of the points have
+$v_p(l_y)\ge e$. Let $b$ be the least common multiple of all $l_y$
+with $v_p(l_y)<e$. Then $v_p(b)<e$, so $g=h^b$ acts nontrivially
+on $\Delta$ and fixes all but the exceptional points on $\Gamma$.
+
+This avoids a problem in the last line of \cite[Lemma 3.19]{HS}.
+Dividing the order by $p$ only once can kill a $p$-cycle on $\Delta$
+if another cycle has length divisible by $p^2$. For instance a
+permutation with disjoint cycles of lengths $3$ and $9$ has order
+$9$, and its cube fixes the first cycle. One can also repair the
+original choice of prime cycles by removing the full $p$-part of
+the order. The argument above is formalized in
+\texttt{SparseDescent.lean}.
+
+Choose $a\in B^+$ agreeing with $g$ on $\Delta$. Then $ga^{-1}\in
+H^-$. Take a short word $b$ in $B^-$ agreeing with $ga^{-1}$ on
+$\Gamma$, by the diameter bound above. Now $ba$ agrees with $g$ on
+both $\Gamma$ and $\Delta$, so is nonidentity and moves fewer than
+$n-0.75|\Gamma|\le0.325n$ points. By Lemma~\ref{lem:small},
+\begin{equation}\label{eq:done}
+          \Alt_n\subseteq A^{\,l\exp(O((\log n)^3))D_n}.
+\end{equation}
+The potentially long power defining $g$ has no word cost here.
+
+\paragraph{Creation.}
+Otherwise $r=|\Gamma|>0.95n$ and $H^-|_\Gamma\ge\Alt(\Gamma)$.
+Apply Lemma~\ref{lem:five} to $B^-|_\Gamma$ and lift the resulting
+words to $y_1,\ldots,y_s\in H^-$, $s\le5$. Their lengths in $A$
+are at most $3n^8l\,r^{12(1+\lfloor\lb r\rfloor)+31}$. For
+$a\in B^+$ consider the tuple $(a^{-1}y_i a)_{i=1}^s$.
+Every entry fixes $\Sigma$ pointwise by normality of $H^-$.
+A collision between distinct $a,a'$ gives a nonidentity $a'a^{-1}$
+whose restriction to $\Gamma$ centralizes all the chosen words.
+Thus it moves at most $n-0.9r<0.325n$ points in all. This gives
+\eqref{eq:done} by Lemma~\ref{lem:small}.
+
+Without a collision let $W$ be the set of \emph{all} words, counted as
+group elements, that fix $\Sigma$ pointwise and have length at most
+$2n^8l+3n^8l\,r^{12(1+\lfloor\lb r\rfloor)+31}$ in $A$. We have
+\begin{equation}\label{eq:material}
+         W\subseteq A^{\,l\exp(O((\log n)^2))},\qquad
+         |W|^5\ge |B^+|\ge|\Delta|!/2 .
+\end{equation}
+In particular $|W|\ge\exp(c m\log m)$ for an absolute $c>0$.
+This is the estimate proved in \texttt{LayerCreation.lean}.
+
+\subsection{Splitting and the length of the chain}
+
+\begin{lemma}\label{lem:splitHS}
+Let $P$ be a symmetric set of permutations on $r$ points, containing
+$1$ and generating a doubly transitive group. There is an absolute
+constant $C$ such that, if $P^{\lceil r^C\rceil}_{(S)}$ sends each
+point to fewer than $0.95r$ points, then
+\[
+                          \log |P|\le C |S|(\log r)^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Use the walk on ordered pairs with relative error $1/3$, of length
+$u=r^{O(1)}$. Take $C$ large enough for $2u+2\le r^C$.
+For any distinct $x,y$, with probability bounded below by an absolute
+constant no element of $(P^{2u+2})_{(S)}$ sends $h(x)$ to $h(y)$.
+Indeed at least $0.05r^2$ ordered pairs are missed, all off the
+diagonal. In this event no element of $(P^2)_{(h^{-1}S)}$ sends $x$
+to $y$, by conjugation by $h$. Take $O(\log r)$ independent choices
+of $h$. A union bound over ordered pairs gives a choice for which
+only the identity of $P^2$ fixes the union of the $h^{-1}S$ pointwise.
+Thus restrictions of elements of $P$ to this union are distinct.
+Counting them proves the bound, increasing $C$ if necessary.
+In the case used below, where $\langle P\rangle\ge\Alt_r$ and
+$r\ge100$, the formal proof in \texttt{SupportSplit.lean} gives
+\[
+             |P|\le r^{300|S|(1+\lfloor\lb r\rfloor)}
+\]
+with radius $2r^{43}+2$ for the hypothesis. It chooses conjugates
+successively by averaging over the remaining missed conditions.
+\end{proof}
+
+We now explain why \eqref{eq:material} gives a gain of order
+$m\log m/\log n$ in the length of an admissible list, although a
+single application of Lemma~\ref{lem:splitHS} gives only a gain of
+order $m\log m/(\log n)^2$. Write $L=\log n$. Choose
+$E_0=A^{l_0}$ with $l_0=l\exp(O(L^2))$ large enough that $E_0$
+contains $E$ and $W^{-1}W$. Start with $\Sigma_0=\Sigma$ and $m_0=m$.
+At step $i$ use $E_i=A^{l_i}$, with
+$l_{i+1}=\lceil n^{C_1}\rceil l_i$ for a sufficiently large absolute
+constant $C_1$. Keep $\Sigma_i$ admissible for $E_i$, extending the
+first $m$ points. Stop with success when
+\begin{equation}\label{eq:target}
+               m_i-m\ge (c/2)m\log m/L .
+\end{equation}
+
+Until then apply Lemma~\ref{lem:setup} afresh to $E_i,\Sigma_i$.
+The set $V_i=(E_i)_{(\Sigma_i)}$ contains the differences
+$w_1^{-1}w_2$ of any two elements of $W$ with the same images on the
+$m_i-m$ added points. Taking the largest fiber gives
+\[
+                       |V_i|\ge |W|/n^{m_i-m}
+                                \ge \exp((c/2)m\log m).
+\]
+If descent applies, we have \eqref{eq:done} with $l_i$ in place of
+$l$. If two distinct elements of $V_i$ agree on $\Gamma_i$, their
+difference gives the same conclusion by Lemma~\ref{lem:small}.
+Otherwise, as $V_i\subseteq B_i^-$, we have
+\[
+  r=|\Gamma_i|>0.95n,\qquad P=B_i^-|_{\Gamma_i},\qquad
+  |P|\ge |V_i|,\qquad\langle P\rangle\ge\Alt(\Gamma_i).
+\]
+The orbit $\Gamma_i$ is disjoint from $\Sigma_i$. Use the radius
+$2r^{43}+2$ of Lemma~\ref{lem:splitHS}. Every word of that length
+in $P$ lifts to $E_{i+1}$ fixing $\Sigma_i$ pointwise, by choosing
+$C_1=55$ and using the bound $3n^8l_i$ for the generators.
+Extend $\Sigma_i$ by a maximal list $S$ of points of $\Gamma_i$
+satisfying \eqref{eq:chain} with $E_{i+1}$, without reserving the
+further point. The $P$-words of the indicated radius fixing $S$
+pointwise send each point of $\Gamma_i$ to fewer than
+$0.9n<0.95r$ points. Hence Lemma~\ref{lem:splitHS} gives
+$|S|\ge c' m\log m/L^2$ for an absolute $c'>0$.
+Reserve the last point of $S$ as the extra point for admissibility.
+Since $m\ge 2L^2$, the lower bound on $|S|$ tends to infinity, so
+\[
+                      m_{i+1}-m_i\ge(c'/2)m\log m/L^2 .
+\]
+This proves that $O(L)$ steps suffice to reach \eqref{eq:target} or
+to terminate by descent or small support. In particular
+$l_i\le l\exp(O(L^2))$ throughout.
+
+\subsection{Completing the induction}
+
+Start with $A$ any symmetric generating set containing $1$ of $\Alt_n$.
+For $m=10^6(1+\lfloor\lb n\rfloor)^2$, the action on ordered $(m+1)$-tuples is
+transitive. Shortest paths give \eqref{eq:chain} with its extra point
+for $E=A^{n^{m+1}}$, since $n-m\ge0.9n$ for large $n$. The starting
+length is $\exp(O(L^3))$.
+
+At each subsequent round either we have \eqref{eq:done}, with the
+current length enlarged by at most $\exp(O(L^2))$, or we multiply
+the length by at most $\exp(O(L^2))$ and increase $m$ by a factor at
+least $1+(c/2)\log m/L$. Thus $\log m$ increases by a factor of at
+least $1+c''/L$ for an absolute $c''>0$, using $0<\log m/L\le1$.
+There can be only $O(L\log L)$ such rounds before $m$ exceeds $n$.
+We have proved \eqref{eq:recursion}, with the factor $D_n$ paid just
+once, at the terminating round.
+
+Here is an integer version of the last induction, as in
+\texttt{DiameterRecursion.lean}. Write
+\[
+ R(n)=\lfloor\lb(n^{16})\rfloor,\quad
+ H(n)=R(n)^3(1+\lfloor\lb R(n)\rfloor),\quad
+ F(n)=R(n)H(n)
+\]
+for $n\ge 2$. In every list defining $D_n$ we have
+$\sum_i R(d_i)\le R(n)$. Furthermore $R(d_i)\le R(n)-1$,
+since $2\cdot19^{16}\le20^{16}$. Thus
+\[
+ \sum_i F(d_i)\le
+   (R(n)-1)R(n)^2(1+\lfloor\lb R(n)\rfloor)\sum_i R(d_i)
+        \le F(n)-H(n).
+\]
+Write the prefactor in \eqref{eq:recursion} as at most $2^{B H(n)}$
+for a constant $B$ and all sufficiently large $n$. Increase $B$ to
+cover the smaller degrees $d\ge5$ by $2^{B F(d)}$. Induction gives
+$\diam(\Alt_n)\le 2^{B F(n)}$, proving \eqref{eq:HS}.
+The use of $n^{16}$ before rounding allows a saving of at least one
+unit even when $n$ and $0.95n$ lie in the same dyadic interval.
+
+Lean checks the cost of repeated splitting in
+\texttt{ExtendList.lean} and \texttt{ListAccounting.lean}.
+The count of rounds is in \texttt{OrbitRounds.lean} and
+\texttt{DiameterReduction.lean}. Put $h=C R(n)$ with a
+sufficiently large fixed integer $C$. Measure cost by the exponent
+of $2$ in a word length bound. Allow $h^3$ for the first list and
+another $h^3$ together with $D_n$ at termination. Within each round
+allow $h^2$ to obtain $W$ and $h$ for each of up to $h$ splittings.
+Until the length $d$ reaches $h(d-m)\ge m\lfloor\lb m\rfloor$,
+each splitting either terminates or increases $d$ by at least
+$m\lfloor\lb m\rfloor/h^2$. Thus a round costs at most $2h^2$,
+and while $m\ge 2^s$ for $1\le s\le h$, at most
+$\lfloor h/s\rfloor+1$ rounds suffice to double $m$.
+Doing this $s$ times takes at most $2h$ rounds and gives length
+at least $2^{2s}$. Start at $s=1$ and double $s$ until $s\ge h$.
+This forces termination within $4h^3(1+\lfloor\lb h\rfloor)$
+additional bits. The proof of \texttt{all\_lists} supplies the
+one-round alternative to \texttt{diameter\_of\_lists}. Combining
+this with \texttt{transitive\_estimate} gives the uniform dyadic
+diameter bound, starting only from the simple group data.
+
+In particular the proof needs neither a numerical leading constant
+in \cite[Theorem 6.6]{HS} nor a directed diameter estimate. Using the
+single splitting argument instead of the repeated one would lose a
+power of $\log n$.
+
+\section{An independent route for the DFA proof}\label{sec:tables}
+
+There is a way to check the group reduction in the word construction
+without using a bound on the order of a primitive group. We give it
+here because it leads to a second formal proof from different inputs.
+The argument in this section does not establish all of
+Mar\'oti's theorem. It establishes what is needed in place of that
+theorem for the degree induction.
+
+\subsection{The simple group data}
+
+Write $o=|T|$, $b=|\Out(T)|$ and $i=[T:B]$ for \emph{any} proper
+subgroup $B<T$. The hypothesis \texttt{DFA.Verification.SimpleGroupData}
+says that a nonabelian finite simple group $T$ either is isomorphic to
+$\Alt_m$ for some $m\ge9$, or satisfies one of the rows below for
+each $B$. The inequalities are intentionally coarse. In a row with
+parameters $q,f$, only $f\ge1$ and $q\ge2^f$ are needed from $q=p^f$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Family & Range & Upper bound on $o$ & Upper bound on $b$ & Lower bound on $i$\\
+\midrule
+Small types & see below & $2^{256}$ & $4$ or $8$ & $1$\\
+$\PSL_d(2)$ & $d\ge5$ & $2^{d^2}$ & $2$ & $2^d-1$\\
+$\PSL_2(q)$ & $q\ge8,\ q\ne9$ & $q^3$ & $2f$ & $q$\\
+$\PSL_d(q)$ & $(*)$ & $q^{d^2-1}$ & $2df$ & $q^{d-1}$\\
+$\PSU_d(q)$ & $d\ge3$, except $(3,5)$ & $q^{d^2}$ & $2df$ & $q^d$\\
+$\PSp_{2t}(q),\PO_{2t+1}(q)$ & $t\ge2,\ q\ge3$ & $q^{2t^2+t}$ & $2f$ & $q^{2t-1}$\\
+$\PSp_{2t}(2)$ & $t\ge4$ & $2^{2t^2+t}$ & $2$ & $2^{2t-2}$\\
+$\PO^\pm_{2t}(q)$ & $t\ge4$ & $q^{2t^2-t+1}$ & $8f$ or $24f$ & $q^{2t-2}$\\
+Exceptional & $(**)$ & $q^{w+1}$ & $f$ or $6f$ & $q^u$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here $(*)$ means $d\ge3,q\ge4$ or $d\ge5,q\ge3$. In $(**)$ use the
+table of $u,w$ in Lemma~\ref{lem:mu}. The parameter called $w$ in the
+Lean row is the \emph{upper} exponent $w+1$ of this display. The
+Suzuki row has $q\ge8$. The small types cover the sporadics, the Tits
+group, $\Alt_5$ through $\Alt_8$, $\PSL_2(7)$, $\PSL_3(3)$,
+$\PSL_4(3)$, $\PSU_3(5)$ and $\PSp_6(2)$, allowing the usual low-degree
+isomorphisms. In particular $\PSL_2(9)\simeq\Alt_6$ goes here,
+since it has an index-six subgroup. In this row $o>16$ when $b\le4$, and $o>256$ is required
+when using $b\le8$. The latter allowance covers $\PSU_3(5)$.
+
+For precision the following lower bounds on $o$ are also in the rows.
+They follow from the same order formulas used in
+Section~\ref{sec:outer}.
+\begin{itemize}
+\item In the binary linear and binary symplectic rows $o>16$. For
+$\PSL_2(q)$ use $2o\ge q(q^2-1)$.
+\item For the other linear and unitary rows $o>q^{d(d-1)/2}$.
+For $d=3$ also take $q\ge3$ and $3o\ge q^3(q^2-1)(q^3-1)$.
+For $d=4$ take $4o\ge q^6(q^2-1)(q^3-1)(q^4-1)$.
+\item The symplectic and odd orthogonal row has $o>q^{t^2}$.
+The even orthogonal row has $o>q^{t(t-1)}$. Use the $24f$ allowance
+only with $t=4$ and $4o\ge q^{12}(q^2-1)(q^4-1)^2(q^6-1)$.
+\item For the exceptional types use $o>q$ with $b\le f$, or
+$o>q^6$ with $b\le6f$.
+\end{itemize}
+
+The sources for the rows are the classification and the numerical
+data cited in Sections~\ref{sec:outer} and~\ref{sec:primitive}. In
+particular the bound on $i$ only needs to be checked at the least
+index. Different descriptions of a simple group need not be
+distinguished. There is no bound assumed on the number of simple
+groups of a given order.
+
+\begin{proposition}\label{prop:numerical}
+From these data one obtains $2^b<o$. Outside the large alternating
+case one also obtains
+\[
+                 o\le2^{(1+\max(64,\lfloor\lb i\rfloor))^2}.
+\]
+\end{proposition}
+
+\begin{proof}
+For the first assertion use Section~\ref{sec:outer}. In the large
+alternating case the formal proof uses the reconstruction of the point
+set in the main paper. This gives an injection of the automorphism
+group into $\Sym_m$, and the image of conjugation has order $o$.
+Thus $b\le2$.
+
+For the second assertion let $L=1+\lfloor\lb i\rfloor$. Whenever
+$o\le q^v$, $q^k\le i$ and $2^v\le q^{k^2}$, we have
+\[
+             2^v\le(q^k)^k\le2^{Lk},\qquad
+             o\le q^{Lk}\le2^{L^2}.
+\]
+For $q\ge3$, $2v\le3k^2$ suffices by $2^3\le3^2$.
+For $q\ge4$, $v\le2k^2$ suffices. These tests and $v\le k^2$
+for $q\ge2$ handle the displayed rows, using $q\ge8$ directly in
+the projective line row. For binary linear groups use
+$2^d\le i+1\le2^L$ instead. The constant $64$ covers the small types.
+\end{proof}
+
+\subsection{Counting components by means of a single orbit}
+
+Let $U\le\Sym_n$ be primitive with $n>64$. In the presence of a
+nontrivial solvable normal subgroup, take a minimal nontrivial normal
+subgroup inside it. This subgroup is abelian by considering its derived
+subgroup. It is transitive, so has order at most $n$. Adjoin generators
+until it is generated. Its order at least doubles each time. An element
+of $U$ is determined by its effect on one point and its conjugation
+on these generators. This gives $|U|\le n^{1+\lfloor\lb n\rfloor}$.
+
+Otherwise use the simple components $T_1,\ldots,T_s$ inside the
+minimal normal subgroups, as in the main paper. They commute pairwise.
+Together they generate a transitive subgroup, since they generate
+each minimal normal subgroup. Each component has no global fixed point,
+since it is nontrivial and normal in that transitive subgroup.
+
+Fix $x$. Given some of the components, let $D$ be the subgroup they
+generate. For another component $T$ the translates of $Dx$ by $T$
+are $D$-orbits, so are equal or disjoint. With $J$ the setwise
+stabilizer of $Dx$ in $T$, adjoining $T$ multiplies the orbit size
+by $[T:J]$. If no unused component increases the orbit, $Dx$ contains
+the whole orbit under all components. Thus we can get a transitive
+subgroup by choosing at most $\lfloor\lb n\rfloor$ components.
+The remaining components generate a subgroup of its centralizer, of
+order at most $n$. They generate a direct product, so
+\[
+                       s\le2\lfloor\lb n\rfloor .
+\]
+
+Put $l=\max(64,\lfloor\lb n\rfloor)$. If all components have order
+at most $2^{(l+1)^2}$, first clear the action on the components. The
+kernel injects into the product of their automorphism groups. Clear
+these in parallel by the automorphism argument in the main paper.
+The time for the latter step in the formal proof is at most $4l+3$.
+This fits because, with $L=\lfloor\lb n\rfloor\ge6$,
+\[
+      256\lfloor\lb s\rfloor+4l+3\le256L ,
+\]
+using $s\le2L\le2^{\lfloor L/2\rfloor+1}$.
+
+Otherwise there is a component $T$ larger than $2^{(l+1)^2}>n$.
+Its point stabilizer has index at most $n$ and is proper, so
+Proposition~\ref{prop:numerical} gives $T\simeq\Alt_m$ for $m\ge9$.
+There can be no second minimal normal subgroup since such a subgroup
+would be transitive and centralize $T$. All components are therefore
+conjugate. For each one, the subgroup $J$ above must be proper.
+Indeed if $J=T$ then $T_x$ is normal in $T$, since each element of
+$T_x$ fixes the whole orbit $Dx$. Simplicity forces $T_x=1$ and
+$|T|\le n$, a contradiction. A proper subgroup of $\Alt_m$ has index
+at least $m$ by the coset action. Adjoining the components one by one
+therefore gives $sm\le m^s\le n$.
+
+If $m=n$, the order of this component gives $\Alt_n\le U$.
+Otherwise the action on the $s$ components followed by the actions
+of the kernel on $m$ letters has exactly the degree budget needed
+for the induction. The latter actions come from the injection
+$\Aut(\Alt_m)\hookrightarrow\Sym_m$ already used above.
+This proves the required alternative, without identifying the
+action with a product action.
+
+The Lean files \texttt{ComponentOrbits.lean}, \texttt{LargeFactors.lean}
+and \texttt{PrimitiveCheck.lean} give this argument.
+\texttt{SimpleGroupData.lean} specifies the table.
+\texttt{TableChecks.lean} proves the numerical inequalities and
+\texttt{DFA.Verification.separation\_from\_tables}. This last statement still takes a diameter bound. By
+Section~\ref{sec:diameter} we can discharge that hypothesis using
+the very same data.
+
+\section{Dispensing with the minimum degrees}\label{sec:models}
+
+The index column of Section~\ref{sec:tables} uses results about maximal
+subgroups. We can avoid that column entirely. A count of fixed points
+gives a weaker estimate which costs only a constant factor in the
+logarithmic scale of the construction.
+
+\begin{proposition}\label{prop:weak}
+Let $T$ be a nonabelian finite simple group, and $B<T$ a proper
+subgroup of index $i$. Either $T\simeq\Alt_m$ for some $m\ge9$, or
+\[
+       |T|\le 2^{(1+\max(64,16\lfloor\lb i\rfloor))^2}.
+\]
+\end{proposition}
+
+We use the classification in its usual form. A nonabelian finite
+simple group is alternating, of Lie type or one of the $26$ sporadic
+groups. We count the Tits group separately in the finite list.
+For the families, their models and the exceptional isomorphisms
+see \cite{WilsonBook}. We give the order formulas and exhibit
+specific subgroups in these models. The resulting hypothesis
+\texttt{DFA.Verification.StandardData} in \texttt{Catalogue.lean}
+contains no permutation degree estimates.
+
+\subsection{A divisibility argument}
+
+Let $A\le T$ have order $bd+1$, with $b,d>0$. Suppose we can arrange
+$A\setminus\{1\}$ in $b$ rows of length $d$, the elements of each row
+being conjugate in $T$. Rows may belong to the same conjugacy class.
+Then
+\begin{equation}\label{eq:rows}
+                              i>d .
+\end{equation}
+Indeed, $T$ acts faithfully on $T/B$ by simplicity. Some element of
+$A$ moves a point, so $A$ has $m<i$ orbits. If the fixed point
+counts in the rows are $c_1,\ldots,c_b$, the orbit counting formula gives
+\[
+            i+d\sum_{j=1}^b c_j=m(bd+1).
+\]
+Thus $i-m$ is positive and divisible by $d$. In particular
+$|A|\le 2i$ if $b\le2$. This argument works for every faithful
+$T$-set of size $i$.
+
+Write $L(q,k)$ for the existence of a homomorphism
+$\mathrm{SL}_{k+1}(q)\to T$ with kernel contained in the center.
+With $k\ge1$, consider the subgroup of matrices
+\[
+                U(v)=\begin{pmatrix}I_k&v\\0&1\end{pmatrix},
+                  \qquad v\in\F_q^k .
+\]
+This subgroup survives injectively. If $U(v)$ is central, commute
+it with the lower block matrix having both diagonal blocks identity,
+upper right block zero and lower left block the row of ones. The
+upper left block of the resulting equality gives $v=0$.
+
+For $k\ge2$ we have one row. Conjugating by
+$\operatorname{diag}(I_k+tE_{ab},1)$, $a\ne b$, adds $t v_b$ to
+$v_a$. Keep a nonzero coordinate, make all other entries one, and
+use one of those entries to change the first coordinate chosen to
+one as well. For $k=1$, conjugation by $\operatorname{diag}(t,t^{-1})$
+multiplies the parameter by $t^2$. The cosets of the squares give
+at most two rows of the same size, since the squaring map on
+$\F_q^\times$ has kernel of order at most two. These conjugations
+pass to the homomorphic image. In either case
+\begin{equation}\label{eq:qk}
+                          q^k\le 2i .
+\end{equation}
+For the Suzuki groups we will use a subgroup
+$\F_q\rtimes\F_q^\times$ instead. Its nonidentity translations form
+one row by conjugation by the scalars, giving \eqref{eq:qk} with $k=1$.
+
+\subsection{The subgroups used in the proof}
+
+We use the following choices. All vector spaces in the linear
+blocks are over $\F_q$. Put $o=|T|$. The last column records
+convenient upper exponents $w$ for $o\le q^w$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Groups & Range & $k$ & $w$\\
+\midrule
+$\PSL_d(q),\PSU_d(q)$ & $d\ge2$ &
+$\max(1,\lfloor d/2\rfloor-1)$ & $2d^2$\\
+$\PSp_{2t}(q),\PO_{2t+1}(q)$ & $t\ge2$ & $t-1$ & $3t^2$\\
+$\PO^\pm_{2t}(q)$ & $t\ge4$ & $t-2$ & $3t^2$\\
+Exceptional, except Suzuki and Tits & & $1$ & $249$\\
+Suzuki & $q\ge8$ & $1$ & $5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Classical groups.}
+Use a diagonal block in the linear groups. In dimension at least four
+in the unitary case, take $\lfloor d/2\rfloor$ hyperbolic pairs and
+let $C$ act on one side and $C^{-\mathsf T}$ on the other. The entries
+lie in the fixed field, so this preserves the Hermitian form. Act
+trivially on the remaining summand. For $d=3$ use a nondegenerate
+plane with Hermitian matrix
+\[
+           c\begin{pmatrix}0&1\\-1&0\end{pmatrix},
+               \qquad 0\ne c\in\F_{q^2},\quad \bar c=-c .
+\]
+Such a $c$ exists by taking the difference of a nonfixed element and
+its conjugate. Every matrix in $\mathrm{SL}_2(q)$ preserves this
+form. Degree two can always be treated as linear.
+
+In the symplectic group take $t$ hyperbolic pairs and again use
+$C,C^{-\mathsf T}$. In odd orthogonal dimension use $t$ hyperbolic
+pairs, and in even dimension use $t-1$, available for either sign.
+The quadratic form on these pairs is $x^{\mathsf T}y$, so this is an
+isometry in every characteristic. The special linear group on at
+least three coordinates is perfect. Indeed the elementary matrices
+generate it by elimination and each is a commutator, using a third
+coordinate. Thus these isometries lie in the derived group. Use the
+symplectic description for type $B_2=C_2$ and for odd orthogonal
+groups in even characteristic. In all these constructions we have
+embeddings before taking the projective quotient. A central
+quotient can kill only central elements of the embedded subgroup.
+
+\paragraph{Exceptional groups with a fixed simple root.}
+In a split group use a simple root and its negative. For
+$\prescript{3}{}{D}_4$ and $\prescript{2}{}{E}_6$ choose a simple
+root fixed by the diagram symmetry. In the simply connected
+algebraic group the two root subgroups give a copy of
+$\mathrm{SL}_2$ over the algebraic closure. In a standard pinning
+the defining endomorphism acts on the two parameters by
+$u\mapsto u^q$. The elementary matrices over $\F_q$ therefore
+generate a copy of $\mathrm{SL}_2(q)$ in the fixed group.
+Passing to the simple quotient gives $L(q,1)$. See
+\cite[Notation 2.2(B), proof of Proposition 2.5 and Definition 3.1]{BMO}.
+This argument also works for $q=2,3$ when the ambient group is
+simple. It does not require simplicity of the rank-one subgroup.
+
+\paragraph{Ree and Suzuki groups.}
+For $\prescript{2}{}{G}_2(q)$ with $q>3$ the involution centralizer
+is $C_2\times\PSL_2(q)$ \cite[Section 9.3, Theorem 19(ii)]{WilsonRee}.
+For $\prescript{2}{}{F}_4(q)$ with $q>2$ use the $\mathrm{SL}_2(q)$
+from the stabilizer of opposite lines, with roots $\pm\omega$
+\cite[Section 9.4]{WilsonRee}.
+For $\prescript{2}{}{B}_2(q)$ use Sections 4.2 and 6.1 of the same
+paper. The maps $f_{0,b}$ fix $e_{-1}$ and send $e_i$ to
+$e_i+b e_{-1}$. Uniqueness with these two prescribed images gives
+$f_{0,b} f_{0,d}=f_{0,b+d}$. A diagonal element with entries
+$\lambda_1=u$, $\lambda_i=u^{\tau-1}$ has $\lambda_{-1}=u^{-1}$.
+Conjugation thus scales $b$ by $u^{-\tau}$, taking the diagonal
+map on the left. Here $\tau$ is a field automorphism, so all
+nonzero scalings occur. This torus has order $q-1$ and meets the
+translation group trivially, giving the required affine subgroup.
+\subsection{Checking the order formulas}
+
+Here are the exact equations in \texttt{Entry}. We write $q=p^f$
+with $p$ prime and $f\ge1$, and use $b$ again for $|\Out(T)|$.
+Let $z$ be the denominator in the simple order formula. Write
+\[
+                         zo=q^a P,\qquad b=zgf .
+\]
+The factors in $P$ are given before division by $z$. For the split
+order polynomials see \cite[p.~415]{Garge}. For the simple quotients
+and the twists see \cite[Tables 5 and 6]{Atlas} and \cite{KL}. In
+the Suzuki and Ree cases see also \cite[Section 8.1, Corollary 1]{WilsonRee}.
+For the automorphism factors see \cite[3.2--3.6]{Steinberg} and
+\cite[Definition 3.3 and Theorem 3.4]{BMO}.
+
+\paragraph{Finite cases.}
+For $\Alt_5,\ldots,\Alt_8$ and $\PSL_2(7)$ use, respectively,
+\[
+             (o,b)=(60,2),(360,4),(2520,2),(20160,2),(168,2).
+\]
+The remaining $27$ pairs in \texttt{finiteCases} are the orders and
+outer orders of the $26$ sporadic groups and the Tits group
+\cite{AtlasOnline}. Appendix~\ref{app:finite} lists all $32$
+pairs and their sources. They satisfy $16<o\le2^{256}$ and
+$b\le4$. This includes $\PSL_3(2)$ and $\PSL_4(2)$ by isomorphism,
+as well as the simple projective lines with $q<8$.
+The derived groups at small parameters are treated as in
+Section~\ref{sec:outer}. Different families need not be disjoint.
+
+\paragraph{Classical cases.}
+Put $P_j=\prod_{h=1}^j(q^{2h}-1)$. The following formulas use
+$\epsilon=1$ for the linear or plus type and $\epsilon=-1$ for
+the unitary or minus type.
+\begin{itemize}
+\item For $\PSL_2(q)$ with $q\ge8$, take
+$a=1$, $P=q^2-1$, $z=\gcd(2,q-1)$ and $g=1$.
+\item In the linear and unitary cases with $d\ge3$ take
+\[
+   a=d(d-1)/2,\quad P=\prod_{h=2}^d(q^h-\epsilon^h),\quad
+   z=\gcd(d,q-\epsilon),\quad g=2.
+\]
+Use $q\ge3$ if $d=3$. For the upper bound each factor is at most
+$q^{d+1}$. For the lower bound the first two factors have product
+greater than $q+1\ge z$.
+\item For symplectic and odd orthogonal groups take
+$a=t^2$, $P=P_t$, $z=\gcd(2,q-1)$. Take $g=2$ in rank two
+and even characteristic and $g=1$ otherwise. In the former case
+$z=1$, so $zg\le2$ throughout.
+\item For even orthogonal groups take
+\[
+   a=t(t-1),\quad P=(q^t-\epsilon)P_{t-1},\quad
+   z=\gcd(4,q^t-\epsilon).
+\]
+Here $g=2$ except that $g=6$ for $t=4$, $\epsilon=1$.
+The extra factor $q^t-\epsilon$ exceeds $4$. For the upper bound
+use $P_j\le q^{2j^2}$ and $q^t+1\le q^{t+1}$.
+\end{itemize}
+
+\paragraph{Exceptional cases.}
+In the table a list of positive integers denotes a product of
+factors $q^h-1$. A superscript $+$ means $q^h+1$ instead. The
+symbol $\Delta$ means $q^8+q^4+1$. Write $g_\ell=2$ if $p=\ell$
+and $g_\ell=1$ otherwise.
+\begin{center}
+\small
+\begin{tabular}{@{}lrlll@{}}
+\toprule
+Type & $a$ & $P$ & $z$ & $g$ \\
+\midrule
+$\prescript{2}{}{B}_2$ & 2 & $1,2^+$ & $1$ & $1$\\
+$\prescript{2}{}{G}_2$ & 3 & $1,3^+$ & $1$ & $1$\\
+$G_2$ & 6 & $2,6$ & $1$ & $g_3$\\
+$\prescript{3}{}{D}_4$ & 12 & $2,6,\Delta$ & $1$ & $3$\\
+$\prescript{2}{}{F}_4$ & 12 & $1,3^+,4,6^+$ & $1$ & $1$\\
+$F_4$ & 24 & $2,6,8,12$ & $1$ & $g_2$\\
+$E_6$ & 36 & $2,5,6,8,9,12$ & $\gcd(3,q-1)$ & $2$\\
+$\prescript{2}{}{E}_6$ & 36 & $2,5^+,6,8,9^+,12$ & $\gcd(3,q+1)$ & $2$\\
+$E_7$ & 63 & $2,6,8,10,12,14,18$ & $\gcd(2,q-1)$ & $1$\\
+$E_8$ & 120 & $2,8,12,14,18,20,24,30$ & $1$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first two rows $o=q^a(q^a+1)(q-1)$ lies between $q$ and
+$q^{2a+1}$. In the other rows $a\ge6$, $P(q)\ge P(2)>3\ge z$ and
+$zg\le6$. Bounding each plus factor by $q^{h+1}$ and $\Delta$ by
+$q^9$ gives $o\le q^{249}$ in all cases.
+
+\paragraph{A check on the field parameter.}
+For $\prescript{3}{}{D}_4(q)$ and $\prescript{2}{}{E}_6(q)$,
+the parameter $q$ is smaller than the field size in the untwisted
+construction. Steinberg \cite[p.~608]{Steinberg} uses fields of
+sizes $q^3$ and $q^2$, respectively. The field automorphism factors
+are therefore $3f$ and $2f$. This gives outer orders $3f$ and
+$2f\gcd(3,q+1)$. The expressions on p.~14 of the arXiv version of
+\cite{BEJ} omit these multipliers. At $q=2$, for instance,
+the \href{https://brauer.maths.qmul.ac.uk/Atlas/v3/exc/TD42/}{first}
+and \href{https://brauer.maths.qmul.ac.uk/Atlas/v3/exc/TE62/}{second}
+ATLAS entries give outer groups of orders $3$ and $6$. The bound
+$6f$ in Section~\ref{sec:outer} covers both.
+
+\subsection{The change in scale}
+
+\begin{proof}[Proof of Proposition~\ref{prop:weak}]
+Take the finite cases directly from $o\le2^{256}$. In all the
+other rows just considered we have $w\le k(32k+256)$. In the first
+row of the subgroup table use $d\le2k+3$. Put $l=\lfloor\lb i\rfloor$.
+Then \eqref{eq:qk} gives $q^k\le2^{l+2}$, so $k\le l+2$. Hence
+\[
+    \lb o \le (l+2)(32(l+2)+256)
+             \le (1+\max(64,16l))^2 .
+\]
+For the last inequality use $l\le4$ and $l\ge5$ separately.
+\end{proof}
+
+To use Proposition~\ref{prop:weak} in Section~\ref{sec:transitive},
+note that the sum of squared logarithms of the indices still bounds
+the sum of the logarithms of the component orders up to a constant.
+For the induction in Section~\ref{sec:tables} use
+$l=\max(64,16L)$ with $L=\lfloor\lb n\rfloor\ge6$. The budget
+$256\lfloor\lb s\rfloor+4l+3\le256L$ still holds, since
+$\lfloor\lb s\rfloor\le\lfloor L/2\rfloor+1$.
+
+There is one further point about the words themselves. To treat
+permutations on $2^r$ points, use the construction with parameter
+$R=16r$, extending both permutations to $2^R$ points by fixing
+the additional points. Every difference group lies in the
+embedded copy of $\Sym_{2^r}$. We can therefore run the induction
+on the original degree, with $16\lfloor\lb n\rfloor\le R$ on
+every subproblem. Vanishing by time $256r$ suffices since the
+sequence is decreasing and runs to time $256R$. For
+$F(r)=(r+1)^4(1+\lfloor\lb(r+1)\rfloor)$ we have
+$F(16r)\le6\cdot16^4 F(r)$. This leaves the exponent in the DFA
+theorem unchanged. The formal proof is in \texttt{ScaledCalendar.lean}.
+
+\section{Interface with the formal proof}\label{sec:interface}
+
+The source files in \texttt{lean/DFA} distinguish the statements one
+reads in the references from the internal assumptions used for the
+construction. The following conversions do not require any further
+facts about finite simple groups.
+
+\paragraph{Primitive actions.}
+In \texttt{MarotiReference.lean}, the hypothesis
+\texttt{DFA.Reference.Maroti} uses Mathlib's
+\texttt{MulAction.IsPreprimitive} for a subgroup of permutations.
+The large alternative is a bijection of the points with tuples of
+subsets. Each group element acts by coordinate permutations and a
+permutation of the positions, and every tuple of even permutations
+occurs with positions fixed. This is the action in Theorem~1.1(i)
+of \cite{Mar}. The proof of \texttt{primitive\_of\_maroti} includes
+the block quotient, complementation, uniqueness of the permutation
+of positions, the kernel embedding, and the special case of a single
+coordinate of singletons.
+
+\paragraph{Outer automorphisms.}
+The hypothesis \texttt{DFA.Reference.Kohl} in
+\texttt{OuterReference.lean} uses
+$2^{[\Aut(T):\Inn(T)]}<|T|$, precisely \eqref{eq:kohl}.
+The proof of \texttt{outer\_of\_kohl} constructs the quotient by the
+image of conjugation and proves the order and kernel conditions.
+
+\paragraph{Diameter.}
+The hypothesis \texttt{DFA.Reference.HelfgottSeress} in
+\texttt{DiameterReference.lean} quantifies over every generating
+set of the alternating group on $d$ points, with absolute constants $C>0,d_0$, and a signed product of length
+at most $\exp(C(\log d)^4\log\log d)$ for $d\ge d_0$. For
+$10\le d\le2^j$ one has
+\[
+   0\le\log d\le j+1,\qquad
+   \log\log d\le\log(j+1)
+       \le (1+\lfloor\lb(j+1)\rfloor)\log 2 .
+\]
+Increase $C$ to a natural number. This gives the integer budget of
+Section~1. For $d<d_0$, shortest paths have length at most
+$|\Alt_d|\le d_0^{d_0}$, and another fixed increase suffices. If a
+list product is defined in the opposite order, reverse the list.
+Neither the length nor membership in $X\cup X^{-1}$ changes.
+The lemma \texttt{diameter\_of\_helfgott\_seress} proves this
+conversion. In \texttt{MainResults.lean},
+\texttt{DFA.from\_references} invokes all three conversions to
+obtain the permutation estimate, and \texttt{DFA.from\_tables}
+requires only the diameter conversion and the data of
+Section~\ref{sec:tables}.
+
+\paragraph{Deriving all three reference statements.}
+The theorem \texttt{DFA.references\_from\_indices} in
+\texttt{MarotiDerivation.lean} proves the conjunction of the three
+\texttt{DFA.Reference} propositions above. Its sole hypothesis is
+\texttt{DFA.Verification.ActionData} from \texttt{IndexRows.lean}.
+It requires $|T|\ge32$ for each nonabelian finite simple group and,
+outside the alternating groups of degree at least nine, both the
+data of Section~\ref{sec:tables} and the automorphism order and
+index bounds in the proof of Lemma~\ref{lem:mu}. The latter are
+listed in \texttt{ActionRow}. The two sets of bounds are required
+at the same index $i$ of each proper subgroup.
+
+The proof of \texttt{ActionData.maroti} uses \texttt{BlockIndex.lean}
+and \texttt{ComponentOrders.lean} for the numerical alternative,
+\texttt{LocalStabilizer.lean} for the action of $B$, and
+\texttt{SubsetCoordinates.lean} for the equivariant bijection.
+Its numerical conclusion is $|U|<n^{1+\lfloor\lb n\rfloor}$ in
+degrees above $64$. The stronger product bound and the small degrees
+in Mar\'oti's paper are outside this statement. In the diameter
+theorem we need only the alternating groups.
+
+\paragraph{Proof from the table.}
+The results in \texttt{Classification.lean} have a single input,
+the simple group data of Section~\ref{sec:tables}. To pass from
+the integral diameter estimate to \eqref{eq:HS} take
+$j=\lceil\lb d\rceil$. Here are the names in the namespace
+\texttt{DFA}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Theorem\\
+\midrule
+Integral diameter bound & \texttt{diameter\_from\_data}\\
+Diameter bound \eqref{eq:HS} & \texttt{helfgott\_seress\_from\_data}\\
+Permutation identities & \texttt{from\_classification}\\
+DFA separation at all large lengths & \texttt{separation\_from\_classification}\\
+Divergence for all real exponents & \texttt{superpolylog\_from\_classification}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Proof without minimum degrees.}
+The entry point is \texttt{Structure.lean}. The argument
+\texttt{StandardData} is the assertion that the large alternating
+case and the list of Section~\ref{sec:models} cover all nonabelian
+finite simple groups. The files \texttt{ClassicalOrders.lean} and
+\texttt{ExceptionalOrders.lean} supply the order calculations.
+The fixed point argument is in \texttt{OrbitIndex.lean}.
+The affine and special linear calculations are in
+\texttt{ConjugateRows.lean} and \texttt{LinearBlock.lean}.
+In \texttt{Catalogue.lean} the theorems
+\texttt{StandardData.kohl} and \texttt{StandardData.degree} give
+\eqref{eq:kohl} and the alternative of Proposition~\ref{prop:weak}.
+The proof then gives \texttt{DFA.helfgott\_seress\_from\_structure},
+\texttt{DFA.from\_structure} and \texttt{DFA.separation\_from\_structure}.
+The theorem \texttt{DFA.superpolylog\_from\_structure} includes both
+the exact-length extremum and the single sequence of balanced pairs.
+
+\paragraph{Scope.}
+The Lean kernel checks implications with the hypotheses displayed
+as arguments. In the last proof, the classification, the identification
+of the group and outer orders with the displayed formulas, and the
+existence of the indicated subgroups are external. The check of
+these facts against the literature and the matrix models is a
+mathematical argument subject to independent review. This note was
+prepared with AI assistance.
+
+\begin{thebibliography}{10}
+\small
+\setlength{\itemsep}{2pt}
+
+\bibitem{BEJ}
+A. Ballester-Bolinches, R. Esteban-Romero and P. Jim\'enez-Seral,
+\href{https://doi.org/10.1007/s13398-022-01327-0}{Maximal subgroups
+of small index of finite almost simple groups},
+\emph{Rev. R. Acad. Cienc. Exactas F\'is. Nat. Ser. A Mat.}
+\textbf{116} (2022), article 183.
+\href{https://arxiv.org/abs/2203.16976v2}{arXiv:2203.16976v2},
+Theorem A and its proof.
+
+\bibitem{Atlas}
+J. H. Conway, R. T. Curtis, S. P. Norton, R. A. Parker and R. A. Wilson,
+\emph{Atlas of Finite Groups}, Clarendon Press, Oxford, 1985,
+especially the introductory tables of simple groups.
+
+\bibitem{AtlasOnline}
+R. A. Wilson et al.,
+\href{https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/}{ATLAS of
+Finite Group Representations}, version 3, entries for the sporadic
+groups and the \href{https://brauer.maths.qmul.ac.uk/Atlas/v3/exc/TF42/}{Tits group}.
+
+\bibitem{BMO}
+C. Broto, J. M. M{\o}ller and B. Oliver,
+\href{https://doi.org/10.1090/memo/1267}{Automorphisms of fusion
+systems of finite simple groups of Lie type},
+\emph{Mem. Amer. Math. Soc.} \textbf{262} (2019), no.~1267.
+Numbering as in
+\href{https://arxiv.org/abs/1601.04566v1}{arXiv:1601.04566v1}.
+
+\bibitem{DM}
+J. D. Dixon and B. Mortimer, \emph{Permutation Groups},
+Graduate Texts in Mathematics 163, Springer, 1996.
+
+\bibitem{Garge}
+S. M. Garge, \href{https://doi.org/10.1007/BF02829803}{On the orders
+of finite semisimple groups},
+\emph{Proc. Indian Acad. Sci. Math. Sci.} \textbf{115} (2005), 411--427.
+\href{https://arxiv.org/abs/math/0409452v2}{arXiv:math/0409452v2}.
+
+\bibitem{GMP}
+R. M. Guralnick, A. Mar\'oti and L. Pyber,
+\href{https://arxiv.org/abs/1603.00187v2}{Normalizers of primitive
+permutation groups}, see Lemma~7.7 in arXiv:1603.00187v2.
+
+\bibitem{HS}
+H. A. Helfgott and \'A. Seress,
+\href{https://doi.org/10.4007/annals.2014.179.2.4}{On the diameter of
+permutation groups}, \emph{Ann. of Math.} \textbf{179} (2014), 611--658.
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v179-n2-p04-p.pdf}{Publisher's text},
+especially pp.~625--654.
+
+\bibitem{KL}
+P. Kleidman and M. Liebeck, \emph{The Subgroup Structure of the Finite
+Classical Groups}, London Mathematical Society Lecture Note Series 129,
+Cambridge University Press, 1990, Chapter~5.
+
+\bibitem{Kohl}
+S. Kohl, \href{https://stefan-kohl.github.io/preprints/outbound.pdf}{A
+bound on the order of the outer automorphism group of a finite simple
+group of given order}, short note, 2003, Theorem~1.
+
+\bibitem{Mar}
+A. Mar\'oti, \href{https://doi.org/10.1016/S0021-8693(02)00646-4}{On
+the orders of primitive groups}, \emph{J. Algebra} \textbf{258}
+(2002), 631--640.
+\href{https://users.renyi.hu/~maroti/primitive.pdf}{Author's text},
+Theorem~1.1.
+
+\bibitem{Maz}
+V. D. Mazurov, \href{https://doi.org/10.1007/BF02261693}{Minimal
+permutation representations of finite simple classical groups.
+Special linear, symplectic, and unitary groups}, \emph{Algebra Logic}
+\textbf{32} (1993), 142--153.
+
+\bibitem{Steinberg}
+R. Steinberg, \href{https://doi.org/10.4153/CJM-1960-054-6}{Automorphisms
+of finite linear groups}, \emph{Canad. J. Math.} \textbf{12} (1960),
+606--615.
+
+\bibitem{VM}
+V. A. Vasil'ev and V. D. Mazurov,
+\href{https://doi.org/10.1007/BF00756348}{Minimal permutation
+representations of finite simple orthogonal groups},
+\emph{Algebra Logic} \textbf{33} (1995), 337--350.
+Translated from \emph{Algebra i Logika} \textbf{33} (1994), 603--627.
+
+\bibitem{Vas}
+A. V. Vasil'ev, Minimal permutation representations of finite simple
+exceptional groups, papers on
+\href{https://doi.org/10.1007/BF02366397}{$G_2,F_4$},
+\href{https://doi.org/10.1007/BF02671607}{$E_6,E_7,E_8$} and
+\href{https://doi.org/10.1007/BF02684081}{twisted groups},
+\emph{Algebra Logic} \textbf{35} (1996), 371--383,
+\textbf{36} (1997), 302--310, and \textbf{37} (1998), 9--20.
+
+\bibitem{Wilson}
+R. A. Wilson, \href{https://arxiv.org/abs/1701.02095v2}{Maximal
+subgroups of sporadic groups}, arXiv:1701.02095v2.
+
+\bibitem{WilsonBook}
+R. A. Wilson, \href{https://doi.org/10.1007/978-1-84800-988-2}
+{\emph{The Finite Simple Groups}}, Graduate Texts in Mathematics 251,
+Springer, 2009.
+
+\bibitem{WilsonRee}
+R. A. Wilson, \href{https://doi.org/10.1112/plms/pds091}{On the
+simple groups of Suzuki and Ree},
+\emph{Proc. Lond. Math. Soc.} \textbf{107} (2013), 680--712.
+\href{https://webspace.maths.qmul.ac.uk/r.a.wilson/pubs_files/SuzReeLMS.pdf}{Author's text}.
+
+\end{thebibliography}
+\clearpage
+\appendix
+\section{Checking the finite cases}\label{app:finite}
+
+The rows follow \texttt{Catalogue.finiteCases} in
+\texttt{ClassicalOrders.lean}. The middle columns give
+$o=|T|$ and $b=|\Out(T)|$. The proof from \texttt{StandardData}
+uses just these two numbers. For the separate check of primitive
+actions, $\mu$ is the smallest index in the list of maximal
+subgroups and $i_0$ is the lower bound used in Section~\ref{sec:primitive}.
+
+Each group name links to the ATLAS entry \cite{AtlasOnline} for
+the orders. Each value of $\mu$ links to its page in the
+\href{https://www.math.rwth-aachen.de/~Thomas.Breuer/ctbllib/ctbltoc/}{GAP
+Character Table Library}, version 1.3.10. For the $403$ entries in
+these maximal subgroup lists we checked that the subgroup order
+times the index is $o$, and took the least listed index in each
+row. These are checks on the data. Completeness of the subgroup
+lists remains a result from group theory.
+
+\begin{center}
+\fontsize{8.5pt}{10.8pt}\selectfont
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.08}
+\newcommand{\caseentry}[7]{%
+\href{https://brauer.maths.qmul.ac.uk/Atlas/v3/#1/}{$#3$}&
+$#4$&$#5$&
+\href{https://www.math.rwth-aachen.de/~Thomas.Breuer/ctbllib/ctbltoc/data/#2.html}{$#6$}&$#7$\\}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+$T$ & $o$ & $b$ & $\mu$ & $i_0$\\
+\midrule
+\caseentry{alt/A5}{A5}{\Alt_5}{60}{2}{5}{5}
+\caseentry{alt/A6}{A6}{\Alt_6}{360}{4}{6}{5}
+\caseentry{alt/A7}{A7}{\Alt_7}{2520}{2}{7}{7}
+\caseentry{alt/A8}{A8}{\Alt_8}{20160}{2}{8}{7}
+\caseentry{lin/L27}{L3(2)}{\PSL_2(7)}{168}{2}{7}{7}
+\addlinespace[2pt]
+\caseentry{spor/M11}{M11}{M_{11}}{7920}{1}{11}{11}
+\caseentry{spor/M12}{M12}{M_{12}}{95040}{2}{12}{11}
+\caseentry{spor/M22}{M22}{M_{22}}{443520}{2}{22}{22}
+\caseentry{spor/M23}{M23}{M_{23}}{10200960}{1}{23}{22}
+\caseentry{spor/M24}{M24}{M_{24}}{244823040}{1}{24}{24}
+\addlinespace[2pt]
+\caseentry{spor/J1}{J1}{J_1}{175560}{1}{266}{256}
+\caseentry{spor/J2}{J2}{J_2}{604800}{2}{100}{24}
+\caseentry{spor/J3}{J3}{J_3}{50232960}{2}{6156}{256}
+\caseentry{spor/J4}{J4}{J_4}{86775571046077562880}{1}{173067389}{16384}
+\caseentry{spor/Co1}{Co1}{\mathrm{Co}_1}{4157776806543360000}{1}{98280}{16384}
+\caseentry{spor/Co2}{Co2}{\mathrm{Co}_2}{42305421312000}{1}{2300}{256}
+\caseentry{spor/Co3}{Co3}{\mathrm{Co}_3}{495766656000}{1}{276}{256}
+\addlinespace[2pt]
+\caseentry{spor/HS}{HS}{\mathrm{HS}}{44352000}{2}{100}{24}
+\caseentry{spor/McL}{McL}{\mathrm{McL}}{898128000}{2}{275}{256}
+\caseentry{spor/Suz}{Suz}{\mathrm{Suz}}{448345497600}{2}{1782}{256}
+\caseentry{spor/He}{He}{\mathrm{He}}{4030387200}{2}{2058}{256}
+\caseentry{spor/HN}{HN}{\mathrm{HN}}{273030912000000}{2}{1140000}{16384}
+\caseentry{spor/Th}{Th}{\mathrm{Th}}{90745943887872000}{1}{143127000}{16384}
+\caseentry{spor/ON}{ON}{\mathrm{O'N}}{460815505920}{2}{122760}{16384}
+\caseentry{spor/Ru}{Ru}{\mathrm{Ru}}{145926144000}{1}{4060}{256}
+\caseentry{spor/Ly}{Ly}{\mathrm{Ly}}{51765179004000000}{1}{8835156}{16384}
+\addlinespace[2pt]
+\caseentry{spor/F22}{Fi22}{\mathrm{Fi}_{22}}{64561751654400}{2}{3510}{256}
+\caseentry{spor/F23}{Fi23}{\mathrm{Fi}_{23}}{4089470473293004800}{1}{31671}{16384}
+\caseentry{spor/F24}{F3+}{\mathrm{Fi}'_{24}}{1255205709190661721292800}{2}{306936}{16384}
+\caseentry{spor/B}{B}{\mathbb B}{4154781481226426191177580544000000}{1}{13571955000}{16384}
+\caseentry{spor/M}{M}{\mathbb M}{808017424794512875886459904961710757005754368000000000}{1}{97239461142009186000}{16384}
+\addlinespace[2pt]
+\caseentry{exc/TF42}{2F4(2)'}{{}^2F_4(2)'}{17971200}{2}{1600}{256}
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Here $|\Aut(T)|=ob$ since $T$ has trivial center. For example,
+$\mathrm{Co}_3$ has $\mu=276\ge256$ and
+$ob=495766656000<2^{48}$. For $\mathrm{Fi}_{22}$ the outer
+factor doubles the order, giving $129123503308800<2^{48}$.
+The other rows can be read in the same way.
+
+\clearpage
+\section{Checking the indices for groups of Lie type}\label{app:indices}
+
+We check the exponents in Lemma~\ref{lem:mu} using the minimal
+actions of \cite{Maz,VM,Vas}, listed in \cite[pp.~7--14]{BEJ}.
+Minimality is external here. Section~\ref{sec:models} does not
+need it. Write $[j]_q=(q^j-1)/(q-1)\ge q^{j-1}$.
+
+\paragraph{Classical groups.}
+The linear degrees are given in Lemma~\ref{lem:mu}. For
+$\PSU_3(q)$ and $\PSU_4(q)$ the indices are $q^3+1$ and
+$(q^3+1)(q+1)$, respectively, except for $\PSU_3(5)$. For $d\ge5$
+the singular point count satisfies
+\[
+        \frac{(q^d-(-1)^d)(q^{d-1}-(-1)^{d-1})}{q^2-1}
+            \ge q^{2d-4}\ge q^d
+\]
+by dividing the even power minus one by $q^2-1$.
+When $q=2$ and $d\ge6$ is even use $2^{d-1}(2^d-1)/3\ge 2^d$
+instead. For $\PSp_{2t}(q)$ at $q\ge3$, use $[2t]_q$ except for
+$\PSp_4(3)\simeq\PSU_4(2)$, of index $27=3^3$. In odd orthogonal
+dimension $2t+1\ge7$ at odd $q$, use $[2t]_q$ for $q>3$ and
+$3^t(3^t-1)/2\ge3^{2t-1}$ for $q=3$.
+
+In even orthogonal dimension $2t$ and type $\epsilon=\pm1$, the
+singular point count is
+\[
+            (q^t-\epsilon)(q^{t-1}+\epsilon)/(q-1)\ge q^{2t-2}.
+\]
+Indeed the number $Z_t$ of zeros including the zero vector satisfies
+$Z_t=qZ_{t-1}+(q-1)q^{2t-2}$ by adjoining a hyperbolic pair.
+Starting with $Z_1=q+\epsilon(q-1)$ gives
+$Z_t=q^{2t-1}+\epsilon(q-1)q^{t-1}$. Divide $Z_t-1$ by $q-1$.
+This gives $t-1$ for the second exponent in the index of the
+singular point stabilizer, where \cite[p.~11, last paragraph]{BEJ}
+prints $t+1$. For plus type at $q=2,3$ the smaller degree
+$q^{t-1}[t]_q$ also suffices. The bound $q^{2t-2}$ is recorded
+in \cite[proof of Theorem~1.1, step~2]{Mar}.
+
+\paragraph{Exceptional groups.}
+The degrees below imply the powers of $q$ in Lemma~\ref{lem:mu}.
+For $G_2$ take $q\ge5$, with $351,416$ at $q=3,4$ as before.
+For the twists take the simple parameters in that lemma.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{\qquad}ll@{}}
+\toprule
+Type & Degree & Type & Degree\\
+\midrule
+$\prescript{2}{}{B}_2$ & $q^2+1$ & $\prescript{2}{}{G}_2$ & $q^3+1$\\
+$G_2$ & $[6]_q$ & $\prescript{3}{}{D}_4$ & $(q^8+q^4+1)(q+1)$\\
+$F_4$ & $[12]_q(q^4+1)$ & $\prescript{2}{}{F}_4$ & $(q^6+1)(q^3+1)(q+1)$\\
+$E_6$ & $[9]_q(q^8+q^4+1)$ & $\prescript{2}{}{E}_6$ & $[12]_q(q^6-q^3+1)(q^4+1)$\\
+$E_7$ & $[14]_q(q^9+1)(q^5+1)$ &
+$E_8$ & $[30]_q(q^{12}+1)(q^{10}+1)(q^6+1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $E_8$ the parabolic in \cite[p.~13]{BEJ} has order
+$q^{57}(q-1)\gcd(2,q-1)|E_7(q)|$. Section~\ref{sec:models} gives
+\[
+ \frac{|E_8(q)|}{q^{57}(q-1)\gcd(2,q-1)|E_7(q)|}
+   =\frac{(q^{30}-1)(q^{24}-1)(q^{20}-1)}
+          {(q-1)(q^6-1)(q^{10}-1)} .
+\]
+The first factor in the simplified degree is therefore $[30]_q$.
+The preprint gives $[20]_q$. Both exceed the required $q^{16}$.
+\end{document}

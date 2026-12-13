@@ -1,0 +1,3255 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,enumitem}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Quasipolynomial positive identities and deterministic word separation},
+ pdfauthor={Chen Xu and Kenneth Regan},pdfsubject={Working draft, December 13, 2026}}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=3000
+\setlength{\emergencystretch}{1.8em}
+\setlist{leftmargin=1.65em,itemsep=2pt,topsep=4pt}
+\setcounter{tocdepth}{1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\mathfrak A}
+\newcommand{\Sym}{\mathfrak S}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Sep}{\operatorname{Sep}}
+\newcommand{\Sepp}{\operatorname{Sepp}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\La}{\lambda}
+\newcommand{\Lb}{\Lambda}
+\newcommand{\pay}{\ell_b}
+\newcommand{\free}{\Psi}
+\title{Quasipolynomial Positive Identities\\and Deterministic Word Separation}
+\author{Chen Xu and Kenneth Regan}
+\date{December 13, 2026\\[3pt]\normalsize Working draft}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every sufficiently large $n$ we construct two distinct binary
+words of length $n$, with the same letter counts, that require
+$\exp(\Omega((\log n/\log\log n)^{1/4}))$ states to separate by a
+deterministic finite automaton. We prove two estimates. First, an
+equal-length identity for permutations on $k$ points gives one for
+arbitrary transformations with a length multiplier of
+$\exp(O((\log k)^2))$. Second, there are positive permutation
+identities of length $\exp(O((\log k)^4\log\log k))$.
+The first proof changes the alphabet until a common word induces
+permutations on its image. The second constructs one word that
+controls simple quotients with many different periods.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A complete deterministic finite automaton (DFA) \emph{separates}
+two words if it accepts exactly one of them. For distinct binary
+words $u,v$ write $\Sep(u,v)$ for the least number of states of
+such an automaton. Put
+\[
+ \Sep(n)=\max_{\substack{u\ne v\\|u|,|v|\le n}}\Sep(u,v),
+ \qquad
+ \Sep_{=}(n)=\max_{\substack{u\ne v\\|u|=|v|=n}}\Sep(u,v).
+\]
+Write $\Sepp$ for the corresponding quantities when both transition
+maps must be permutations. We use natural logarithms unless a base
+is displayed.
+
+\begin{theorem}\label{th:separation}
+There is an absolute $c>0$ such that for every sufficiently large
+$n$ some two distinct words $U_n,V_n\in\{x,y\}^n$ with the same
+letter counts satisfy
+\begin{equation}\label{eq:headline}
+     \Sep(U_n,V_n)\ \ge\
+        \exp\!\left(c\left(\frac{\log n}{\log\log n}\right)^{1/4}\right).
+\end{equation}
+In particular, for every fixed real $a$,
+$\Sep_{=}(n)/(\log n)^a\to\infty$ as $n\to\infty$.
+\end{theorem}
+
+The lower bound holds for $\Sep(n)$ and for both permutation
+variants as well. Our argument concerns deterministic automata.
+
+\subsection{Identities and the two length bounds}
+
+Let $\mathcal T_k$ be the monoid of all maps on $[k]=\{1,\ldots,k\}$,
+and $\Sym_k,\A_k$ the symmetric and alternating groups. We write
+actions on the right, in reading order, so $p(uv)=(pu)v$. A
+\emph{positive binary identity} for a monoid $M$ consists of distinct
+words $u,v$ over $\{x,y\}$ such that
+\[
+                         u(X,Y)=v(X,Y)\quad(X,Y\in M).
+\]
+We call it \emph{balanced} if $|u|_x=|v|_x$ and $|u|_y=|v|_y$.
+Let $h_T(k)$ and $h_S(k)$ be the least common lengths of equal-length
+identities for $\mathcal T_k$ and $\Sym_k$, respectively. These
+minima are finite, since only finitely many simultaneous evaluation
+tables are possible. We count lengths after all substitutions.
+
+\begin{theorem}\label{th:bounds}
+For $k\ge2$ and $r=\lceil\log_2 k\rceil$,
+\begin{equation}\label{eq:transferbound}
+             h_S(k)\le h_T(k)\le k^{544(r+1)+2}h_S(k).
+\end{equation}
+For all sufficiently large $k$,
+\begin{equation}\label{eq:permbound}
+            h_S(k)\le \exp\!\big(O((\log k)^4\log\log k)\big).
+\end{equation}
+Both monoids therefore admit balanced positive binary identities of
+common length at most $\exp(O((\log k)^4\log\log k))$.
+\end{theorem}
+
+\begin{proof}[Deduction of Theorem~\ref{th:separation}]
+For distinct words $u,v$, agreement on $\mathcal T_k$ is equivalent
+to $\Sep(u,v)>k$. Indeed, all smaller tables extend by adjoining fixed
+points, and differing transformations admit a start with distinct
+endpoints, one of which can be the sole accepting state. The same
+argument works for permutations. Appending a common suffix preserves
+both agreement and distinctness. Consequently
+\[
+     \Sep_{=}(n)>k\quad\Longleftrightarrow\quad h_T(k)\le n.
+\]
+Also any equal-length identity $u=v$ gives the balanced identity
+$uv=vu$ of twice the length, distinct by its first block.
+
+Set $k=\lfloor\exp(c(\log n/\log\log n)^{1/4})\rfloor$.
+For $0<c\le1$ fixed and large $n$,
+$(\log k)^4\log\log k\le c^4\log n$. Choose $c$ sufficiently small.
+The balanced identity from Theorem~\ref{th:bounds} has length at most
+$n$. Pad both sides on the right with $x$'s to length $n$. This
+proves \eqref{eq:headline}, since an integer greater than $k$ exceeds
+the argument of the floor. For any fixed $a$,
+$c(\log n/\log\log n)^{1/4}-a\log\log n\to\infty$, as
+$\log n/(\log\log n)^5\to\infty$.
+\end{proof}
+
+\subsection{Earlier work}
+
+The identity formulation of word separation appears in
+\cite{BKSS,DESW,KS}. Bulatov, Karpova, Shur and Startsev
+\cite[Corollary 17 in the preprint]{BKSS} proved a permutation lower bound of
+$(3/2-o(1))\log n$. Xu and Regan \cite[Theorems A.1 and A.2]{XR} obtained
+$(1-o(1))\log n\log\log n$. Howe, Huffman, Kohlmeyer and Kruer
+\cite[Theorem 1.1]{HH} transferred this bound to general DFAs by constructing a
+common word reaching minimum rank on suitable closed components.
+
+A difficulty with permutation identities is that a short group
+word may use inverses. Replacing each inverse by a fixed positive
+power can be expensive, since the exponent of $\Sym_k$ is
+$\operatorname{lcm}(1,\ldots,k)$. Section~\ref{sec:invert} gives
+a way to merge candidate inverses. We apply it both to generating
+lists and to blocks of a prescribed duration.
+
+\subsection{Outline of the proof}
+
+The quantifiers matter throughout. At a given $k$ the same pair of
+binary words must work on every assignment of the two maps. A
+choice that depends on the assignment is useful only if we can
+implement it inside a fixed word.
+
+\paragraph{Transformations.}
+Section~\ref{sec:transfer} constructs one short word $W$ such that
+$xW$ and $yW$ permute the image of $W$ on every table. We can then
+substitute $xW,yW$ in a permutation identity and prefix $W$. To
+obtain this return property, we replace the alphabet repeatedly
+while retaining three distinguished words. A stopped walk supplies
+a list of local moves. Inserting these moves at common positions
+halves a measure of the incompleteness of the strongly connected
+components. Once every component is complete, two counts into one
+unchanged fiber certify a permutation action.
+
+\paragraph{Groups.}
+For permutations, factoring out the first generator turns a word
+into a product of conjugates at prescribed times. For example, if
+$D=yx^{-1}$, then
+\[
+                 xyxy=(xDx^{-1})(x^3Dx^{-3})x^4.
+\]
+We arrange for these products to agree first in simple quotients,
+then in the whole group. Each new list of words generates a normal
+subgroup of the previous group of differences. This lets us bound
+the number of comparisons on a given scale
+(Sections~\ref{sec:reduce}--\ref{sec:rounds}).
+
+\paragraph{Prescribed times.}
+In a simple quotient the list of conjugates returns after $h$ steps
+up to an inner automorphism. The period $h$ varies with the input.
+Sections~\ref{sec:tools}--\ref{sec:uniform} construct the group words
+needed to handle one period. Sections~\ref{sec:schedule}--\ref{sec:cost}
+put them into a common sequence of positions. We split the periods
+into two sets. We repeat one child's word within each row and the
+other child's intervening words across rows. Depending on the
+period, one child can then correct the unknown effects of the other.
+The cost of a combination is a controlled multiple of the longer
+child duration. This is what allows logarithmically many levels.
+
+\paragraph{Inputs and verification.}
+The three group-theoretic inputs are Mar\'oti's primitive-group
+theorem \cite{Maroti}, Kohl's outer automorphism bound \cite{Kohl},
+and the alternating-group diameter theorem of Helfgott and Seress
+\cite{HS}. They use the classification of finite simple groups.
+The transfer \eqref{eq:transferbound} is independent of them.
+A second proof in Lean starts with orders and standard subgroups
+of finite simple groups. It includes the diameter argument and
+avoids minimum permutation degree tables
+(Section~\ref{sec:verification}). The length bounds concern the
+resulting words. The searches for common choices can take much longer.
+
+\begingroup
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{1.8em}}
+\makeatother
+\setlength{\parskip}{2pt}
+\tableofcontents
+\endgroup
+\clearpage
+\section{A common return word for transformations}\label{sec:transfer}
+
+Let $E$ be a nonempty finite set. The letters $x,y$ act by arbitrary maps $E\to
+E$, written on the right, so $p(uv)=(pu)v$. Write $EW$ for the image under a word
+$W$ and $\eps$ for the empty word. Fix $k\ge 2$ and put $r=\lceil\log_2 k\rceil$.
+
+\begin{theorem}\label{th:regularizer}
+There exists a single nonempty binary word $W$, of length at most
+\[
+                             k^{544(r+1)},
+\]
+such that $W,xW,yW$ all permute $EW$ on every binary table with at most $k$ states.
+\end{theorem}
+
+\begin{corollary}\label{cor:transfer}
+\[
+    h_S(k)\ \le\ h_T(k)\ \le\ k^{544(r+1)+2}\,h_S(k).
+\]
+\end{corollary}
+\begin{proof}
+Restriction gives the lower inequality. For a permutation identity $u=v$ of equal
+positive lengths, use the words
+\[
+                         Wu(xW,yW),\qquad Wv(xW,yW).
+\]
+The prefix puts each start in $EW$. The two blocks permute that set, so the words
+agree. They are distinct by parsing the equal-length blocks. Their common length
+is
+$|W|+(1+|W|)|u|\le (1+2|W|)|u|$, which gives the stated bound.
+\end{proof}
+
+\paragraph{Why the image matters.}
+A table might admit a word of very small image only after a rare pattern is read.
+Our word need only reach an image where the indicated three moves act bijectively.
+We can therefore change the available moves while keeping these three in view.
+First we make every strongly connected component of a new graph complete. Then we
+compare two counts on one unchanged fiber to force bijectivity.
+
+\paragraph{Simultaneous choices.}
+Work on a fixed set of size $k$. All word lists will be chosen simultaneously for
+the $k^{2k}$ original tables on it. The alphabet at every step is a common finite
+set of binary words. It acts on the same $k$ points throughout. Tables on fewer
+points embed by adding fixed points. Injectivity on the larger image restricts to
+injectivity on the smaller image, which each of the three words preserves.
+
+\subsection{One list for all tables}
+
+Suppose there are at most $2^q$ requirements. At each position a random choice
+from a common finite distribution meets each given requirement with probability at
+least $1/m$, where $m$ is a positive integer. A requirement can depend on the
+choices at earlier positions. A list meets it if some position succeeds.
+
+\begin{lemma}\label{lem:choose}
+A common list of $m(q+1)$ choices meets every requirement. If each requirement
+instead has an integer potential in $[0,k]$ which never increases, and success
+gives either a desired prefix or a strict drop, then $(k+1)m(q+1)$ choices suffice
+to obtain a desired prefix for each requirement.
+\end{lemma}
+\begin{proof}
+Of the requirements still unmet, a fraction at most $1-1/m$ remain unmet on
+average after the next choice. Choose an outcome no worse than that average. For
+$0\le p\le 1$,
+\[
+                   (1-p)^j(1+jp)\le 1
+\]
+by induction. In particular $(1-1/m)^m\le 1/2$, so after the stated number of
+choices fewer than one requirement remains. For the second assertion repeat the
+argument in $k+1$ batches, each time starting with all requirements in their
+current states. A given potential cannot drop in every batch.
+\end{proof}
+
+\paragraph{A finite stopped walk.}
+
+Let $\cA$ be a nonempty alphabet of binary words. In this graph each $a\in\cA$
+gives the edge $x\to xa$, where $x$ here denotes a state. Let $P$ average
+uniformly over these letters. Write $B_j(x)$ for the set reachable in at most $j$
+edges. Use $m\ge|\cA|$ and set
+\[
+  d=8k^2,\qquad \delta=1/d,\qquad s=8d^2(4m)^3,\qquad
+  p=1/s,\qquad N=sd .
+\]
+Stop before each step with probability $p$. If the walk takes $N$ steps, force a
+stop there. Sample the binary word $v$ by this rule, using the same letters for
+all starting points of a table.
+
+Write $G_i(x,y)$ for the probability of stopping at $y$ from $x$ \emph{strictly
+before} $i$ steps. Here $G_0=0$ and $G_{i+1}=pI+(1-p)PG_i$. For $G=G_N$ we have
+\begin{align}
+ G &\le pI+(1-p)PG, \label{eq:green}\\
+ 0\le \Pr(xv=y)-G(x,y)&\le (1-p)^N\le\delta. \label{eq:tail}
+\end{align}
+The first inequality holds entry by entry by monotonicity in $i$. The second
+counts the paths forced to stop, using the inequality from Lemma~\ref{lem:choose}.
+
+For fixed $y$, if a function $f$ satisfies $f(x)\le p f(y)+(1-p)(Pf)(x)$ for $x\ne
+y$, then $f(y)$ is a maximum. Indeed, any strictly larger maximum would contradict
+that inequality at its maximizer. Applying this to the nonnegative column
+$G(\cdot,y)$ in \eqref{eq:green} gives
+\[
+                              G(x,y)\le G(y,y).
+\]
+
+\subsection{Moving between nearby points}
+
+\begin{lemma}\label{lem:list}
+There is a common list $v_1,\ldots,v_M$ of words of at most $N$ letters each, with
+\[
+                           M=2d(2k^2+2k+2),
+\]
+such that on each table there is a set $H$ with the following properties.
+\begin{enumerate}[label=(\roman*)]
+\item Some $v_i$ sends the whole table into $H$.
+\item If $x,y\in H$ and $B_3(x)\cap B_3(y)\ne\varnothing$, some $v_j$ sends $x$ to $y$.
+\end{enumerate}
+The list size $M$ is independent of the size of the alphabet.
+\end{lemma}
+\begin{proof}
+Take $H=\{y:G(y,y)\ge\delta\}$. By column maximality and \eqref{eq:tail}, every
+pair $x,y$ with $y\notin H$ satisfies $\Pr(xv=y)\le2\delta$. A union bound over
+pairs gives failure probability at most $2k^2\delta=1/4$ in (i).
+
+For a fixed column $y$, put $D(x)=G(y,y)-G(x,y)\ge0$. From \eqref{eq:green},
+\[
+                    (1-p)(PD)(x)\le D(x)+p .
+\]
+Each edge $x\to z$ therefore gives $D(z)\le 2m(D(x)+p)$ since $1-p\ge1/2$. This
+also holds for a step staying at $x$. Starting at $y$ with deficit zero and taking
+up to three steps gives
+\begin{equation}\label{eq:deficit}
+          G(y,y)-G(z,y)\le (4m)^3p=\delta^2/8
+                  \qquad (z\in B_3(y)).
+\end{equation}
+
+Now suppose $x,y\in H$ have a common point $z$ in their three-step sets. The same
+maximum argument applies to the two-column combination
+\[
+       f(w)=G(w,y)+cG(w,x),\qquad c=\frac{1-G(x,y)}{G(x,x)}.
+\]
+Indeed $0\le c\le1/\delta$, $f(x)=1$, and \eqref{eq:green} gives $f(w)\le
+p+(1-p)(Pf)(w)$ for $w\ne x$. In particular $f(z)\le f(x)$. Applying
+\eqref{eq:deficit} to both columns,
+\[
+    G(x,y)\ \ge\ G(z,y)-c\big(G(x,x)-G(z,x)\big)
+      \ \ge\ \delta-(1+1/\delta)\delta^2/8\ \ge\ \delta/2 .
+\]
+By \eqref{eq:tail}, this lower bound also holds for $\Pr(xv=y)$.
+
+There are at most $k^{2k}(1+k^2)\le 2^{2k^2+2k+1}$ requirements over all original
+tables. Each has probability at least $1/(2d)$. Apply Lemma~\ref{lem:choose}. The
+distribution on words is identical across the requirements, even though $G$ and
+$H$ depend on the table.
+\end{proof}
+
+The three-step radius will let us associate two mutually separated old points to
+each separated new point. It is important here that the list controls both
+directions of a move.
+
+\subsection{Making each component complete}
+
+A set in one strongly connected component is \emph{separated} if no two distinct
+points in it have edges in both directions. The width of a table is the largest
+size of such a set. Width one means that every two distinct points of a component
+have both directed edges.
+
+Start with the alphabet $\{\eps,x,y\}$. At every stage three marked words
+$R,xR,yR$ belong to the current alphabet, with $R=\eps$ initially. Choose the list
+in Lemma~\ref{lem:list} and write
+\[
+            F=v_1\cdots v_M=U_iV_i,\qquad
+            U_i=v_1\cdots v_i,\quad V_i=v_{i+1}\cdots v_M .
+\]
+For $R'=RF^k$ take the new alphabet consisting of its three marked words and
+\begin{equation}\label{eq:replace}
+         U_i\,v_j\,V_i\,F^b,
+         \qquad 0\le i\le M,\quad 1\le j\le M,\quad k\le b<2k .
+\end{equation}
+Every new letter is a word of old letters. Each ends in $F^k$.
+
+\begin{lemma}\label{lem:contract}
+If the old width is at most $2h$ with $h\ge1$, the new width is at most $h$.
+\end{lemma}
+\begin{proof}
+Fix a table and a new separated set $S$ with at least two points. Every $q\in S$
+has an incoming new edge, so $q\in EF^k$ and $q$ lies on an $F$-cycle of length at
+most $k$. This last fact follows by repetition among the first $k+1$ iterates of
+any point.
+
+Choose $i$ as in Lemma~\ref{lem:list}(i). For $q\in S$ put $\widehat q=qU_i$. Then
+$\widehat q\in H$ and $\widehat q$ is in the same old component as $q$. In fact
+$V_i$ takes $\widehat q$ to $qF$, from which a power of $F$ returns to $q$. All
+the points of $S$ are in one old component since new paths are old paths.
+
+If $B_3(\widehat p)$ and $B_3(\widehat q)$ meet, a $v_j$ takes $\widehat p$ to
+$\widehat q$. From $p$ the letter \eqref{eq:replace} then reaches $qF^{b+1}$. Some
+allowed $b$ gives $q$, as the $k$ consecutive exponents contain a multiple of its
+cycle length. Interchanging the points gives the reverse edge. Hence the balls for
+distinct points of $S$ are disjoint. All table-dependent choices here select edges
+of the already fixed alphabet.
+
+For each $p\in S$ take an old path from $\widehat p$ to another $\widehat q$. It
+must leave $B_1(\widehat p)$. Its first point $z_p$ outside that set is in
+$B_2(\widehat p)$ and in the same old component. The pair $\widehat p,z_p$ lacks
+the forward edge. Between two such pairs there is no edge in either direction,
+since its endpoint would be in both three-step sets. These $2|S|$ points thus form
+an old separated set, proving the bound.
+\end{proof}
+
+Since the initial width is at most $k\le2^r$, after $r$ replacements it is one.
+Add $\eps$ to the final alphabet $\cA$ to supply loops. Each component of this
+graph is now complete, including its loops.
+
+\subsection{Testing counts in the closed components}
+
+A component $C$ of the final graph is closed if every letter maps $C$ into $C$.
+Let $m\ge|\cA|$. We need two common choices. The first puts all starts into closed
+components. The second lets us infer an exact size from counts within any such
+component.
+
+For a start $x$ use as potential the number of points reachable from $x$,
+including itself. This never increases along a path, and it drops on leaving a
+component. From a point in a nonclosed component, one letter reaches the tail of
+an exit edge and one more letter leaves. Uniform choice from the set of two-letter
+products gives this event probability at least $1/m^2$. By Lemma~\ref{lem:choose}
+on the $k^{2k}k$ table-start pairs, a common string of pairs reaches closed
+components from all starts. Append the letter $xR$ to ensure nonempty binary
+expansion and call the result $B$.
+
+For $I\subseteq C$, $L\subseteq E$, and a word $f$, put
+\[
+                         N_{I,L}(f)=|\{a\in I:af\in L\}|.
+\]
+\begin{lemma}\label{lem:count}
+There is a common set $\cF$ of at most $3+d(2k^2+4k+1)$ words over $\cA$ including
+\[
+                             RB,\qquad (xR)B,\qquad (yR)B
+\]
+with the following property. For any closed $C$, any $I,J\subseteq C$ and any
+$L\subseteq E$,
+\[
+       \left[\,N_{I,L}(f)=N_{J,L}(f)=1\quad\forall f\in\cF\,\right]
+                                  \quad\Longrightarrow\quad |I|=|J|.
+\]
+\end{lemma}
+\begin{proof}
+Let $f$ be a uniform independent walk of $md$ letters. On $C$ the oscillation of a
+function, its maximum minus its minimum, decreases under one averaging step by a
+factor at most $1-1/m$. From each point some letter reaches a minimizer, so the
+new maximum drops by at least $1/m$ of the old oscillation. The minimum cannot
+decrease. Applied to the indicator of $L$, this puts all $\Pr(af\in L)$, $a\in C$,
+in an interval $[\alpha,\alpha+\delta]$ since $(1-1/m)^{md}\le\delta$.
+
+Suppose the probability that one of the two counts differs from one is at most
+$\delta$. For $u=|I|$ the expected count lies in both $[1-\delta,1+k\delta]$ and
+$[u\alpha,u(\alpha+\delta)]$. Thus
+\[
+                     1-u\alpha\le(k+1)\delta,\qquad u\alpha-1\le k\delta .
+\]
+The same holds for $v=|J|$. Since $v-u=v(1-u\alpha)+u(v\alpha-1)$, both
+differences are bounded above by $k(2k+1)\delta<1$. Hence $u=v$.
+
+Whenever the sizes differ, a walk witnesses the failure of at least one count with
+probability greater than $\delta$. The tables and four subsets $C,I,J,L$ give at
+most $2^{2k^2+4k}$ requests. Apply Lemma~\ref{lem:choose} and include the three
+displayed words.
+\end{proof}
+
+\subsection{Controlling omissions on one common word}
+
+Starting with $Z=\eps$, repeatedly extend the current word $Z$ over the final
+alphabet. On a closed component $C$ put $S=CZ$, $s=|S|$. Each block in
+\[
+                              \cG=\{fZ:f\in\cF\}
+\]
+maps $S$ into $S$. Indeed $S\subseteq C$ and $Cf\subseteq C$. Our aim is that each
+block map $S$ onto itself. Call this condition \emph{stability} on $C$.
+
+\begin{lemma}\label{lem:gain}
+We can extend $Z$ to $Z'=ZUV$ by appending a polynomial number of blocks from
+$\cG$, using the same extension for every table. On each closed component, writing
+$s'=|CZ'|$, there are sets $I,D\subseteq S$ such that
+\begin{enumerate}[label=(\roman*)]
+\item $s'\le |I|$, and every block is injective on $I$,
+\item $|D|\le 2(s-s')$,
+\item if $z\in S\setminus D$ and $L_z=\{a\in E:aZ=z\}$, then $N_{I,L_z}(f)=1$ for every $f\in\cF$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+First append blocks from $\cG$. For each table and each initial set $S$ the size
+of the current image never increases. If some block is noninjective on the current
+image, the next uniform choice drops size with probability at least $1/|\cG|$. By
+Lemma~\ref{lem:choose} there is a common string $U$ of blocks such that on each
+input some prefix $U_j$ gives an image $I=SU_j$ on which every block is injective.
+An extension after $U$ can only decrease this image size.
+
+Next form the common set of words
+\[
+              \cH=\{U_j g:\ U_j\text{ a prefix in blocks of }U,\ g\in\cG\},
+\]
+including the choice $U_j=\eps$. On each invariant $S$ put
+$D=S\setminus\bigcap_{h\in\cH}Sh$. Starting with the empty word, now
+\emph{prepend} uniform choices from $\cH$. If the current word $V$ maps $S$ onto
+$s-e$ points, at least $s-2e$ of those outputs have a unique preimage in $S$.
+Indeed the remaining fibers each use at least two inputs.
+
+If $|D|>2e$, one of the unique preimages belongs to $D$. Some $h\in\cH$ misses it,
+so $ShV\subsetneq SV$. Prepending any $h$ never increases the image, since
+$Sh\subseteq S$. Lemma~\ref{lem:choose} now gives one $V$ with $|D|\le 2(s-|SV|)$
+simultaneously on all invariant sets. Both applications use at most $k^{2k}2^k$
+inputs. The second application reads the selected choices in reverse order.
+
+On a closed component $CZ'=SUV\subseteq SV$, giving (ii). For a point outside $D$
+in $S$ we have $z\in SU_j fZ=I fZ$ for every $f$, using the prefix chosen on this
+input. Injectivity makes each occurrence unique. This gives (iii).
+\end{proof}
+
+\subsection{An unchanged fiber forces a permutation}
+
+Fix a closed $C$ and consider two successive extensions $Z,Z',Z''$. Use the
+notation of Lemma~\ref{lem:gain} and primes for the second step. In particular
+$s\ge s'\ge s''$. We claim that
+\[
+                   4s''>3s \qquad\Longrightarrow\qquad
+                   \text{stability on }C\text{ at }Z'.
+\]
+Write $Z'=Zw$. Of the $s'$ outputs in $Sw=CZ'$, at least $2s'-s$ have a single
+preimage in $S$. Exclude $Dw$ and $D'$. The number excluded is at most
+\[
+                     |D|+|D'|\le 2(s-s'')<2s'-s
+\]
+by the assumed inequality. Choose a remaining singleton output $z'$ and let $z$ be
+its preimage. Thus $z\notin D$ and $z'\notin D'$. For every $a\in C$,
+\[
+                                 aZ=z\quad\Longleftrightarrow\quad aZ'=z'.
+\]
+The reverse implication uses $aZ\in S$ and uniqueness. The two fibers agree on all of $C$.
+
+By Lemma~\ref{lem:gain}(iii), all $f\in\cF$ give count one into this same fiber
+from both $I$ and $I'$. Here $If,I'f\subseteq C$, so agreement of the fibers on
+$C$ suffices. Lemma~\ref{lem:count} gives $|I|=|I'|$. Since $|I|\ge s'\ge |I'|$
+and $I'\subseteq CZ'$, it follows that $I'=CZ'$. All $fZ'$ are injective there,
+hence permutations. This proves the claim.
+
+Stability persists. If all $fZ$ permute $CZ$, then so does any appended sequence
+$w$ of such blocks. We have $CZw=CZ$ and every $fZw$ still permutes $CZ$.
+Consequently, if stability has not been reached after six extensions, the size on
+$C$ has dropped by a factor at most $(3/4)^3<1/2$. After $6(r+1)$ extensions every
+component must be stable, since all these images are nonempty and started with at
+most $k$ points.
+
+\subsection{Returning to the original table}
+
+Use the final $Z$ and put $W=RBZ$. This is nonempty by construction of $B$. For
+any original table the word $RB$ sends every point into some closed $C$, so
+\[
+                                  EW\subseteq\bigcup_C CZ .
+\]
+On every $CZ$ the words $W,xW,yW$ permute $CZ$ by stability and the three
+specified members of $\cF$. Thus $CZ=(CZ)W\subseteq EW$. The union is exactly
+$EW$, and all three words map it onto itself. This proves the permutation
+assertion of Theorem~\ref{th:regularizer}.
+
+\subsection{Length of the common word}
+
+Here are the details behind the explicit exponent. Write
+\[
+      A=3+(M+1)Mk,\quad m=A+1,\quad
+      N=8d^3(4A)^3,\quad \ell=1+(2k+1)MN+N .
+\]
+Use $A$ as the upper bound on alphabet size in the stopped walk. It is valid
+initially and after each replacement by the count in \eqref{eq:replace}. The extra
+one in $m$ pays for the idle letter added at the very end. Since $|F|\le MN$ in
+old letters, the three marked words and every insertion have length at most $\ell$
+in those letters. Thus every final letter has binary length at most $\ell^r$.
+
+With $a$ choices and at most $k^{2k}2^k$ requirements, the second part of
+Lemma~\ref{lem:choose} uses at most
+\[
+                 b(a)=(k+1)a(2k^2+k+1)
+\]
+choices. The entry word $B$ therefore has length at most $2b(m^2)+1$ in final
+letters. The tests in Lemma~\ref{lem:count} have size and length bounds
+\[
+             |\cF|\le f=3+d(2k^2+4k+1),\qquad
+             \max_{v\in\cF}|v|\le L=2+2b(m^2)+md .
+\]
+Here $L$ also bounds the length of $RB$. In Lemma~\ref{lem:gain} there are at most
+$u=b(f)$ blocks in $U$ and at most $(u+1)f$ members of $\cH$. Each such member
+uses at most $u+1$ blocks. Put
+\[
+                     P=1+u+b\big((u+1)f\big)(u+1).
+\]
+Then $L+|Z'|\le P(L+|Z|)$ because each appended block has length at most $L+|Z|$.
+Starting at $\eps$, expanding into binary and counting the $6(r+1)$ extensions
+gives
+\[
+                           |W|\le \ell^r L P^{6(r+1)} .
+\]
+
+For clarity, the following are powers of $k$ bounding these quantities for every $k\ge2$.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Quantity & $M$ & $A$ & $m$ & $N$ & $\ell$ & $f$ & $L$ & $u$ & $P$ & $P^6$\\
+\midrule
+Exponent & 11 & 25 & 26 & 99 & 115 & 12 & 63 & 19 & 61 & 366\\
+\bottomrule
+\end{tabular}
+\end{center}
+One may bound a sum of two terms by adding one to the larger exponent and a
+product by adding the exponents. Use $d\le k^5$ and group $2k^2+2k+2$ as
+$2k^2+(k+(k+1))+1$. In total,
+\[
+                 115r+63+366(r+1)\le 544(r+1),
+\]
+which completes Theorem~\ref{th:regularizer}.
+
+\begin{example}[A cycle with local resets]
+
+Take $ga$ states $(i,j)$ with $i$ modulo $g$, $0\le j<a$, $g\ge5$ and $a\ge7$. Let
+$x$ advance by one position, carrying $(i,a-1)$ to $(i+1,0)$. Let $y$ reset
+$(i,j)$ to $(i,0)$. Write $H$ for these $g$ reset positions. In the initial graph
+the only distinct mutually adjacent pairs are $(i,0),(i,1)$, so its width is
+$g(a-1)$.
+
+For this particular table the following short list illustrates Lemma~\ref{lem:list}.
+\[
+                         y,\ \underbrace{x^a,y,\ \ldots,\ x^a,y}_{g\text{ pairs}} .
+\]
+The first entry maps every state into $H$, and the three-step sets from distinct
+points of $H$ are disjoint. The product $F$ maps all states to $H$ and fixes $H$.
+The marked words $F^k,xF^k,yF^k$ also fix $H$. Inserting one list member either
+fixes $H$ pointwise or advances the index $i$ by one. The new graph on $H$ is a
+directed $g$-cycle with loops. Every other state has no incoming edge. Its width
+is now $g$.
+
+Next use the first $g$ powers, starting at zero, of a letter advancing this cycle.
+A positive power sends the entire table into $H$, and every ordered pair in $H$ is
+connected by one of the powers. The next inserted letters give all directed edges
+on $H$. The width is one. For $g=16$ and $a=12$ the respective widths are
+$176,16,1$. This example uses lists tailored to the table. Lemma~\ref{lem:list}
+supplies the common lists in the theorem.
+\end{example}
+\section{The reduction to quotient groups}\label{sec:reduce}
+
+We turn to the permutation estimate \eqref{eq:permbound}. By adjoining
+fixed points we may round $k$ up to a power of two. For the rest of
+the construction put
+\[
+ \begin{gathered}
+  k=2^{r_*},\qquad r_*\ge64,\qquad
+  \La=r_*+1,\qquad \Lb=1+\log_2\La,\\
+  R=k^2,\qquad r=\log_2 R=2r_*,\qquad Q=2^{2\La^2}.
+ \end{gathered}
+\]
+In particular $|\Sym_k|\le 2^R$. Our target is a positive identity
+of log length $O(\La^4\Lb)$, with absolute implied constants. Here and
+below a log length means the logarithm of a common upper bound on
+the expanded length, taken at least two. Write
+$\Ad_x(g)=xgx^{-1}$ and $[p,q]=p^{-1}q^{-1}pq$. The empty word
+is allowed in intermediate calculations.
+
+\subsection{Differences and masks}
+
+The current alphabet consists of $m\ge2$ distinct binary words of the same
+positive length, initially just $x,y$. On any original pair of permutations let
+$x,y_1,\ldots,y_{m-1}$ denote the evaluated letters of this alphabet. Write
+\[
+ \begin{aligned}
+   \Gamma&=\langle x,y_1,\ldots,y_{m-1}\rangle,\qquad \alpha=\Ad_x,\\
+   D_j&=y_jx^{-1},\quad D_{i,j}=\alpha^i(D_j),\qquad
+   H=\langle D_{i,j}:i\in\Z,\ 1\le j<m\rangle.
+ \end{aligned}
+\]
+Then $H$ is normal in $\Gamma$ since $x$ normalizes it and $y_j=D_jx$. The
+quotient $\Gamma/H$ is cyclic. Any $R$ consecutive time indices, with all $j$ at
+each time, generate $H$. Indeed use the first $s$ times starting at zero. An
+equality for successive $s$ implies invariance under $\alpha$ by finiteness. There
+can be at most $R$ strict increases by doubling. Translate by a power of $\alpha$.
+
+A mask $a$ of length $L$ has entries in $\{0,\ldots,m-1\}$. It chooses $x$ at a
+zero and $y_j$ at a $j$. With $D_{i,0}=1$ the resulting word has value $W_a x^L$,
+where
+\[
+                          W_a=\prod_{i=0}^{L-1} D_{i,a_i}.
+\]
+At a comparison we seek two distinct such masks $a,b$ of one length satisfying
+\begin{equation}\label{eq:goal}
+                  \pi(W_a)=\pi(W_b)
+        \qquad\text{for all epimorphisms }\pi:H\longrightarrow G,\quad G\in\mathcal C
+\end{equation}
+on every original assignment, for a specified family $\mathcal C$. We convert this
+comparison into many words of one length. Normality in the \emph{old} group is the
+reason for the extra words.
+
+\subsection{Short positive conjugators}
+
+\begin{lemma}\label{lem:escape}
+Let $|\Gamma|\le2^R$, with $R\ge1$, and let $\Gamma$ be generated by an ordered
+list of $m$ elements, repetitions allowed. There is a distribution on positive
+words of length at most $(m+R)^{O(1)}$, depending only on $m,R$, with this
+property. For $w\in\Gamma$, write $N_w$ for its normal closure in $\Gamma$. For
+every subgroup $U$ not containing $N_w$, and any fixed $Z\in\Gamma$, a draw $P$
+satisfies
+\[
+                    \Pr\{ZP w (ZP)^{-1}\notin U\}\ge\frac1{2(R+1)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Replace $U$ by $Z^{-1}UZ$ to take $Z=1$. Let $\mu_t$ be the law of the product of
+$t$ independent uniform choices among the $m$ letters and one extra identity,
+starting at $1$. Set
+\[
+       D=16(R+1)^2,\qquad T=32 D^2 (m+1)(R+1).
+\]
+Choose $t$ uniformly from $0,\ldots,T-1$ and draw $P$ according to $\mu_t$,
+deleting the extra identities in its word. We first prove for every generator $a$
+and every $f:\Gamma\to[0,1]$ that
+\begin{equation}\label{eq:almost}
+                D\big(\E f(aP)-\E f(P)\big)\le7 .
+\end{equation}
+
+We prove this using a sum of rational functions. For $x,y\in[0,1]$ put
+\[
+ \phi(x)=\sum_{i=0}^R\frac{x^2}{x+2^{-i}},\qquad
+ J(x,y)=\phi(x)-\phi(y)-\phi'(y)(x-y).
+\]
+The summand of $J$ for $r=2^{-i}$ equals $r^2(x-y)^2/((x+r)(y+r)^2)$. Choose the
+smallest available $r\ge\max(x,y)$, so $r\le 2(x+y+2^{-R})$. Keeping just that
+term gives
+\[
+                   (x-y)^2\le 16(x+y+2^{-R})J(x,y).
+\]
+By the elementary square inequality, for $0\le b\le1$,
+\[
+           D b |x-y|\le16D^2 J(x,y)+(x+y+2^{-R}).
+\]
+For a law $\mu$ put $V(\mu)=\sum_z\phi(\mu(z))$. This is between $0$ and $R+1$.
+Write $J(\mu,\nu)$ for the sum of the corresponding remainders over all $z$.
+Summing the square inequality over $z$, with $b=f(z)$ and using $|\Gamma|\le2^R$,
+gives for any $A>0$
+\begin{equation}\label{eq:event}
+         A\big|\E_\mu f-\E_\nu f\big|\le 16A^2 J(\mu,\nu)+3 .
+\end{equation}
+The walk law can equally be formed by adding each new independent letter on the
+left, by reversing the order of the independent choices. By translation invariance
+of $V$ and the cancellation of the linear terms,
+\[
+    \frac1{m+1}\sum_a J(a\mu_t,\mu_{t+1})=V(\mu_t)-V(\mu_{t+1}),
+\]
+where the sum includes the extra identity and $a\mu_t$ is left translation.
+Compare each of $a\mu_t,\mu_t$ to $\mu_{t+1}$ in \eqref{eq:event} with $A=D$. By
+nonnegativity of every remainder,
+\[
+ D\big(\E_{a\mu_t} f-\E_{\mu_t} f\big)
+      \le 32D^2(m+1)\big(V(\mu_t)-V(\mu_{t+1})\big)+6.
+\]
+Averaging over $t$ gives \eqref{eq:almost}. A word of length at most $R$ on the
+left therefore costs at most $7R/D$ in expectation, by telescoping with translated
+tests.
+
+Start a list with the empty word. Let $C$ be the intersection of $a^{-1}Ua$ over
+the current list of words $a$. If $C$ is not normal, some generator $x$ has $x C
+x^{-1}\not\subseteq C$ by finiteness. Some listed $a$ witnesses the failure of
+containment. Adjoin $ax$ to the list. The intersection strictly decreases and its
+size at least halves. After at most $R$ additions the intersection is normal in
+$\Gamma$, the list has at most $R+1$ words and each has length at most $R$.
+
+No conjugate of $w$ belongs to this normal subgroup. For each $P$, at least one of
+the retained words $a$ satisfies $(aP)w(aP)^{-1}\notin U$. Summing the
+probabilities of these events and comparing each $aP$ with $P$ gives
+\[
+       1\le (R+1)\big(\Pr\{PwP^{-1}\notin U\}+7R/D\big),
+\]
+as required.
+\end{proof}
+
+\subsection{A common string with many variants}
+
+\begin{lemma}\label{lem:normal}
+Given a comparison \eqref{eq:goal} of length $L$, one can replace the alphabet by
+at most $(R+1)^{O(1)}$ distinct words of one common length at most $(m+R)^{O(1)}
+L$ in current letters. On all original assignments the new group $H'$ is normal in
+$\Gamma$, contained in $H$, and killed by every map in \eqref{eq:goal}.
+\end{lemma}
+
+\begin{proof}
+Write $u,v$ for the literal words of the comparison and $w=vu^{-1}=W_b W_a^{-1}$
+for the evaluated difference. Form a new first letter
+\[
+                         B=z_1u\, z_2u\,\cdots\, z_tu
+\]
+and one variant for each displayed occurrence of $u$, replacing just that
+occurrence by $v$. Since $u,v$ have the same length and are distinct, so are all
+these words, including after expansion into binary letters. The differences from
+$B$ are conjugates of $w$ by the prefixes ending immediately before the designated
+occurrences.
+
+Choose the $z_i$ independently by Lemma~\ref{lem:escape}. For each table follow
+the subgroup generated by the differences so far. While proper in $N_w$ it
+increases at the next choice with conditional probability at least $1/(2(R+1))$.
+The earlier prefix is the fixed $Z$ of that lemma. There are at most
+$(k!)^2\le2^{2R}$ original assignments. In each of $R+1$ batches use
+Lemma~\ref{lem:choose} to ensure a strict increase or completion on every
+assignment. This uses
+\[
+                          t=(R+1)\,2(R+1)(2R+1)
+\]
+designated positions. Since $R+1$ strict increases would exceed $2^R$, a common
+choice gives $N_w$ everywhere.
+
+Shifts by $B$ preserve $N_w$, so $H'=N_w$. This subgroup lies in $H$. The
+intersection of the kernels in \eqref{eq:goal} is characteristic in $H$, hence
+normal in $\Gamma$, and contains $w$. It therefore contains $H'$.
+\end{proof}
+
+\subsection{Two families of quotients}\label{sec:phase}
+
+At each scale $g$ we will use two comparisons. The scales are the powers of two
+from $1$ through the least power of two $g_*\ge\La$. We use the following families
+at scale $g$.
+\[
+\begin{array}{ll}
+\text{Natural}&G=\A_d,\quad 10\le d\le d_g=\min(k,2^g),\\[2pt]
+\text{Bounded}&G\text{ nonabelian simple},\quad |G|\le q_g=2^{\La g}\le Q.
+\end{array}
+\]
+Empty families are skipped. Both families consist of simple groups. In the natural
+family only the degree cutoff applies. In either family set $d_{i,j}=\pi(D_{i,j})$
+for an epimorphism of \eqref{eq:goal}. Write $d_i$ for the list at time $i$. Two
+such streams are equivalent if an isomorphism matches their entire sequences of
+lists entry by entry. The least positive shift $h$ to an equivalent stream equals
+the orbit length of $\ker\pi$ under $\alpha$, since the $D_{i,j}$ generate $H$.
+There is a unique automorphism $\beta$ of $G$ with
+\[
+                     d_{i+h,j}=\beta(d_{i,j})\quad (i\in\Z,\ 1\le j<m).
+\]
+
+In every case $h\le R$. For nonabelian simple $G$, epimorphisms with distinct
+kernels give a surjection onto the direct product of their targets. To see this,
+adjoin a final factor to an already surjected product. The common kernel of the
+preceding maps goes to $G$ or $1$ by simplicity. In the latter case the map onto
+$G$ would factor through the earlier product and hence through a single
+coordinate, since different coordinate images commute and are normal in $G$. That
+repeats a kernel. Thus there are at most $\log_2|H|$ distinct kernels.
+
+\subsection{Preparing the first letter}\label{sec:prime}
+
+Before each nonabelian comparison we arrange that $\ord(x)$ has no prime factor at
+most $B$, where
+\[
+ B=512\La^2\ \ge\ \max\{64(r+1),\,4\log_2 Q\}.
+\]
+Use $x^{RJ_0}$ as the new first letter, with
+\[
+                        J_0=\prod_{p\le B}p^{\lfloor\log_p k\rfloor}
+\]
+over primes. For each of the first $R$ positions include every variant changing
+that position alone to $y_j$, $1\le j<m$. Their differences give exactly the first
+$R$ lists of generators of $H$. Hence $H$ is unchanged. All words are distinct and
+the log cost is $O(\log R+B\log k)=O(\La^3)$. A cycle in degree $k$ has length at
+most $k$, proving the order assertion. Lemma~\ref{lem:normal} resets the number of
+letters after each comparison. There are $1+R(m-1)$ new letters. As the normal
+replacement has $1+2(R+1)^2(2R+1)$ letters, every alphabet has size at most
+$k^{12}$, including just after preparation.
+
+In fact $h\,\ord(\beta)$ divides $\ord(x)$. The kernel orbit closes after
+$\ord(x)$ steps, so write $\ord(x)=ht$. Then $\beta^t\pi=\pi\alpha^{ht}=\pi$,
+which gives $\beta^t=1$ by surjectivity. In particular, after preparation neither
+$h$ nor $\ord(\beta)$ has a prime divisor at most $B$. In the bounded family
+Kohl's bound $|\operatorname{Out}(G)|<\log_2 |G|$ \cite{Kohl} implies that $\beta$
+is inner. In natural degree every automorphism is induced by a permutation, as
+recalled in Section~\ref{sec:read}. The square of any implementing permutation is
+even, so $\beta^2$ is inner. Since $\ord(\beta)$ is odd, $\beta$ is a power of
+$\beta^2$. A permutation centralizing every 3-cycle fixes each three-point set and
+therefore each point. In both families
+\[
+                           \beta=\Ad_a,\qquad a\in G
+\]
+for a unique $a$.
+
+\subsection{The abelian step}\label{sec:abelian}
+
+\begin{lemma}\label{lem:abelian}
+A single pair of distinct masks over $x,y_1$, of common length $O(k^7)$, satisfies
+\eqref{eq:goal} simultaneously for \emph{all} abelian images.
+\end{lemma}
+\begin{proof}
+First take any subgroup $H\le\Sym_k$ normalized by $x$, any $z\in H$, and any map
+$\pi:H\to A$ that is a homomorphism to an abelian group. Use additive notation in
+$A$ and consider the sequence
+\[
+                  u_z(t)=\pi(x^t z x^{-t}),\qquad t\ge0.
+\]
+There is no need for $\ker\pi$ to be invariant under $x$. Write $\Delta_i
+u(t)=u(t+i)-u(t)$. The operators commute and
+\[
+       \Delta_i u_z = u_{d_i(z)},\qquad
+       d_i(z)=x^i z x^{-i}z^{-1}\in H.
+\]
+
+Let $m(a)$ denote the cycle length of $a$ under $x$. Call a point settled for $z$
+if $z$ fixes it and fixes every point of strictly smaller cycle length. If $z\ne
+1$, choose a moved point $a$ minimizing $m(a)$ and take
+\[
+                         i=m(a)m(az)\le k^2 .
+\]
+Then $x^i$ fixes both $a$ and $az$, so $d_i(z)$ fixes $a$. All points of smaller
+cycle length remain fixed because their union is $x$-invariant and fixed pointwise
+by $z$. Every point of length $m(a)$ already fixed by $z$ remains fixed because
+$x^i$ fixes it. No point of larger length was settled. Thus the number of settled
+points increases strictly.
+
+After at most $k$ such choices the current element is $1$. Choices may depend on
+the current element. Nevertheless the \emph{fixed} operator
+\[
+                     \left(\prod_{i=1}^{k^2}\Delta_i\right)^k
+\]
+kills $u_z$. Its factors commute on sequences in $A$, so all the chosen
+differences can be applied first. The remaining factors preserve the zero
+sequence.
+
+Here is the conversion to positive masks. Write the fixed operator as a list of
+differences with step sizes $i_1,\ldots,i_b$. Put $u_0=u_z$ and $u_j=\Delta_{i_j}
+u_{j-1}$, so $u_b=0$. At time $t$ keep the $i_j$ consecutive entries of $u_{j-1}$
+starting at $t$, for each $j$. The total number of entries is
+\[
+                         r=k\sum_{i=1}^{k^2} i .
+\]
+Advancing one step shifts each list and appends its old first entry plus the first
+entry of the next list, using zero at the end. Thus each $u_z(t)$ is a sum of the
+$r$ initial entries with fixed nonnegative integer coefficients depending only on
+$k,t$. All entries are annihilated by $k!$ by Lagrange's theorem.
+
+Take masks of length $r k^2+1$. For each mask record the sum of the coefficient
+vectors at its marked positions, reduced modulo $k!$. There are at most $(k!)^r\le
+2^{r k^2}$ records, fewer than the number of masks. A collision gives two distinct
+masks with the same sum in every such sequence. With $z=D_1$ this is exactly the
+required comparison.
+\end{proof}
+
+We use Lemma~\ref{lem:normal} for this comparison too. The intersection of the
+kernels of all maps to abelian groups is characteristic in $H$. In particular,
+this step kills all cyclic simple images.
+\section{The number of comparisons}\label{sec:rounds}
+
+Here is the quantitative assertion we need about the nonabelian
+families. Its proof occupies Sections~\ref{sec:tools}--\ref{sec:cost}.
+
+\begin{proposition}\label{prop:control}
+After preparation at a scale $g$, there is one mask starting with
+the mark $1$ whose product $W_a$ has trivial image under all the
+epimorphisms of \eqref{eq:goal} in the chosen family, on every
+assignment. Its log length in current letters is at most
+\begin{equation}\label{eq:comparecost}
+  \begin{cases}
+       O(\La^3+g^4\Lb) &\text{for the natural family},\\
+       O(\La^3g+\La^2g^2\Lb) &\text{for the bounded family}.
+  \end{cases}
+\end{equation}
+\end{proposition}
+
+Compare the mask with the all-zero mask. The first mark guarantees
+distinctness. Empty families can simply be omitted.
+
+\subsection{Stages and subnormality}
+
+Number the stages $1,2,\ldots$. Begin each with $\La^2+1$ abelian
+comparisons. Then for each scale $g$ dividing the stage number, in
+increasing order, use the natural comparison and then the bounded
+one, with preparation before each. Every comparison includes the
+normal replacement of Lemma~\ref{lem:normal}. Thus each comparison
+at scale $g$ occurs at least once in any interval of $g$ stages and
+at most $\lfloor t/g\rfloor$ times in the first $t$ stages.
+
+\begin{proposition}\label{prop:stages}
+At any stage boundary consider an action of the current $H$ on
+$n\le k$ points, $n\ge1$. The subsequent groups act trivially there
+within $256\lfloor\log_2 n\rfloor$ further stages.
+\end{proposition}
+
+A subgroup is \emph{subnormal} if it is the last term of a descending
+chain from the group in which each term is normal in its predecessor.
+Every later group of differences is subnormal in the current one by
+Lemma~\ref{lem:normal}. Projecting such a chain gives a subnormal
+chain in the image. If the last term is contained in an intermediate
+subgroup, intersect the chain with that subgroup. These observations
+apply also between comparisons within one stage. A subnormal subgroup
+of a simple group is trivial or the whole group. Thus if a comparison
+kills all surjections onto a given simple group, it suffices that
+the image be subnormal there just before the comparison.
+
+\begin{lemma}\label{lem:crude}
+Let the current image be subnormal in a group $G$ of order at most
+$2^b$, $b\le\La^2$. It becomes trivial within $2b$ stages.
+For a single simple factor $F$ the waiting time is at most
+$1+2\lfloor\log_2|F|\rfloor/\La$.
+\end{lemma}
+\begin{proof}
+Take a composition series of $G$. Once our image lies in a term, it
+is subnormal there, so the map to the next factor is trivial or
+surjective. An abelian factor costs one stage. For a nonabelian factor
+$F$ use the least dyadic $g$ with $|F|\le 2^{\La g}$. Such a scale
+exists since $g_*\ge\La$. Within $g$ stages a comparison occurs at
+that scale. If $g>1$, then
+$\La g/2\le\lfloor\log_2|F|\rfloor$ by minimality, which gives the
+stated waiting time. There are at most $b$ factors and their orders
+multiply to $|G|$. Thus at most $b+2b/\La\le2b$ stages suffice.
+\end{proof}
+
+\subsection{Solvable images and simple components}
+
+For any homomorphism of the current $H$ to a finite solvable group $V$ of order at
+most $2^{\La^2}$, the first $\La^2$ abelian comparisons make the image trivial. In
+one step the image enters the commutator subgroup of $V$, by applying the abelian
+comparison to the composition with the abelianization. Whenever $V\ne1$, that
+subgroup is proper and has order at most $|V|/2$. Repeat with this new target.
+This argument works even for a map whose image is a proper subgroup of $V$.
+
+For a finite group $G$ take a maximal solvable normal subgroup $V$ and put $\bar
+G=G/V$. Every solvable normal subgroup of $\bar G$ has solvable inverse image in
+$G$, so must be trivial. We give the elementary structure facts about $\bar G$
+needed below. Call $T$ a \emph{component} here if $T$ is minimal among nontrivial
+normal subgroups of $N$ for some $N$ minimal among nontrivial normal subgroups of
+$\bar G$.
+
+\begin{lemma}\label{lem:pieces}
+The components are nonabelian simple groups. There are at most $\lfloor\log_2|\bar
+G|\rfloor$ of them. Conjugation permutes them, and the kernel of this permutation
+action acts faithfully on their product by automorphisms. The action on each $T$
+contains every inner automorphism of $T$.
+\end{lemma}
+\begin{proof}
+Distinct minimal nontrivial normal subgroups of any group centralize one another,
+since their commutator lies in their trivial intersection. Applying this first in
+$\bar G$ and then inside each $N$ proves that distinct components commute.
+Conjugation preserves the defining conditions.
+
+The $\bar G$-conjugates of $T$ generate $N$ by minimality. Every normal subgroup
+of $T$ is normalized by all those conjugates, and so is normal in $N$. This gives
+simplicity of $T$. If $T$ were abelian, its conjugates would generate an abelian
+$N$, impossible in $\bar G$.
+
+Adjoining a new component to the subgroup generated by any previous ones at least
+doubles the order of that subgroup. Otherwise the new component would centralize
+itself. This proves the count. The common centralizer of the components is normal
+in $\bar G$. If nontrivial, it contains some minimal normal $N$, hence a component
+centralizing itself. Thus the common centralizer is trivial. Finally, each
+component normalizes all the others and acts on itself by its inner automorphisms.
+\end{proof}
+
+
+\subsection{Proof of Proposition~\ref{prop:stages}}
+
+We induct on $n$, with $n=1$ immediate. Replace the action by its
+faithful image $G\le\Sym_n$. For an intransitive group apply induction
+on all orbits in parallel. For a transitive imprimitive group with
+$d$ blocks of size $f$, first kill the action on blocks. Starting
+at that later boundary, kill the actions on each block in parallel.
+The times add to at most $256\lfloor\log_2 n\rfloor$, since $df=n$
+and the floors of the two logarithms sum to at most the floor of
+their sum.
+
+Put $s=\lfloor\log_2 n\rfloor$ and suppose $G$ is primitive.
+If $|G|> n^{\max(64,s+1)}$ then $n>64$, and Mar\'oti's
+Theorem~1.1 \cite{Maroti} gives
+\[
+             \A_a^t\le G\le\Sym_a\wr\Sym_t,\qquad
+                       n=\binom aj^t,\qquad 1\le j\le a/2.
+\]
+The Mathieu exceptions have smaller degree. We may replace subsets
+by their complements. If $t=j=1$, after one abelian comparison the
+image lies in $\A_n$ by the sign map. By subnormality it is then
+trivial or $\A_n$. Use the next natural comparison at the least
+dyadic $g$ with $2^g\ge n$. This costs at most $1+g\le 2+2s$ stages
+including the sign.
+
+Otherwise project onto the action on the $t$ positions. Its kernel
+embeds in $\Sym_a^t$. Both $t$ and $a$ are smaller than $n$ and
+$ta\le n$. Indeed $t\le2^{t-1}\le a^{t-1}$ and
+$\binom aj\ge a$, with strict inequality for $j>1$. Apply induction
+first on $t$, then in parallel on the $a$-point actions of the kernel.
+The logarithmic time budgets again add without overhead.
+
+It remains to treat the case
+\[
+                  |G|\le n^{\max(64,s+1)}\le 2^{\La^2}.
+\]
+For $s<64$ take $b=64(s+1)\le\La^2$ in Lemma~\ref{lem:crude}.
+The cost is at most $128(s+1)\le256s$.
+
+Suppose $s\ge64$ and take $\bar G$ as above. We have $|\bar G|\le|G|\le
+2^{(s+1)^2}$. Let $d$ be the number of components. The elementary inequality
+\[
+                 2(s+1)^2\le2^{\lfloor s/2\rfloor}
+\]
+follows at $s=64,65$ and persists on increasing $s$ by two. Hence $d\le(s+1)^2<n$.
+Kill the permutation on these $d$ components by induction, in at most $256\lfloor
+s/2\rfloor$ stages. If $d=0$ there is no action to kill, and
+Lemma~\ref{lem:pieces} gives $\bar G=1$.
+
+Let $K$ be the kernel of this permutation action in $\bar G$. The remaining image
+is subnormal in $K$ by intersection. For each component $T$ consider the maps
+\[
+                K\xrightarrow{\ \rho\ }\Aut(T)\xrightarrow{\ p\ }O
+\]
+where $\rho$ is conjugation on $T$ and $p$ is the quotient by
+$\operatorname{Inn}(T)$. By Kohl's bound,
+$|O|<\log_2|T|\le(s+1)^2$. In fact, the argument works whenever
+$|O|\le 2(s+1)^2$ and $\ker p\le\operatorname{Inn}(T)$. The image of
+the remaining subgroup under $p\rho$ is subnormal in $p\rho(K)$,
+whose order is at most $2^s$. Lemma~\ref{lem:crude} with $b=s$ kills
+this projection in at most $2s$ stages.
+
+Now the image under $\rho$ lies in $\operatorname{Inn}(T)$. It is subnormal there
+since it is subnormal in $\rho(K)$, which contains $\operatorname{Inn}(T)$ by
+Lemma~\ref{lem:pieces}. Equivalently, pull the subnormal chain back along
+$T\hookrightarrow\Aut(T)$ given by conjugation. Its top is $T$ and its final term
+maps onto the remaining image. This detail allows $\ker p$ to be smaller than the
+inner group. The simple-factor estimate in Lemma~\ref{lem:crude} kills the image
+in at most
+\[
+                  1+2\lfloor\log_2 |T|\rfloor/\La\le 2s+3
+\]
+further stages. All these component calculations refer to the same stages, so
+their times need only be bounded individually. By faithfulness the image in $\bar
+G$ has disappeared. One more stage clears the residual image in the solvable group
+$V$. The total time is at most
+\[
+                   256\lfloor s/2\rfloor+2s+(2s+3)+1\le256s.
+\]
+This completes the induction.\hfill$\square$
+
+\subsection{Summing over the scales}\label{sec:sum}
+
+Assuming Proposition~\ref{prop:control}, we now prove
+\eqref{eq:permbound}. Use $256r_*$ stages. The $\La^2+1$ abelian
+comparisons in a stage cost $O(\La^3)$ in log length, including
+the normal replacements. There are $O(\La)$ nonabelian comparisons
+in total because $\sum_g 1/g\le2$. Each preparation costs $O(\La^3)$
+and the normal replacement adds only $O(\La)$ to each log length.
+
+The two sums from \eqref{eq:comparecost} are bounded up to constant
+factors by
+\[
+ \begin{aligned}
+     \sum_g\frac{\La}{g}(\La^3+g^4\Lb)&=O(\La^4\Lb),\\
+     \sum_g\frac{\La}{g}(\La^3g+\La^2g^2\Lb)&=O(\La^4\Lb).
+ \end{aligned}
+\]
+Indeed $g_*<2\La$, the number of scales is $O(\Lb)$, and for
+every fixed $p>0$ one has $\sum_g g^p=O(\La^p)$. Log lengths add
+because each replacement uses words of a common length in the
+previous alphabet. At the end $H=1$ on every original assignment.
+Any two current letters then give the same permutation. They remain
+distinct as binary words by equal-length parsing at each step.
+Rounding $k$ up changes the estimates by at most absolute factors
+in the exponent, proving \eqref{eq:permbound} subject to
+Proposition~\ref{prop:control}.
+\section{Group words and positive inversion}\label{sec:tools}
+
+A \emph{signed} word may use inverses of the input letters. A
+\emph{mixed} word may also use constants from a specified group.
+The signed diameter of a generating list is the least $\Delta$
+such that every group element is represented by a signed word of
+length at most $\Delta$ in the list. We first give three tools for
+building words. Then we explain the common step that removes
+inverses.
+
+\subsection{Products of groups, fixed positions and sampling}
+
+\begin{lemma}[Products of simple groups]\label{lem:product}
+Let a list of tuples project onto generating lists in $s$ nonabelian simple
+groups. Suppose that no isomorphism between distinct coordinates matches their
+lists entry by entry. The tuples generate the full product. The signed diameter is
+polynomial in $s$ and $K$ if each coordinate has order at most $K$, or if each is
+an alternating group of degree in $[8,K]$ with a 3-cycle among its generators.
+\end{lemma}
+\begin{proof}
+Each individual diameter is at most $\Delta=K$ in the first case and at most
+$\Delta=K(2K^3+1)$ in the second. For the latter move an ordered triple to any
+other along a simple path in its orbit, conjugate the marked 3-cycle, and use at
+most $K$ such cycles. To isolate coordinate $i$ from $j$, choose words $w_u$ of
+length at most $\Delta$ representing all elements $u$ at $j$, taking $w_1$ empty.
+Some signed generator $v$ and some $u$ satisfy
+\[
+                (w_u v w_{uv(j)}^{-1})(i)\ne 1.
+\]
+Otherwise $u\mapsto w_u(i)$ is an onto homomorphism respecting the markings and
+thus an isomorphism. The displayed word is trivial at $j$.
+
+Combine the witnesses for all $j\ne i$ in a balanced commutator tree. Before
+taking the commutator, conjugate one child by a word of length $\le\Delta$ to
+ensure noncommutation at $i$. This is possible since a nonidentity element
+normally generates the simple group, whose center is trivial. Triviality in either
+child persists. The length recurrence $b'\le4b+4\Delta$ gives a word of length
+$O(s^2\Delta)$ supported at $i$, with value $a\ne1$. For $s=1$ take any nontrivial
+generator.
+
+In a bounded group at most $K$ conjugates of $a$ and its inverse give any
+requested element. In an alternating factor take $t$ a 3-cycle whose support
+contains $x$ but omits $xa$ for some moved $x$. Then $u=ata^{-1}t^{-1}$ is
+nonidentity and moves at most six points. Take a 3-cycle $r$ through a point moved
+by $u$ and two points fixed by $u$. Now $uru^{-1}r^{-1}$ is a single 3-cycle, as
+the two triples share the fixed pair with opposite orientations. This is a product
+of four conjugates of $a$ and $a^{-1}$. Every desired 3-cycle is obtained by a
+further conjugation. All conjugators cost at most $\Delta$ each. Multiply the
+results over the coordinates.
+\end{proof}
+
+\begin{lemma}[Consecutive choices]\label{lem:slots}
+Let $S_1,S_2,\ldots$ be subsets of a finite group $G$, each containing $1$.
+Suppose every consecutive block of $\ell$ sets generates $G$ with signed diameter
+$\le D$ using their union. Write $R=\lceil\log_2|G|\rceil$ and take $D,\ell\ge1$.
+Then the first $4D\ell(R+1)$ sets have product set $G$ in the prescribed order.
+\end{lemma}
+\begin{proof}
+Let $U$ be the set of products just before a block, starting with $\{1\}$. Let $V$
+be the product set after the block. It includes $U$ and every $Us$ for $s$ in the
+union, because we can use $1$ at all other positions. Write
+\[
+                \partial(s)=|\{x\in U:xs\notin U\}|.
+\]
+Then $\partial(s)\le |V|-|U|$ for these $s$. We have
+$\partial(s^{-1})=\partial(s)$ by reversing edges, and
+$\partial(st)\le\partial(s)+\partial(t)$ by considering the first step leaving
+$U$. Hence
+\[
+                \partial(g)\le D(|V|-|U|)\qquad (g\in G).
+\]
+The average left side over $g$ is $|U|(1-|U|/|G|)$. While $|U|\le|G|/2$, each
+block therefore adds at least $|U|/(2D)$ products. Every $2D$ blocks at least
+double the initial size or bring it above half. Thus $2D(R+1)$ blocks give more
+than half the group. Repeat on a second interval. Two subsets of size greater than
+half have product $G$, since the first meets every left translate of the inverse
+of the second.
+\end{proof}
+
+\begin{lemma}[Positive random words]\label{lem:walk}
+On a generating list of $m$ entries with signed diameter at most $\Delta$, a
+positive word of length polynomial in $m,\Delta,\log(2|G|),1/\eta$ can sample
+within $\eta$ of uniform in total variation. One law works for all lists with
+given upper bounds and a fixed number of entries.
+\end{lemma}
+\begin{proof}
+Use the walk of Lemma~\ref{lem:escape} with $R$ chosen at least $\log_2|G|$ and
+$\Delta/\eta+1$. By \eqref{eq:almost}, each generator translates its law on the
+left by at most $7/(16(R+1)^2)$ in total variation. Apply the estimate also to
+complements of events. Inverses have the same bound by translation, so any group
+element costs at most $\eta$ by telescoping along a signed word. Averaging all
+translations gives the uniform law.
+\end{proof}
+
+
+\subsection{Merging inverse candidates}\label{sec:invert}
+
+We first show how to combine two possible spellings of the
+inverses of a generating list. For an alphabet $Y$ suppose we have
+signed coefficients
+$C_1,\ldots,C_L$ in $Y$ such that
+\begin{equation}\label{eq:template}
+                    (zC_1)\cdots(zC_L)=1\qquad(z\in G)
+\end{equation}
+on every admissible assignment of $Y$. A candidate is a tuple of
+positive words, one for the inverse of each letter of $Y$. Replace
+each negative letter of the coefficients by the corresponding
+candidate word and write $C'_i$ for the results. The template
+\[
+                     A(z)=C'_1 z C'_2 z\cdots z C'_L
+\]
+satisfies $A(z)=z^{-1}$ at any assignment where the whole candidate
+is correct.
+
+For templates $A,B$ from two candidates take the next candidate to
+be the following word at each letter $z$ of $Y$,
+\begin{equation}\label{eq:merge-inv}
+                         A(B(z)z)\,B(zA(1)).
+\end{equation}
+If $A$ is correct the result is $(B(z)z)^{-1}B(z)=z^{-1}$.
+If $B$ is correct the result is $A(1)(zA(1))^{-1}=z^{-1}$.
+Thus one correct leaf in a tree of merges suffices, and the leaf
+can depend on the assignment. At each new node the coefficients
+are formed afresh from the two candidate tuples.
+
+If the total lengths of the substituted coefficients in $A,B$ are
+$\alpha,\beta$ and the argument $z$ has length $s$, the output
+length is exactly
+\begin{equation}\label{eq:invcost}
+                          L(\alpha+\beta)+(L^2-1)s.
+\end{equation}
+This holds for arbitrary nonnegative weights on the letters, including
+their lengths in an earlier alphabet. In particular all positions
+of equal weight have equal output lengths. Each merge multiplies
+one plus the longest candidate length by at most a polynomial in $L$
+and in the total length of the signed coefficients, counting each
+letter of $Y$ once.
+
+\subsection{Padding to a prescribed length}\label{sec:pad}
+
+The \emph{degree} of a signed word in a particular alphabet is its
+number of forward occurrences minus its number of inverse occurrences.
+Suppose positive inverse words have one common length $u$. Substitution
+of these words gives a positive expansion $V^+$ of any signed word $V$,
+with length congruent to its degree modulo $a=u+1$. In particular
+a letter followed by its positive inverse gives an identity of
+length $a$.
+
+Suppose also that one letter $B_0$ has a degree-zero signed word $V$
+for its inverse. Then $B_0V^+$ gives an identity of length
+$b'\equiv 1\pmod a$. Every $s\ge(a-1)b'$ is a nonnegative combination
+of $a,b'$. Indeed for $j=s\bmod a$ the difference $s-jb'$ is
+nonnegative and divisible by $a$. Any word can thus be padded to
+every prescribed length beyond its own length plus $(a-1)b'$.
+This threshold is polynomial in $u+1$ and $|V|+1$.
+
+\section{A mixed identity in natural degree}\label{sec:mixed}
+
+In this section and the next let $10\le d\le k$. We use the
+3-cycles of $\A_d$ as a short list of constants, denoted
+$\mathcal D$. Every even permutation is a product of at most $d$
+3-cycles, by factoring into transpositions and taking them in
+pairs. Two equal transpositions cancel, two meeting in one point
+give a 3-cycle, and two disjoint transpositions are a product of
+two 3-cycles.
+
+\subsection{A short word for a conjugator}\label{sec:conjugator}
+
+We will need a signed word for an unknown $g$ given the list of 3-cycles and their
+conjugates by $g$. This is also the final step of the mixed identity construction.
+
+\begin{lemma}\label{lem:read}
+Let $G=\A_d$. There is a fixed signed word $\Phi$ of length polynomial in $d$ such
+that for all $g\in G$,
+\[
+                  \Phi\big((z)_{z\in\mathcal D},
+                              (gzg^{-1})_{z\in\mathcal D}\big)=g.
+\]
+\end{lemma}
+
+\begin{proof}
+We can use arbitrary even constants and their conjugates by writing them as
+products of triples.
+
+Here is a useful observation. Suppose some accessible signed words of length at
+most $m$ depend only on a label taking $r$ possible values, and distinguish the
+labels pairwise. Then any $G$-valued function of the label costs at most $m$ times
+a polynomial in $r,d$, taking $m\ge1$ and all constants at unit cost. Indeed use a
+coordinate for each label. Include all constant tuples among the generators. Any
+matching automorphism must fix all constants, so the separation excludes such a
+match. Apply Lemma~\ref{lem:product} and substitute the words.
+
+Put $w=g^{-1}$. Recall our convention of right actions. For each $i$, take two
+triples meeting only at $i$. Their conjugates by $g$ have supports meeting only at
+$iw$. Take the full pair of conjugates as the label. It has at most $d^6$ possible
+values and determines $iw$. Thus any function of $iw$ costs polynomial length.
+Apply the observation again to get any function of a pair $iw,jw$, since the two
+point values can be distinguished separately.
+
+Process the points in order $1,\ldots,d$. With ranks starting at one, write
+\[
+                      r_i=1+\#\{j<i:jw<iw\}.
+\]
+To record $r_i-1$, use an odd cycle of length $m_0\in\{d-1,d\}$ and a product of
+two disjoint transpositions as a separate counter. For each $j<i$ multiply each
+counter by its chosen generator if $jw<iw$ and by $1$ otherwise. The two resulting
+powers determine the count because $m_0$ is odd and $2m_0\ge d$. Each factor is a
+function of the indicated pair. A further application of the observation gives any
+function of $r_i$.
+
+Let $T_i$ send $i$ to $r_i$, each position from $r_i$ to $i-1$ up by one and all
+others to themselves. Then $T_1\cdots T_i$ sends the first $i$ positions to their
+ranks among the first $i$ images under $w$. Indeed the insertion moves precisely
+the old ranks above the new value. Thus $T_1\cdots T_d=w$.
+
+Individual $T_i$ may be odd. For a fixed transposition $\tau$, use instead
+\[
+                         \tau^{e_{i-1}}T_i\tau^{e_i},
+\]
+where $e_i$ records the parity of $T_1\cdots T_i$ and $e_0=e_d=0$. A product of
+the order-two counter for the odd factors gives $e_{i-1}$ using only functions of
+the previous ranks. Each corrected factor is even and is a function of
+$(e_{i-1},r_i)$. The observation gives a word for it. Internal transpositions
+cancel in the product, giving $w$. Invert this word for $g$. There were only a
+fixed number of successive lookup operations and each list of factors has
+polynomial length.
+\end{proof}
+
+The same word works on a direct power by using constant tuples and reading all
+conjugators in parallel. It also works on one coordinate with both input lists
+trivial elsewhere, since any signed word on identities is the identity.
+
+\subsection{An identity at any sufficiently large even length}
+
+We construct the mixed identity by prescribing a 3-cycle
+conditional on its image under conjugation by a long power.
+
+\begin{proposition}\label{prop:mixed}
+For every even $L$ above a common threshold polynomial in $k$, there are constants
+$c_1,\ldots,c_L\in\A_d$ with $c_L=1$ such that
+\[
+                     (g c_1)\cdots(g c_L)=1.
+\]
+This holds for every $g\in\Sym_d$, and each constant moves at most eight points.
+\end{proposition}
+\begin{proof}
+For any consecutive times $I$ let $F_I(g)=\prod_{t\in I}g^t c_t g^{-t}$ in
+increasing order. We need $F_{[1,L]}(g)=g^{-L}$.
+We use the following interpolation on eight named points. Take a set $S$ of eight
+points and let $\A(S)$ act trivially off $S$. At nonnegative time $t$ write
+\[
+       B_t(c)=(g^t c g^{-t})_{g\in\Sym_d},\qquad H_t=B_t(\A(S)).
+\]
+Let $H$ be the group generated by all $H_t$. We prove three facts about this group.
+
+\paragraph{Size and consecutive times.}
+Although $H$ is indexed by all permutations, its log order is polynomial in $k$.
+For each named point record the length of its cycle. For each ordered pair of
+named points record the least nonnegative distance along the first point's cycle
+to the second, using a separate symbol if they lie on different cycles. There are
+at most $(k+1)^{72}$ records. Two equal records give a bijection between the
+unions of the cycles meeting $S$ by matching the point at distance $t$ from each
+name with the corresponding point for the other permutation. Indeed the record
+decides all equalities between such points. The bijection fixes $S$ pointwise and
+intertwines the permutations on these unions. It therefore intertwines every
+$B_t(c)$, and so every element of $H$, which is trivial outside these unions. One
+coordinate per record determines the whole element. This gives
+\[
+                   |H|\le (k!)^{(k+1)^{72}}.
+\]
+Conjugation by $(g)_g$ shifts the subgroups one step forward. This is an
+automorphism of $H$ by finiteness. By subgroup growth, any
+$\ell=1+\lceil\log_2|H|\rceil$ consecutive subgroups generate $H$. A step with no
+increase makes the preceding subgroup stable under the shift, and every strict
+increase at least doubles the order.
+
+\paragraph{Simple projections and diameter.}
+For fixed $g$, make each translate $Sg^{-t}$ a clique. On every component $U$
+containing a clique the restriction of $H$ at $g$ has image $\A(U)$. Each
+generating subgroup acts as the alternating group of one clique and trivially
+elsewhere. Alternating groups on intersecting cliques generate the alternating
+group on their union. For example, if they meet at $p$ alone, the identity
+\[
+              [(x\,x'\,p),(p\,y\,y')]=(x\,p\,y)
+\]
+for five distinct points supplies the crossing cycles. More generally let $D$
+already carry its alternating group and let an intersecting clique supply a new
+point $y$. A 3-cycle of the clique sending a shared point to $y$ sends $D$ to a
+set containing $y$ and all but one of the old points. Hence we have a 3-cycle
+through $y$ and two old points. Conjugation by $\A(D)$ supplies all such cycles,
+since $|D|\ge8$. This adds the point, and repeating proves the assertion.
+
+Take the maps $\pi:H\to\A(U)$ for all these components and all $g$. They jointly
+separate the elements of $H$. Retain one per distinct kernel. Two retained maps
+admit no isomorphism matching them on a generating list, since it would give equal
+kernels on $H$. Conversely, equal kernels give such an isomorphism by passage to
+the quotient. Mark the factors by all members of $\ell$ consecutive subgroups.
+Each marking contains a 3-cycle, since some subgroup in the window must act on
+that component. Lemma~\ref{lem:product} gives the full product on the retained
+factors. In particular their number is at most $\log_2 |H|$. The polynomial
+diameter bound now applies, and the retained maps are jointly faithful. The same
+reasoning holds for every starting time. Thus Lemma~\ref{lem:slots} allows any
+element of $H$ in a prescribed interval of $b_0=k^{O(1)}$ slots. We may take the
+same $b_0$ for all choices of $S$ and $d\le k$.
+
+\paragraph{A conditional cycle.}
+Let $a,b$ be 3-cycles on $S$. In one interval we can obtain the tuple
+\begin{equation}\label{eq:localcycle}
+             g\longmapsto
+             \begin{cases}
+               b &\text{if }g^L b g^{-L}=a,\\
+               1 &\text{otherwise}.
+             \end{cases}
+\end{equation}
+Indeed, in every retained factor request $\pi B_0(b)$ if $\pi B_L(b)=\pi B_0(a)$
+and identity otherwise. The rule respects all the omitted projections because it
+uses only equality and the images of specified group elements. At $g$ the
+component containing $S$ sees a nontrivial $a$. If the equality holds there, the
+transported 3-cycle is supported there, so the equality holds in the full
+permutation group. On all other components $b$ is trivial regardless of the
+outcome. This proves \eqref{eq:localcycle} even when the union has several
+components. Time $L$ enters only in the specification of the target in $H$. The
+slots realizing that target may be anywhere in the actual interval.
+
+\paragraph{Finishing the word.}
+For a fixed 3-cycle $a$, take the product of \eqref{eq:localcycle} over all
+3-cycles $b$ on the $d$ points, choosing $S$ afresh to contain the two supports.
+Exactly one choice contributes. This realizes $g^{-L}a g^L$ in at most $k^3 b_0$
+slots. A constant $a$ alone is available in a single interval by prescribing
+$B_0(a)$. Inverses use inverse cycles in fresh intervals. Since $L$ is even,
+$g^{-L}\in\A_d$ even when $g$ is odd. Apply Lemma~\ref{lem:read} to these
+constants and their conjugates to obtain $g^{-L}$ itself. The total slot budget is
+polynomial in $k$ and independent of $L$. Given any final even $L$ larger than the
+budget, use times starting at $1$, leave all unused slots trivial and reserve slot
+$L$ for the identity. Thus $F_{[1,L]}(g)=g^{-L}$ as required. All slot constants
+are even with support of size at most eight.
+\end{proof}
+\section{Reading and inverting an alternating group}\label{sec:names}
+
+Fix a scale $g$ in the natural family and take $K\ge k$ to be a
+fixed polynomial upper bound on the size of the generating lists
+in this section. The degree $d$ ranges from $10$ to
+$\min(k,2^g)$. We must use the same words for every admissible list
+of a specified length, including every possible degree in this range.
+We first enlarge that list, then recognize individual points and
+produce constants in a labeling determined by the list. Our Boolean
+circuits have gates of fan-in at most two.
+
+\subsection{Enlarging a generating list once}
+
+\begin{lemma}\label{lem:dict}
+Let $X=(X_1,\ldots,X_m)$ be a generating list of $G$ with $m\le K$. There is one
+list $Y$ of $K^{O(1)}$ positive words in $X$, including $X$ itself, such that on
+every input it contains every 3-cycle in each of the indicated alternating groups.
+Empty words may be allowed. The maximum expanded length is $\exp(O(\La+g^4\Lb))$
+uniformly for all such $X$.
+\end{lemma}
+
+\begin{proof}
+The signed diameter of $G$ with respect to $X$ is at most $\exp(O(\La+g^4\Lb))$ by
+the Main Theorem of Helfgott and Seress \cite{HS}, since $d\le2^g$. For the
+finitely many smaller degrees outside the asymptotic estimate, the trivial bound
+by the group order is a fixed constant. By Lemma~\ref{lem:walk} independent lazy
+positive walks can therefore sample within $K^{-10}$ of uniform at the stated
+costs.
+
+We will use one list of powers for three purposes. Choose $j=6t+1$ with $t$
+uniform on $\{0,\ldots,k\}$, independently of the walk. For $z=1$ or a prescribed
+3-cycle and $u$ uniform on $\A_d$ we claim
+\begin{equation}\label{eq:powerhit}
+                  \Pr_{j,u}(u^j=z)\ge\frac1{120k^4(k+1)}.
+\end{equation}
+Let $a=|\operatorname{supp} z|\in\{0,3\}$ and $N=d-a$. Choose the largest $j\le N$
+in our list. Then $r=N-j\le5$, and $j\ge7$ for $d\ge10$. Use $z$ itself on its
+support and a single $j$-cycle with $r$ fixed points on the complement. The
+resulting permutation is even. Its $j$th power is $z$ since $j\equiv 1\bmod 3$.
+There are $N!/(j\,r!)$ such permutations, at least $d!/(120k^4)$ since $d!/N!\le
+k^3$. The chosen exponent occurs with probability $1/(k+1)$, proving the claim. On
+replacing $u$ by the walk we retain at least half this probability for large $k$.
+
+There are at most $k(k!)^K$ assignments across all degrees and
+at most $1+k^3$ targets per assignment. A polynomial number of
+independent draws of the powered words and a union bound give one
+list for all of them. Taking powers and adjoining the original
+generators preserve the length bound.
+\end{proof}
+
+Temporarily count each member of $Y$ as one letter. Its signed
+diameter is at most $k$. In particular, the cost of the diameter
+theorem is paid only on expanding $Y$ into $X$.
+
+\subsection{A word that detects a list of errors}
+
+All choices in this section are simultaneous over the marked generating lists and
+auxiliary data of the specified sizes. There are at most $\exp(K^{O(1)})$ such
+inputs, since every element has a description of length polynomial in $K$. We may
+use fixed larger powers of $K$ at later steps. Once a word is chosen we reuse it
+literally. In particular an inverse uses the very same choices.
+
+\begin{lemma}\label{lem:randomize}
+Given polynomially many signed words $E_i$ in the marked generators and data,
+there is a distribution on signed expressions $\rho$ in $Y$ and the $E_i$ of
+length $K^{O(1)}$ with the following properties on each input. If every $E_i=1$,
+then $\rho=1$. Otherwise $\rho$ is within $K^{-C}$ of uniform on $G$ in total
+variation, for any fixed $C$ chosen in advance.
+\end{lemma}
+
+\begin{proof}
+List the conjugates of all errors by all signed words of length at most five in
+$Y$, including the empty word. The list has polynomial size and is identically
+trivial if the errors vanish. If some error $u$ is nonidentity, apply the two
+commutators at the end of Lemma~\ref{lem:product} to $u$. The resulting 3-cycle
+uses four signed conjugates of $u$ by words of length at most two in 3-cycles. To
+send that oriented triple to any other, match the three images successively. To
+change the next image use a 3-cycle on its present and desired positions and one
+spare point, fixing those already correct. At most three further 3-cycles suffice.
+Thus every 3-cycle costs at most four signed list entries and the diameter is at
+most $4d$.
+
+Use Lemma~\ref{lem:walk} on this list with inverse polynomial accuracy. One walk
+law suffices on all nontrivial inputs and on trivial inputs every choice gives
+$1$.
+\end{proof}
+
+\subsection{An exact conditional element}
+
+Here is the main signed-word construction. It delivers a specified element on a
+correct input and the identity on an incorrect one.
+
+Let $F$ be a fixed alternating group on at least five letters, and let
+$\mathcal S$ be the set of all its 3-cycles. Every target $z\in\mathcal S$
+is $[p,q]$ for two targets $p,q\in\mathcal S$, by the five-point calculation
+of Proposition~\ref{prop:mixed}. Each target has order three, and its
+inverse belongs to $\mathcal S$.
+
+\begin{lemma}\label{lem:exact}
+Suppose signed names $T_z$ for $z\in\mathcal S$ lie in $G$ on \emph{all} inputs.
+On inputs where every prescribed error $E_i$ vanishes, suppose the names are
+either all $1$ or are the images of the targets under one embedding of $F$. For
+each $z\in\mathcal S$ there is a fixed signed expression of polynomial length in
+$K$, counting each $T_z,E_i,Y_j$ as one letter, which gives $T_z$ on the no-error
+inputs and $1$ otherwise. We use polynomially many names and errors.
+\end{lemma}
+
+\begin{proof}
+Request $z$ at the root of a balanced commutator tree, requesting the two
+indicated children for each target recursively. At a leaf requesting $a$ take the
+word
+\[
+                                (T_a\,\rho)^j
+\]
+with $\rho$ from Lemma~\ref{lem:randomize} and $j$ as in Lemma~\ref{lem:dict}. On
+no-error inputs every leaf gives the requested value. Indeed $j\equiv1\bmod 3$ and
+the targets have order three. Thus the entire tree gives $T_z$, including the case
+of all trivial names.
+
+When some error is nonidentity, each leaf is $1$ with probability at least
+$p=K^{-O(1)}$. Use \eqref{eq:powerhit} with $z=1$. Left multiplication by $T_a$
+preserves uniformity. Take the error in the walk smaller than half the indicated
+probabilities.
+
+One leaf equal to $1$ forces the whole tree to be $1$. To see that common choices
+exist, start with the finite set of all inputs with an error. For each leaf in
+turn choose a word by averaging to remove at least a fraction $p$ of the remaining
+inputs. All requested leaf targets were fixed before these choices. A tree of
+depth $s$ therefore leaves at most a fraction $(1-p)^{2^s}$ of the inputs. With
+$s=O(\La)$ sufficiently large the remaining count is less than one. The expanded
+length is at most $4^s$ times the largest leaf length because a commutator repeats
+each child twice.
+\end{proof}
+
+\subsection{Boolean circuits in a guessed model}\label{sec:guess}
+
+Take candidate names $T_f$ for a whole fixed simple model $F$, including a target
+set as above. We will use $\A_5$. Include in the errors all multiplication tests
+$T_f T_{f'}T_{ff'}^{-1}$. When these vanish, the map $f\mapsto T_f$ is a
+homomorphism, either trivial or injective by simplicity. For any extra equality of
+signed words add their quotient as one more error. Lemma~\ref{lem:exact} then
+gives any requested target on a faithful candidate where the equality is true, and
+$1$ in all other cases. Omitting the extra equality gives a gated constant.
+
+For a Boolean AND request the desired target as a commutator and use the two
+indicated targets in the children. For NOT multiply the gated constant by the
+inverse of the word for the input bit with that same target. Both rules give $1$
+on a failed or trivial candidate, regardless of negations. OR follows by De
+Morgan's laws. Thus for a circuit of depth $D$ on signed equalities one can return
+a prescribed target on a faithful candidate when the circuit is true and $1$
+otherwise. The log length beyond the log of the longest input word is $O(\La+D)$.
+Indeed the input constructions are polynomial and each succeeding layer copies
+words a bounded number of times. The equality words may be fixed first, even when
+the circuit is used many times.
+
+
+\subsection{Labeling by signed words}\label{sec:read}
+
+\begin{proposition}\label{prop:selector}
+Given $Y$ containing all 3-cycles, fixed signed words supply a name
+for every labeled 3-cycle, in one labeling determined by the list.
+One may specify a degree and request identity on other degrees.
+In these labels, the degree and the point tables of the entries
+and of additional group elements can be read. An even permutation
+specified by a Boolean circuit of depth $D$ on the tables can be
+returned, with an optional condition disabling the output. In letters
+of $Y$ and the additional data the log length is
+\begin{equation}\label{eq:compiler}
+                              O(\La^2+D).
+\end{equation}
+The naming respects isomorphisms of ordered lists.
+\end{proposition}
+
+All unspecified choices in the proof are fixed in advance. A Boolean
+test that distinguishes two cases does not itself yield a group word
+with the required value. We therefore explain how the circuits are
+used inside a single signed expression.
+
+\subsubsection{Recognizing three-cycles}
+
+Filter the entries $t$ of $Y$ of order exactly three. For each such entry test whether
+\begin{equation}\label{eq:three}
+                  \ord\big(t\,s t s^{-1}\big)\in\{1,2,3,5\}
+                              \qquad\text{for every }s\in Y.
+\end{equation}
+A product of two single 3-cycles has order $1,2,3$ or $5$, according to their
+intersection and orientations. Conversely, if $t$ consists of exactly two disjoint
+3-cycles, label it $(1\,2\,3)(4\,5\,6)$ and take $s=(3\,7\,8)$. The product has
+order six. If $t$ consists of at least three, label its first two as before and
+use $s=(3\,4\,5)$. The product is a 5-cycle on the first six points and squares
+the remaining cycles, so has order fifteen. Both witnesses occur in $Y$ by
+Lemma~\ref{lem:dict}. The test uses only equalities of short signed words.
+
+\subsubsection{Recovering points from pairs of supports}
+
+Among single 3-cycles two supports are disjoint exactly when the elements commute
+and are neither equal nor inverse. Indeed a commuting permutation preserves the
+first support. If the second triple meets that support, all its points belong to
+it, so the two cycles are equal or inverse. Thus the test for disjointness uses
+only signed equalities.
+
+For a pair $p=(u,v)$ of recognized entries write
+\[
+             E_p=\operatorname{supp}u\setminus\operatorname{supp}v.
+\]
+Call a recognized entry a witness for $p$ if its support meets that of $u$ and
+misses that of $v$. Every witness meets $E_p$. Conversely any point of $E_p$ can
+be included in a witness which also avoids any specified set of at most three
+other points. Indeed we need only two spare points outside those three, the given
+point and the support of $v$. Degree at least nine suffices. This is where we use
+that every 3-cycle occurs in the dictionary.
+
+For pairs $p,q$ and a signed datum $s$, test whether for every witness $t$ for $p$
+and every witness $t'$ for $q$, the supports of $s^{-1}ts$ and $t'$ intersect. The
+test holds exactly when
+\begin{equation}\label{eq:pointtest}
+                 is=j\qquad\text{for all }i\in E_p,\ j\in E_q .
+\end{equation}
+One direction follows because $s^{-1}ts$ has support $(\operatorname{supp}t)s$. If
+$is\ne j$, take a witness through $i$ avoiding $js^{-1}$. Then take a witness
+through $j$ avoiding the whole transported support. These choices refute the test.
+
+Keep a pair as a point name when it has a witness and passes \eqref{eq:pointtest}
+against itself at $s=1$. This says exactly that $E_p$ is a singleton. Every point
+has a name by taking two triples which agree on the other two points. With $s=1$
+the test compares two names. Retain the first name of each class and rank the
+retained names in the fixed order of pairs. Their number gives $d$, their ranks
+label the points, and \eqref{eq:pointtest} reads the full table of any datum.
+
+This gives the automorphism assertion used for return maps. Apply the same
+argument with a list of all group elements. Every group automorphism preserves the
+three-cycle test, the named points up to equivalence, and the action read by
+\eqref{eq:pointtest}. It therefore acts by conjugation by the induced permutation
+of points.
+
+\subsubsection{Selecting a labeled element}
+
+Fix a 3-cycle $z_0$ of $\A_5$. Use as candidates all tables $(T_f)_{f\in\A_5}$ of
+signed words of length at most five in $Y$. There are at most $(2|Y|+1)^{300}$
+such candidates by padding with empty symbols. For an output slot requesting a
+particular labeled 3-cycle or the identity, select the first table preserving
+multiplication for which $T_{z_0}$ has the requested point table. A table exists
+for any 3-cycle. Embed the five points so that $z_0$ is carried to that cycle and
+express each image using at most five 3-cycles supported on those points. For an
+identity request the trivial table works.
+
+For each candidate apply Section~\ref{sec:guess} with target $z_0$ and the
+condition that the candidate was selected. Multiply the resulting words in a fixed
+order. Only the selected candidate can contribute, and if it is trivial the
+request was identity. The selection test uses only the circuit specifying the
+request, the preceding table reads and the multiplication tests. In particular the
+signed names here are produced without an external labeling of the input.
+
+\subsubsection{Table operations and cost}
+
+A circuit can express an even permutation as a padded list of at
+most $2k$ triples. Compute powers through $k$ by repeated squaring of
+tables. Use the least point of each cycle, list its transpositions
+centered at that point in cycle order, pack by prefix counts, and
+pair adjacent transpositions. Each pair gives at most two 3-cycles.
+For each list position request the prescribed cycle by the preceding
+construction, and multiply the outputs in order. Request the identity
+in unused positions and on disabled inputs.
+
+Counts, maxima, first occurrences, powers and packing have depth
+$O(\La^2)$. A balanced sum of polynomially many $O(\La)$-bit
+integers uses $O(\La)$ levels of additions of depth $O(\La)$,
+and table composition uses a balanced lookup of depth $O(\La)$.
+The additional circuit contributes $D$. The candidate selection
+and group words of Section~\ref{sec:guess} therefore give
+\eqref{eq:compiler}, since a polynomial number of output slots
+and candidates costs only $O(\La)$ more in log length. Any
+isomorphism matching the ordered input lists transports the
+fixed naming words, so the labelings respect that isomorphism.
+This proves Proposition~\ref{prop:selector}.
+
+\subsection{Positive inverses in the original alphabet}\label{sec:natinv}
+
+\begin{lemma}\label{lem:invert}
+On all the generating lists $X$ of Lemma~\ref{lem:dict} there are
+fixed positive words $P_j(X)$ of one common length $m_0$ giving
+$X_j^{-1}$ simultaneously, with
+\[
+                         \log m_0=O(\La^3+g^4\Lb).
+\]
+\end{lemma}
+\begin{proof}
+Enlarge to $Y$ and work in the alphabet of its indices. Use
+Proposition~\ref{prop:mixed} at a common even length $L$ polynomial
+in $k$. The constants may depend on $d$. Proposition~\ref{prop:selector}
+gives signed words for them in one common labeling, since choosing
+a fixed prescribed constant by degree has depth $O(\La)$. Their
+total length in $Y$ has logarithm $O(\La^2)$. Relabeling preserves
+the mixed identity, so these coefficients satisfy
+\eqref{eq:template} on all inputs.
+
+To obtain initial tuples write $Y_1,\ldots,Y_s$ for the enlarged list, and take
+$V$ a lazy positive walk on $Y$ near uniform in $G$. Put
+\[
+                   W=(Y_1\cdots Y_s V)^j.
+\]
+Use the exponents from Lemma~\ref{lem:dict}. Left multiplication by the prescribed
+product preserves uniformity. By \eqref{eq:powerhit} with target $1$, the
+probability of $W=1$ is at least $K^{-O(1)}$ when the walk has sufficiently small
+error. If $W=I_tY_tJ_t=1$ at the displayed occurrence in the first copy, $J_t I_t$
+gives $Y_t^{-1}$. Thus a whole tuple is correct on this event. A polynomial number
+of independent tuples, rounded up to a power of two, makes at least one correct
+for every input by a union bound. The successful tuple may vary with the input.
+
+Merge the tuples as in \eqref{eq:merge-inv} by a balanced tree of
+depth $O(\La)$. In $Y$ the log length is $O(\La^3)$ by
+\eqref{eq:invcost}. Expand $Y$ into $X$ once, adding
+$O(\La+g^4\Lb)$ to the log length. Keep the outputs for the original
+generator positions. They have equal lengths in $X$ by the weighted
+count \eqref{eq:invcost}, since every original position has weight
+one. Use at least two trials, repeating a trial if necessary.
+\end{proof}
+\section{Words for simple groups of bounded order}\label{sec:uniform}
+
+In this section the only information about $G$ is that it is
+nonabelian simple and that $|G|\le q$. In particular we need no
+list of the possible simple groups. This distinction is useful
+when we compute the same function in groups of different types.
+
+A word can use a group element as a signal. When a condition holds, it returns
+that element. When the condition fails, it returns the identity. In a simple group
+one can combine two signals by a commutator, but two nonidentity elements can
+commute. Here we use products of randomly selected commutators to keep a supply of
+nonidentity signals at every depth. A second selection then returns the exact
+requested value.
+
+Let $b\ge1$, $q=2^b$, and put $\pay=(b+1)(1+\lfloor\log_2(b+1)\rfloor)$. The
+inputs are generating lists $X$ of a common length at most $q^C$, for a fixed $C$,
+in arbitrary nonabelian finite simple groups of order at most $q$. The positions
+of the list are the letters. A signed word may use their inverses. All the words
+in the following statement are fixed before the input is supplied.
+
+\begin{proposition}\label{prop:uniform}
+Suppose a Boolean circuit of depth $D$ tests equalities of signed words of length
+at most $t$, using binary conjunction and negation. For every signed target of
+length at most $t$, a single signed word gives the target on success and $1$ on
+failure. Its length is at most
+\[
+                     (t+1)\,2^{O((b+D)\log(b+2))}.
+\]
+There are also positive words of one common length $2^{O(b\pay)}$ giving the
+inverse of each of the original letters.
+\end{proposition}
+
+The construction applies simultaneously to the labeled multiplication tables of
+all admissible sizes.
+
+\subsection{Sampling without choosing a model}\label{raw:sample}
+
+Say a list is \emph{complete} if every group element occurs in it. Repetitions and
+occurrences of the identity are allowed. We use the following two observations
+repeatedly.
+
+\begin{lemma}\label{raw:count}
+For any family of generating lists of length $m$, there is a subfamily of size at
+most $2^{mq^2}$ that suffices to check any collection of identities, word
+equalities and Boolean tests in the letters. Completeness of an auxiliary list of
+words also transfers from this subfamily to the whole family.
+\end{lemma}
+\begin{proof}
+Embed each group into $\Sym_q$ by the regular action with fixed points added.
+Retain one input for every distinct $m$-tuple of images. The number of possible
+tuples is at most $(q!)^m\le 2^{mq^2}$. Since the embeddings are injective, signed
+word equalities and all their Boolean combinations agree within each class. The
+embedded groups are generated by the images of the lists, so they too agree. This
+proves the completeness assertion.
+\end{proof}
+
+Lemma~\ref{lem:walk} applies with $\Delta=q$, by taking shortest
+paths. It gives one law on positive words of length polynomial in
+$q,m,1/\eta$ sampling within $\eta$ of uniform on every input.
+
+Take $\eta=1/(2q)$. Hitting any specified group element now has probability at
+least $1/(2q)$. If there are at most $2^a$ requirements, each with this success
+probability, $2q(a+1)$ independent trials suffice to satisfy all of them, with at
+least one successful trial per requirement. Indeed the probability of any failure
+is at most $2^a\exp(-(a+1))<1$. Throughout the proof $a$ can be taken polynomial
+in $q$. The same argument with probability $1/4$ takes $4(a+1)$ trials.
+
+In particular, augment $X$ by a fixed list of positive words to give a complete
+list $Y$. Apply Lemmas~\ref{raw:count} and~\ref{lem:walk} with one requirement per
+retained input and desired element, retaining the original positions as well. Both
+the number of positions of $Y$ and each expansion length are polynomial in $q$. We
+call such a list a dictionary. It is used by index, without knowing which position
+realizes a given group element.
+
+\subsection{A signal carried through many tests}\label{raw:signal}
+
+For now take the dictionary $Y$ as the alphabet. All words are signed. Fix a
+letter $z$ of $Y$. Define a family of word trees with an ordinary, unmodified
+value at every node. At height zero the value is $z$. At height $d+1$ the value is
+a product of up to $32(b+1)$ commutators of the form
+\begin{equation}\label{raw:term}
+                       [u,ava^{-1}],
+\end{equation}
+where $u,v$ are values of height-$d$ trees and $a$ is a positive word in $Y$ of
+length polynomial in $q$. We allow an empty product. The commutator convention is
+$[x,y]=(yx)^{-1}xy$. What matters is that it is $1$ exactly when the operands
+commute.
+
+\begin{lemma}\label{raw:law}
+For each height there is a common probability law on these trees such that at
+every input with $z\ne1$ the value differs from $1$ with probability at least
+$1/4$.
+\end{lemma}
+\begin{proof}
+Fix two nonidentity values $u,v$. Some $s\le b$ conjugates $g_i v g_i^{-1}$
+generate $G$. Indeed the set of all conjugates generates a nontrivial normal
+subgroup, and every strict enlargement of a subgroup at least doubles its order.
+For any fixed $g$, conjugating the generating set by $g$ again gives a generating
+set. The element $u$ cannot commute with the whole set since the center is
+trivial. Averaging over uniform $g$ shows that a uniformly chosen conjugate of $v$
+fails to commute with $u$ with probability at least $1/s$. By
+Lemma~\ref{lem:walk}, choosing $a$ to accuracy $1/(2(b+1))$ gives probability at
+least $1/(2(b+1))$. This law for $a$ is independent of $u,v$.
+
+The base case is immediate. Draw $32(b+1)$ terms~\eqref{raw:term} independently,
+using the previous law twice independently in each term, and a fresh word $a$.
+Each term is nonidentity with probability at least
+\[
+                        \frac{1}{4^2}\frac{1}{2(b+1)}
+                       =\frac{1}{32(b+1)}.
+\]
+The chance that some term is nonidentity is at least $1-e^{-1}>1/2$. For each term
+independently keep or omit it by a fair coin. Condition on the terms and on all
+coins except that of the first nonidentity term, if present. The two resulting
+products are distinct by cancellation. At most one is $1$. This proves the
+assertion at the next height.
+\end{proof}
+
+\subsubsection{Switching a fixed tree on an equality}
+
+Fix a signed word $E$ of length at most $t$. We want an expression that agrees
+with an already fixed tree on $E=1$ and gives $1$ on $E\ne1$. Suppose $t\ge1$. The
+following auxiliary list works at the bottom of the tree.
+
+\begin{lemma}\label{raw:leaves}
+There is a list of at most $q^{O(1)}$ words of length $(t+1)q^{O(1)}$ such that
+every word gives $z$ if $E=1$, and some word gives $1$ on each input with $E\ne1$.
+\end{lemma}
+\begin{proof}
+For $y\in Y$ use the letters $yEy^{-1}$. They all disappear if $E=1$. On any other
+input they comprise the conjugacy class of $E$ and hence generate the group. By
+Lemma~\ref{lem:walk} and the simultaneous hitting argument, choose a list of
+products in these letters such that on each such input some product gives
+$z^{-1}$. Prefix each product by $z$. The length bound follows by substitution.
+\end{proof}
+
+Choose $s=O(b)$ so that $2^s$ bounds the number of words in this list, uniformly
+in the test and the choice of $z$. Pad the list by copies of $z$. For any
+preassigned tree of height $s$, assign the first half of the list to \emph{every}
+left subtree in~\eqref{raw:term} at the top node and the second half to every
+right subtree. Continue recursively. At height zero replace $z$ by the single
+assigned entry. On success all values are unmodified. If any list entry vanishes,
+every tree receiving that entry vanishes, by induction from the bottom. At the
+node above a vanishing half, every commutator is $1$.
+
+Sharing a list position at every occurrence of the same path of left and right
+choices is essential. A single vanishing occurrence in one random commutator could
+leave the other factors at that node unchanged.
+
+\subsubsection{Switching on a Boolean circuit}
+
+Let $P$ be a predicate of depth at most $D$ on word equalities. Writing each
+equality as $E=1$ can double $t$. For any fixed tree of height $s+D$, we can
+reproduce its unmodified value on $P$ and $1$ on its complement. For a
+conjunction, switch all left subtrees on the first predicate and all right
+subtrees on the second. For a negation, first switch the same height's tree on the
+inner predicate by giving that predicate to both children of every term. Multiply
+the unmodified root by the inverse of that switched root. A constant true test
+leaves the tree unchanged. To fill unused depth, use the same predicate on both
+sides.
+
+These constructions also work for trees containing products shorter than the
+maximum and for empty products. The length at a level is bounded by $O(b+1)$ times
+the preceding length plus $q^{O(1)}$ for the conjugating words, with a constant
+factor for negation. Thus each unmodified and switched word has length at most
+\begin{equation}\label{raw:price}
+                    (t+1)2^{O((b+D)\log(b+2))}.
+\end{equation}
+A circuit can be expanded from its output by following its incoming wires. The
+bound depends only on depth because at each step the rule calls on at most a
+bounded multiple of $b+1$ subwords.
+
+\subsection{From signals to an exact value}\label{raw:select}
+
+Let the requested value be the evaluation of a signed word $Z$. Choose a tree
+height $s+D+D_0$ with $D_0=O(b)$ to be specified below. Apply Lemma~\ref{raw:law}
+to each letter $z$ separately. A polynomial number of trees suffice so that on
+each input at least one tree is nonidentity. Indeed on that input some letter $z$
+is nonidentity, and the trial count of Section~\ref{raw:sample} applies to that
+letter. Take the list of conjugates of all these unmodified tree values by all
+letters of $Y$. At each input this list generates $G$.
+
+Apply Lemma~\ref{lem:walk} with this new list as the generating alphabet. Obtain a
+polynomial number $J$ of products $V_1,\ldots,V_J$ in the list, each using
+polynomially many factors, such that every input has $V_j=Z$ for some $j$. Use a
+common upper bound on $J$ by repeating products if necessary. The bounds on $J$
+and on the number of factors are independent of the height and the lengths of the
+trees. They use just the number of letters, the bound on the order and the
+logarithm of the number of retained inputs.
+
+For the $j$th product use the Boolean predicate
+\[
+             P_j=P\ \wedge\ (V_j=Z)\ \wedge
+                        \bigwedge_{i<j}\neg(V_i=Z).
+\]
+It has depth at most $D+D_0$ for $D_0=\lceil\log_2 J\rceil+O(1)$, using balanced
+conjunctions. This explains the order of choices. The upper bound on $J$ fixes the
+height first. The trees and products are chosen next. All the tests in $P_j$ use
+the unmodified products. Thus we never test an expression against its own
+conditional output.
+
+In each factor of $V_j$ keep the conjugating letter and replace the tree by the
+same tree switched on $P_j$. The modified product gives $V_j$ on $P_j$ and $1$
+otherwise. Multiply all modified products in order. Exactly one contributes if $P$
+holds, giving $Z$, and none contributes if $P$ fails. The products use the same
+positions on every input.
+
+Each unmodified product costs $2^{O((b+D)\log(b+2))}$ letters. Including
+these products in the tests of~\eqref{raw:price} adds only
+$O((b+D)\log(b+2))$ to the log length. The polynomial numbers of
+products and factors, and the expansion of $Y$ into $X$, preserve this
+estimate. This proves
+the signed assertion of Proposition~\ref{prop:uniform}, including linear
+dependence on $t+1$.
+
+\begin{corollary}[First matching value]\label{raw:first}
+Suppose there are polynomially many signed targets with predicates of depth
+$O(b)$, at least one of which holds on each input. The first successful target can
+be returned by a single signed word. If target words and atomic tests have length
+at most $t$, the returned word has length at most $(t+1)2^{O(\pay)}$.
+\end{corollary}
+\begin{proof}
+For each position add the test excluding earlier successes. Apply the signed
+assertion separately to each position and multiply.
+\end{proof}
+
+\begin{corollary}[Conjugator recovery]\label{raw:conj}
+There is one signed word $\free$ of length $2^{O(\pay)}$ with
+\[
+                         \free(Y,gYg^{-1})=g
+\]
+for every complete list $Y$ of the given size, every admissible group and every
+$g$. Conjugation of a list is entrywise. If every argument of $\free$ is $1$, its
+value is $1$.
+\end{corollary}
+\begin{proof}
+Write $Z=gYg^{-1}$. Test the candidate $Y_j$ by requiring $Y_j Y_i Y_j^{-1}=Z_i$
+at every position $i$. One candidate passes by completeness. Every passing
+candidate differs from $g$ by a central element and hence equals $g$. Apply
+Corollary~\ref{raw:first}. The last assertion is true for every word without
+external constants.
+\end{proof}
+
+\subsection{One inverse template for all the groups}\label{raw:mixed}
+
+Keep the complete list $Y$. The position of an unknown letter $g$ in the following
+identity matters. All occurrences of $g$ are forward occurrences. The coefficients
+may still be signed words in $Y$.
+
+\begin{lemma}\label{raw:recipe}
+There is a common $L\le 2^{O(\pay)}$ and a fixed sequence of signed words
+$C_1,\ldots,C_L$ in $Y$, each of length at most $2^{O(\pay)}$, such that for every
+$g$ and all inputs
+\begin{equation}\label{raw:identity}
+                         (gC_1)\cdots(gC_L)=1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+An exponent here is any positive integer $m$ such that $x^m=1$ throughout the
+group. At least one of $1,\ldots,q$ works by Lagrange's theorem. A proposed $m$
+works exactly when $Y_j^m=1$ at every position. Use the least successful guess,
+with depth $O(b)$ and test length at most $q$. Use that same choice for every
+coefficient.
+
+Let $u\ge1$ bound the length of the word $\free$ in Corollary~\ref{raw:conj}.
+Choose $L=uq^2+1$. For a fixed guess $m$, write down the signed word
+\[
+                 \big(\free(Y,gYg^{-1})^{-1}\big)^{L\bmod m}
+\]
+in the two lists, of length at most $uq$. On any input where $m$ works, its value
+is $g^{-L}$. Each letter or inverse of this expression is either $y$ or
+$gyg^{-1}$, where $y$ is a signed dictionary letter.
+
+Allocate $m$ consecutive factors $(gC)$ per such letter. For $y$ set the last
+coefficient to $y$ and leave the other coefficients at $1$, obtaining $g^m y=y$.
+For $gyg^{-1}$ set the first coefficient to $y$, giving $gyg^{m-1}=gyg^{-1}$. Fill
+the remaining positions through $L$ by identity coefficients. The unused count is
+congruent to $L$ modulo $m$, so these last factors give $g^L$. The total product
+is $1$. This proves~\eqref{raw:identity} on the chosen guess, with at least one
+final identity coefficient. At each position use Corollary~\ref{raw:first} to
+select the prescribed coefficient according to $m$, with the empty word available
+for $1$. Its length has the required bound. It depends only on $Y$, independent of
+$g$.
+\end{proof}
+
+\subsubsection{Positive substitution}
+
+Use \eqref{eq:merge-inv} with the coefficients of
+Lemma~\ref{raw:recipe}. Start with $q$ trials, taking all words
+$Y_j^{m-1}$ in the $m$th tuple, $1\le m\le q$. The trial with
+$m=|G|$ works on this input. Merge in a balanced tree. The length
+formula \eqref{eq:invcost} shows that each merge multiplies one
+plus the maximum trial length by at most $2^{O(\pay)}$. The $O(b)$
+levels cost $2^{O(b\pay)}$ letters. Expansion of $Y$ into $X$
+adds a polynomial factor in $q$. The inverse words for all
+original positions have the same length, since those letters have
+weight one. This completes the proof of Proposition~\ref{prop:uniform}.
+\section{Reading a period from a window}\label{sec:schedule}
+
+Return to the lists $d_{i,x}$ of Section~\ref{sec:phase} just after
+preparation. A \emph{schedule} is a mask in the current alphabet.
+A mark $x$ at time $i$ contributes $d_{i,x}$ to the product.
+A blank contributes $1$. Each entry costs one current letter, and
+at most one mark is permitted at a time. The product is taken in
+increasing order of time. Our task is to build a fixed schedule
+beginning with the mark $1$ and giving the identity in every
+required simple quotient.
+
+Each window of $R$ consecutive lists generates $G$. We have
+$d_{i+h}=\Ad_v d_i$ entrywise for a unique $v\in G$, with
+$1\le h\le R$ and every prime divisor of $h$ greater than $B$.
+A window at time $i$ and one at time $j$ match by an automorphism
+if and only if $i\equiv j\pmod h$. Indeed, matching one window
+matches the full sequences, since the corresponding elements of
+$H$ generate $H$. These properties suffice in what follows.
+
+In the natural family keep $K=k^{O(1)}$ as in
+Section~\ref{sec:names}. In the bounded family put
+\[
+       b=32\La g,\qquad q=2^b,\qquad
+       \pay=(b+1)(1+\lfloor\log_2(b+1)\rfloor).
+\]
+The group orders are at most $2^{\La g}\le q$, and the alphabet,
+including all positions of $3R+1$ lists, has at most $q$ entries by
+the size bound of Section~\ref{sec:prime}. The \emph{raw letters}
+are the entries at these positions, starting at whichever phase
+is being read. First we allow arbitrary signed words in them.
+Section~\ref{sec:leaves} implements these words at actual times.
+
+\subsection{A signature for a generating window}
+
+\paragraph{Natural family.}
+Fix the model $\A_d$ for each possible degree. Using
+Lemma~\ref{lem:dict} and Proposition~\ref{prop:selector}, on a
+generating window $A$ we have names $N_z(A)=\lambda_A(z)$ for
+every model element $z$, for one isomorphism $\lambda_A$ from
+the model to the group. The names give $1$ on other degrees. Write
+$m_1$ for a bound on the length of each name in window entries, so
+\begin{equation}\label{eq:namecost}
+                       \log m_1=O(\La^2+g^4\Lb).
+\end{equation}
+A product of at most $d$ triples supplies each constant. We will
+only use polynomially many constants in a given list of tests.
+Since the names are fixed words, $\lambda_{\theta A}=\theta\lambda_A$
+for every isomorphism $\theta$ of marked inputs. Here maps compose
+as functions.
+
+Take $\mathcal D$ from Lemma~\ref{lem:read}. For each position $x$ of $A$ and
+$z,w\in\mathcal D$, record the bit
+\begin{equation}\label{eq:signature}
+                    A_x N_z(A) A_x^{-1}=N_w(A).
+\end{equation}
+Call this bit string the signature. It determines the labeled entries
+$\lambda_A^{-1}(A_x)$. Indeed conjugation permutes $\mathcal D$, the latter
+generates and $G$ is centerless. Thus two generating windows of the same type have
+equal signatures exactly when an isomorphism takes one to the other.
+
+\paragraph{Bounded family.}
+Use the same dictionary of Section~\ref{raw:sample} on every
+generating window. For the resulting complete list $Y$ record the
+truth table
+\[
+                             Y_iY_j=Y_l
+\]
+at all triples of indices. This determines the window up to
+isomorphism. Indeed if another complete list $Y'$ has the same
+table, $Y_i\mapsto Y'_i$ is well defined. When $Y_i=Y_j$, take
+$Y_t=1$ and use $Y_tY_i=Y_i=Y_tY_j$, followed by cancellation
+in the second group. Interchanging the lists proves injectivity.
+Completeness gives surjectivity and the table gives the multiplication
+rule. The original positions belong to the dictionary. Conversely
+an isomorphism of windows preserves every bit.
+
+\subsection{One coordinate system for all starting phases}
+
+Within each stream the signatures just defined are periodic with
+period $h$ and are distinct within one period. Use a fixed order
+of the bits. Rotate the stream so that the least signature occurs
+at phase $h-1$, taking the preceding $h-1$ lists as phases
+$0,\ldots,h-2$. For the natural family apply the inverse of the
+labeling of this one window to the entire sequence, including $v$.
+For the bounded family keep the actual group labels. Choosing the
+next occurrence of the least signature conjugates the entire
+sequence by $v$. In the natural case this change cancels under
+the labeling. In the bounded case all the words used below are
+equivariant under simultaneous relabeling. In particular they work
+from every occurrence.
+
+Write $u_{j,x}$ for the normalized entry at phase $0\le j<h$.
+In the direct power $K_0=G^h$ put $a=(v,\ldots,v)$ and define
+\[
+        (\sigma Z)_j=
+        \begin{cases}
+              Z_{j+1} & j+1<h,\\
+              vZ_0v^{-1} & j=h-1 .
+        \end{cases}
+\]
+Here $G$ denotes the group in the chosen labels. We have
+$\sigma^h=\Ad_a$. A schedule gives a tuple $Z$ of values from
+the $h$ starting phases. If its duration is $t$, concatenation with
+a second schedule satisfies
+\begin{equation}\label{eq:times}
+                    (Z,t)(W,l)=(Z\,\sigma^t(W),t+l).
+\end{equation}
+For every integer $t$, including negative ones,
+\begin{equation}\label{eq:shift}
+           (\sigma^t Z)_j=
+            v^{\lfloor(j+t)/h\rfloor}Z_{(j+t)\bmod h}
+            v^{-\lfloor(j+t)/h\rfloor}.
+\end{equation}
+
+\paragraph{The first request.}
+Let $U=(u_{j,1})_{0\le j<h}$. Use the mark $1$ at time zero
+and ask the rest of the schedule for the tuple
+\begin{equation}\label{eq:first}
+                              W=\sigma^{-1}(U^{-1}).
+\end{equation}
+The total product will then be $U\sigma(W)=1$ at every phase.
+Proposition~\ref{prop:control} will follow once we realize this
+request with the stated duration. The recursion will make further
+requests. We describe the allowed operations and their costs in
+each family.
+
+\subsection{Signed operations in a fixed alternating group}\label{sec:operations}
+
+In the natural family, first suppose all constants of a fixed $\A_d$ are
+available. Count their cost as one. Each of the following computations on signed
+inputs of length at most $m\ge1$ has length $mK^{O(1)}$. All choices depend only
+on the model and the requested function.
+\begin{enumerate}
+\item Test whether an element is $1$. A test supplies any prescribed constant on success and $1$ on failure.
+\item Take a power with any fixed integer exponent, with a length bound independent of that exponent.
+\item Express an element as a fixed number of factors in $\mathcal D\cup\{1\}$, with identity padding. Return any function of a single specified factor.
+\end{enumerate}
+
+In the proof of Lemma~\ref{lem:read}, two transported triples identify each point
+image of the inverse permutation. By lookup we can test that the point is fixed.
+Combining all tests by the commutator rule of Section~\ref{sec:guess} gives the
+first operation. In general a Boolean computation of depth $O(\log K)$ on these
+tests still costs only a polynomial factor. For a prescribed target use its short
+factorization into $\mathcal D$ and gate each factor. One can also pass through a
+variable element $x$ on success and give $1$ otherwise. Apply $\Phi$ to the lists
+of gated constants $c_z$ for $z\in\mathcal D$ and the conjugates $xc_zx^{-1}$.
+These lists are both trivial on failure.
+
+To compute $x^p$ for $p\ge0$, consider a particular $z\in\mathcal D$. Conjugation
+by $x$ has a return on $z$ within $|\mathcal D|\le d^3$ steps. For each possible
+return $i$ test $x^izx^{-i}=z$ and select the first success. The test for being
+first has depth $O(\log K)$ above the individual tests. Pass through $x^{p\bmod
+i}zx^{-(p\bmod i)}$ just for the selected $i$. Their product is $x^pzx^{-p}$. This
+is done separately for each triple, so there is no need for a short return of $x$
+itself. Apply $\Phi$ to recover $x^p$. Inversion handles negative exponents.
+
+Finally the rank and parity construction of Lemma~\ref{lem:read} expresses the
+inverse of $x$ by corrected insertions. Each insertion depends only on the rank
+and the previous parity, a pair with at most $2d$ possibilities for which the
+distinguishing words there have polynomial cost. Fix a decomposition of each
+corrected insertion into $d$ triples or identity slots. Reverse the factors and
+invert them to spell $x$. Lookup gives any function of one of the resulting $d^2$
+slots. This proves the claims.
+
+\subsection{Reading the natural inputs with signed words}\label{sec:local-inputs}
+
+We claim that, for a specified model, period $h$ and current phase $j$, one can
+supply every constant, $v$ and every $u_{l,x}$ in the common labels, returning $1$
+in all other cases. Each costs $m_1 K^{O(1)}$ raw letters.
+
+First work in the labels of the window starting now. Its names supply all
+constants of the specified model. To use a raw entry $x$ with value $1$ on other
+models apply $\Phi$ to these names and their conjugates by $x$. On the correct
+model this supplies $x$, and off that model all the inputs of $\Phi$ are trivial.
+The names at any of the next $2R$ starting offsets are supplied by the very same
+naming words with their indices shifted. Thus in the current labels, the tests
+\eqref{eq:signature} at all these offsets are signed tests in a known model. All
+operands used by this computation are trivial off the chosen model.
+
+Find the least positive offset through $R$ whose signature equals the initial one.
+It is $h$. The position of the least signature in the first $h$ windows is then
+$h-1-j$. Testing a specified pair $(h,j)$ costs Boolean depth $O(\log K)$ above
+the individual bits. Indeed one compares two strings by testing each possible
+first differing bit with equality before it, using balanced conjunctions and
+disjunctions. The number of bits and offsets is polynomial in $K$. Test minimality
+by comparing with all candidates in parallel. We can therefore pass through any
+raw entry or shifted name precisely on the required case.
+
+Put $s=h-1-j$. In the common labels the selected names at offset $s$ give $z$ and
+those at offset $s+h$ give $v z v^{-1}$. Apply $\Phi$ to obtain $v$. At offset
+$h+l-j$ the selected raw entry is $v u_{l,x}v^{-1}$. Conjugating back yields
+$u_{l,x}$. All these offsets are at most $2R$, and each window uses only $R$
+consecutive lists. The operations use only a fixed number of successive polynomial
+factors above the naming cost. This proves the claim.
+
+\paragraph{Cost of a natural request.}
+For fixed $d,h$, use the local inputs just described, including
+constants of $\A_d$. Allow multiplication of at most $h$ terms
+at once, binary products, inversion, powers with fixed integer
+exponents, and any function of one factor slot as above. Count
+each operation as one layer. Shifts by any integer take a bounded
+number of layers by \eqref{eq:shift}. Each coordinate of a depth-$D$
+request therefore uses $K^{O(D+1)}$ signed letters before substitution
+of the local inputs. The request \eqref{eq:first} has bounded depth.
+
+\subsection{Signed requests for bounded groups}\label{sec:boundedlocal}
+
+Work separately for each pair $(h,m)$, where $m\le q$ is the
+least positive exponent of $G$. In this section $m$ denotes the
+exponent, independently of the earlier alphabet size. We call
+the dictionary at phase $h-1$, the element $v$, and the entries
+of one normalized period the \emph{public letters}. They form
+a complete list, by the dictionary. A request of cost $u$ is
+a tuple in $G^h$ whose coordinates are given by signed words of
+length at most $u$ in these letters, fixed for the entire class
+$(h,m)$. Powers of group elements may be reduced modulo $m$.
+In particular \eqref{eq:first} has cost $q^{O(1)}$.
+
+To read the public letters, adjoin the dictionary at the current
+window to the raw letters. This is a complete list of polynomial
+size in $q$. Compare the current signature with the next $R$ to
+find $h$ by the first equality. Locate the least signature in the
+first $h$ windows to find the current phase $j$. Test all exponents
+through $q$ on the complete list to find $m$. Testing a specified
+triple $(h,j,m)$ has depth $O(b)$ on equalities of words of polynomial
+length in $q$. For lexicographic comparisons use a disjunction
+over the first differing bit, with all earlier bits required equal.
+
+On that triple put $s=h-1-j$. At offsets $s,s+h$ we see the public
+dictionary and its conjugate by $v$. Corollary~\ref{raw:conj} gives
+$v$. At offset $h+l-j$ we see the conjugate by $v$ of each entry
+of the normalized list at phase $l$, and can conjugate back. Thus
+on this triple each public letter costs $2^{O(\pay)}$ raw letters.
+All window starting offsets are at most $2R$.
+
+Substitute these spellings in the word for coordinate $j$ of a
+request. Apply Proposition~\ref{prop:uniform} to return the result
+on the specified triple and $1$ otherwise. Multiply over at most
+$R^2 q$ triples. We obtain one signed word in the raw letters,
+of length at most $(u+1)2^{O(\pay)}$, giving the requested coordinate
+from any starting phase. In particular we can do this for any
+power of $a$ with exponent prescribed by $(h,m)$.
+\section{A tree of possible periods}\label{sec:split}
+
+The remaining task is to realize these requests at actual positions using the same
+schedule for every period. Recall $r=\log_2 R$ and put $X=2^r$. The eligible
+periods are positive integers at most $R$ with no prime divisor at most $B$.
+Recall that $B\ge64(r+1)$. We arrange the periods in a binary tree. At each split,
+copies of one word will occur at offsets that revisit the initial phase for one
+child and always miss it for the other.
+
+\begin{lemma}\label{lem:periodtree}
+There is a binary tree of depth at most $512(r+1)$ with the eligible periods at
+the root. At each leaf the remaining periods have a common multiple at most
+$2^{8r^2}$. At an internal node the periods partition into nonempty sets $S,T$
+with a strictly increasing sequence of positive integer offsets $f_0,f_1,\ldots$
+satisfying
+\begin{enumerate}[label=(\roman*)]
+\item for $h\in S$, one has $f_{i+h}\equiv f_i\bmod h$ for all $i\ge0$ and $h\mid f_i$ for some $0\le i<h$,
+\item for $h\in T$, none of the $f_i$ is divisible by $h$.
+\end{enumerate}
+For every $s\ge0$ and $0\le i\le2^s$,
+\begin{equation}\label{eq:compact}
+       \log_2 f_i \le 512(r+1)^2+
+          2(\lfloor\log_2(r+1)\rfloor+5)s .
+\end{equation}
+All choices depend only on the set of possible periods and the bounds.
+\end{lemma}
+
+\subsection{Frequent prime divisors}
+
+Let $\mathcal H$ be the current set of $N$ periods. A prime is frequent if it
+divides at least $N/8$ of them. For the set $U$ of frequent primes put
+\[
+             D=\prod_{p\in U}p,\qquad M=D^r,\qquad
+             A(h)=\{p:p\text{ prime},\ p\mid h,\ p\notin U\}.
+\]
+Multiplying all periods gives $D^N\le(\prod_{h\in\mathcal H}h)^8\le X^{8N}$. Thus
+$D\le X^8$ and $M\le2^{8r^2}$. A period divides $M$ exactly when $A(h)$ is empty,
+since all prime exponents are at most $r$. If every period divides $M$, stop. If
+at least half divide $M$, take these as $S$ and make $S$ a leaf. Use $f_i=M
+p_{X+i}$, with the primes numbered starting at $p_0=2$. All new prime factors
+exceed $X$, giving both requirements.
+
+For completeness $p_j\le 2^{2u+5}$ when $j\le2^u$. Indeed with $n=2^{2u+4}$ each
+prime power contribution to $\binom{2n}n$ is at most $2n$ by the factorial
+valuation formula. If there were at most $2^u$ primes through $2n$ then
+\[
+           4^n\le 2n\binom{2n}n\le (2n)^{2^u+1}.
+\]
+The first inequality follows by summing the binomial coefficients and using
+maximality of the central one and the two end terms. Taking binary logarithms
+contradicts $(2u+5)(2^u+1)<2n$, which follows from $u+1\le2^u$. With $u=r+s+1$
+this gives $\log_2 f_i\le 8r^2+2(r+s+1)+5$ in the frequent-prime split.
+
+\subsection{A split using only one- and two-prime counts}
+
+Otherwise fewer than half the periods have $A(h)$ empty. Choose a positive median
+$t$ of $|A(h)|$ on the whole set. Call a period small if $|A(h)|\le t$ and large
+if $|A(h)|\ge t$. Each class has at least $N/2$ members, and $t\le r$. Let
+\[
+ j=\lceil\log_2(8t)\rceil,\qquad Q_0=2^j,\qquad
+ 8t\le Q_0\le16t.
+\]
+Choose $j$ independent uniform integers $Z_b$ in $[0,X^4)$ and put $D_b=1+DZ_b$.
+Say that a prime $p\notin U$ occurring in a period is blocked if none of the $D_b$
+is a square modulo $p$. Zero counts as a square. Put in $S$ every $h$ for which no
+prime in $A(h)$ is blocked, and put all others in $T$.
+
+For a single draw the probability of a nonsquare modulo $p$ is at least
+$(1-2/p)/2$. Indeed any full block of $p$ consecutive draws of the integer
+parameter gives every residue once, since $p\nmid D$. At most
+\[
+                  (X^4/p+1)(p+1)/2
+\]
+of the $X^4$ choices are squares, including zero. Use $p^2+p\le X^4$. For two
+distinct such primes $p,q$, each full block of $pq$ consecutive choices gives all
+pairs. At most
+\[
+           (X^4/(pq)+1)(p-1)(q-1)/4\ \le\ X^4/4
+\]
+choices are nonsquares at both primes, since $p^2q\le X^4$. Consequently
+\begin{equation}\label{eq:block}
+ \Pr(p\text{ blocked})\ge\frac1{2Q_0},\qquad
+ \Pr(p,q\text{ both blocked})\le\frac1{Q_0^2}.
+\end{equation}
+For the first bound use $(1-2/p)^j\ge1-2j/p\ge1/2$, as $4j\le64r<p$.
+
+Fix a large period $h'$ and any $t$ primes $C\subseteq A(h')$. For each $p\in C$
+there are at least $N/4$ small periods $h$ with $p\notin A(h)$, by infrequency.
+For each such choice, the probability that $p$ is the unique blocked prime in
+$C\cup A(h)$ is at least
+\[
+                     \frac1{2Q_0}-\frac{2t}{Q_0^2}\ge\frac1{4Q_0}
+\]
+by \eqref{eq:block}. This event puts $h$ in $S$ and $h'$ in $T$. For fixed $h,h'$
+the events indexed by $p\in C$ are disjoint. Summing first over $h$ and $p$, then
+over all large $h'$, gives
+\[
+               \E(|S||T|)\ \ge\ \frac N2\cdot\frac N4\cdot
+                          \frac{t}{4Q_0}\ \ge\ \frac{N^2}{512}.
+\]
+Fix one list achieving this last bound. Both child sizes are at most $511N/512$.
+
+\subsection{Offsets for the selected split}
+
+For the split using the draws $D_1,\ldots,D_j$, put $C_0=2^{12r+2}$ and $e=\lfloor
+r/j\rfloor+1$. Use
+\begin{equation}\label{eq:coefficient}
+       f_i=\left(\prod_{l=1}^j D_l\right)^e
+             \prod_{l=1}^j\big((C_0+i)^2-D_l\big).
+\end{equation}
+These positive integers increase strictly, and their values modulo any $h$ repeat
+with period $h$. A blocked prime divides neither the fixed coefficient nor any of
+the varying factors, since zero counts as a square. This gives the required
+avoidance for every $h\in T$.
+
+For $h\in S$ and $p\mid h$, some $D_l$ is a square modulo $p$. If $p\mid D_l$, the
+fixed coefficient is divisible by $p^e$. Otherwise a square root lifts through
+every power of $p$, since $p$ is odd. Explicitly, if $z^2\equiv D_l\bmod p^t$ and
+$t\ge1$, choose $w$ modulo $p$ solving
+\[
+                   2zw\equiv(D_l-z^2)/p^t\pmod p.
+\]
+Then $z+p^t w$ works at $t+1$. Choose $i$ so $C_0+i$ equals a lifted root modulo
+$p^e$. Combine these conditions by the Chinese remainder theorem at the distinct
+prime powers. Frequent primes present no difficulty since $D_l\equiv1\pmod p$ for
+all $l$ at these primes. The resulting value of $f_i$ is divisible by $h$, since
+$p> B>2^j$ and $je>r$ imply $p^e>2^r\ge h$ for each $p\mid h$. Reduce the index
+modulo $h$ to obtain a hit among the first $h$ offsets. This proves recurrence.
+
+Finally $D_l<C_0$, $je\le r+j\le17r$ and $2^j\le16r$, so $j\le
+\lfloor\log_2(r+1)\rfloor+5$. Thus
+\[
+      \log_2 f_i\le (12r+2)17r+2j(12r+3+s).
+\]
+Using $j\le r+6$ in the term independent of $s$ gives \eqref{eq:compact}.
+
+At each split a child is a leaf or has at most $511/512$ of the periods. Since
+$(511/512)^{512}\le1/2$ and we start with at most $2^r$ periods, the depth bound
+follows. This proves Lemma~\ref{lem:periodtree}.
+\section{Schedules at the leaves}\label{sec:leaves}
+
+At each node of the tree we ask for a tuple $W$ on all inputs with
+a period at that node. The same mask must realize the requests
+simultaneously. Its values at the other periods may be arbitrary.
+The requests are given separately for each $(d,h)$ in the natural
+family and for each $(h,m)$ in the bounded family, as in
+Section~\ref{sec:schedule}. The number of such cases is polynomial
+in $k$ or $q$, respectively.
+
+The root has request \eqref{eq:first}. In Sections~\ref{sec:merge}
+and~\ref{sec:noroot} we will show that at a split one may prescribe
+each individual child request with the following costs.
+\begin{itemize}
+\item In natural degree the depth increases by at most an absolute
+constant, so that leaf requests have depth $O(\La)$.
+\item In the bounded family a parent request of cost $u$ gives child
+requests of cost at most $(u+1)2^{O(\pay)}$. Hence the leaf cost
+is at most $2^{O((r+1)\pay)}$.
+\end{itemize}
+These bounds follow along a single path, since the tree has depth
+$O(r+1)$. They allow us to choose durations before specifying the
+child requests.
+
+\subsection{Blocks whose shift is inner}
+
+Let $\ell>3R$ be a multiple of the common multiple of the leaf's periods, with
+$\log\ell=O(\La^2)$. For instance multiply the common multiple by $3R+1$. On the
+periods at this leaf $\sigma^\ell=\Ad_c$ with $c=a^{\ell/h}$ in $K_0$. Write
+$d_{i,j}$ also for the tuple at time $i$ for letter $j$ across all phases.
+Represent physical blocks of length $\ell$ by the group letters
+\[
+          B_0=c\quad\text{for a blank},\qquad
+          G_{i,j}=d_{i,j} c\quad\text{for }j\text{ at }i,\quad 0\le i\le3R .
+\]
+By \eqref{eq:times}, the value of $n$ such blocks is the product of their
+represented letters times $c^{-n}$. At every coordinate the lifted alphabet
+generates $G$ since $G_{i,j} B_0^{-1}=d_{i,j}$.
+
+
+For a leaf request $W$ we will use signed spellings of $B_0^{-1}$
+and $Wc^n$ of degree zero in this alphabet, where $n$ is the chosen
+number of blocks. Here and in the row construction, $n$ is a local
+integer. The ratio $G_{i,j}B_0^{-1}$ supplies each raw letter at
+degree zero.
+
+\paragraph{Natural family.}
+A coordinate expression of depth $D$ has a degree-zero signed
+spelling using at most $m_1 K^{O(D+1)}$ block letters. Indeed,
+first use the operations of Section~\ref{sec:operations} and then
+substitute the words from Section~\ref{sec:local-inputs} only once.
+All local inputs are trivial outside their prescribed case and
+coordinate. Multiply these spellings over the degrees, periods and
+coordinates, at a further polynomial cost. This gives one signed
+word whichever case occurs. The corrections involving powers of
+$a$ cost a bounded number of additional layers independently of
+$n$ and $\ell$.
+
+For $D=O(\La)$ the resulting log length is $O(\La^2+g^4\Lb)$ by
+\eqref{eq:namecost}. Apply Lemma~\ref{lem:invert} on the block
+alphabet, which generates $G$ at every coordinate. The log length
+of its positive inverses is $O(\La^3+g^4\Lb)$.
+
+\paragraph{Bounded family.}
+Apply Section~\ref{sec:boundedlocal} to the requested tuple and the
+powers of $a$. The exponents can be reduced modulo $m$. We obtain
+the two required degree-zero signed spellings of log length
+$O((r+1)\pay)$. Proposition~\ref{prop:uniform} on the block alphabet
+supplies positive inverses, of log length $O(b\pay)$, simultaneously
+over all groups, markings and coordinates.
+
+\paragraph{Exact length.}
+In both cases use the degree-zero spelling for $B_0^{-1}$ and the
+padding of Section~\ref{sec:pad} to get exactly $n$ positive block
+letters for $Wc^n$ once $n$ exceeds a common threshold. The bound
+on this threshold is independent of $n$. The actual tuple of the
+$n$ blocks is $W$. Counting also the block length $\ell$ and using
+$r\le b$, the log duration can thus be bounded by
+\begin{equation}\label{eq:leafcost}
+        \begin{cases}
+           O(\La^3+g^4\Lb)&\text{in natural degree},\\
+           O((r+1)^2+(b+1)\pay)&\text{in the bounded family}.
+        \end{cases}
+\end{equation}
+Adding blanks on the right keeps the product unchanged. We may take
+one duration, at least $R$, for all leaves in the chosen family.
+\section{Combining the two sets of periods}\label{sec:merge}
+
+At a node use $S,T$ and $f_i$ as in Section~\ref{sec:split}. Suppose both child
+schedules have reserved durations at most $M$, using blank padding as necessary.
+On $S$, the $S$ child must be able to correct arbitrary values of the $T$ child.
+On $T$ the roles reverse. Neither child is asked to compute the other child's
+unknown value.
+
+\subsection{Physical positions}
+
+Take $p$ to be the first positive power of $p_X$ exceeding $8M$, with $p_X$ the
+prime used for the first offset in the frequent-prime case of
+Section~\ref{sec:split}. Then $p>R$, $p$ is coprime to every eligible period and
+$p\le8M p_X\le M\,2^{2r+8}$. In each row place $N+1$ copies of one $T$ schedule
+starting at
+\[
+                       0,\quad p f_0,\quad\ldots,\quad p f_{N-1}.
+\]
+Put an $S$ schedule in each gap and at the end, for example starting $M$ positions
+after the preceding copy starts. Its request can vary with the gap, but the
+sequence of $S$ schedules is repeated verbatim in every row. The $T$ schedule may
+change between rows and is copied verbatim inside its row. Fill other positions by
+zeros. Take row width $\tau=p f_{N-1}+2M$. Write $\rho=\sigma^\tau$, $c=a^\tau$,
+so $\rho^h=\Ad_c$. We take a prime number $P$ of rows greater than $R$, the prime
+divisors of all eligible group orders, and further thresholds specified below. By
+the elementary prime bound in Section~\ref{sec:split}, the first such prime can be
+chosen polynomial in the largest required threshold.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \u/\lab in {0/0,1/1,2/{P-1}}{
+  \pgfmathsetmacro{\v}{-0.68*\u-0.48*floor(\u/2)}
+  \node[anchor=east] at (-.12,\v) {$\lab$};
+  \foreach \a/\ix in {0/0,3.3/1,7.95/N}{
+    \draw[fill=black!11] (\a,\v-.28) rectangle ++(1.17,.56);
+    \node at (\a+.585,\v) {$T_{\lab}$};
+    \draw (\a+1.17,\v-.28) rectangle ++(1.17,.56);
+    \node at (\a+1.755,\v) {$S_{\ix}$};
+  }
+  \draw[dotted] (2.34,\v) -- (3.3,\v);
+  \draw[dotted] (5.64,\v) -- (7.95,\v);
+  \node[fill=white,inner sep=1pt] at (6.8,\v) {$\cdots$};
+}
+\node at (5.15,-1.26) {$\vdots$};
+\node[anchor=east] at (-.12,.71) {row};
+\foreach \a/\lab in {0/0,3.3/{pf_0},7.95/{pf_{N-1}}}{
+   \draw[->] (\a,.62) -- (\a,.32);
+   \node[anchor=west] at (\a+.02,.7) {$\lab$};
+}
+\end{tikzpicture}
+\caption{Positions in a merge. Shaded blocks repeat within a row.
+The unshaded blocks repeat in the same columns of every row.
+Dotted intervals are filled with blanks. Offsets are measured from
+the start of each row.}\label{fig:merge}
+\end{figure}
+
+\subsection{Periods with a zero residue}\label{sec:root}
+
+Fix $h\in S$. The repeated $T$ schedule can have arbitrary output.
+We will first construct gap values $A,B_0,\ldots,B_{N-1}$ in $K_0$
+such that
+\begin{equation}\label{eq:universal-gaps}
+      X_0\,A\,\prod_{i=0}^{N-1}(X_{f_i\bmod h}B_i)=1
+           \qquad(X_0,\ldots,X_{h-1}\in K_0).
+\end{equation}
+The choices may use the permitted inputs for the $S$ child.
+They are independent of the unknown tuples $X_j$. The sequence
+$V_i=X_{f_i\bmod h}$ repeats with period $h$ and contains $X_0$
+in its first period. We may insert letters before, between and
+after the $V_i$, beginning immediately after the first isolated
+$X_0$.
+
+\paragraph{Natural family.}
+Write $P_i=V_0\cdots V_{i-1}$, $D=P_h$. A period with a constant $z$ inserted
+after $i$ entries has value $(P_i zP_i^{-1})D$. In $L$ consecutive periods put the
+constants of Proposition~\ref{prop:mixed} after each period, one per period. The
+value without the insertion is $1$. With that insertion in the first period, it is
+exactly $P_i zP_i^{-1}$. This works also at $i=0,h$, and $z^{-1}$ gives the
+inverse query. Apply this coordinatewise with the same $L$.
+
+Lemma~\ref{lem:read} gives $P_i$ from free constants and such queries. All
+inverses of queries use fresh forward periods. Thus we can supply
+$V_j=P_j^{-1}P_{j+1}$, in particular $X_0$, and also $D$. If $d'$ bounds the
+number of query and constant letters for any $P_i$, then $2d'$ suffice for $X_0$.
+Each letter can occupy exactly $L$ periods by using a trivial mixed product for a
+free constant. Unused groups of $L$ periods can give identity.
+
+Write $N=Jh+l$ with $0\le l<h$. In the first $L\lfloor J/L\rfloor$ periods implement
+\begin{equation}\label{eq:root-request}
+                     X_0^{-1}\,P_l^{-1}\,D^{-(J\bmod L)} .
+\end{equation}
+The final $J\bmod L$ complete periods and partial period contribute $D^{J\bmod
+L}P_l$. Including the initial $X_0$ now gives \eqref{eq:universal-gaps}. We need
+only $3d'+Ld'$ query and constant letters, independent of $N$. All constants can
+be fixed before the unknown $X_i$ are supplied.
+
+
+In particular $N\ge hL(3d'+Ld'+1)$ suffices. Both $d'$ and $L$
+are polynomial in $k$. All gap constants so obtained are fixed
+model elements, one choice for each degree and period.
+
+\paragraph{Bounded family.}
+Take $A=1$. For each $(h,m)$ we can arrange that every $B_i$ is
+a signed public letter or $1$, used simultaneously in all coordinates.
+
+Write $H_i=V_0\cdots V_{i-1}$. Since $V_{i+h}=V_i$ and $H_h^m=1$, we have
+$H_{i+hm}=H_i$. Moving the inserted letters to the left gives
+\[
+     \prod_{i<N}(V_iB_i)=
+       \left(\prod_{i<N} H_{i+1}B_iH_{i+1}^{-1}\right) H_N .
+\]
+By Corollary~\ref{raw:conj}, for every $t$ there is a signed expression for $H_t$
+of length at most $L_0=2^{O(\pay)}$ in the conjugates $H_i Y H_i^{-1}$, with $Y$ a
+public dictionary letter. Only indices $i=0,t$ are needed. This holds
+coordinatewise by the same word, including for arbitrary $X_j$. Choose $j<h$ with
+$h\mid f_j$. Three such reads give
+\[
+                      (H_j^{-1}H_{j+1})^{-1} H_N^{-1}
+                             =X_0^{-1} H_N^{-1}.
+\]
+Implement each signed conjugate by a single insertion within a fresh interval of
+$hm$ positions. Every such interval contains the required prefix index modulo
+$hm$, and inverses are available as signed public letters. All unused insertions
+are $1$. Thus $N\ge3L_0hm$ suffices for \eqref{eq:universal-gaps}, including a
+possible incomplete final interval.
+
+
+\paragraph{Correcting the shifts.}
+In an actual row let $U$ be the unknown tuple of the first $T$ copy. Put
+$X_j=\sigma^{pj}(U)$ and $t_i=a^{p\lfloor f_i/h\rfloor}$ for $i<N$. Then the later
+copies give $t_i X_{f_i\bmod h}t_i^{-1}$. To make a row give any prescribed $Z$,
+set $t_{N}=Z^{-1}$. The required gap values relative to the row start are
+\[
+              A t_0^{-1},\qquad t_i B_i t_{i+1}^{-1}\quad(0\le i<N).
+\]
+The adjacent terms cancel to give \eqref{eq:universal-gaps} times $t_{N}^{-1}=Z$.
+Request these values after applying the inverse shift by the starting position of
+each gap. They are the same requests in every row even when $U$ changes between
+rows.
+
+\subsection{One value repeated across all rows}
+
+To choose $Z$ so that all $P$ rows give the parent request $W$,
+consider the bijection $T(x)=W\rho^P(x)$ on $K_0$. Let $e_0=|G|$
+in natural degree and $e_0=m$ in the bounded family. All elements
+of $K_0$ have order dividing $e_0$. Hence $\rho^{he_0}=1$ and
+$T^{he_0}$ is a left translation, so $T^{he_0^2}=1$.
+Since $P$ is coprime to $he_0$, take $0<e\le he_0^2$ with
+$Pe\equiv1\pmod{he_0^2}$. Then
+\[
+       T^e(x)=Z\rho(x),\qquad Z=T^e(1),\qquad (T^e)^P=T.
+\]
+Apply both sides of the last equality to $1$. We get
+$Z\rho(Z)\cdots\rho^{P-1}(Z)=W$, as required by \eqref{eq:times}.
+
+The exponent $e$ can be large. Write $e=uh+l$ with $0\le l<h$
+and $D_j=\prod_{i=0}^{j-1}\rho^{Pi}(W)$. Grouping into periods gives
+\[
+                         Z=(D_h c^P)^u D_l c^{-Pu}.
+\]
+Indeed $\rho^{Ph}=\Ad_{c^P}$. Each $D_j$ needed here contains at
+most $h$ factors. Thus in natural degree the shifts, fixed powers
+and products for $Z$, and then the corrections for an individual
+gap, add a bounded number of layers. For bounded groups $e\le q^3$,
+and reducing the powers modulo $m$ gives child cost at most
+$(u_0+1)2^{O(\pay)}$ for parent cost $u_0$. This verifies the
+claimed request bounds on the $S$ side.
+\section{Periods without a zero residue}\label{sec:noroot}
+
+Fix $h\in T$. The outputs of the $S$ schedules are unknown, but
+are identical in corresponding gaps of every row, relative to the
+row start. For a $T$ request $Q\in K_0$ let $r(Q)$ denote the
+relative row output, and put $r_0=r(1)$ and $F(Q)=r(Q)r_0^{-1}$.
+The first copy contributes $Q$ itself. Every later copy is shifted
+by a nonzero amount modulo $h$, since $h\nmid f_i$ and $(p,h)=1$.
+Thus in coordinate $u$ we have
+\begin{equation}\label{eq:local}
+               F(Q)_u=Q_u b_u((Q_w)_{w\ne u}),\qquad b_u(1)=1 .
+\end{equation}
+Only this condition will be used. In particular the functions $b_u$
+need not be homomorphisms. The aim is to use positive sequences
+of rows to give the parent request $W$ for any such hidden functions.
+
+\subsection{Blocks of rows}
+
+Represent $h$ consecutive rows of relative product $D$ by the group
+letter $Dc$. Since $\rho^h=\Ad_c$, the actual value of $n$ such
+blocks is the product of their representing letters times $c^{-n}$.
+Define
+\[
+              D_j=\prod_{i=0}^{j-1}\rho^i(r_0),\qquad B_0=D_h c .
+\]
+Here $D_j$ denotes the output of $j$ rows with trivial request. The
+symbol $B_0$ now denotes the block letter for all trivial requests.
+Let $G_j(Q)$ be the letter with request $Q$ only at row $j$ of
+this block, $0\le j<h$, with all other requests trivial. Cancellation
+of the common suffix gives
+\begin{equation}\label{eq:res}
+                F_j(Q)=G_j(Q)B_0^{-1}=D_j\rho^j(F(Q))D_j^{-1}.
+\end{equation}
+Thus $F_0(Q)=F(Q)$ and every $F_j(Q)$ has degree zero in block
+letters. We call each chosen request $Q$ a probe. The response
+$F_j(Q)$ is shorthand for a signed word in two block letters.
+
+Write $P=nh+l$, $0\le l<h$. It suffices to have degree-zero signed
+spellings for
+\begin{equation}\label{eq:lastrow}
+                         Wc^nD_l^{-1},\qquad B_0^{-1},
+\end{equation}
+and short positive inverses for the block letters. Indeed we can
+then obtain the first target in exactly $n$ positive letters by
+Section~\ref{sec:pad}, provided $n$ exceeds the length and padding
+thresholds. End with $l$ rows requesting $1$. The actual output is
+\[
+       (Wc^nD_l^{-1})c^{-n}\rho^{nh}(D_l)
+             =(Wc^nD_l^{-1})D_l c^{-n}=W .
+\]
+We must bound the thresholds independently of $P$ and prescribe
+the request at each row within the child costs in
+Section~\ref{sec:leaves}.
+
+\subsection{Natural family. Isolating one coordinate}\label{sec:identify}
+
+Let $Q_v(z)$ denote $z$ at coordinate $v$ and identity elsewhere.
+Here coordinate indices $u,v,w$ are local to this calculation.
+Use the trivial probe and all $Q_v(z)$ for $z\in\mathcal D$.
+For the fixed $h$ and degree $d$, take a mixed identity from
+Proposition~\ref{prop:mixed} with $C_L=1$ and $L$ polynomial in $k$,
+even and congruent to one modulo three. Then $z^L=z$ for each
+$z\in\mathcal D$.
+
+Let $a_i=C_1\cdots C_{i-1}$ for $1\le i\le L$. The product of all the $C_i$ is $1$
+by substitution of the identity. Moving the constants to the right in the mixed
+identity therefore gives
+\begin{equation}\label{eq:prefixlaw}
+                  \prod_{i=1}^L a_i x a_i^{-1}=1
+                  \qquad\text{for every }x\in G .
+\end{equation}
+Include the additional probes $Q_w(C_i)$, $Q_w(a_i)$ and $Q_v(z)Q_w(a_i)$ for
+$v\ne w$, $z\in\mathcal D$. A prefix may move more than eight points. These probes
+are needed only at row index zero, with no transport of constants or prefixes
+required. Their number is at most $2hL+h^2|\mathcal D|L$.
+
+For $v\ne w$ form the signed expression
+\[
+             \prod_{i=1}^L
+               F_0(Q_v(z)Q_w(a_i))\,F_0(Q_w(a_i))^{-1}.
+\]
+In coordinate $v$ each factor is $z$ by \eqref{eq:local}, so the result there is
+$z$. In coordinate $w$ the factors are $a_i x a_i^{-1}$ for the same
+$x=F_0(Q_v(z))_w$. Equation~\eqref{eq:prefixlaw} makes the result $1$ there. Its
+values in other coordinates are unrestricted.
+
+Request $z$ at the root of a balanced commutator tree with one leaf for each $w\ne
+v$, assigning the two child targets recursively as in Lemma~\ref{lem:exact}. At
+the leaf for $w$ use the preceding word with the assigned target. The answer at
+$v$ is $z$. At every other coordinate its own leaf is trivial, so the answer is
+$1$. If $h=1$ just use $F_0(Q_v(z))$. This supplies a signed name for $Q_v(z)$
+costing at most $4(h+1)^2 L$ factors. Each factor reduces to one block letter
+followed by an inverse block letter, by canceling the common $B_0^{-1}$. The sign
+pattern is preserved under inversion.
+
+Products give any prescribed element at a single coordinate in polynomial length,
+and multiplication over the coordinates gives any constant tuple. In particular we
+have fixed degree-zero names for the mixed constants $C_i$ simultaneously in all
+coordinates. The whole construction is deterministic given the mixed constants and
+the model.
+
+\subsubsection{Short positive inverses for the block letters}\label{sec:localinverse}
+
+We claim that a common tuple of positive inverses for \emph{all} the block letters
+has equal output lengths with log $O(\La\log(2h))$. These words must be valid
+simultaneously in all coordinates for all possible unknown gap outputs.
+
+Construct an initial tuple of \emph{positive} inverse candidates for each $v$. Put
+\[
+       H_v(z)=G_0(Q_v(z)),\qquad H_v(1)=B_0,\qquad
+       J_v=H_v(C_1)\cdots H_v(C_{L-1}).
+\]
+The extra probes at row zero include these letters. At coordinate $v$ we have
+$H_v(z)=z B_0$, with this equality taken in that coordinate. Since $(B_0
+C_1)\cdots(B_0 C_L)=1$, this gives $J_v=B_0^{-1}$ in that coordinate. Thus
+$H_v(C_i)J_v$ realizes each required constant there. Use these strings in $C_1 z
+C_2 z\cdots z C_L$ and evaluate on every original block letter $z$. The resulting
+positive tuple is correct in coordinate $v$ and has length $L^2+L-1$ at every
+target letter.
+
+Merge these $h$ tuples in a balanced tree as in \eqref{eq:merge-inv}. At each node
+use the \emph{fixed short signed names} above to make the two mixed templates,
+replacing every negative block letter by the corresponding entry of the child
+tuple. After applying \eqref{eq:merge-inv} to each original letter, retain just
+these outputs as a new tuple. In particular the next node builds its templates
+afresh. Their argument multiplicity is determined by the fixed $L$, independent of
+the previous level. Each merge multiplies the maximum length plus one by
+$K^{O(1)}$ and preserves equality of output lengths. The root is correct at each
+coordinate because one leaf was correct there. This proves the claim.
+
+\subsubsection{Selecting the row requests}
+
+Write $(\rho^j Z)_u=\beta_{u,j}(Z_{u+\tau j\bmod h})$. Here $\beta_{u,j}$ is
+conjugation by $v^{\lfloor(u+\tau j)/h\rfloor}$ with $v$ again the return element.
+For every $z\in\mathcal D$ use
+\[
+              M_z=F_j(Q_{u+\tau j\bmod h}(\beta_{u,j}^{-1}z)).
+\]
+These probes are available because the transports take 3-cycles to 3-cycles in
+natural degree. At coordinate $u$ the value is $D_j(u)zD_j(u)^{-1}$ by
+\eqref{eq:local}. The values elsewhere may be arbitrary.
+
+Apply $\Phi$ of Lemma~\ref{lem:read} to the lists $Q_u(z),M_z$, using the signed
+names just constructed for the first list. The result $H$ has the correct value
+$D_j(u)$ at $u$. Apply $\Phi$ once more with lists
+\[
+                       Q_u(z),\qquad H Q_u(z) H^{-1}.
+\]
+This gives the same value at $u$ and $1$ everywhere else. Multiplying over $u$
+yields $D_j$. Using $B_0 Q_u(z) B_0^{-1}$ in the second list gives the
+corresponding construction of $B_0$, without the first read. All these signed
+expressions have degree zero in block letters.
+
+For each known coordinate of $W c^n$ take the fixed padded factorization of
+Section~\ref{sec:operations} and use the names for its factors. The names for
+entries of these lists can all be padded by $B_0B_0^{-1}$ to the same number of
+forward-inverse pairs, with the same pattern. Thus a varying element only selects
+a letter in a fixed slot. The same holds for the varying indices
+$\beta_{u,j}^{-1}z$ in the $M_z$. The inverse expression for $B_0$ is independent
+of the request.
+
+One may equivalently treat each padded factor as a public input slot. A probe
+using that slot can return any function of its value in $\mathcal D\cup\{1\}$. At
+the root of the commutator tree allow $1=[1,1]$. Choosing the two children by a
+fixed table means that every descendant still depends on just this one slot. Thus
+a signed word for a varying constant can be expanded with fixed positions. Even
+after the inverse substitution a position uses only one such lookup, a fixed
+probe, or a transported singleton. Indeed the positive inverses above have the
+same length for all letters. Their initial templates depend on the target letter
+only through the argument positions, and this persists under \eqref{eq:merge-inv}.
+In particular a transported singleton at such a position is implemented by
+conjugating a constant by a fixed power of the return element. Thus a child
+request adds only a bounded number of layers to the parent depth. The assignment
+of probes is fixed before any response has been supplied.
+
+
+The word for each constant and for each conjugator uses polynomially
+many signed block letters. The positive inverse length has logarithm
+$O(\La\log(2h))$. Thus the threshold on $n$ is
+$\exp(O(\La\log(2h)))$, uniformly in $P$.
+
+\subsection{Bounded family. Testing a coordinate}\label{sec:direct-other}
+
+Fix $(h,m)$ with $h\in T$ and use the public dictionary $Y$.
+Here we can test an equality in the unknown group itself.
+Let $Q_v(z)$ be $z$ in coordinate $v$ and $1$ elsewhere. Adjoin one desired value
+$z$ to the public dictionary $Y$. Offer as probes all singletons with entries of
+this enlarged list and all products of two such singletons. At coordinate $u$ the
+list of response values $F(Q)_u$ is complete since it includes $F(Q_u(y))_u=y$ for
+every $y\in Y$.
+
+Use Proposition~\ref{prop:uniform} on this response alphabet, retaining
+$F(Q_v(z))$ precisely when the following equalities hold in the coordinate being
+evaluated.
+\begin{equation}\label{eq:rival}
+     F(Q_v(z)Q_w(y))=F(Q_v(z))\,F(Q_w(y))
+                     \qquad(w\ne v,\ y\in Y).
+\end{equation}
+At $u=v$ all equalities hold and the output is $z$. At $u\ne v$, take $w=u$. The
+left side there is $yF(Q_v(z))_u$, and the right side is $F(Q_v(z))_u y$. A
+passing output therefore commutes with all of $G$ and is already $1$. A failed
+test gives $1$ by construction. This realizes $Q_v(z)$ exactly. All probes
+involving $z$ are fixed applications of its spelling at that child, independent of
+the hidden functions $b_u$.
+
+The probe alphabet has polynomial size in $q$ and the test has depth $O(b)$.
+Multiplying over the coordinates supplies any public tuple as a signed word of
+length $2^{O(\pay)}$ in responses. The length counts a response as one letter. For
+each coordinate of the public tuple its prescribed value is used as the additional
+entry $z$ in a separate application of the test. The cost of a child question is
+bounded by the cost of the tuple times a constant, allowing a further constant for
+the original dictionary.
+
+
+\paragraph{Recovering the baseline products.}
+For each $y\in Y$ let $\bar y$ be the constant tuple. The preceding isolation
+supplies $\bar y$ and $\rho^{-j}(\bar y)$ as signed words in $F_0$. In the second
+word replace each $F_0(Q)$ by $F_j(Q)$. Since conjugation followed by a shift, in
+either order, is an automorphism, this gives $D_j\bar yD_j^{-1}$. Thus two
+complete lists supply $D_j$ by Corollary~\ref{raw:conj}. Conjugating the word for
+$\bar y$ by $B_0$ gives the other required list for reading $B_0$ itself. All
+these spellings have degree zero and length $2^{O(\pay)}$. They use only questions
+made from the public letters and fixed shifts. The shifts depend on the physical
+layout, and all their exponents can be reduced using $m$.
+
+
+Include the public tuple $Wc^n$ in the isolation calculation.
+We now have degree-zero signed spellings for both targets of
+\eqref{eq:lastrow}, of length $2^{O(\pay)}$. Every block letter
+has $m$th power $1$ for this class. Thus every negative letter can
+be replaced by $m-1$ forward copies. Using Section~\ref{sec:pad},
+the threshold on $n$ is $2^{O(\pay)}$, independent of $n$ and $l$.
+
+At each position the question is fixed before the other child
+has supplied any answer. It asks for identity, a singleton or a
+product of two singletons, using dictionary entries or a coordinate
+of $Wc^n$ or $\rho^{-j}(\bar y)$. Repeating blocks and padding
+do not alter the cost of an individual question. This proves
+the bounded-family child cost rule of Section~\ref{sec:leaves}.
+\section{The cost of one comparison}\label{sec:cost}
+
+We finish the proof of Proposition~\ref{prop:control}. First record
+the order in which choices can be made. The period tree is fixed
+before the schedules are filled. At a common depth the request
+bounds of Section~\ref{sec:leaves} depend only on that depth and
+the family parameters. In particular they apply with no knowledge
+of the actual exponents in the shifts or of the unknown gaps.
+
+Reserve the leaf durations by \eqref{eq:leafcost}. Moving up from
+the leaves, given a common upper bound $M$ on the two child durations,
+pad them on the right to length $M$. Choose the copy count $N$,
+spacing $p$, row width $\tau$ and prime row count $P$ as above.
+Here $P$ can be chosen sufficiently large for all $h$ and all the
+remainders $l$ at once, because the thresholds for
+$n=\lfloor P/h\rfloor$ are uniform. This specifies all positions.
+Starting with \eqref{eq:first}, pass the requests down to the
+children at those positions.
+
+At each internal node the $S$ requests are specified on $S$ only,
+with the \emph{same} gap schedule used at the corresponding position
+of every row. The $T$ requests are specified on $T$ only, with the
+\emph{same} schedule used at every copy in a given row. These are
+disjoint intervals. For each required request choose a realization
+by induction on the child subtree and copy it literally as just
+described. The calculation of Section~\ref{sec:root} works for
+every output of the repeated $T$ schedule, even if that output
+changes between rows. Equation~\eqref{eq:local} and the calculation
+of Section~\ref{sec:noroot} work for every list of gap outputs
+repeated across the rows. Thus the two arguments apply to this
+one schedule. Neither child uses the actual value supplied by the
+other child. This proves the simultaneous assertion.
+
+\subsection{Durations}
+
+In natural degree we need only $\log N=O(\La)$ by
+Section~\ref{sec:root}. The bound for positive row inverses gives
+$\log P=O(\La\log(2R))=O(\La^2)$, including the condition
+$P>\max(k,R)$. Indeed every prime dividing $|G|$ is at most $k$,
+and the bound on the first prime past a threshold in
+Section~\ref{sec:split} changes log lengths by at most a constant
+factor. By \eqref{eq:compact} and the spacing bound,
+\[
+             P\tau=P(p f_{N-1}+2M)\le M\exp(O(\La^2)).
+\]
+The depth is $O(\La)$. Including the leaf duration and the initial
+mark, the total log length is $O(\La^3+g^4\Lb)$.
+
+For bounded groups both $\log N$ and $\log P$ can be taken
+$O(\pay)$, even with $P>q\ge R$. By \eqref{eq:compact} and the
+spacing bound, one merge adds at most
+\[
+                  O\big((r+1)^2+(1+\log_2(r+1))\pay\big)
+\]
+to log duration. Put $L_b=1+\lfloor\log_2(b+1)\rfloor$. Then
+$L_b^4=O(b+1)$ and
+\[
+ (r+1)L_b^2\le (r+1)^2+L_b^4
+               =O\big((r+1)^2+b+1\big).
+\]
+Since $r\le b$ and $\pay=(b+1)L_b$, the total over $O(r+1)$
+levels is $O((r+1)^2(b+1)+(b+1)^2)$. Including the leaves
+and the initial mark gives log length
+\[
+    O\big((r+1)^2(b+1)+(b+1)\pay\big)
+        =O\big(\La^3g+\La^2g^2\Lb\big),
+\]
+where $b=32\La g$, $r=2r_*$ and $g<2\La$. This is the second
+line of \eqref{eq:comparecost}.
+
+This proves Proposition~\ref{prop:control}. The sum in
+Section~\ref{sec:sum} now proves the permutation estimate.
+Corollary~\ref{cor:transfer} gives the transformation estimate,
+and the balanced version follows by swapping two equal-length
+blocks. This completes the proof of Theorems~\ref{th:bounds}
+and~\ref{th:separation}.\hfill$\square$
+\section{Choice of witnesses and verification}\label{sec:verification}
+
+\subsection{One sequence for all exponents}
+The same sequence of word pairs suffices for every exponent, multiplier and choice
+of constants in the external results. Here is a finite algorithm. For $n\ge2$ put
+$m=\lfloor n/2\rfloor$. Enumerate in lexicographic order all ordered pairs of
+different binary words of length $m$, taking $x<y$ in the alphabet. Take the first
+pair $u,v$ maximizing $\Sep(u,v)$. To compute each minimum, test all transition
+tables on $j$ labeled points in order of increasing $j$ until the endpoints differ
+at some start. The test is complete by relabeling. The prefix tree of the pair
+gives an upper limit of $2(m+1)$.
+
+Put $z=x^{n-2m}$ and $U_n=uvz$, $V_n=vuz$. Equal block lengths give distinct words
+with equal letter counts. Write $s_n=\Sep(U_n,V_n)$. Then
+\[
+                  \Sep_{=}(\lfloor n/2\rfloor)\le s_n\le \Sep_{=}(n).
+\]
+Indeed, on fewer than $\Sep_{=}(m)$ states the actions of $u$ and $v$ agree on
+every table. Both concatenations therefore give the same transformation even
+before padding. The upper bound follows from the definition of $\Sep_{=}(n)$. For
+example, writing $0$ for $x$ and $1$ for $y$, at $n=8$ the algorithm gives
+$00010111$ and $01110001$, with $s_8=3$.
+
+This search is expensive. Its purpose is to fix the witnesses independently of any
+asymptotic parameters. Replacing $n$ by $m$ in the main theorem preserves the
+order of the lower bound in the exponent. In particular, for each fixed real $c$,
+\[
+            \frac{s_n}{(\log n)^c}\longrightarrow\infty
+       \qquad\text{and}\qquad
+            \frac{\Sep_{=}(n)}{(\log n)^c}\longrightarrow\infty.
+\]
+The logarithm of the first quotient is bounded below by a positive constant times
+$(\log n/\log\log n)^{1/4}$ minus $c\log\log n$. This diverges since $\log
+n/(\log\log n)^5$ does. Thresholds can depend on~$c$.
+
+
+\subsection{Formal statements}
+
+The accompanying Lean~4 project proves the transfer and the
+identity--separation equivalence without hypotheses from finite
+group theory. For the full bound the theorem
+\texttt{DFA.separation\_bound} in \texttt{MainResults.lean} takes
+the following three explicit hypotheses as arguments.
+
+\begin{enumerate}
+\item For $n>64$, a primitive subgroup $G$ of $\Sym_n$ has order
+less than $n^{1+\lfloor\log_2 n\rfloor}$ or acts on tuples of
+subsets as in Theorem~1.1(i) of \cite{Maroti}, containing the
+alternating base group. The four Mathieu exceptions have degree at most~24.
+\item For nonabelian finite simple $T$,
+$|\operatorname{Out}(T)|<\log_2|T|$ \cite{Kohl}.
+\item Helfgott and Seress \cite{HS} bound the undirected Cayley
+diameter of $\A_d$ by $\exp(O((\log d)^4\log\log d))$ with a
+constant independent of the generating set.
+\end{enumerate}
+
+The file \texttt{lean/Audit.lean} displays the statements and their
+axiom dependencies. The integral form of the main estimate, in
+\texttt{DFA.direct\_separation}, uses
+$L(n)=\lfloor\log_2 n\rfloor$ and proves that for an absolute $C$
+and every sufficiently large $n$,
+\[
+             L(n)< C\,L(\Sep_{=}(n))^4\,(1+L(L(n))).
+\]
+The code uses inverse transitions to implement the right-action
+convention in groups of permutations with ordinary function
+composition. Its natural comparison allows degrees through $2^{g+4}$,
+which ensures a nonempty family even at the smallest scale. This
+changes only absolute constants in the cost. The project also
+checks the finite search for the balanced sequence, including
+the comparison with the unrestricted extremum at half the length.
+
+The theorem \texttt{DFA.exact\_extremum} identifies the separation
+number for $n>0$ with the maximum of the minima defined using
+Mathlib's \texttt{DFA.accepts}. The final lower bound applies to
+every finite state type, every start and every accepting set.
+The theorem \texttt{DFA.superpolylog} states the limit for arbitrary
+real exponents. The proof of \texttt{DFA.SharpInput.real\_identities}
+also gives the balanced identities for all sufficiently large
+degrees in the natural-logarithm form of \eqref{eq:permbound}.
+
+A second proof starts with the classification of finite simple
+groups, the order formulas for the groups and their outer
+automorphism groups, and certain standard subgroups. The hypothesis
+\texttt{DFA.Verification.StandardData} in \texttt{Catalogue.lean}
+lists exactly what is needed. An orbit count on cosets gives a
+sufficient lower bound on proper subgroup indices. Lean checks
+this argument, the numerical inequalities, a replacement for the
+primitive-group reduction, and the alternating-group diameter
+estimate. The resulting theorems are
+\texttt{DFA.separation\_from\_structure} and
+\texttt{DFA.superpolylog\_from\_structure} in \texttt{Structure.lean}.
+
+The companion note \emph{The group-theoretic inputs to deterministic
+word separation} checks the references and gives this derivation.
+It also describes a proof from order and subgroup index tables.
+From those data, \texttt{DFA.references\_from\_indices} proves all
+three group statements above in the forms used here, including the
+action on tuples of subsets. The classification and the listed
+simple group facts remain external to the Lean proofs.
+
+\paragraph{AI disclosure.}
+The argument was developed with OpenAI's ChatGPT and Codex in
+December 2026. AI assistance included mathematical exploration,
+the proofs, the Lean formalization, the review of the group-theoretic
+inputs and preparation of this manuscript. The paper is a working
+draft for independent review.
+\clearpage
+\begingroup
+\begin{thebibliography}{99}
+\setlength{\itemsep}{5pt}
+
+\bibitem{BKSS}
+A.~A.~Bulatov, O.~Karpova, A.~M.~Shur, and K.~Startsev.
+\newblock Lower Bounds on Words Separation: Are There Short Identities in
+Transformation Semigroups?
+\newblock \emph{Electronic Journal of Combinatorics}, 24(3), P3.35, 2017.
+\newblock \href{https://doi.org/10.37236/6450}{doi:10.37236/6450}.
+\href{https://arxiv.org/abs/1609.03199}{arXiv:1609.03199}.
+
+\bibitem{DESW}
+E.~D.~Demaine, S.~Eisenstat, J.~Shallit, and D.~A.~Wilson.
+\newblock Remarks on separating words.
+\newblock In \emph{Descriptional Complexity of Formal Systems (DCFS 2011)},
+Lecture Notes in Computer Science 6808, Springer, 2011, pp.~147--157.
+\newblock \href{https://doi.org/10.1007/978-3-642-22600-7_12}
+{doi:10.1007/978-3-642-22600-7\_12}.
+
+\bibitem{HS}
+H.~A.~Helfgott and \'A.~Seress.
+\newblock On the diameter of permutation groups.
+\newblock \emph{Annals of Mathematics} 179(2) (2014), 611--658.
+\newblock \href{https://doi.org/10.4007/annals.2014.179.2.4}
+{doi:10.4007/annals.2014.179.2.4}.
+
+\bibitem{HH}
+W.~Howe, G.~Huffman, J.~Kohlmeyer, and L.~Kruer.
+\newblock A superlogarithmic lower bound for deterministic word separation.
+\newblock Preprint, November 7, 2026.
+\newblock \href{https://hexagonmath.org/pdf/2611.00314v1}{hexagon:2611.00314v1}.
+
+\bibitem{KS}
+O.~Karpova and A.~M.~Shur.
+\newblock Words separation and positive identities in symmetric groups.
+\newblock \emph{Journal of Automata, Languages and Combinatorics}
+26(1--2) (2021), 67--89.
+\newblock \href{https://doi.org/10.25596/jalc-2021-067}{doi:10.25596/jalc-2021-067}.
+
+\bibitem{Kohl}
+S.~Kohl.
+\newblock \href{https://stefan-kohl.github.io/preprints/outbound.pdf}
+{A bound on the order of the outer automorphism group of a finite
+simple group of given order}.
+\newblock Short note, 2003, Theorem~1.
+
+\bibitem{Maroti}
+A.~Mar\'oti.
+\newblock \href{https://users.renyi.hu/~maroti/primitive.pdf}
+{On the orders of primitive groups}.
+\newblock \emph{Journal of Algebra} 258 (2002), 631--640, Theorem~1.1.
+
+\bibitem{XR}
+C.~Xu and K.~Regan.
+\newblock An improved lower bound for separating words by permutation automata.
+\newblock Preprint, October 8, 2026.
+\newblock \href{https://arxiv.org/abs/2610.11098}{arXiv:2610.11098}.
+
+\end{thebibliography}
+\endgroup
+\end{document}
