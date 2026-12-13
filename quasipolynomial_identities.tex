@@ -68,7 +68,7 @@ controls simple quotients with many different periods.
 
 \begin{center}
 \small\textbf{Lean 4 proofs}\quad
-\url{https://github.com/chen1088/quasipoly-sep-lower-bound/tree/main/lean}
+\url{https://github.com/chen1088/separating-words-polylog-lower-bound/tree/main/lean}
 \end{center}
 
 \section{Introduction}\label{sec:intro}
@@ -4934,14 +4934,14 @@ and $X$, respectively.
 \subsection{Formal statements}
 
 The formalization uses Lean~4 \cite{Lean} and Mathlib \cite{Mathlib}.
-The \href{https://github.com/chen1088/quasipoly-sep-lower-bound/blob/47e54c2b166b0f979698196e19a8ae5d9a42af21/lean/README.md#guide-to-the-proof}{proof guide at revision \texttt{47e54c2b}}
+The \href{https://github.com/chen1088/separating-words-polylog-lower-bound/blob/47e54c2b166b0f979698196e19a8ae5d9a42af21/lean/README.md#guide-to-the-proof}{proof guide at revision \texttt{47e54c2b}}
 links each numbered result to its Lean declarations.
-The file \href{https://github.com/chen1088/quasipoly-sep-lower-bound/blob/47e54c2b166b0f979698196e19a8ae5d9a42af21/lean/DFA/Paper.lean}{\texttt{lean/DFA/Paper.lean}}
+The file \href{https://github.com/chen1088/separating-words-polylog-lower-bound/blob/47e54c2b166b0f979698196e19a8ae5d9a42af21/lean/DFA/Paper.lean}{\texttt{lean/DFA/Paper.lean}}
 states both main theorems without group-theoretic hypotheses.
 Theorem~\ref{th:separation} appears as \texttt{DFA.separation\_bound}, with
 Mathlib's \texttt{DFA.accepts} for arbitrary finite state types,
 starts and accepting sets. For Theorem~\ref{th:bounds},
-\href{https://github.com/chen1088/quasipoly-sep-lower-bound/blob/47e54c2b166b0f979698196e19a8ae5d9a42af21/lean/DFA/Transfer.lean#L318}{\texttt{DFA.shortest\_transfer}} proves \eqref{eq:transferbound}
+\href{https://github.com/chen1088/separating-words-polylog-lower-bound/blob/47e54c2b166b0f979698196e19a8ae5d9a42af21/lean/DFA/Transfer.lean#L318}{\texttt{DFA.shortest\_transfer}} proves \eqref{eq:transferbound}
 for every $k\ge2$, and \texttt{DFA.identity\_lengths} bounds
 both $h_S(k)$ and $h_T(k)$ for all sufficiently large $k$.
 The theorem \texttt{DFA.balanced\_identities} gives balanced
