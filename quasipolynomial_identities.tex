@@ -333,9 +333,11 @@ one, which bounds the number of comparisons at each scale
 \paragraph{Prescribed times.}
 In a simple quotient the list of conjugates returns after $h$ steps
 up to an inner automorphism. The period $h$ varies with the input.
-Sections~\ref{sec:tools}--\ref{sec:uniform} construct the group words
-needed to handle one period. Sections~\ref{sec:schedule}--\ref{sec:cost}
-put them into a common sequence of positions. We split the periods
+Using Sections~\ref{sec:tools}--\ref{sec:uniform},
+Section~\ref{sec:schedule} constructs one signed word that recovers
+the inverse of the preceding mark from later entries, whatever the
+period. Sections~\ref{sec:split}--\ref{sec:cost} turn this cancellation
+into a common schedule of marks in time order. We split the periods
 into two sets. We repeat one child's word within each row and the
 other child's intervening words across rows. Depending on the
 period, one child can then correct the unknown effects of the other.
@@ -3170,69 +3172,98 @@ original positions have the same length by \eqref{eq:invcost}
 at the root, weighting each dictionary position by its length
 in $X$. Every original letter has weight one.
 \end{proof}
-\section{Reading a period from a window}\label{sec:schedule}
+\section{One signed word for all starting phases}\label{sec:schedule}
 
-Fix a scale $g$ and one of the families in Section~\ref{sec:phase}.
-Use the current alphabet just after preparation. On each assignment
-and for each epimorphism $\pi:H\to G$ in this family, consider the
-stream of lists $d_i$ with entries $d_{i,\nu}=\pi(D_{i,\nu})$.
+Proposition~\ref{prop:control} asks for a mask that starts with
+mark $1$ and has product $1$ in every quotient under consideration.
+The suffix following the first mark must cancel its contribution.
+How can the suffix undo a mark at time $i-1$ using only the lists
+from time $i$ onward?
 
-A \emph{schedule} is a mask in the current alphabet. At time $i$
-a blank selects $x$ and contributes $1$ to the product in $G$.
-A mark $\nu>0$ selects $y_\nu$ and contributes $d_{i,\nu}$.
-Each position costs one current letter and allows at most one mark.
-The product is taken in increasing order of time, starting at zero.
-Our goal is one schedule beginning with the mark $1$ and giving the
-identity on every such stream.
+Fix a scale $g$ and one family from Section~\ref{sec:phase}.
+Use the alphabet after preparation. Each assignment and epimorphism
+$\pi:H\to G$ in this family gives a stream of lists $d_i$ with
+entries $d_{i,\nu}=\pi(D_{i,\nu})$.
+A \emph{schedule} is a mask in this alphabet. At time $i$ a blank
+selects $x$ and contributes $1$, while a mark $\nu>0$ selects
+$y_\nu$ and contributes $d_{i,\nu}$. Each position costs one
+current letter. Starting at zero and multiplying in time order
+gives $\pi(W_a)$ for the mask $a$ of Section~\ref{sec:reduce}.
 
-The \emph{window} $A(i)=(d_i,\ldots,d_{i+R-1})$ retains the order of
-the entries within each list. Its entries generate $G$ by
-Lemma~\ref{lem:diffwindow} and surjectivity of $\pi$. Recall that the
-period $h$ is the least positive shift carrying the stream to an
-equivalent one. By Lemmas~\ref{lem:phaseorder} and~\ref{lem:innerreturn},
-$1\le h\le R$ and every prime divisor of $h$ exceeds $B$. Write $v$
-for the unique element of $G$ inducing the return automorphism
-$\beta=\Ad_v$, so that
+We first allow a simpler operation. At a starting time $i$ take
+as \emph{raw letters} the entries of the lists $d_i,\ldots,d_{i+3R}$.
+A signed word specifies offsets and marks, with a sign for each
+occurrence. It may reuse a position, take inverses and multiply
+in any order. All offsets refer to the same starting time.
+
+\begin{proposition}[Undoing the preceding mark]\label{prop:preceding-mark}
+\resultmark{Proposition}
+One signed word in the raw letters has value $d_{i-1,1}^{-1}$ on
+every prepared stream in the chosen family and at every starting
+time $i$. Its log length is $O(\La^2+g^4\Lb)$ in the natural family
+and $O(\La g\Lb)$ in the bounded family.
+\end{proposition}
+
+To see how this can work, recall from Lemmas~\ref{lem:phaseorder}
+and~\ref{lem:innerreturn} that the least positive shift $h$ to an
+equivalent stream satisfies $h\le R$. Every prime divisor of $h$
+exceeds $B$. A unique $v\in G$ implements this shift by conjugation,
+so $d_{i+h,\nu}=v d_{i,\nu}v^{-1}$ for every time and mark.
+Applying this to the preceding mark gives
 \[
-            d_{i+h,\nu}=v d_{i,\nu}v^{-1}
-             \qquad(i\in\Z,\ \text{all marks }\nu).
+ d_{i-1,1}^{-1}=v^{-1}d_{i+h-1,1}^{-1}v .
 \]
+The entry $d_{i+h-1,1}$ is among the raw letters. The difficulty
+is that both its offset $h-1$ and the conjugator $v$ depend on the
+stream, whereas the signed word must be fixed in advance.
 
-We first allow arbitrary signed words in the \emph{raw letters},
-the entries at offsets $0,\ldots,3R$ from the starting time.
-Section~\ref{sec:leaves} implements these words at actual times.
-By Section~\ref{sec:prime}, the $3R+1$ lists together have at most
-$(3R+1)k^{12}$ entries. In the natural family take the bound
-$K=k^{O(1)}$ of Section~\ref{sec:names} large enough to include
-these entries and one extra letter. In the bounded family take
+We will recover $h$ and $v$ and use them to solve a more general
+problem. A \emph{request} specifies a value for each starting
+phase by a fixed expression in the data of one period.
+Propositions~\ref{prop:natural-window} and~\ref{prop:bounded-window}
+describe the allowed expressions and give one signed word returning
+the requested value at each phase. We deduce
+Proposition~\ref{prop:preceding-mark} at the end of the section.
+
+Why do we need more than cancellation? An actual schedule must
+proceed in time order with at most one mark per position. Executing
+one part of a word can change the starting phase of the next part.
+Section~\ref{sec:leaves} will use the more general requests to
+correct for these changes.
+
+\subsection{Finding the period and the starting phase}
+
+The \emph{window} $A(i)=(d_i,\ldots,d_{i+R-1})$ keeps the order
+within each list. Its entries generate $G$ by Lemma~\ref{lem:diffwindow}
+and surjectivity of $\pi$. We compare windows up to an isomorphism
+that matches their entries position by position. Literal equality
+could miss a return because of the conjugation by $v$.
+
+We use the following size bounds throughout. The $3R+1$ raw lists
+have at most $(3R+1)k^{12}$ entries by Section~\ref{sec:prime}.
+In the natural family take the polynomial bound $K=k^{O(1)}$ of
+Section~\ref{sec:names} large enough to include these entries and
+one extra letter. In the bounded family take
 \[
        b=32\La g,\qquad q=2^b,\qquad
        \pay=(b+1)(1+\lfloor\log_2(b+1)\rfloor).
 \]
 Then $|G|\le 2^{\La g}\le q$ and $(3R+1)k^{12}+1\le q$.
 
-\subsection{A signature for a generating window}
-
 Fix the ordered positions of the window and, in the natural family,
 the degree $d$. A \emph{signature} $\chi(A)$ is the bit string of
 answers to a fixed ordered list of equality tests on signed words
-in the entries of $A$. An isomorphism matches two windows if it
-carries each entry to the entry in the same position.
+in the entries of $A$.
 
-\begin{lemma}[A signature that detects the period]\label{lem:window-signature}
+\begin{lemma}[Recognizing a generating window]\label{lem:window-signature}
 \resultmark{Lemma}
-The following properties can be achieved by a single signature
-using $K^{O(1)}$ tests in the natural family or $q^{O(1)}$ in the
-bounded family.
-\begin{enumerate}[label=(\roman*)]
-\item Two generating windows have equal signatures exactly when
-an isomorphism matches them.
-\item On a prepared stream, $\chi(A(i))=\chi(A(j))$ exactly when
-$i\equiv j\pmod h$.
-\end{enumerate}
+There is a signature for which two generating windows have equal
+signatures exactly when an isomorphism matches them. It uses
+$K^{O(1)}$ tests in the natural family and $q^{O(1)}$ in the bounded family.
 \end{lemma}
 \begin{proof}
-We construct the tests for~(i) separately in the two families.
+An isomorphism preserves every signed word equality. We choose
+enough tests to prove the converse.
 
 \paragraph{Natural family.}
 Use the model $\A_d$ with its ordered list $\mathcal D$ of 3-cycles.
@@ -3258,7 +3289,7 @@ These bits determine the conjugation action of $\eta_A^{-1}(A_p)$
 on $\mathcal D$, hence the element itself, since the 3-cycles
 generate the centerless group $\A_d$. Thus equal signatures
 give the same entries in the model and an isomorphism matching the
-windows. Conversely such an isomorphism preserves every test.
+windows.
 The number of positions is at most $K$ and $|\mathcal D|\le d^3$.
 
 \paragraph{Bounded family.}
@@ -3275,46 +3306,95 @@ $Y_sY_i=Y_i$ and $Y_sY_j=Y_i$ hold, so cancellation in the second
 group gives $Y'_i=Y'_j$. Interchanging the lists gives injectivity.
 Completeness gives surjectivity and the table gives the multiplication
 rule. The isomorphism matches the windows because the dictionary
-retains their original positions. Conversely an isomorphism matching
-the windows preserves all the bits.
-
-\paragraph{Detection of the period.}
-Suppose $\theta$ matches $A(i)$ with $A(j)$. In the notation of
-Section~\ref{sec:reduce}, the homomorphisms
-$\theta\circ\pi\circ\alpha^i$ and $\pi\circ\alpha^j$ agree on
-$D_{t,\nu}$ for $0\le t<R$ and every mark $\nu$. These generate
-$H$, so the maps agree everywhere. Thus $\theta$ matches the whole
-stream after the shift $j-i$. Such shifts form a subgroup of $\Z$
-with least positive element $h$, hence are exactly $h\Z$.
-Conversely a shift by $nh$ matches the windows by $\Ad_{v^n}$.
-This proves~(ii) by~(i). The first positive offset at which the initial
-signature repeats is $h$.
+retains their original positions.
 \end{proof}
 
-\subsection{One coordinate system for all starting phases}
+\begin{lemma}[Detecting a return]\label{lem:detect-return}
+\resultmark{Lemma}
+On a prepared stream,
+\[
+           \chi(A(i))=\chi(A(j))\quad\Longleftrightarrow\quad
+                          i\equiv j\pmod h .
+\]
+Thus the first positive offset at which the signature repeats is $h$.
+\end{lemma}
+\begin{proof}
+Equal signatures give an isomorphism $\theta$ matching the two
+windows by Lemma~\ref{lem:window-signature}. The maps
+$\theta\circ\pi\circ\alpha^i$ and $\pi\circ\alpha^j$ agree on
+$D_{t,\nu}$ for $0\le t<R$ and every mark $\nu$. These elements
+generate $H$ by Lemma~\ref{lem:diffwindow}, so the maps agree on
+$H$. Thus $\theta$ matches the entire stream after a shift by
+$j-i$. Such shifts form a subgroup of $\Z$ with least positive
+element $h$, hence are exactly $h\Z$. Conversely, a shift by
+$nh$ matches the windows by $\Ad_{v^n}$.
+\end{proof}
 
-By Lemma~\ref{lem:window-signature}, the first $h$ signatures
-are distinct. Give the window with lexicographically least signature
-phase $h-1$ and the preceding $h-1$ windows phases $0,\ldots,h-2$
-in order. Repeat the phase numbers every $h$ steps. From phase $j$
-the least signature occurs at the unique offset
-$s=h-1-j$ in $[0,h-1]$. Thus the first $R+1$ windows determine
-both $h$ and $j$, including when $h=1$.
+\paragraph{Where a period ends.}
+The first $h$ signatures are distinct. Give the window with
+lexicographically least signature phase $h-1$ and the preceding
+$h-1$ windows phases $0,\ldots,h-2$ in order. Repeat these numbers
+every $h$ steps. From phase $j$ the least signature lies at offset
+\[
+                          s=h-1-j .
+\]
+Thus $R+1$ consecutive windows determine $h$ by the first return
+and $j$ by the position of the minimum. Placing the minimum
+\emph{last} lets every start in one period see the very same
+window by looking forward. When $h=1$ we have $j=s=0$.
 
-Choose one occurrence $A$ of the window of least signature.
-Take its first list and the $h-1$ preceding lists as one period.
-In the natural family apply $\eta_A^{-1}$ to the entire stream
-and to $v$. In the bounded family retain the actual group labels.
-Choosing the next occurrence conjugates the stream by $v$.
-In the natural family the change of labeling cancels this conjugation.
-In the bounded family all words below respect simultaneous relabeling,
-so they work from every occurrence.
+\subsection{Recovering the entries of one period}
 
-Continue to write $G$ and $v$ for the group and conjugator in
-these common labels. For $0\le j<h$ let $u_{j,\nu}$ be the entry
-for mark $\nu$ at phase $j$ of this chosen period.
-In the direct power $K_0=G^h$ put $a=(v,\ldots,v)$. Define the
-automorphism $\sigma$ of $K_0$ by
+Choose a time $t_0$ of phase zero. We compare the $h$ starts
+$t_0+j$ for $0\le j<h$. Use the window $A=A(t_0+h-1)$ of least
+signature to label the group for all these starts. In the natural
+family use $\eta_A^{-1}$ on every entry and on $v$. In the bounded
+family keep the original group and use the ordered dictionary of
+$A$ to refer to its elements. Continue to write $G,v$ for the group
+and the return element in these labels. Write $u_{j,\nu}$ for the
+entry of mark $\nu$ at time $t_0+j$.
+
+\begin{lemma}[Recovering the return element and the entries]\label{lem:recover-period}
+\resultmark{Lemma}
+Fix $h,j$ and, in the natural family, $d$. The windows at offsets
+$s$ and $s+h$ from phase $j$ give a signed word for $v$.
+Signed words using only offsets from $0$ to $3R$ then recover
+every $u_{i,\nu}$, $0\le i<h$.
+\end{lemma}
+\begin{proof}
+The second window is the conjugate of the first by $v$. In the
+natural family the naming words in the two windows therefore give
+the lists $(z)_{z\in\mathcal D}$ and $(vzv^{-1})_{z\in\mathcal D}$
+in the common labels. Apply $\Phi$ from Lemma~\ref{lem:read}.
+In the bounded family the same dictionary words give a complete
+list and its conjugate. Apply $\free$ from Corollary~\ref{raw:conj}.
+
+If $i<j$, the entry $u_{i,\nu}$ lies before the starting time.
+For a uniform rule, read every entry in the next period, even
+when $i\ge j$. From $t_0+j$ the offset $h+i-j$ leads to
+$t_0+h+i$, where the entry is $vu_{i,\nu}v^{-1}$. Conjugating
+back recovers $u_{i,\nu}$.
+The largest window start is $s+h\le 2h-1$, so the last entry
+used is at offset at most $2h+R-2\le 3R$.
+\end{proof}
+
+\paragraph{Changing the chosen period.}
+In fixed labels, moving the start forward by $nh$ conjugates
+every raw letter by $v^n$, hence also the value of any signed
+word or schedule. If we choose $t_0+nh$ as the new origin, the
+natural labeling changes by the same conjugation. In the original
+group we have $\eta_{\Ad_{v^n}(A)}=\Ad_{v^n}\circ\eta_A$.
+The normalized entries
+then agree. In the bounded family the dictionary and all its word
+values are conjugated together. It therefore suffices to work
+with the $h$ starts of one chosen period.
+
+\subsection{What a suffix must produce}\label{sec:suffix}
+
+Record the values of a schedule at these $h$ starts as a tuple
+$Z$ in $K_0=G^h$. A second schedule starts later, so its coordinates
+must be shifted before we multiply the two tuples. Define
+$\sigma\in\Aut(K_0)$ by
 \[
         (\sigma Z)_j=
         \begin{cases}
@@ -3322,22 +3402,30 @@ automorphism $\sigma$ of $K_0$ by
               vZ_0v^{-1} & j=h-1 .
         \end{cases}
 \]
-One step advances the phase, and crossing the end of the period
-also conjugates by $v$. Thus $\sigma^h=\Ad_a$. A mark $\nu$
-at offset $i$ contributes the tuple
-$\mathbf d_{i,\nu}=\sigma^i((u_{j,\nu})_{0\le j<h})$ across
-the $h$ starting phases.
+For example, the tuple contributed by mark $\nu$ at offset $i$
+is $\mathbf d_{i,\nu}=\sigma^i((u_{j,\nu})_{0\le j<h})$.
+A full turn gives $\sigma^h=\Ad_a$ with $a=(v,\ldots,v)$.
 
-Represent a schedule by its tuple $Z$ of products from these
-phases and its duration $t$ in current letters. Concatenating
-with a schedule of tuple $W$ and duration $\ell$ gives
+\begin{lemma}[Concatenating schedules]\label{lem:schedule-concat}
+\resultmark{Lemma}
+Represent a schedule by its tuple and its duration in current
+letters. Then concatenation satisfies
 \begin{equation}\label{eq:times}
                     (Z,t)(W,\ell)=(Z\,\sigma^t(W),t+\ell).
 \end{equation}
+\end{lemma}
+\begin{proof}
+Advancing the start of the second schedule by one position moves
+to the next coordinate. At the last coordinate it moves to phase
+zero of the next period, conjugating the value by $v$. Iterating
+$t$ times gives $\sigma^t(W)$, which follows $Z$ in the product.
+\end{proof}
+
 This is multiplication in the semidirect product
 $K_0\rtimes_\sigma\Z$ \cite[Definition~3.1 and (3.3)]{ConradSD}.
-Counting full periods with the remainder in $[0,h-1]$ gives,
-for every integer $t$ including negative ones,
+For any integer $t$, divide $j+t$ by $h$ with remainder in
+$[0,h-1]$. Each forward crossing of the end of the period
+conjugates by $v$ and each backward crossing by $v^{-1}$. Thus
 \begin{equation}\label{eq:shift}
            (\sigma^t Z)_j=
             v^{\lfloor(j+t)/h\rfloor}Z_{(j+t)\bmod h}
@@ -3345,73 +3433,131 @@ for every integer $t$ including negative ones,
 \end{equation}
 
 \paragraph{The first request.}
-A \emph{request} specifies a desired tuple of schedule values.
-Let $U=(u_{j,1})_{0\le j<h}$. Use the mark $1$ at time zero
-and ask the rest of the schedule for
+Let $U=(u_{j,1})_{0\le j<h}$ be the tuple of the initial mark.
+For a suffix with tuple $W$ the total product is $U\sigma(W)$.
+The unique request that cancels the mark is therefore
 \begin{equation}\label{eq:first}
-                              W=\sigma^{-1}(U^{-1}).
+             W=\sigma^{-1}(U^{-1}),\qquad
+             W_j=
+             \begin{cases}
+                 v^{-1}U_{h-1}^{-1}v & j=0,\\
+                 U_{j-1}^{-1} & 1\le j<h .
+             \end{cases}
 \end{equation}
-Indeed, $(U,1)^{-1}=(W,-1)$ in the semidirect product. We need
-only the tuple $W$, realized at a positive duration. The total
-product will then be $U\sigma(W)=1$ at every phase.
-Proposition~\ref{prop:control} will follow once we realize this
-request within the stated duration bound.
+For instance, if the initial mark is placed at phase $h-1$, the
+suffix contributes $vW_0v^{-1}=U_{h-1}^{-1}$. Even when $h=1$,
+choosing $W_0=U_0^{-1}$ would leave the product
+$U_0vU_0^{-1}v^{-1}$, which need not be $1$.
+The inverse shift specifies a value.
+The suffix itself must run forward for a positive duration.
 
-The recursion will make further requests. We say that a signed word
-in the raw letters \emph{reads} a request if, on every input to
-which the request applies, its value starting at any phase $j$
-is coordinate $j$ of the requested tuple in the common labels.
+A signed word \emph{reads} a request if its value from each phase
+$j$ is coordinate $j$ of the requested tuple, in the common labels.
+In particular \eqref{eq:first} asks for the inverse of the preceding
+mark in Proposition~\ref{prop:preceding-mark}. At later stages we
+also need products, powers and shifts of the entries. We next
+specify which requests we can read and at what cost.
+
+\subsection{Testing which request applies}\label{sec:case-tests}
+
+In the natural family the case is the pair $(d,h)$. In the bounded
+family we use $(h,m)$, where $m$ now denotes the exponent of $G$,
+the least positive integer with $y^m=1$ for all $y\in G$.
+By Lagrange's theorem $m$ divides $|G|$, so $m\le q$. A request
+gives one expression for each coordinate in each case. To use
+the correct expression we must also identify the starting phase $j$.
+
+\begin{lemma}[Testing the period and phase]\label{lem:case-tests}
+\resultmark{Lemma}
+In a fixed natural degree, a depth-$O(\log K)$ Boolean circuit
+tests a proposed $(h,j)$. In the bounded family a depth-$O(b)$
+circuit tests a proposed $(h,m,j)$. The input bits are equalities
+of signed words in the raw letters.
+\end{lemma}
+\begin{proof}
+Compare the signature at offset zero with each of the next $R$.
+By Lemma~\ref{lem:detect-return} the first match must be at $h$.
+Among the first $h$ signatures the one at offset $h-1-j$ must
+be least. To compare two strings, test each possible first
+differing bit in parallel, requiring equality at all earlier bits.
+Balanced conjunctions and disjunctions suffice. The numbers of
+bits and offsets are polynomial in $K$ or $q$, so the depths
+above the input bits are $O(\log K)$ and $O(\log q)=O(b)$.
+
+In the bounded family also form the complete dictionary of the
+current window. For each $1\le e\le q$ test in parallel whether
+every dictionary entry raised to power $e$ is $1$. The least
+successful $e$ is the exponent. This adds depth $O(b)$.
+All equality tests in this family have sides of length $q^{O(1)}$
+after expanding the dictionaries.
+\end{proof}
+
+The circuits describe which word value we want. The final word
+must be fixed before the stream is known. We will take a product
+over all proposed cases and phases, making each factor return
+$1$ whenever its proposal is wrong. Proposition~\ref{prop:uniform}
+already does this for bounded groups. In natural degree we need
+the following operations to keep the cost polynomial above the
+cost of naming the 3-cycles.
 
 \subsection{Signed operations in a fixed alternating group}\label{sec:operations}
 
-Fix $\A_d$ in the natural family and allow its constants at unit
-cost. A \emph{factorization rule} assigns to each $w\in\A_d$ a
-product
+Fix $\A_d$ and allow its constants at unit cost. We count signed
+length, with a bound $t\ge1$ on each input word.
+
+\begin{lemma}[Conditional values in the fixed model]\label{lem:fixed-condition}
+\resultmark{Lemma}
+Let a Boolean circuit of depth $O(\log K)$ and fan-in at most two
+test equalities of input words. A fixed signed word of length at most
+$tK^{O(1)}$ returns a given input word on success and $1$ on failure.
+\end{lemma}
+\begin{proof}
+First test whether a word $w$ is $1$. For each point, two
+3-cycles meeting only there have conjugates by $w$ whose supports
+meet only at its image under $w^{-1}$, as in Lemma~\ref{lem:read}.
+This pair has at most $d^6$ possible values. By
+Lemma~\ref{lem:lookup} a word in the pair returns a prescribed
+3-cycle if the point is fixed and $1$ otherwise. Combine the
+point tests in a balanced tree by the commutator rule of
+Section~\ref{sec:guess}.
+
+Test each equality by applying this construction to the quotient
+of its sides. The commutator and negation rules multiply the
+maximum length by a bounded factor per layer. Thus for each
+$z\in\mathcal D$ we have a word $c_z$ returning $z$ on success
+and $1$ on failure. To return the desired input $y$ conditionally,
+apply $\Phi$ of Lemma~\ref{lem:read} to $(c_z)$ and
+$(yc_zy^{-1})$. On failure both lists are trivial. All these
+operations together cost a polynomial factor in $K$.
+\end{proof}
+
+Large powers occur when a schedule is shifted through many
+periods. Section~\ref{sec:noroot} will also need to use a single
+factor of a varying permutation at a specified position.
+A \emph{factorization rule} assigns to each $w\in\A_d$ a product
 \[
           w=z_1(w)\cdots z_{d^2}(w),\qquad
           z_i(w)\in\mathcal D\cup\{1\}.
 \]
-Call $z_i(w)$ the value of slot $i$. We will use one rule throughout
-each degree. Let $t\ge1$ bound the signed length of the input $w$.
+Call $z_i(w)$ the value of slot $i$.
 
-\begin{lemma}[Signed operations in a fixed model]\label{lem:fixed-operations}
+\begin{lemma}[Powers and individual factors]\label{lem:fixed-operations}
 \resultmark{Lemma}
-One factorization rule allows each of the following operations
-by a fixed signed word of length at most $tK^{O(1)}$.
+One factorization rule allows a fixed signed word of length at
+most $tK^{O(1)}$ for either of the following outputs on input $w$.
 \begin{enumerate}
-\item Return a prescribed constant if $w=1$, and $1$ otherwise.
-\item Return $w^p$ for any fixed $p\in\Z$, uniformly in $p$.
-\item Return $F(z_i(w))$ for any fixed slot $i$ and map
+\item $w^p$ for any fixed $p\in\Z$, with the length bound uniform in $p$.
+\item $F(z_i(w))$ for any fixed slot $i$ and map
 $F:\mathcal D\cup\{1\}\to\A_d$.
 \end{enumerate}
 \end{lemma}
-
 \begin{proof}
-For each point, two 3-cycles meeting only there have conjugates by
-$w$ whose supports meet only at its image under $w^{-1}$, as in
-Lemma~\ref{lem:read}. This pair has at most $d^6$ possible values.
-By Lemma~\ref{lem:lookup} a word in this pair returns a prescribed
-3-cycle if the point is fixed and $1$ otherwise. Combine the point
-tests in a balanced tree by the commutator rule of
-Section~\ref{sec:guess} to test $w=1$.
-Factoring the output constant into at most $d$ 3-cycles and returning
-each conditionally gives the first operation.
-
-More generally, a Boolean circuit of depth $O(\log K)$ on word
-equalities costs only a polynomial factor in length. Test each
-equality by the first operation on the quotient of its two sides.
-The commutator and negation rules multiply the maximum length by
-a bounded factor per layer. To return a variable element $y$ on
-success and $1$ on failure, let $c_z$ return $z$ on success and
-$1$ otherwise for each $z\in\mathcal D$. Apply the word $\Phi$
-of Lemma~\ref{lem:read} to the lists $(c_z)$ and $(yc_zy^{-1})$.
-On failure both lists are trivial.
-
 To compute $w^p$ for $p\ge0$, fix $z\in\mathcal D$. Conjugation by
 $w$ permutes $\mathcal D$, so $w^izw^{-i}=z$ for some
 $1\le i\le|\mathcal D|$. Test each such index and exclude all
 earlier successes by a balanced conjunction of depth $O(\log K)$.
-Return $w^{p\bmod i}zw^{-(p\bmod i)}$ only at the first success,
+By Lemma~\ref{lem:fixed-condition} return
+$w^{p\bmod i}zw^{-(p\bmod i)}$ only at the first success,
 and $1$ at the other indices. Their product is $w^pzw^{-p}$.
 The powers used in each test and output have magnitude at most
 $d^3$, independently of $p$. Repeat for every $z$ and apply
@@ -3426,12 +3572,12 @@ Fix a decomposition of each possible corrected insertion into $d$
 slots, padding with identities. Reverse the factors and invert them
 to obtain the rule for $w$. Any function of one of its $d^2$ slots
 is a function of the corresponding pair, so Lemma~\ref{lem:lookup}
-gives the required word. In all three constructions the polynomial
+gives the required word. In both constructions the polynomial
 lengths count $w$ as one letter. Substituting its word costs at most
 a factor $t$.
 \end{proof}
 
-\subsection{Reading the natural inputs with signed words}\label{sec:local-inputs}
+\subsection{Reading natural requests}\label{sec:local-inputs}
 
 For fixed $(d,h)$ a \emph{natural request} specifies a tuple in
 $\A_d^h$ by fixed expressions in the normalized entries $u_{i,\nu}$,
@@ -3440,8 +3586,8 @@ zero. A binary product, a product of at most $h$ terms, inversion,
 a fixed integer power or a function of one factor slot from
 Lemma~\ref{lem:fixed-operations} adds one layer above its deepest
 input. The depth of the request is the maximum over coordinates.
-By \eqref{eq:shift}, shifts by any fixed integer add a bounded
-number of layers. In particular \eqref{eq:first} has bounded depth.
+By \eqref{eq:shift}, shifting a tuple by any fixed integer adds
+only a bounded number of layers, regardless of the size of the shift.
 
 \begin{proposition}[Reading a natural request]\label{prop:natural-window}
 \resultmark{Proposition}
@@ -3450,66 +3596,58 @@ $(d,h)$. A single signed word of length at most $m_1 K^{O(D+1)}$
 in the raw letters reads them all, with $m_1$ as in \eqref{eq:namecost}.
 \end{proposition}
 \begin{proof}
-Fix a candidate triple $(d,h,j)$ of degree, period and starting
-phase. We first give a word for each depth-zero input on this triple
-that returns $1$ on every other triple, at a cost of $m_1 K^{O(1)}$
-raw letters per word.
+Fix a proposed triple $(d,h,j)$. We construct a word for coordinate
+$j$ that gives $1$ on every other triple. There are two labelings
+to keep track of. The current window supplies constants for
+\emph{testing} the triple. The window at offset $s=h-1-j$
+supplies constants for \emph{evaluating} the request.
 
-Work initially in the labels of the current window. Its names
-supply the model constants for degree $d$ and give $1$ in all
-other degrees. For each raw entry $y$, apply $\Phi$ to the names
-of the 3-cycles and their conjugates by $y$. This returns $y$ in
-degree $d$ and $1$ otherwise. The names at any of the next $2R$
-starting offsets use the same naming words with their indices
-shifted. Thus the tests \eqref{eq:signature} at all these offsets
-are signed tests in the current model. Every operand, including
-every constant in that model, is trivial off the chosen degree.
+\emph{Restricting to degree $d$.}
+Use the naming words for degree $d$ on the current window and
+on each shifted window needed below. Each name is a word directly
+in the raw letters, with value $1$ in every other degree. We need
+the same property for raw entries used outside these names.
+For a raw entry $y$, apply $\Phi$ to the current names of the
+3-cycles and their conjugates by $y$. The result is $y$ in degree
+$d$ and $1$ otherwise. Thus all operands of the signature
+tests~\eqref{eq:signature}, and all constants for the current
+model, can be made trivial in other degrees. This costs
+$m_1K^{O(1)}$ raw letters per operand.
 
-Test whether $h$ is the first positive offset through $R$ at which
-the initial signature repeats, and whether $s=h-1-j$ is the offset
-of the least signature among the first $h$ windows. This takes
-Boolean depth $O(\log K)$ above the individual bits. Indeed one
-compares two strings by testing each possible first differing bit
-with equality before it, using balanced conjunctions and disjunctions.
-The number of bits and offsets is polynomial in $K$. Compare with
-all candidates in parallel to test minimality. The conditional
-construction in Lemma~\ref{lem:fixed-operations} now returns any
-raw entry or shifted name on the specified triple and $1$ otherwise.
+\emph{Selecting the phase.}
+Within degree $d$, apply Lemma~\ref{lem:fixed-condition} to the
+test of Lemma~\ref{lem:case-tests}. It returns any desired shifted
+name or raw entry on the proposed $(h,j)$ and $1$ otherwise.
+In other degrees every operand and constant is already $1$,
+so the result is $1$ regardless of the test.
+Now use the names at offset $s$ as model constants and
+Lemma~\ref{lem:recover-period} to obtain $v$ and all $u_{i,\nu}$.
+Since $\Phi$ is a word in its two lists, all these outputs are
+still $1$ off the triple. Each depth-zero input has cost
+$m_1 K^{O(1)}$.
 
-In the common labels the selected names at offset $s$ give $z$
-and those at offset $s+h$ give $v z v^{-1}$ for $z\in\mathcal D$.
-Apply $\Phi$ to obtain $v$. For $0\le i<h$ the selected entry
-for mark $\nu$ at offset $h+i-j$ is $v u_{i,\nu}v^{-1}$.
-Conjugating back gives $u_{i,\nu}$. All starting offsets are at
-most $2R$ and each window uses only $R$ consecutive lists. These
-constructions incur only a fixed number of successive polynomial
-factors above the naming cost.
-
-Expand the prescribed expression for coordinate $j$, counting each
-depth-zero input as one letter. Lemma~\ref{lem:fixed-operations} and
-$h\le R$ give a factor $K^{O(1)}$ per layer, hence length
-$K^{O(D+1)}$. Now substitute the selected words once per occurrence,
-including for every model constant introduced during expansion.
-Outside this triple all substituted letters are $1$. Multiply the
-resulting words in a fixed order over the polynomially many triples.
-Exactly one triple applies, giving the asserted value and cost.
+\emph{Evaluating the request.}
+First expand the expression for coordinate $j$ with depth-zero
+inputs counted as single letters. Lemma~\ref{lem:fixed-operations}
+and $h\le R$ give a factor $K^{O(1)}$ per layer. Only now
+substitute the selected words for the depth-zero inputs, including
+every model constant introduced during expansion. This charges
+the naming cost $m_1$ only once in the length bound. Multiply
+over the polynomially many triples in a fixed order. Only the
+correct triple can contribute, giving the stated value and length.
 \end{proof}
 
-\subsection{Signed requests for bounded groups}\label{sec:boundedlocal}
+\subsection{Reading bounded requests}\label{sec:boundedlocal}
 
-In the bounded family we now use $m$ for the exponent of $G$,
-the least positive integer with $y^m=1$ for all $y\in G$.
-This replaces the earlier use of $m$ for alphabet size.
-By Lagrange's theorem $m$ divides $|G|$, so $m\le q$.
-
-The \emph{public letters} are the dictionary at phase $h-1$, the
-element $v$ and the entries of one normalized period. The dictionary
-makes this list complete. For fixed $(h,m)$ a \emph{bounded request}
-of cost at most $u$ specifies a tuple in $G^h$ by signed words of
-length at most $u$ in the public letters, one per coordinate.
-These words must be fixed across all groups and generating lists
-in this case. Powers may be reduced modulo $m$. In particular
-\eqref{eq:first} has cost $q^{O(1)}$.
+Here the group itself may vary even at fixed $(h,m)$. The
+\emph{public letters} are the complete dictionary at phase $h-1$,
+the element $v$ and the entries of one normalized period.
+A \emph{bounded request} of cost at most $u$ prescribes a tuple
+in $G^h$ by one signed word of length at most $u$ in these letters
+per coordinate. For each $(h,m)$ the words are fixed across all
+groups and generating lists in the case. In particular a power
+of $a=(v,\ldots,v)$ with exponent prescribed by $(h,m)$ costs
+at most $m$, by reducing the exponent modulo $m$.
 
 \begin{proposition}[Reading a bounded request]\label{prop:bounded-window}
 \resultmark{Proposition}
@@ -3518,36 +3656,45 @@ $(h,m)$. A single signed word of length at most $(u+1)2^{O(\pay)}$
 in the raw letters reads them all.
 \end{proposition}
 \begin{proof}
-Adjoin the dictionary at the current window to the raw letters.
-This gives a complete list of polynomial size in $q$. Compare the
-current signature with the next $R$ to find $h$ by the first equality.
-Locate the least signature in the first $h$ windows to find the current
-phase $j$. For each positive exponent through $q$ test whether
-every entry of the complete list raised to that power is $1$.
-The least successful exponent is $m$. Testing a specified triple
-$(h,m,j)$ thus takes depth $O(b)$
-on equalities of words of polynomial length in $q$. For lexicographic
-comparisons use a disjunction over the first differing bit, requiring
-all earlier bits equal. All conjunctions and disjunctions are balanced.
+Fix a proposed triple $(h,m,j)$. With these indices fixed, the
+offsets in Lemma~\ref{lem:recover-period} are fixed. The dictionaries
+at $s=h-1-j$ and $s+h$ cost $q^{O(1)}$ raw letters per entry.
+The word $\free$ of Corollary~\ref{raw:conj} has length
+$2^{O(\pay)}$, so the recovery gives each public letter at cost
+$2^{O(\pay)}$. Substitution in the prescribed word for coordinate
+$j$ gives length at most $u\,2^{O(\pay)}$. Its value on other
+triples can be arbitrary.
 
-On this triple put $s=h-1-j$. At offsets $s,s+h$ we see the public
-dictionary and its conjugate by $v$. Applying $\free$ from
-Corollary~\ref{raw:conj} gives $v$. For $0\le i<h$ the list at
-offset $h+i-j$ is the conjugate by $v$ of the normalized list at
-phase $i$, so we conjugate back. All window starting offsets are at
-most $2R$. Thus each public letter on this triple costs
-$2^{O(\pay)}$ raw letters.
-
-Substitute these spellings in the prescribed word for coordinate $j$.
-Apply Proposition~\ref{prop:uniform} to return the result on this
-triple and $1$ otherwise. The depth $O(b)$ test adds a factor
-$2^{O(\pay)}$ to the length bound. Multiply over at most $R^2q$
-triples and expand the dictionary. Both steps cost only polynomial
-factors in $q$, giving the asserted bound.
+The raw list generates $G$ since it contains the first window.
+Apply Proposition~\ref{prop:uniform} to this list with the
+depth-$O(b)$ test of Lemma~\ref{lem:case-tests}. The sides of the
+test equalities cost $q^{O(1)}$. Returning the substituted word
+on success and $1$ on failure therefore costs at most
+$(u+1)2^{O(\pay)}$. Multiplication over at most $R^2q$ triples
+preserves the bound, and exactly one triple applies.
 \end{proof}
 
-In particular this applies to any power of $a$ with exponent
-prescribed by $(h,m)$, since the exponent can be reduced modulo $m$.
+\begin{proof}[Proof of Proposition~\ref{prop:preceding-mark}]
+The tuple in \eqref{eq:first} requests precisely $d_{i-1,1}^{-1}$
+at time $i$. Each coordinate uses one inverse entry and at most
+one conjugation by $v^{-1}$. Thus the request has bounded depth
+in the natural family and costs at most three public letters in
+the bounded family. Apply Propositions~\ref{prop:natural-window}
+and~\ref{prop:bounded-window}, respectively. The log length bounds
+follow from \eqref{eq:namecost}, $\log K=O(\La)$ and
+$\pay=O(\La g\Lb)$, since $g\le 2\La$.
+\end{proof}
+
+\paragraph{From signed words to schedules.}
+We now know what value the suffix must have and how to express it
+using nearby entries. To realize that value in time order,
+Section~\ref{sec:split} groups periods that admit a short common
+multiple. At each leaf, Section~\ref{sec:leaves} multiplies it by
+$3R+1$ to make room for every raw offset in a block. The two
+reading propositions then supply the corrections for conjugation
+between blocks. Sections~\ref{sec:merge}
+and~\ref{sec:noroot} combine the schedules, and
+Section~\ref{sec:cost} prefixes the first mark.
 \section{A tree of possible periods}\label{sec:split}
 
 In an order cover \cite[Definition~3.2 and Lemmas~3.4--3.6]{XR},
@@ -3821,7 +3968,8 @@ The number of cases is polynomial in $k$ or $q$, respectively.
 One schedule must realize all these requests simultaneously.
 Its values at the other periods may be arbitrary.
 
-The root has request \eqref{eq:first}. Sections~\ref{sec:merge}
+The root has the cancellation request \eqref{eq:first} of
+Section~\ref{sec:suffix}. Sections~\ref{sec:merge}
 and~\ref{sec:noroot} will show that the depth of a natural request
 increases by at most an absolute constant at a split. In the bounded
 family a parent request of cost $u_0$ gives child requests of cost
@@ -4686,9 +4834,9 @@ covers every leaf.
 
 Take the resulting common duration $M_0$ from
 Proposition~\ref{prop:leaf}. Lemma~\ref{lem:tree-duration} now
-realizes \eqref{eq:first}. Prefix the mark $1$. With $U$ the
-tuple for this mark as in Section~\ref{sec:schedule}, the product
-is $U\sigma(\sigma^{-1}(U^{-1}))=1$, simultaneously in all the
+realizes \eqref{eq:first}. Prefix the mark $1$ with tuple $U$.
+By Lemma~\ref{lem:schedule-concat} the resulting product is
+$U\sigma(\sigma^{-1}(U^{-1}))=1$, simultaneously in all the
 required quotients and at every starting phase. The total duration
 is at most $1+M_0\exp(d_0\delta)$.
 
@@ -4779,14 +4927,14 @@ and $X$, respectively.
 \subsection{Formal statements}
 
 The formalization uses Lean~4 \cite{Lean} and Mathlib \cite{Mathlib}.
-The \href{https://github.com/chen1088/quasipoly-sep-lower-bound/blob/ae60ae6e83883b4d4e87e4e55ff9779abeb97089/lean/README.md#guide-to-the-proof}{proof guide at revision \texttt{ae60ae6e}}
+The \href{https://github.com/chen1088/quasipoly-sep-lower-bound/blob/47e54c2b166b0f979698196e19a8ae5d9a42af21/lean/README.md#guide-to-the-proof}{proof guide at revision \texttt{47e54c2b}}
 links each numbered result to its Lean declarations.
-The file \href{https://github.com/chen1088/quasipoly-sep-lower-bound/blob/ae60ae6e83883b4d4e87e4e55ff9779abeb97089/lean/DFA/Paper.lean}{\texttt{lean/DFA/Paper.lean}}
+The file \href{https://github.com/chen1088/quasipoly-sep-lower-bound/blob/47e54c2b166b0f979698196e19a8ae5d9a42af21/lean/DFA/Paper.lean}{\texttt{lean/DFA/Paper.lean}}
 states both main theorems without group-theoretic hypotheses.
 Theorem~\ref{th:separation} appears as \texttt{DFA.separation\_bound}, with
 Mathlib's \texttt{DFA.accepts} for arbitrary finite state types,
 starts and accepting sets. For Theorem~\ref{th:bounds},
-\href{https://github.com/chen1088/quasipoly-sep-lower-bound/blob/ae60ae6e83883b4d4e87e4e55ff9779abeb97089/lean/DFA/Transfer.lean#L318}{\texttt{DFA.shortest\_transfer}} proves \eqref{eq:transferbound}
+\href{https://github.com/chen1088/quasipoly-sep-lower-bound/blob/47e54c2b166b0f979698196e19a8ae5d9a42af21/lean/DFA/Transfer.lean#L318}{\texttt{DFA.shortest\_transfer}} proves \eqref{eq:transferbound}
 for every $k\ge2$, and \texttt{DFA.identity\_lengths} bounds
 both $h_S(k)$ and $h_T(k)$ for all sufficiently large $k$.
 The theorem \texttt{DFA.balanced\_identities} gives balanced
