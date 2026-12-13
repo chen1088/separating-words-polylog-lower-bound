@@ -1,7 +1,8 @@
 # Positive identities and deterministic word separation
 
 Lean 4.19.0 and Mathlib v4.19.0. Start with
-[Paper.lean](DFA/Paper.lean) and the [verification report](verification.txt).
+[Paper.lean](DFA/Paper.lean), the [axiom list](AXIOMS.md)
+and the [verification report](verification.txt).
 The accompanying documents are the
 [manuscript](../quasipolynomial_identities.tex) and the
 [group verification note](../verification/group_inputs.tex).
@@ -27,6 +28,11 @@ All logs in this statement are natural.
 | Divergence after division by $(\log n)^a$ for every fixed real $a$ | `DFA.superpolylog` and `DFA.family_superpolylog` |
 
 ## External facts
+
+Lean reports exactly four axioms for `DFA.separation_bound` and
+`DFA.superpolylog` — `propext`, `Classical.choice`, `Quot.sound`
+and `DFA.Cited.finiteSimpleGroups`. The [axiom list](AXIOMS.md)
+explains each one and identifies the separate comparison axiom.
 
 None of the statements above takes a group theorem as an argument.
 [Audit.lean](Audit.lean) applies `DFA.separation_bound`, `DFA.superpolylog`

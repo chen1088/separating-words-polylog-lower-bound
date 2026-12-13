@@ -2,7 +2,7 @@
 
 **Chen Xu and Kenneth Regan · December 13, 2026**
 
-[Read the paper](pdf/quasipolynomial_identities.pdf) · [TeX source](quasipolynomial_identities.tex) · [Lean proof](lean/README.md)
+[Read the paper](pdf/quasipolynomial_identities.pdf) · [TeX source](quasipolynomial_identities.tex) · [Lean proof](lean/README.md) · [Axioms](lean/AXIOMS.md)
 
 A deterministic finite automaton separates two words when it accepts
 exactly one of them. For every sufficiently large $n$, there are two
@@ -47,7 +47,9 @@ limit for every real exponent. `DFA.identity_lengths` bounds both
 shortest lengths and `DFA.balanced_identities` gives witnesses.
 None of these statements takes group-theoretic arguments.
 
-**What the main proof trusts.** The one external mathematical axiom,
+**Axioms of the main proof.** Lean reports four axioms for the DFA
+bound. Three are standard Lean foundations (`propext`, `Classical.choice`,
+`Quot.sound`). The fourth,
 [`DFA.Cited.finiteSimpleGroups`](lean/DFA/Cited.lean), collects the
 classification of nonabelian finite simple groups, standard
 realizations and outer automorphism orders. It includes group orders
@@ -75,14 +77,15 @@ witness search use only Lean's usual foundations.
 derives the form of [Maróti’s Theorem 1.1](https://users.renyi.hu/~maroti/primitive.pdf)
 used here, including the action on tuples of subsets. It also derives
 the outer automorphism and diameter bounds above.
-Its own [cited axiom](lean/DFA/IndexCited.lean) combines the
+Its own [`DFA.Cited.subgroupIndices` axiom](lean/DFA/IndexCited.lean) combines the
 classification and full order formulas with [subgroup index bounds](lean/DFA/IndexFormulas.lean)
 from Appendices A and B of the verification note. This gives a second proof of the
 permutation estimate. The main proof uses no subgroup index tables.
 
-The [verification report](lean/verification.txt) lists the dependencies
-of each public theorem. The kernel replay checks that the two sets of
-results each use exactly their intended external axiom.
+The [axiom list](lean/AXIOMS.md) explains each assumption.
+The [verification report](lean/verification.txt#L2034-L2058) lists
+the dependencies of each public theorem. The kernel replay checks
+that each result uses exactly its intended external axiom.
 
 ## Reproduce the checks
 
