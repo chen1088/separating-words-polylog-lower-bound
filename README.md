@@ -1,6 +1,6 @@
 # Quasipolynomial positive identities and deterministic word separation
 
-**Chen Xu and Kenneth Regan · Working draft · December 13, 2026**
+**Chen Xu and Kenneth Regan · December 13, 2026**
 
 [Read the paper](pdf/quasipolynomial_identities.pdf) · [Group-theoretic inputs](pdf/group_inputs.pdf) · [Lean proof](lean/README.md) · [Verification report](lean/verification.txt)
 
@@ -102,4 +102,4 @@ document for the paper or `group_inputs.tex` for the companion note.
 Both compile with pdfLaTeX and have their own bibliographies.
 
 The paper and proof were developed with AI assistance, as described
-in the manuscript. This draft is intended for independent review.
+in the manuscript.
