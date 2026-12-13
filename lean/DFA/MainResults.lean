@@ -52,7 +52,25 @@ theorem from_tables (data : Verification.SimpleGroupData)
   obtain ⟨_,d⟩ := Reference.diameter_of_helfgott_seress h
   exact Verification.input_from_tables data d
 
-theorem separation_bound (m : Reference.Maroti) (k : Reference.Kohl)
+/-- Both shortest lengths of Theorem 1.2, at all sufficiently large degrees. -/
+theorem SharpInput.real_lengths (h : SharpInput 4) :
+    ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, ∀ k ≥ N,
+      hS k ≤ hT k ∧ (hT k : ℝ) ≤ exp (C * log k ^ 4 * log (log k)) := by
+  classical
+  obtain ⟨C, pos, N, all⟩ := SharpInput.real_identities.{0} h
+  refine ⟨C, pos, N+2, ?_⟩
+  intro k hk
+  obtain ⟨x, y, ne, len, _, size, acts⟩ := all k (by omega)
+  have law : TransformationLaw k x y := by
+    apply law_iff_automata.mpr
+    intro M
+    rw [mem_accepts, mem_accepts, acts (Fin k) M (Fintype.card_fin k).le]
+  have least : hT k ≤ x.length :=
+    Nat.find_min' (transformation_exists k) ⟨x, y, ne, rfl, len.symm, law⟩
+  exact ⟨(shortest_transfer (k := k) (by omega)).1,
+    le_trans (by exact_mod_cast least : (hT k : ℝ) ≤ (x.length : ℝ)) size⟩
+
+theorem separation_of_references (m : Reference.Maroti) (k : Reference.Kohl)
     (h : Reference.HelfgottSeress) :
     ∃ c : ℝ, 0<c ∧ ∃ N : ℕ, ∀ n ≥ N, ∃ x y : List Bool,
       x ≠ y ∧ x.length=n ∧ y.length=n ∧ (∀ b : Bool, x.count b = y.count b) ∧
@@ -61,7 +79,7 @@ theorem separation_bound (m : Reference.Maroti) (k : Reference.Kohl)
         exp (c * (log n / log (log n))^(1/4:ℝ)) ≤ (Fintype.card σ:ℝ) :=
   (from_references m k h).witnesses
 
-theorem superpolylog (m : Reference.Maroti) (k : Reference.Kohl)
+theorem superpolylog_of_references (m : Reference.Maroti) (k : Reference.Kohl)
     (h : Reference.HelfgottSeress) (a : ℝ) :
     Tendsto (fun n : ℕ => (separationNumber n:ℝ)/(log n)^a) atTop atTop :=
   ((from_references m k h).ratios a).2

@@ -141,16 +141,15 @@ lemma linear_strict (q2 : 2≤q) (tw : Bool) (d3 : 3≤d) :
   exact (linear_center_bounds q2 tw d3).2.2.trans_lt
     ((lt.trans_le (Nat.mul_le_mul_right _ a)).trans_le (linear_part_lo q2 tw d3))
 
-theorem linear_orders (pp : primePower q f) (d3 : 3≤d) (start : d=3 → 3≤q)
+theorem linear_conditions (pp : primePower q f) (d3 : 3≤d) (start : d=3 → 3≤q)
     (size : linearCenter q tw d*o=q^(d*(d-1)/2)*linearPart q tw d)
-    (out : b=2*linearCenter q tw d*f) : OrderData o b ∧ o≤q^(2*d^2) := by
+    (out : b=2*linearCenter q tw d*f) : linearLower q d o ∧ b≤2*d*f := by
   have q2 := pp.field.two
-  obtain ⟨pos,le,_⟩ := linear_center_bounds q2 tw d3
+  obtain ⟨_,le,_⟩ := linear_center_bounds q2 tw d3
   have lower : q^(d*(d-1)/2)<o :=
     order_lower q2 size le_rfl (linear_strict q2 tw d3)
   have extra := size.ge.trans (Nat.mul_le_mul_right o le)
-  refine ⟨.linearUnitary q f d pp.field d3 ⟨lower,?_,?_⟩ ?_,
-    order_upper q2 size pos (linear_part_hi q2 tw d3) ?_⟩
+  refine ⟨⟨lower,?_,?_⟩,?_⟩
   · intro e
     refine ⟨start e,?_⟩
     subst d
@@ -165,8 +164,17 @@ theorem linear_orders (pp : primePower q f) (d3 : 3≤d) (start : d=3 → 3≤q)
       simp [linearPart,prod_range_succ,linearFactor]
     rw [h,←Nat.mul_assoc]
     exact Nat.mul_le_mul_right _ (linear_part_lo q2 tw (by decide : 3≤3))
-  · rw [out]
-    exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ le)
+  rw [out]
+  exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ le)
+
+theorem linear_orders (pp : primePower q f) (d3 : 3≤d) (start : d=3 → 3≤q)
+    (size : linearCenter q tw d*o=q^(d*(d-1)/2)*linearPart q tw d)
+    (out : b=2*linearCenter q tw d*f) : OrderData o b ∧ o≤q^(2*d^2) := by
+  have q2 := pp.field.two
+  obtain ⟨lo,hi⟩ := linear_conditions pp d3 start size out
+  have pos := (linear_center_bounds q2 tw d3).1
+  refine ⟨.linearUnitary q f d pp.field d3 lo hi,
+    order_upper q2 size pos (linear_part_hi q2 tw d3) ?_⟩
   have h : d*(d-1) ≤ d^2 := by rw [pow_two]; exact Nat.mul_le_mul_left _ (by omega)
   have h' : (d+1)*(d-1) ≤ d^2 := by
     rw [Nat.mul_sub_left_distrib,Nat.add_mul,one_mul,mul_one,pow_two]; omega
@@ -252,24 +260,32 @@ lemma orth_part_bounds (q2 : 2≤q) (rank : 4≤t) (minus : Bool) :
   unfold orthFactor
   split <;> omega
 
+theorem orth_conditions (pp : primePower q f) (rank : 4≤t)
+    (size : orthCenter q t minus*o=q^(t*(t-1))*(orthFactor q t minus*evenPart q (t-1)))
+    (out : b=orthOuter q f t minus) : q^(t*(t-1))<o ∧
+      (b≤8*f ∨ (t=4 ∧ b≤24*f ∧ q^12*(q^2-1)*(q^4-1)^2*(q^6-1) ≤ 4*o)) := by
+  have q2 := pp.field.two
+  have le : orthCenter q t minus≤4 := Nat.gcd_le_left _ (by decide)
+  obtain ⟨lo,_⟩ := orth_part_bounds q2 rank minus
+  refine ⟨order_lower q2 size le_rfl (le.trans_lt lo),?_⟩
+  rw [out,orthOuter]
+  split
+  · rename_i h
+    obtain ⟨rfl,rfl⟩ := h
+    refine .inr ⟨rfl,Nat.mul_le_mul_right _ (by omega),?_⟩
+    apply le_trans _ (size.ge.trans (Nat.mul_le_mul_right _ le))
+    simp [orthFactor,evenPart,prod_range_succ]
+    exact le_of_eq (by ring)
+  exact .inl (Nat.mul_le_mul_right _ (by omega))
+
 theorem orth_orders (pp : primePower q f) (rank : 4≤t)
     (size : orthCenter q t minus*o=q^(t*(t-1))*(orthFactor q t minus*evenPart q (t-1)))
     (out : b=orthOuter q f t minus) : OrderData o b ∧ o≤q^(3*t^2) := by
   have q2 := pp.field.two
   have pos : 0<orthCenter q t minus := Nat.gcd_pos_of_pos_left _ (by decide)
-  have le : orthCenter q t minus≤4 := Nat.gcd_le_left _ (by decide)
-  obtain ⟨lo,hi⟩ := orth_part_bounds q2 rank minus
-  refine ⟨.orthogonal q f t pp.field rank (order_lower q2 size le_rfl (le.trans_lt lo)) ?_,
-    order_upper q2 size pos hi ?_⟩
-  · rw [out,orthOuter]
-    split
-    · rename_i h
-      obtain ⟨rfl,rfl⟩ := h
-      refine .inr ⟨rfl,Nat.mul_le_mul_right _ (by omega),?_⟩
-      apply le_trans _ (size.ge.trans (Nat.mul_le_mul_right _ le))
-      simp [orthFactor,evenPart,prod_range_succ]
-      exact le_of_eq (by ring)
-    exact .inl (Nat.mul_le_mul_right _ (by omega))
+  obtain ⟨lo,bnd⟩ := orth_conditions pp rank size out
+  have hi := (orth_part_bounds q2 rank minus).2
+  refine ⟨.orthogonal q f t pp.field rank lo bnd,order_upper q2 size pos hi ?_⟩
   obtain ⟨a,rfl⟩ := Nat.exists_eq_add_of_le rank
   rw [show 4+a-1=3+a by omega]
   nlinarith

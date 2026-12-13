@@ -35,26 +35,28 @@
 \maketitle
 \begin{abstract}
 We check the three group theorems used for the DFA lower bound.
-We then give a derivation from the classification of finite simple
-groups, order formulas and standard subgroups. Counting fixed points
-removes the need for the minimum permutation degrees. We prove the
+We then derive the estimates we need from the classification of
+finite simple groups, order formulas and standard group models.
+Constructing subgroups and counting fixed points removes the need
+for tables of minimum permutation degrees. We prove the
 alternating-group diameter estimate by the method of Helfgott and
 Seress. In the step that produces many short words in a stabilizer
 it suffices to find five words whose common centralizer moves few
-points. Lean verifies the deduction from the stated simple group
+points. Lean verifies the deduction from the cited simple group
 facts through the diameter argument to the automaton statement.
-Using minimum indices as well, it separately verifies all three
-group results in the forms used in the main paper.
-The classification and the simple group facts remain external.
+A separate proof from order and subgroup index tables establishes
+all three group results in the forms used in the main paper.
+We state the two sets of external facts as separate axioms in Lean.
 \end{abstract}
 
 \section{What has to be checked}
 
 Write $\Sym_n$ and $\Alt_n$ for the symmetric and alternating groups on
 $n$ points. Use $\lb$ for binary logarithms and $\log$ for natural ones.
-The three assumptions of \texttt{DFA.direct\_separation} in
-\texttt{SharpThree.lean} are the following. The same three suffice for
-\texttt{direct\_superpolylog} and \texttt{direct\_balanced}.
+The reduction in \texttt{SharpThree.lean} uses the following three
+estimates. Section~\ref{sec:interface} explains how the main theorem
+\texttt{DFA.separation\_bound} follows from a single cited axiom
+about finite simple groups.
 
 \begin{enumerate}
 \item \textbf{Primitive actions.}
@@ -1028,8 +1030,8 @@ This is the estimate proved in \texttt{LayerCreation.lean}.
 \subsection{Splitting and the length of the chain}
 
 \begin{lemma}\label{lem:splitHS}
-Let $P$ be a symmetric set of permutations on $r$ points, containing
-$1$ and generating a doubly transitive group. There is an absolute
+Let $P$ be a symmetric set of permutations on $r\ge2$ points,
+containing $1$ and generating a doubly transitive group. There is an absolute
 constant $C$ such that, if $P^{\lceil r^C\rceil}_{(S)}$ sends each
 point to fewer than $0.95r$ points, then
 \[
@@ -1049,13 +1051,20 @@ of $h$. A union bound over ordered pairs gives a choice for which
 only the identity of $P^2$ fixes the union of the $h^{-1}S$ pointwise.
 Thus restrictions of elements of $P$ to this union are distinct.
 Counting them proves the bound, increasing $C$ if necessary.
-In the case used below, where $\langle P\rangle\ge\Alt_r$ and
-$r\ge100$, the formal proof in \texttt{SupportSplit.lean} gives
+
+For an explicit constant, \texttt{SupportSplit.lean} chooses the
+conjugates successively by averaging over the remaining missed
+conditions. For $r\ge100$ it gives
 \[
              |P|\le r^{300|S|(1+\lfloor\lb r\rfloor)}
 \]
-with radius $2r^{43}+2$ for the hypothesis. It chooses conjugates
-successively by averaging over the remaining missed conditions.
+using the image bound at radius $2r^{43}+2$. The same estimate
+holds for $2\le r<100$. Indeed $S$ must be nonempty since all
+points are reachable in $r-1$ steps, and $|P|\le r^r$ suffices.
+Now $2r^{43}+2\le r^{45}$, products can be padded by $1$ and
+$1+\lfloor\lb r\rfloor\le4\log r$. Thus $C=1200$ works for both
+occurrences in the lemma, as proved by \texttt{splitting\_log}
+in \texttt{SplittingBound.lean}.
 \end{proof}
 
 We now explain why \eqref{eq:material} gives a gain of order
@@ -1184,8 +1193,9 @@ theorem for the degree induction.
 \subsection{The simple group data}
 
 Write $o=|T|$, $b=|\Out(T)|$ and $i=[T:B]$ for \emph{any} proper
-subgroup $B<T$. The hypothesis \texttt{DFA.Verification.SimpleGroupData}
-says that a nonabelian finite simple group $T$ either is isomorphic to
+subgroup $B<T$. The intermediate statement
+\texttt{DFA.Verification.SimpleGroupData} says that a nonabelian
+finite simple group $T$ either is isomorphic to
 $\Alt_m$ for some $m\ge9$, or satisfies one of the rows below for
 each $B$. The inequalities are intentionally coarse. In a row with
 parameters $q,f$, only $f\ge1$ and $q\ge2^f$ are needed from $q=p^f$.
@@ -1334,9 +1344,10 @@ The Lean files \texttt{ComponentOrbits.lean}, \texttt{LargeFactors.lean}
 and \texttt{PrimitiveCheck.lean} give this argument.
 \texttt{SimpleGroupData.lean} specifies the table.
 \texttt{TableChecks.lean} proves the numerical inequalities and
-\texttt{DFA.Verification.separation\_from\_tables}. This last statement still takes a diameter bound. By
-Section~\ref{sec:diameter} we can discharge that hypothesis using
-the very same data.
+\texttt{DFA.Verification.separation\_from\_tables}. Section~\ref{sec:diameter}
+supplies the required diameter bound from the same data.
+The derivation of the rows from the index formulas is in
+\texttt{IndexDerivation.lean}.
 
 \section{Dispensing with the minimum degrees}\label{sec:models}
 
@@ -1357,10 +1368,13 @@ We use the classification in its usual form. A nonabelian finite
 simple group is alternating, of Lie type or one of the $26$ sporadic
 groups. We count the Tits group separately in the finite list.
 For the families, their models and the exceptional isomorphisms
-see \cite{WilsonBook}. We give the order formulas and exhibit
-specific subgroups in these models. The resulting hypothesis
-\texttt{DFA.Verification.StandardData} in \texttt{Catalogue.lean}
-contains no permutation degree estimates.
+see \cite[Chapters 2--4]{WilsonBook}. The formal statement of the facts we use is
+\texttt{DFA.Verification.Coverage} in \texttt{Families.lean}.
+It gives a family for each $T$ outside the large alternating case,
+with the order formulas and the model specified below. From these
+data \texttt{Coverage.standard} constructs the subgroups in
+\texttt{StandardData}. No estimate on permutation degrees enters
+the cited facts.
 
 \subsection{A divisibility argument}
 
@@ -1459,6 +1473,18 @@ groups in even characteristic. In all these constructions we have
 embeddings before taking the projective quotient. A central
 quotient can kill only central elements of the embedded subgroup.
 
+The external classical models are central quotients of the special
+linear group, the determinant-one isometries of the indicated
+Hermitian or symplectic form, or the derived group of the
+determinant-one isometries of the quadratic form
+\cite[Chapter~2]{KL}. The remaining orthogonal summand has
+dimension one or two. Its form does not enter the calculation.
+The proofs of elementary generation and perfectness are in
+\texttt{Elementary.lean}. The form calculations are in
+\texttt{DualPairs.lean} and \texttt{Hermitian.lean}.
+The passage to the derived group and the restriction of the
+central kernel are in \texttt{ClassicalModels.lean}.
+
 \paragraph{Exceptional groups with a fixed simple root.}
 In a split group use a simple root and its negative. For
 $\prescript{3}{}{D}_4$ and $\prescript{2}{}{E}_6$ choose a simple
@@ -1472,22 +1498,49 @@ Passing to the simple quotient gives $L(q,1)$. See
 \cite[Notation 2.2(B), proof of Proposition 2.5 and Definition 3.1]{BMO}.
 This argument also works for $q=2,3$ when the ambient group is
 simple. It does not require simplicity of the rank-one subgroup.
+In \texttt{ExceptionalModels.lean} the input \texttt{Root} records
+the embedding over an extension field, the action on the two
+elementary subgroups and the central quotient of the fixed group.
+The proof of \texttt{Root.block} uses elementary generation to
+pass to the fixed group over $\F_q$.
 
 \paragraph{Ree and Suzuki groups.}
 For $\prescript{2}{}{G}_2(q)$ with $q>3$ the involution centralizer
 is $C_2\times\PSL_2(q)$ \cite[Section 9.3, Theorem 19(ii)]{WilsonRee}.
-For $\prescript{2}{}{F}_4(q)$ with $q>2$ use the $\mathrm{SL}_2(q)$
-from the stabilizer of opposite lines, with roots $\pm\omega$
-\cite[Section 9.4]{WilsonRee}.
-For $\prescript{2}{}{B}_2(q)$ use Sections 4.2 and 6.1 of the same
-paper. The maps $f_{0,b}$ fix $e_{-1}$ and send $e_i$ to
-$e_i+b e_{-1}$. Uniqueness with these two prescribed images gives
-$f_{0,b} f_{0,d}=f_{0,b+d}$. A diagonal element with entries
-$\lambda_1=u$, $\lambda_i=u^{\tau-1}$ has $\lambda_{-1}=u^{-1}$.
-Conjugation thus scales $b$ by $u^{-\tau}$, taking the diagonal
-map on the left. Here $\tau$ is a field automorphism, so all
-nonzero scalings occur. This torus has order $q-1$ and meets the
-translation group trivially, giving the required affine subgroup.
+For $\prescript{2}{}{F}_4(q)$ with $q>2$ use the stabilizer
+$C_{q-1}\times\mathrm{SL}_2(q)$ of two opposite lines, with
+roots $\pm\omega$ \cite[Section 9.4]{WilsonRee}. The input in
+each case is the existence of this direct product in $T$.
+Restrict to the second factor and, in the first case, compose
+with the quotient by the center of $\mathrm{SL}_2(q)$.
+
+For $\prescript{2}{}{B}_2(q)$ use the faithful representation in
+\cite[Sections 4.2 and 6.1]{WilsonRee}. Write $\tau$ for the field
+automorphism with $\tau^2(x)=x^2$. In the ordered basis
+$e_{-1},e_{-i},e_i,e_1$, using columns, the transpose of Wilson's
+matrix for $f_{1,0}$ and the torus elements are
+\[
+ R=\begin{pmatrix}
+ 1&1&0&1\\0&1&1&1\\0&0&1&1\\0&0&0&1
+ \end{pmatrix},\qquad
+ D(v)=\operatorname{diag}(w,v/w,w/v,w^{-1}),
+ \qquad w=\tau^{-1}(v)
+\]
+for $v\in\F_q^\times$. Here Wilson's parameter $\lambda_1$ is
+$w^{-1}$. Only the occurrence of these matrices in the image is
+needed. Put
+\[
+ U(b)=\begin{pmatrix} I_2 & B(b)\\0&I_2\end{pmatrix},\qquad
+ B(b)=\begin{pmatrix} b&\tau(b)\\0&b\end{pmatrix}.
+\]
+Multiplication gives $R^2=U(1)$ in characteristic two,
+$U(b)U(d)=U(b+d)$ and $D(v)U(b)=U(vb)D(v)$ since $\tau(v)=w^2$.
+All $U(b)$ therefore occur. In $U(b)D(v)$ the first diagonal
+entry determines $v$, after which the first entry of $B(b)$
+determines $b$. This embeds the affine group. The computations
+and the lift through the faithful representation are in
+\texttt{SuzukiMatrices.lean} and \texttt{SuzukiModel.lean}.
+
 \subsection{Checking the order formulas}
 
 Here are the exact equations in \texttt{Entry}. We write $q=p^f$
@@ -1624,13 +1677,62 @@ theorem unchanged. The formal proof is in \texttt{ScaledCalendar.lean}.
 
 \section{Interface with the formal proof}\label{sec:interface}
 
-The source files in \texttt{lean/DFA} distinguish the statements one
-reads in the references from the internal assumptions used for the
-construction. The following conversions do not require any further
-facts about finite simple groups.
+The theorem \texttt{DFA.separation\_bound} in \texttt{Paper.lean}
+has no group-theoretic arguments. Its only external mathematical
+axiom is \texttt{DFA.Cited.finiteSimpleGroups} in \texttt{Cited.lean}.
+A separate comparison in \texttt{ReferenceResults.lean} uses the
+axiom \texttt{DFA.Cited.subgroupIndices} in \texttt{IndexCited.lean}.
+Each axiom collects several facts. We describe their contents and
+the proofs leading to the final statements.
+
+\subsection{Proof without minimum degrees}
+The first axiom asserts \texttt{Coverage}. For each nonabelian
+finite simple $T$ it gives either an isomorphism with $\Alt_m$
+for $m\ge9$ or a family label satisfying both
+\texttt{Family.orders} and \texttt{Family.model}. The former
+records the equations of Section~\ref{sec:models}, including the
+outer orders. The latter gives the realizations used there.
+The finite list requires only pairs of numbers. For classical
+groups the cited facts concern the ambient matrix groups and
+their central quotients. The exceptional cases use the pinned
+root groups, the two direct products for the Ree groups or
+the Suzuki matrices as specified in Section~\ref{sec:models}.
+
+From the realizations \texttt{Family.entry} constructs the linear
+or affine blocks. The order estimates are proved in
+\texttt{ClassicalOrders.lean} and \texttt{ExceptionalOrders.lean}.
+The fixed point argument is in \texttt{OrbitIndex.lean} and the
+calculations with conjugates are in \texttt{ConjugateRows.lean}
+and \texttt{LinearBlock.lean}. The file \texttt{Catalogue.lean}
+proves \eqref{eq:kohl} as \texttt{StandardData.kohl} and
+Proposition~\ref{prop:weak} as \texttt{StandardData.degree}. The degree
+and diameter inductions now give the following results of
+\texttt{Paper.lean}, in the namespace \texttt{DFA}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Theorem\\
+\midrule
+Degree estimate and outer order & \texttt{simple\_degree}, \texttt{kohl}\\
+Transitive diameter estimate & \texttt{transitive\_diameter}\\
+Alternating diameter bound \eqref{eq:HS} & \texttt{helfgott\_seress}\\
+Permutation identities & \texttt{permutation\_bound}\\
+Shortest lengths and balanced identities & \texttt{identity\_lengths}, \texttt{balanced\_identities}\\
+DFA separation at all large lengths & \texttt{separation\_bound}\\
+Single computable sequence & \texttt{family\_bound}\\
+Divergence for all real exponents & \texttt{superpolylog}, \texttt{family\_superpolylog}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Comparison with the three references}
+We first specify the statements in the forms used here. Their
+conversion to the estimates in Section~1 is elementary.
 
 \paragraph{Primitive actions.}
-In \texttt{MarotiReference.lean}, the hypothesis
+In \texttt{MarotiReference.lean}, the proposition
 \texttt{DFA.Reference.Maroti} uses Mathlib's
 \texttt{MulAction.IsPreprimitive} for a subgroup of permutations.
 The large alternative is a bijection of the points with tuples of
@@ -1643,14 +1745,14 @@ of positions, the kernel embedding, and the special case of a single
 coordinate of singletons.
 
 \paragraph{Outer automorphisms.}
-The hypothesis \texttt{DFA.Reference.Kohl} in
+The proposition \texttt{DFA.Reference.Kohl} in
 \texttt{OuterReference.lean} uses
 $2^{[\Aut(T):\Inn(T)]}<|T|$, precisely \eqref{eq:kohl}.
 The proof of \texttt{outer\_of\_kohl} constructs the quotient by the
 image of conjugation and proves the order and kernel conditions.
 
 \paragraph{Diameter.}
-The hypothesis \texttt{DFA.Reference.HelfgottSeress} in
+The proposition \texttt{DFA.Reference.HelfgottSeress} in
 \texttt{DiameterReference.lean} quantifies over every generating
 set of the alternating group on $d$ points, with absolute constants $C>0,d_0$, and a signed product of length
 at most $\exp(C(\log d)^4\log\log d)$ for $d\ge d_0$. For
@@ -1672,17 +1774,24 @@ obtain the permutation estimate, and \texttt{DFA.from\_tables}
 requires only the diameter conversion and the data of
 Section~\ref{sec:tables}.
 
-\paragraph{Deriving all three reference statements.}
-The theorem \texttt{DFA.references\_from\_indices} in
-\texttt{MarotiDerivation.lean} proves the conjunction of the three
-\texttt{DFA.Reference} propositions above. Its sole hypothesis is
-\texttt{DFA.Verification.ActionData} from \texttt{IndexRows.lean}.
-It requires $|T|\ge32$ for each nonabelian finite simple group and,
-outside the alternating groups of degree at least nine, both the
-data of Section~\ref{sec:tables} and the automorphism order and
-index bounds in the proof of Lemma~\ref{lem:mu}. The latter are
-listed in \texttt{ActionRow}. The two sets of bounds are required
-at the same index $i$ of each proper subgroup.
+\paragraph{Deriving all three statements.}
+The second axiom asserts \texttt{IndexCoverage}. It uses the same
+alternating case and order formulas as the first. For the other
+families it gives \texttt{Family.indices} for every proper subgroup
+in place of the models. These are lower bounds on $[T:B]$ from
+Appendices~\ref{app:finite} and~\ref{app:indices}. The formulas in
+\texttt{IndexFormulas.lean} include the small isomorphisms and
+exceptions. For example $\PSL_2(9)$ uses the row of $\Alt_6$,
+$\PSU_3(5)$ uses $50$ and $\PSp_4(3)$ uses $27$.
+
+From these data \texttt{Family.checked} and
+\texttt{IndexCoverage.actions} in \texttt{IndexDerivation.lean}
+derive $|T|\ge32$ and all the rows used in the proofs of
+Lemma~\ref{lem:mu} and Proposition~\ref{prop:numerical}.
+In particular Lean proves $|\Aut(T)|=|T|\,|\Out(T)|$ and
+compares both orders with the same index $i$. The resulting
+statements are \texttt{DFA.automorphism\_index} and
+\texttt{DFA.index\_estimates}.
 
 The proof of \texttt{ActionData.maroti} uses \texttt{BlockIndex.lean}
 and \texttt{ComponentOrders.lean} for the numerical alternative,
@@ -1690,56 +1799,28 @@ and \texttt{ComponentOrders.lean} for the numerical alternative,
 \texttt{SubsetCoordinates.lean} for the equivariant bijection.
 Its numerical conclusion is $|U|<n^{1+\lfloor\lb n\rfloor}$ in
 degrees above $64$. The stronger product bound and the small degrees
-in Mar\'oti's paper are outside this statement. In the diameter
-theorem we need only the alternating groups.
+in Mar\'oti's paper are outside this statement. For the diameter
+theorem we need only the alternating groups. To pass from the
+integral estimate to \eqref{eq:HS} take $j=\lceil\lb d\rceil$,
+as in \texttt{Classification.lean}.
 
-\paragraph{Proof from the table.}
-The results in \texttt{Classification.lean} have a single input,
-the simple group data of Section~\ref{sec:tables}. To pass from
-the integral diameter estimate to \eqref{eq:HS} take
-$j=\lceil\lb d\rceil$. Here are the names in the namespace
-\texttt{DFA}.
+Finally \texttt{DFA.comparison\_results} proves the conjunction
+of the three reference statements. The conversions above then
+give \texttt{DFA.comparison\_bound}, a second proof of the same
+permutation identity estimate.
 
-\begin{center}
-\small
-\begin{tabular}{@{}ll@{}}
-\toprule
-Result & Theorem\\
-\midrule
-Integral diameter bound & \texttt{diameter\_from\_data}\\
-Diameter bound \eqref{eq:HS} & \texttt{helfgott\_seress\_from\_data}\\
-Permutation identities & \texttt{from\_classification}\\
-DFA separation at all large lengths & \texttt{separation\_from\_classification}\\
-Divergence for all real exponents & \texttt{superpolylog\_from\_classification}\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\paragraph{Proof without minimum degrees.}
-The entry point is \texttt{Structure.lean}. The argument
-\texttt{StandardData} is the assertion that the large alternating
-case and the list of Section~\ref{sec:models} cover all nonabelian
-finite simple groups. The files \texttt{ClassicalOrders.lean} and
-\texttt{ExceptionalOrders.lean} supply the order calculations.
-The fixed point argument is in \texttt{OrbitIndex.lean}.
-The affine and special linear calculations are in
-\texttt{ConjugateRows.lean} and \texttt{LinearBlock.lean}.
-In \texttt{Catalogue.lean} the theorems
-\texttt{StandardData.kohl} and \texttt{StandardData.degree} give
-\eqref{eq:kohl} and the alternative of Proposition~\ref{prop:weak}.
-The proof then gives \texttt{DFA.helfgott\_seress\_from\_structure},
-\texttt{DFA.from\_structure} and \texttt{DFA.separation\_from\_structure}.
-The theorem \texttt{DFA.superpolylog\_from\_structure} includes both
-the exact-length extremum and the single sequence of balanced pairs.
-
-\paragraph{Scope.}
-The Lean kernel checks implications with the hypotheses displayed
-as arguments. In the last proof, the classification, the identification
-of the group and outer orders with the displayed formulas, and the
-existence of the indicated subgroups are external. The check of
-these facts against the literature and the matrix models is a
-mathematical argument subject to independent review. This note was
-prepared with AI assistance.
+\paragraph{Scope of the check.}
+The code in \texttt{lean/Replay.lean} checks the name, module
+and type of each cited axiom and the axiom dependencies of each
+public result. It replays the logical declarations in the Lean
+kernel. Apart from the standard foundations of Lean, the proofs
+in \texttt{Paper.lean} use only the first axiom and those in
+\texttt{ReferenceResults.lean} use only the second. The intervening
+lemmas prove the reductions without either axiom. Lean accepts
+the cited facts as inputs. The classification and the identification
+of the input clauses with results in the literature therefore
+remain matters for mathematical review. This note was prepared
+with AI assistance.
 
 \begin{thebibliography}{10}
 \small
@@ -1796,9 +1877,14 @@ permutation groups}, \emph{Ann. of Math.} \textbf{179} (2014), 611--658.
 especially pp.~625--654.
 
 \bibitem{KL}
-P. Kleidman and M. Liebeck, \emph{The Subgroup Structure of the Finite
-Classical Groups}, London Mathematical Society Lecture Note Series 129,
-Cambridge University Press, 1990, Chapter~5.
+P. B. Kleidman and M. W. Liebeck,
+\href{https://doi.org/10.1017/CBO9780511629235}{\emph{The Subgroup
+Structure of the Finite Classical Groups}}, London Mathematical Society
+Lecture Note Series 129, Cambridge University Press, 1990.
+See \href{https://doi.org/10.1017/CBO9780511629235.004}{Chapter~2}
+for the classical groups and
+\href{https://doi.org/10.1017/CBO9780511629235.007}{Chapter~5}
+for the simple group tables.
 
 \bibitem{Kohl}
 S. Kohl, \href{https://stefan-kohl.github.io/preprints/outbound.pdf}{A
@@ -1848,6 +1934,12 @@ R. A. Wilson, \href{https://doi.org/10.1007/978-1-84800-988-2}
 {\emph{The Finite Simple Groups}}, Graduate Texts in Mathematics 251,
 Springer, 2009.
 
+\bibitem{WilsonE}
+R. A. Wilson, Maximal subgroups of $\prescript{2}{}{E}_6(2)$
+and its automorphism groups,
+\href{https://arxiv.org/abs/1801.08374v1}{arXiv:1801.08374v1},
+Section~2.
+
 \bibitem{WilsonRee}
 R. A. Wilson, \href{https://doi.org/10.1112/plms/pds091}{On the
 simple groups of Suzuki and Ree},
@@ -1861,10 +1953,11 @@ simple groups of Suzuki and Ree},
 
 The rows follow \texttt{Catalogue.finiteCases} in
 \texttt{ClassicalOrders.lean}. The middle columns give
-$o=|T|$ and $b=|\Out(T)|$. The proof from \texttt{StandardData}
-uses just these two numbers. For the separate check of primitive
-actions, $\mu$ is the smallest index in the list of maximal
-subgroups and $i_0$ is the lower bound used in Section~\ref{sec:primitive}.
+$o=|T|$ and $b=|\Out(T)|$. The main proof uses just these two
+numbers. For the separate comparison, $\mu$ is the smallest
+listed index and $i_0$ the bound used in Section~\ref{sec:primitive}.
+The list \texttt{Indices.finiteMinima} uses $\mu$ except for the
+Monster, where $196883+1$ suffices.
 
 Each group name links to the ATLAS entry \cite{AtlasOnline} for
 the orders. Each value of $\mu$ links to its page in the
@@ -2001,4 +2094,13 @@ $q^{57}(q-1)\gcd(2,q-1)|E_7(q)|$. Section~\ref{sec:models} gives
 \]
 The first factor in the simplified degree is therefore $[30]_q$.
 The preprint gives $[20]_q$. Both exceed the required $q^{16}$.
+
+At $q=2$ the $\prescript{2}{}{E}_6$ formula gives
+$4095\cdot57\cdot17=3968055$. For a separate check use the
+subgroups of the simple group in \cite[Section~2]{WilsonE}.
+The largest is the involution centralizer
+$2^{1+20}\mathord:\PSU_6(2)$, of order $19287151938109440$.
+The other three parabolics have indices $1178512335$, $3535537005$
+and $23108085$. The largest nonparabolic, $F_4(2)$, has index
+$23113728$. This agrees with the formula.
 \end{document}

@@ -1,15 +1,33 @@
 import DFA
 
-/-! Inspect both the conclusions and the arguments that are supplied
-from the literature. Replay.lean also inspects transitive dependencies. -/
+/-!
+Inspect the conclusions, both literature inputs and the independent
+proofs with their inputs abstracted. Replay.lean also checks the exact
+external dependencies of each public result and of every core module.
+-/
+
+-- Results of the paper, with no group-theoretic arguments.
+#check DFA.separation_bound
+#check DFA.family_bound
+#check DFA.family_superpolylog
+#check DFA.superpolylog
+#check DFA.identity_lengths
+#check DFA.balanced_identities
+#check DFA.permutation_bound
+#check DFA.simple_degree
+#check DFA.transitive_diameter
+#check DFA.integer_separation
+#check DFA.kohl
+#check DFA.helfgott_seress
+
+-- Alternative proof and the results in the forms used here.
+#check DFA.automorphism_index
+#check DFA.index_estimates
+#check DFA.maroti
+#check DFA.comparison_results
+#check DFA.comparison_bound
 
 -- The ordinary acceptance predicate and the exact extremum.
-#check DFA.separation_from_structure
-#check DFA.superpolylog_from_structure
-#check DFA.separation_from_classification
-#check DFA.superpolylog_from_classification
-#check DFA.separation_bound
-#check DFA.superpolylog
 #print DFA.Word
 #print DFA.run
 #print DFA.TransformationLaw
@@ -43,6 +61,41 @@ from the literature. Replay.lean also inspects transitive dependencies. -/
 #print DFA.Reference.Kohl
 #print DFA.Reference.HelfgottSeress
 #check DFA.from_references
+
+-- The numerical input used only by the separate comparison.
+#print DFA.Cited.subgroupIndices
+#print DFA.Verification.IndexCoverage
+#print DFA.Verification.Family.indices
+#print DFA.Verification.Indices.finiteMinima
+#print DFA.Verification.Indices.points
+#print DFA.Verification.Indices.unitary
+#print DFA.Verification.Indices.symplectic
+#print DFA.Verification.Indices.orthogonal
+#print DFA.Verification.Indices.lie
+#print DFA.Verification.Indices.level
+#print DFA.Verification.Indices.ceiling
+#print DFA.Verification.Indices.Checked
+#check DFA.Verification.Indices.points_lower
+#check DFA.Verification.Indices.unitary_lower
+#check DFA.Verification.Indices.symplectic_lower
+#check DFA.Verification.Indices.orthogonal_lower
+#check DFA.Verification.Indices.lie_lower
+#check DFA.Verification.Indices.lie_order
+#check DFA.Verification.Catalogue.product_bound
+#check DFA.Verification.Catalogue.binary_bound
+#check DFA.Verification.Catalogue.even_product
+#check DFA.Verification.Indices.finite_checked
+#check DFA.Verification.Indices.line_checked
+#check DFA.Verification.Indices.linear_checked
+#check DFA.Verification.Indices.symplectic_checked
+#check DFA.Verification.Indices.orthogonal_checked
+#check DFA.Verification.Indices.lie_checked
+#check DFA.Verification.Indices.ree_checked
+#check DFA.Verification.Indices.suzuki_checked
+#check DFA.Verification.Family.checked
+#check DFA.Verification.automorphism_order
+#check DFA.Verification.IndexCoverage.actions
+#check DFA.Verification.IndexCoverage.references
 
 -- Independent proof of the three precise reference statements.
 #print DFA.Verification.ActionData
@@ -139,7 +192,62 @@ from the literature. Replay.lean also inspects transitive dependencies. -/
 #check DFA.helfgott_seress_from_data
 #check DFA.from_classification
 
--- The proof without minimum degrees. Show the exact external data.
+-- The presentation-based input to the paper and the subgroup constructions.
+#print DFA.Cited.finiteSimpleGroups
+#print DFA.Verification.Coverage
+#print DFA.Verification.Family
+#print DFA.Verification.Family.orders
+#print DFA.Verification.Family.model
+#print DFA.Verification.OverField
+#print DFA.Verification.Models.Projective
+#print DFA.Verification.Models.Coord
+#print DFA.Verification.Models.width
+#print DFA.Verification.Models.Plane
+#print DFA.Verification.Models.Line
+#print DFA.Verification.Models.Linear
+#print DFA.Verification.Models.Unitary
+#print DFA.Verification.Models.Symplectic
+#print DFA.Verification.Models.Omega
+#print DFA.Verification.Models.planeForm
+#print DFA.Verification.Models.pull
+#print DFA.Verification.Models.isometries
+#print DFA.Verification.Models.quad
+#print DFA.Verification.Models.orthogonal
+#print DFA.Verification.Models.fixed
+#print DFA.Verification.Models.Root
+#print DFA.Verification.Models.DirectProduct
+#print DFA.Verification.Models.SmallRee
+#print DFA.Verification.Models.LargeRee
+#print DFA.Verification.Suzuki.Model
+#print DFA.Verification.Suzuki.root
+#print DFA.Verification.Suzuki.torus
+#print DFA.Verification.Suzuki.translation
+#check DFA.Verification.Models.generated
+#check DFA.Verification.Models.shear_commutator
+#check DFA.Verification.Models.perfect
+#check DFA.Verification.Models.dual_preserves
+#check DFA.Verification.Models.orthogonal_of_pull
+#check DFA.Verification.Models.plane_identity
+#check DFA.Verification.Models.unitary_plane
+#check DFA.Verification.Models.unitary_pairs
+#check DFA.Verification.Models.restrict_kernel
+#check DFA.Verification.Models.subfield_fixed
+#check DFA.Verification.Models.Line.block
+#check DFA.Verification.Models.Linear.block
+#check DFA.Verification.Models.Unitary.block
+#check DFA.Verification.Models.Symplectic.block
+#check DFA.Verification.Models.Omega.block
+#check DFA.Verification.Models.Root.block
+#check DFA.Verification.Models.SmallRee.block
+#check DFA.Verification.Models.LargeRee.block
+#check DFA.Verification.Suzuki.root_square
+#check DFA.Verification.Suzuki.commute
+#check DFA.Verification.Suzuki.faithful
+#check DFA.Verification.Suzuki.Model.block
+#check DFA.Verification.Family.entry
+#check DFA.Verification.Coverage.standard
+
+-- The derived data without minimum degrees.
 #print DFA.Verification.StandardData
 #print DFA.Verification.Entry
 #print DFA.Verification.LinearBlock
@@ -189,6 +297,13 @@ from the literature. Replay.lean also inspects transitive dependencies. -/
 #check DFA.from_structure
 #check DFA.DiameterProof.Rich.samples
 #check DFA.DiameterProof.splitting
+#print DFA.DiameterProof.PairAction
+#print DFA.DiameterProof.powerTargets
+#check DFA.DiameterProof.tuple_samples
+#check DFA.DiameterProof.PairAction.tuples
+#check DFA.DiameterProof.pair_splitting
+#check DFA.DiameterProof.splitting_all_degrees
+#check DFA.DiameterProof.splitting_log
 
 -- Integer estimates, all lengths and degrees, and one fixed family.
 #print DFA.scale
@@ -207,9 +322,21 @@ from the literature. Replay.lean also inspects transitive dependencies. -/
 #check DFA.Search.le_card
 #check DFA.SharpInput.all_degrees
 #check DFA.SharpInput.real_identities
+#check DFA.SharpInput.real_lengths
+#check DFA.separation_of_references
+#check DFA.superpolylog_of_references
+#check DFA.separation_from_structure
+#check DFA.superpolylog_from_structure
+#check DFA.separation_from_classification
+#check DFA.superpolylog_from_classification
 #check DFA.SharpInput.witnesses
 #check DFA.SharpInput.ratios
 
+-- Axiom-free reductions apart from the standard Lean foundations.
+#print axioms DFA.DiameterProof.splitting_log
+#print axioms DFA.Verification.Coverage.standard
+#print axioms DFA.Verification.IndexCoverage.actions
+#print axioms DFA.Verification.IndexCoverage.references
 #print axioms DFA.helfgott_seress_from_structure
 #print axioms DFA.from_structure
 #print axioms DFA.separation_from_structure
@@ -225,5 +352,24 @@ from the literature. Replay.lean also inspects transitive dependencies. -/
 #print axioms DFA.separation_from_classification
 #print axioms DFA.superpolylog_from_classification
 #print axioms DFA.SharpInput.real_identities
+
+-- Only the main classification input may appear in this group.
+#print axioms DFA.simple_degree
+#print axioms DFA.transitive_diameter
+#print axioms DFA.integer_separation
+#print axioms DFA.kohl
+#print axioms DFA.helfgott_seress
+#print axioms DFA.permutation_bound
+#print axioms DFA.identity_lengths
+#print axioms DFA.balanced_identities
 #print axioms DFA.separation_bound
+#print axioms DFA.family_bound
+#print axioms DFA.family_superpolylog
 #print axioms DFA.superpolylog
+
+-- Only the separate numerical table may appear in this group.
+#print axioms DFA.automorphism_index
+#print axioms DFA.index_estimates
+#print axioms DFA.maroti
+#print axioms DFA.comparison_results
+#print axioms DFA.comparison_bound

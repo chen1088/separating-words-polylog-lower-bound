@@ -1,10 +1,14 @@
 Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
-Proof sources and verification files, SHA-256 a409821a6dec6be13f03beea1d9b857b2f52741f51bc36770d93449a679e956a
+Proof sources and verification files, SHA-256 78413c19fa48b8e388eb21e99a0fb02af894bab6d2adf6a5200749bd7eb5cc1c
 Building DFA.Averages
+Building DFA.Elementary
 Building DFA.LogEstimates
+Building DFA.SuzukiMatrices
 Building DFA.Word
+Building DFA.DualPairs
 Building DFA.Mixing
 Building DFA.StoppedWalk
+Building DFA.Hermitian
 Building DFA.Products
 Building DFA.LocalMoves
 Building DFA.Phases
@@ -18,32 +22,32 @@ Building DFA.Inversion
 Building DFA.Queries
 Building DFA.Automata
 Building DFA.GrowthLimits
-Building DFA.IdentityBounds
 Building DFA.Tests
+Building DFA.IdentityBounds
 Building DFA.Circuits
 Building DFA.Columns
-Building DFA.RowLayout
 Building DFA.Sampling
-Building DFA.Residues
+Building DFA.RowLayout
 Building DFA.NaturalRead
+Building DFA.Residues
 Building DFA.Splitting
 Building DFA.Frames
 Building DFA.Isolation
 Building DFA.SparseDescent
 Building DFA.CommonNames
 Building DFA.Differences
-Building DFA.Costs
-Building DFA.Recognition
 Building DFA.Abelian
 Building DFA.Stages
+Building DFA.Costs
+Building DFA.Recognition
+Building DFA.PrimitiveInput
 Building DFA.Grid
 Building DFA.OpenDictionary
 Building DFA.Labels
-Building DFA.PrimitiveInput
+Building DFA.MarotiReference
 Building DFA.NaturalProducts
 Building DFA.Periods
 Building DFA.Requests
-Building DFA.MarotiReference
 Building DFA.NaturalMixed
 Building DFA.LocalSignals
 Building DFA.NaturalInverse
@@ -80,24 +84,31 @@ Building DFA.LargeFactors
 Building DFA.PrimitiveCheck
 Building DFA.InstructionPaths
 Building DFA.SmallSupport
+Building DFA.SplittingBound
 Building DFA.OrbitIndex
 Building DFA.ScaledCalendar
 Building DFA.SimpleGroupData
-Building DFA.ConjugateRows
 Building DFA.Centralizer
 Building DFA.TripleComponents
+Building DFA.ConjugateRows
 Building DFA.TableChecks
-Building DFA.LinearBlock
 Building DFA.LocalAction
+Building DFA.LinearBlock
+Building DFA.SuzukiModel
 Building DFA.ClassicalOrders
 Building DFA.MainResults
 Building DFA.LayerDescent
+Building DFA.ClassicalModels
 Building DFA.ExceptionalOrders
+Building DFA.OrderProducts
 Building DFA.CoordinateBound
 Building DFA.LayerCreation
+Building DFA.ExceptionalModels
 Building DFA.Catalogue
 Building DFA.ExtendList
 Building DFA.ListAccounting
+Building DFA.Families
+Building DFA.Cited
 Building DFA.DiameterReduction
 Building DFA.PowerDiameter
 Building DFA.PrimitiveOrders
@@ -107,12 +118,23 @@ Building DFA.TransitiveDiameter
 Building DFA.IndexRows
 Building DFA.Classification
 Building DFA.ComponentOrders
+Building DFA.IndexFormulas
 Building DFA.Structure
+Building DFA.ClassicalIndices
+Building DFA.IndexCited
 Building DFA.LocalStabilizer
+Building DFA.Paper
+Building DFA.FiniteRows
 Building DFA.SubsetCoordinates
 Building DFA.MarotiDerivation
+Building DFA.ExceptionalIndices
+Building DFA.LinearRows
+Building DFA.OrthogonalRows
+Building DFA.ExceptionalRows
+Building DFA.IndexDerivation
+Building DFA.ReferenceResults
 Building DFA
-DFA.separation_from_structure.{u} (data : DFA.Verification.StandardData) :
+DFA.separation_bound.{u} :
   ∃ c,
     0 < c ∧
       ∃ N,
@@ -125,39 +147,43 @@ DFA.separation_from_structure.{u} (data : DFA.Verification.StandardData) :
                     ∀ (σ : Type u) [inst : Fintype σ] (A : DFA Bool σ),
                       ¬(x ∈ A.accepts ↔ y ∈ A.accepts) →
                         Real.exp (c * (Real.log ↑n / Real.log (Real.log ↑n)) ^ (1 / 4)) ≤ ↑(Fintype.card σ)
-DFA.superpolylog_from_structure (data : DFA.Verification.StandardData) (a : ℝ) :
-  Filter.Tendsto (fun n => ↑(DFA.Search.states n) / Real.log ↑n ^ a) Filter.atTop Filter.atTop ∧
-    Filter.Tendsto (fun n => ↑(DFA.separationNumber n) / Real.log ↑n ^ a) Filter.atTop Filter.atTop
-DFA.separation_from_classification.{u} (data : DFA.Verification.SimpleGroupData) :
+DFA.family_bound :
   ∃ c,
     0 < c ∧
       ∃ N,
         ∀ n ≥ N,
-          ∃ x y,
-            x ≠ y ∧
-              x.length = n ∧
-                y.length = n ∧
-                  (∀ (b : Bool), List.count b x = List.count b y) ∧
-                    ∀ (σ : Type u) [inst : Fintype σ] (A : DFA Bool σ),
-                      ¬(x ∈ A.accepts ↔ y ∈ A.accepts) →
-                        Real.exp (c * (Real.log ↑n / Real.log (Real.log ↑n)) ^ (1 / 4)) ≤ ↑(Fintype.card σ)
-DFA.superpolylog_from_classification (data : DFA.Verification.SimpleGroupData) (a : ℝ) :
+          Real.exp (c * (Real.log ↑n / Real.log (Real.log ↑n)) ^ (1 / 4)) ≤ ↑(DFA.Search.states n) ∧
+            DFA.Search.states n ≤ DFA.separationNumber n
+DFA.family_superpolylog (a : ℝ) :
+  Filter.Tendsto (fun n => ↑(DFA.Search.states n) / Real.log ↑n ^ a) Filter.atTop Filter.atTop
+DFA.superpolylog (a : ℝ) :
   Filter.Tendsto (fun n => ↑(DFA.separationNumber n) / Real.log ↑n ^ a) Filter.atTop Filter.atTop
-DFA.separation_bound.{u} (m : DFA.Reference.Maroti) (k : DFA.Reference.Kohl) (h : DFA.Reference.HelfgottSeress) :
-  ∃ c,
-    0 < c ∧
+DFA.identity_lengths :
+  ∃ C, 0 < C ∧ ∃ N, ∀ k ≥ N, DFA.hS k ≤ DFA.hT k ∧ ↑(DFA.hT k) ≤ Real.exp (C * Real.log ↑k ^ 4 * Real.log (Real.log ↑k))
+DFA.balanced_identities.{u} :
+  ∃ C,
+    0 < C ∧
       ∃ N,
-        ∀ n ≥ N,
+        ∀ k ≥ N,
           ∃ x y,
             x ≠ y ∧
-              x.length = n ∧
-                y.length = n ∧
-                  (∀ (b : Bool), List.count b x = List.count b y) ∧
-                    ∀ (σ : Type u) [inst : Fintype σ] (A : DFA Bool σ),
-                      ¬(x ∈ A.accepts ↔ y ∈ A.accepts) →
-                        Real.exp (c * (Real.log ↑n / Real.log (Real.log ↑n)) ^ (1 / 4)) ≤ ↑(Fintype.card σ)
-DFA.superpolylog (m : DFA.Reference.Maroti) (k : DFA.Reference.Kohl) (h : DFA.Reference.HelfgottSeress) (a : ℝ) :
-  Filter.Tendsto (fun n => ↑(DFA.separationNumber n) / Real.log ↑n ^ a) Filter.atTop Filter.atTop
+              x.length = y.length ∧
+                (∀ (b : Bool), List.count b x = List.count b y) ∧
+                  ↑x.length ≤ Real.exp (C * Real.log ↑k ^ 4 * Real.log (Real.log ↑k)) ∧
+                    ∀ (σ : Type u) [inst : Fintype σ] (A : DFA Bool σ), Fintype.card σ ≤ k → A.eval x = A.eval y
+DFA.permutation_bound : DFA.SharpInput 4
+DFA.simple_degree : DFA.Verification.DegreeBound 16
+DFA.transitive_diameter : DFA.DiameterProof.TransitiveEstimate
+DFA.integer_separation : DFA.SharpConclusion 4
+DFA.kohl : DFA.Reference.Kohl
+DFA.helfgott_seress : DFA.Reference.HelfgottSeress
+DFA.automorphism_index {T : Type} [Group T] [Fintype T] [IsSimpleGroup T] (ne : ∃ x y, x * y ≠ y * x)
+  (outside : ¬∃ m, 9 ≤ m ∧ Nonempty (T ≃* ↥(alternatingGroup (Fin m)))) {B : Subgroup T} (proper : B ≠ ⊤) :
+  Nat.card (MulAut T) < B.index ^ (Nat.log 2 B.index + 1) ∨ Nat.card (MulAut T) ≤ 2 * B.index ^ 6
+DFA.index_estimates : DFA.Reference.Kohl ∧ DFA.Verification.DegreeBound 1
+DFA.maroti : DFA.Reference.Maroti
+DFA.comparison_results : DFA.Reference.Maroti ∧ DFA.Reference.Kohl ∧ DFA.Reference.HelfgottSeress
+DFA.comparison_bound : DFA.SharpInput 4
 @[reducible] def DFA.Word : Type :=
 List Bool
 def DFA.run : {E : Type} → DFA.Table E → E → DFA.Word → E :=
@@ -256,6 +282,162 @@ def DFA.Reference.HelfgottSeress : Prop :=
                   ↑w.length ≤ Real.exp (C * Real.log ↑n ^ 4 * Real.log (Real.log ↑n)) ∧ ∀ x ∈ w, x ∈ X ∨ x⁻¹ ∈ X
 DFA.from_references (m : DFA.Reference.Maroti) (k : DFA.Reference.Kohl) (h : DFA.Reference.HelfgottSeress) :
   DFA.SharpInput 4
+axiom DFA.Cited.subgroupIndices : DFA.Verification.IndexCoverage
+def DFA.Verification.IndexCoverage : Prop :=
+∀ (T : Type) [inst : Group T] [inst_1 : Fintype T] [inst_2 : IsSimpleGroup T],
+  (∃ x y, x * y ≠ y * x) →
+    (∃ m, 9 ≤ m ∧ Nonempty (T ≃* ↥(alternatingGroup (Fin m)))) ∨
+      ∃ F,
+        DFA.Verification.Family.orders (Fintype.card T) (DFA.Reference.inner T).index F ∧
+          ∀ (B : Subgroup T),
+            B ≠ ⊤ → DFA.Verification.Family.indices (Fintype.card T) (DFA.Reference.inner T).index B.index F
+def DFA.Verification.Family.indices : ℕ → ℕ → ℕ → DFA.Verification.Family → Prop :=
+fun o b i x =>
+  match x with
+  | DFA.Verification.Family.finite =>
+    ∃ m, ((o, b), m) ∈ DFA.Verification.Catalogue.finiteCases.zip DFA.Verification.Indices.finiteMinima ∧ m ≤ i
+  | DFA.Verification.Family.line q f => q ≠ 9 ∧ (if q = 11 then 11 else q + 1) ≤ i
+  | DFA.Verification.Family.linear q f d tw =>
+    if tw = true then DFA.Verification.Indices.unitary q d ≤ i
+    else (q = 2 → 5 ≤ d) ∧ DFA.Verification.Indices.points q d ≤ i
+  | DFA.Verification.Family.symplectic q f t odd => (q = 2 → 3 ≤ t) ∧ DFA.Verification.Indices.symplectic q t odd ≤ i
+  | DFA.Verification.Family.orthogonal q f t minus => DFA.Verification.Indices.orthogonal q t minus ≤ i
+  | DFA.Verification.Family.exceptionalType q f e => DFA.Verification.Indices.lie q e ≤ i
+  | DFA.Verification.Family.smallRee q f => 27 ≤ q ∧ q ^ 3 + 1 ≤ i
+  | DFA.Verification.Family.suzuki q f => 8 ≤ q ∧ q ^ 2 + 1 ≤ i
+def DFA.Verification.Indices.finiteMinima : List ℕ :=
+[5, 6, 7, 8, 7, 11, 12, 22, 23, 24, 266, 100, 6156, 173067389, 98280, 2300, 276, 100, 275, 1782, 2058, 1140000,
+  143127000, 122760, 4060, 8835156, 3510, 31671, 306936, 13571955000, 196884, 1600]
+def DFA.Verification.Indices.points : ℕ → ℕ → ℕ :=
+fun q n => (q ^ n - 1) / (q - 1)
+def DFA.Verification.Indices.unitary : ℕ → ℕ → ℕ :=
+fun q d =>
+  if d = 3 then if q = 5 then 50 else q ^ 3 + 1
+  else
+    if d = 4 then (q ^ 3 + 1) * (q + 1)
+    else
+      if q = 2 ∧ d % 2 = 0 then 2 ^ (d - 1) * (2 ^ d - 1) / 3
+      else
+        DFA.Verification.Catalogue.linearFactor q true d * DFA.Verification.Catalogue.linearFactor q true (d - 1) /
+          (q ^ 2 - 1)
+def DFA.Verification.Indices.symplectic : ℕ → ℕ → Bool → ℕ :=
+fun q t odd =>
+  if q = 2 then 2 ^ (t - 1) * (2 ^ t - 1)
+  else
+    if q = 3 ∧ t = 2 then 27
+    else if q = 3 ∧ odd = true then 3 ^ t * (3 ^ t - 1) / 2 else DFA.Verification.Indices.points q (2 * t)
+def DFA.Verification.Indices.orthogonal : ℕ → ℕ → Bool → ℕ :=
+fun q t minus =>
+  if minus = true then (q ^ t + 1) * (q ^ (t - 1) - 1) / (q - 1)
+  else if q ≤ 3 then q ^ (t - 1) * DFA.Verification.Indices.points q t else (q ^ t - 1) * (q ^ (t - 1) + 1) / (q - 1)
+def DFA.Verification.Indices.lie : ℕ → DFA.Verification.Catalogue.Exceptional → ℕ :=
+fun q x =>
+  match x with
+  | DFA.Verification.Catalogue.Exceptional.G2 =>
+    if q = 3 then 351 else if q = 4 then 416 else DFA.Verification.Indices.points q 6
+  | DFA.Verification.Catalogue.Exceptional.triality => (q ^ 8 + q ^ 4 + 1) * (q + 1)
+  | DFA.Verification.Catalogue.Exceptional.largeRee => (q ^ 6 + 1) * (q ^ 3 + 1) * (q + 1)
+  | DFA.Verification.Catalogue.Exceptional.F4 => DFA.Verification.Indices.points q 12 * (q ^ 4 + 1)
+  | DFA.Verification.Catalogue.Exceptional.E6 => DFA.Verification.Indices.points q 9 * (q ^ 8 + q ^ 4 + 1)
+  | DFA.Verification.Catalogue.Exceptional.twistedE6 =>
+    DFA.Verification.Indices.points q 12 * (q ^ 6 - q ^ 3 + 1) * (q ^ 4 + 1)
+  | DFA.Verification.Catalogue.Exceptional.E7 => DFA.Verification.Indices.points q 14 * (q ^ 9 + 1) * (q ^ 5 + 1)
+  | DFA.Verification.Catalogue.Exceptional.E8 =>
+    DFA.Verification.Indices.points q 30 * (q ^ 12 + 1) * (q ^ 10 + 1) * (q ^ 6 + 1)
+def DFA.Verification.Indices.level : DFA.Verification.Catalogue.Exceptional → ℕ :=
+fun x =>
+  match x with
+  | DFA.Verification.Catalogue.Exceptional.G2 => 4
+  | DFA.Verification.Catalogue.Exceptional.triality => 6
+  | DFA.Verification.Catalogue.Exceptional.largeRee => 6
+  | DFA.Verification.Catalogue.Exceptional.F4 => 8
+  | DFA.Verification.Catalogue.Exceptional.E6 => 10
+  | DFA.Verification.Catalogue.Exceptional.twistedE6 => 10
+  | DFA.Verification.Catalogue.Exceptional.E7 => 12
+  | DFA.Verification.Catalogue.Exceptional.E8 => 16
+def DFA.Verification.Indices.ceiling : DFA.Verification.Catalogue.Exceptional → ℕ :=
+fun x =>
+  match x with
+  | DFA.Verification.Catalogue.Exceptional.G2 => 15
+  | DFA.Verification.Catalogue.Exceptional.triality => 29
+  | DFA.Verification.Catalogue.Exceptional.largeRee => 27
+  | DFA.Verification.Catalogue.Exceptional.F4 => 53
+  | DFA.Verification.Catalogue.Exceptional.E6 => 79
+  | DFA.Verification.Catalogue.Exceptional.twistedE6 => 79
+  | DFA.Verification.Catalogue.Exceptional.E7 => 134
+  | DFA.Verification.Catalogue.Exceptional.E8 => 249
+def DFA.Verification.Indices.Checked : ℕ → ℕ → ℕ → Prop :=
+fun o b i => 32 ≤ o ∧ DFA.Verification.Row o b i ∧ DFA.Verification.ActionRow (o * b) i
+DFA.Verification.Indices.points_lower {q d : ℕ} (base : 2 ≤ q) (pos : 1 ≤ d) :
+  q ^ (d - 1) ≤ DFA.Verification.Indices.points q d
+DFA.Verification.Indices.unitary_lower {q d : ℕ} (base : 2 ≤ q) (rank : 3 ≤ d) (usual : ¬(d = 3 ∧ q = 5)) :
+  q ^ d ≤ DFA.Verification.Indices.unitary q d
+DFA.Verification.Indices.symplectic_lower {q t : ℕ} (base : 3 ≤ q) (rank : 2 ≤ t) (odd : Bool) :
+  q ^ (2 * t - 1) ≤ DFA.Verification.Indices.symplectic q t odd
+DFA.Verification.Indices.orthogonal_lower {q t : ℕ} (base : 2 ≤ q) (rank : 4 ≤ t) (minus : Bool) :
+  q ^ (2 * t - 2) ≤ DFA.Verification.Indices.orthogonal q t minus
+DFA.Verification.Indices.lie_lower {q : ℕ} (q2 : 2 ≤ q) (e : DFA.Verification.Catalogue.Exceptional) :
+  q ^ DFA.Verification.Indices.level e ≤ DFA.Verification.Indices.lie q e
+DFA.Verification.Indices.lie_order {q : ℕ} (q2 : 2 ≤ q) (e : DFA.Verification.Catalogue.Exceptional) {o : ℕ}
+  (size :
+    DFA.Verification.Catalogue.Exceptional.center q e * o =
+      q ^ e.characteristic * DFA.Verification.Catalogue.value q e.factors) :
+  o ≤ q ^ DFA.Verification.Indices.ceiling e
+DFA.Verification.Catalogue.product_bound {q d : ℕ} (q2 : 2 ≤ q) (tw : Bool) (p : 1 ≤ d) :
+  DFA.Verification.Catalogue.linearProduct q tw d ≤ q ^ (d ^ 2 - 1)
+DFA.Verification.Catalogue.binary_bound {d : ℕ} (p : 3 ≤ d) :
+  64 * DFA.Verification.Catalogue.linearProduct 2 false d ≤ 21 * 2 ^ d ^ 2
+DFA.Verification.Catalogue.even_product (q t : ℕ) : DFA.Verification.Catalogue.evenPart q t ≤ q ^ (t * (t + 1))
+DFA.Verification.Indices.finite_checked {o b i : ℕ}
+  (data : DFA.Verification.Family.indices o b i DFA.Verification.Family.finite) : DFA.Verification.Indices.Checked o b i
+DFA.Verification.Indices.line_checked {o b i q f : ℕ} (p : DFA.Verification.Catalogue.primePower q f) (start : 8 ≤ q)
+  (size : Nat.gcd 2 (q - 1) * o = q * (q ^ 2 - 1)) (out : b = Nat.gcd 2 (q - 1) * f)
+  (data : DFA.Verification.Family.indices o b i (DFA.Verification.Family.line q f)) :
+  DFA.Verification.Indices.Checked o b i
+DFA.Verification.Indices.linear_checked {q f d o b i : ℕ} {tw : Bool} (p : DFA.Verification.Catalogue.primePower q f)
+  (rank : 3 ≤ d) (start : d = 3 → 3 ≤ q)
+  (size :
+    DFA.Verification.Catalogue.linearCenter q tw d * o =
+      q ^ (d * (d - 1) / 2) * DFA.Verification.Catalogue.linearPart q tw d)
+  (out : b = 2 * DFA.Verification.Catalogue.linearCenter q tw d * f)
+  (data : DFA.Verification.Family.indices o b i (DFA.Verification.Family.linear q f d tw)) :
+  DFA.Verification.Indices.Checked o b i
+DFA.Verification.Indices.symplectic_checked {q f t o b i : ℕ} {odd : Bool}
+  (p : DFA.Verification.Catalogue.primePower q f) (rank : 2 ≤ t)
+  (size : Nat.gcd 2 (q - 1) * o = q ^ t ^ 2 * DFA.Verification.Catalogue.evenPart q t)
+  (out : b = DFA.Verification.Catalogue.sympOuter q f t)
+  (data : DFA.Verification.Family.indices o b i (DFA.Verification.Family.symplectic q f t odd)) :
+  DFA.Verification.Indices.Checked o b i
+DFA.Verification.Indices.orthogonal_checked {q f t o b i : ℕ} {minus : Bool}
+  (p : DFA.Verification.Catalogue.primePower q f) (rank : 4 ≤ t)
+  (size :
+    DFA.Verification.Catalogue.orthCenter q t minus * o =
+      q ^ (t * (t - 1)) *
+        (DFA.Verification.Catalogue.orthFactor q t minus * DFA.Verification.Catalogue.evenPart q (t - 1)))
+  (out : b = DFA.Verification.Catalogue.orthOuter q f t minus)
+  (data : DFA.Verification.Family.indices o b i (DFA.Verification.Family.orthogonal q f t minus)) :
+  DFA.Verification.Indices.Checked o b i
+DFA.Verification.Indices.lie_checked {q f o b i : ℕ} (p : DFA.Verification.Catalogue.primePower q f)
+  (e : DFA.Verification.Catalogue.Exceptional)
+  (size :
+    DFA.Verification.Catalogue.Exceptional.center q e * o =
+      q ^ e.characteristic * DFA.Verification.Catalogue.value q e.factors)
+  (out :
+    b = DFA.Verification.Catalogue.Exceptional.center q e * DFA.Verification.Catalogue.Exceptional.multiplier q e * f)
+  (data : DFA.Verification.Indices.lie q e ≤ i) : DFA.Verification.Indices.Checked o b i
+DFA.Verification.Indices.ree_checked {q f o b i : ℕ} (p : DFA.Verification.Catalogue.primePower q f)
+  (size : o = q ^ 3 * (q ^ 3 + 1) * (q - 1)) (out : b = f) (base : 27 ≤ q) (idx : q ^ 3 + 1 ≤ i) :
+  DFA.Verification.Indices.Checked o b i
+DFA.Verification.Indices.suzuki_checked {q f o b i : ℕ} (p : DFA.Verification.Catalogue.primePower q f)
+  (size : o = q ^ 2 * (q ^ 2 + 1) * (q - 1)) (out : b = f) (base : 8 ≤ q) (idx : q ^ 2 + 1 ≤ i) :
+  DFA.Verification.Indices.Checked o b i
+DFA.Verification.Family.checked (F : DFA.Verification.Family) {o b i : ℕ} (ord : DFA.Verification.Family.orders o b F)
+  (data : DFA.Verification.Family.indices o b i F) : DFA.Verification.Indices.Checked o b i
+DFA.Verification.automorphism_order {T : Type} [Group T] [Fintype T] [IsSimpleGroup T] (nonab : ∃ x y, x * y ≠ y * x) :
+  Nat.card (MulAut T) = Fintype.card T * (DFA.Reference.inner T).index
+DFA.Verification.IndexCoverage.actions (cover : DFA.Verification.IndexCoverage) : DFA.Verification.ActionData
+DFA.Verification.IndexCoverage.references (cover : DFA.Verification.IndexCoverage) :
+  DFA.Reference.Maroti ∧ DFA.Reference.Kohl ∧ DFA.Reference.HelfgottSeress
 def DFA.Verification.ActionData : Prop :=
 ∀ (T : Type) [inst : Group T] [inst_1 : Fintype T] [inst_2 : IsSimpleGroup T],
   (∃ x y, x * y ≠ y * x) →
@@ -637,6 +819,261 @@ DFA.DiameterProof.transitive_estimate (k : DFA.Reference.Kohl) (data : DFA.Verif
 DFA.diameter_from_data (data : DFA.Verification.SimpleGroupData) : ∃ c, DFA.Assembly.DiameterBound c
 DFA.helfgott_seress_from_data (data : DFA.Verification.SimpleGroupData) : DFA.Reference.HelfgottSeress
 DFA.from_classification (data : DFA.Verification.SimpleGroupData) : DFA.SharpInput 4
+axiom DFA.Cited.finiteSimpleGroups : DFA.Verification.Coverage
+def DFA.Verification.Coverage : Prop :=
+∀ (T : Type) [inst : Group T] [inst_1 : Fintype T] [inst_2 : IsSimpleGroup T],
+  (∃ x y, x * y ≠ y * x) →
+    (∃ m, 9 ≤ m ∧ Nonempty (T ≃* ↥(alternatingGroup (Fin m)))) ∨
+      ∃ F,
+        DFA.Verification.Family.orders (Fintype.card T) (DFA.Reference.inner T).index F ∧
+          DFA.Verification.Family.model T F
+inductive DFA.Verification.Family : Type
+number of parameters: 0
+constructors:
+DFA.Verification.Family.finite : DFA.Verification.Family
+DFA.Verification.Family.line : ℕ → ℕ → DFA.Verification.Family
+DFA.Verification.Family.linear : ℕ → ℕ → ℕ → Bool → DFA.Verification.Family
+DFA.Verification.Family.symplectic : ℕ → ℕ → ℕ → Bool → DFA.Verification.Family
+DFA.Verification.Family.orthogonal : ℕ → ℕ → ℕ → Bool → DFA.Verification.Family
+DFA.Verification.Family.exceptionalType : ℕ → ℕ → DFA.Verification.Catalogue.Exceptional → DFA.Verification.Family
+DFA.Verification.Family.smallRee : ℕ → ℕ → DFA.Verification.Family
+DFA.Verification.Family.suzuki : ℕ → ℕ → DFA.Verification.Family
+def DFA.Verification.Family.orders : ℕ → ℕ → DFA.Verification.Family → Prop :=
+fun o b x =>
+  match x with
+  | DFA.Verification.Family.finite => (o, b) ∈ DFA.Verification.Catalogue.finiteCases
+  | DFA.Verification.Family.line q f =>
+    DFA.Verification.Catalogue.primePower q f ∧
+      8 ≤ q ∧ Nat.gcd 2 (q - 1) * o = q * (q ^ 2 - 1) ∧ b = Nat.gcd 2 (q - 1) * f
+  | DFA.Verification.Family.linear q f d tw =>
+    DFA.Verification.Catalogue.primePower q f ∧
+      3 ≤ d ∧
+        (d = 3 → 3 ≤ q) ∧
+          DFA.Verification.Catalogue.linearCenter q tw d * o =
+              q ^ (d * (d - 1) / 2) * DFA.Verification.Catalogue.linearPart q tw d ∧
+            b = 2 * DFA.Verification.Catalogue.linearCenter q tw d * f
+  | DFA.Verification.Family.symplectic q f t odd =>
+    DFA.Verification.Catalogue.primePower q f ∧
+      2 ≤ t ∧
+        (odd = true → 3 ≤ t) ∧
+          Nat.gcd 2 (q - 1) * o = q ^ t ^ 2 * DFA.Verification.Catalogue.evenPart q t ∧
+            b = DFA.Verification.Catalogue.sympOuter q f t
+  | DFA.Verification.Family.orthogonal q f t minus =>
+    DFA.Verification.Catalogue.primePower q f ∧
+      4 ≤ t ∧
+        DFA.Verification.Catalogue.orthCenter q t minus * o =
+            q ^ (t * (t - 1)) *
+              (DFA.Verification.Catalogue.orthFactor q t minus * DFA.Verification.Catalogue.evenPart q (t - 1)) ∧
+          b = DFA.Verification.Catalogue.orthOuter q f t minus
+  | DFA.Verification.Family.exceptionalType q f e =>
+    DFA.Verification.Catalogue.primePower q f ∧
+      DFA.Verification.Catalogue.Exceptional.center q e * o =
+          q ^ e.characteristic * DFA.Verification.Catalogue.value q e.factors ∧
+        b =
+          DFA.Verification.Catalogue.Exceptional.center q e * DFA.Verification.Catalogue.Exceptional.multiplier q e * f
+  | DFA.Verification.Family.smallRee q f =>
+    DFA.Verification.Catalogue.primePower q f ∧ o = q ^ 3 * (q ^ 3 + 1) * (q - 1) ∧ b = f
+  | DFA.Verification.Family.suzuki q f =>
+    DFA.Verification.Catalogue.primePower q f ∧ o = q ^ 2 * (q ^ 2 + 1) * (q - 1) ∧ b = f
+def DFA.Verification.Family.model : (T : Type) → [inst : Group T] → DFA.Verification.Family → Prop :=
+fun T [Group T] x =>
+  match x with
+  | DFA.Verification.Family.finite => True
+  | DFA.Verification.Family.line q f => DFA.Verification.OverField q fun K x => DFA.Verification.Models.Line T K
+  | DFA.Verification.Family.linear q f d tw =>
+    DFA.Verification.OverField q fun K x =>
+      if tw = true then DFA.Verification.Models.Unitary T K q d else DFA.Verification.Models.Linear T K d
+  | DFA.Verification.Family.symplectic q f t odd =>
+    DFA.Verification.OverField q fun K x =>
+      if odd = true then DFA.Verification.Models.Omega T K (t - 1) 1 else DFA.Verification.Models.Symplectic T K t
+  | DFA.Verification.Family.orthogonal q f t minus =>
+    DFA.Verification.OverField q fun K x => DFA.Verification.Models.Omega T K (t - 2) 2
+  | DFA.Verification.Family.exceptionalType q f e =>
+    DFA.Verification.OverField q fun K x =>
+      match e with
+      | DFA.Verification.Catalogue.Exceptional.largeRee => DFA.Verification.Models.LargeRee T K
+      | x_1 => DFA.Verification.Models.Root T K q
+  | DFA.Verification.Family.smallRee q f => DFA.Verification.OverField q fun K x => DFA.Verification.Models.SmallRee T K
+  | DFA.Verification.Family.suzuki q f => DFA.Verification.OverField q fun K x => DFA.Verification.Suzuki.Model T K
+def DFA.Verification.OverField : ℕ → ((K : Type) → [inst : Field K] → Prop) → Prop :=
+fun q P => ∃ K x x_1, Fintype.card K = q ∧ P K
+def DFA.Verification.Models.Projective : (G T : Type) → [inst : Group G] → [inst : Group T] → Prop :=
+fun G T [Group G] [Group T] => ∃ p, Function.Surjective ⇑p ∧ p.ker ≤ Subgroup.center G
+@[reducible] def DFA.Verification.Models.Coord : ℕ → Type :=
+fun k => Fin k ⊕ Unit
+@[reducible] def DFA.Verification.Models.width : ℕ → ℕ :=
+fun d => max 1 (d / 2 - 1)
+@[reducible] def DFA.Verification.Models.Plane : Type :=
+Fin 1 ⊕ Unit
+def DFA.Verification.Models.Line : (T K : Type) → [inst : Group T] → [inst : Field K] → Prop :=
+fun T K [Group T] [Field K] =>
+  DFA.Verification.Models.Projective (DFA.Verification.Models.SL DFA.Verification.Models.Plane K) T
+def DFA.Verification.Models.Linear : (T K : Type) → [inst : Group T] → [inst : Field K] → ℕ → Prop :=
+fun T K [Group T] [Field K] d =>
+  DFA.Verification.Models.Projective
+    (DFA.Verification.Models.SL
+      (DFA.Verification.Models.Coord (DFA.Verification.Models.width d) ⊕
+        Fin (d - (DFA.Verification.Models.width d + 1)))
+      K)
+    T
+def DFA.Verification.Models.Unitary : (T K : Type) → [inst : Group T] → [inst : Field K] → ℕ → ℕ → Prop :=
+fun T K [Group T] [Field K] q d =>
+  ∃ L x x_1,
+    Fintype.card L = q ^ 2 ∧
+      ∃ x_2 σ,
+        (∀ (x_3 : L), σ x_3 = x_3 ^ q) ∧
+          if d = 3 then
+            ∃ c,
+              c ≠ 0 ∧
+                σ c = -c ∧
+                  DFA.Verification.Models.Projective
+                    (↥(DFA.Verification.Models.isometries σ
+                        (Matrix.fromBlocks (DFA.Verification.Models.planeForm c) 0 0 1)))
+                    T
+          else
+            let I := DFA.Verification.Models.Coord (DFA.Verification.Models.width d);
+            let J := Fin (d % 2);
+            let B := Matrix.fromBlocks 0 1 1 0;
+            DFA.Verification.Models.Projective (↥(DFA.Verification.Models.isometries σ (Matrix.fromBlocks B 0 0 1))) T
+def DFA.Verification.Models.Symplectic : (T K : Type) → [inst : Group T] → [inst : Field K] → ℕ → Prop :=
+fun T K [Group T] [Field K] t =>
+  let I := DFA.Verification.Models.Coord (t - 1);
+  let B := Matrix.fromBlocks 0 1 (-1) 0;
+  DFA.Verification.Models.Projective (↥(DFA.Verification.Models.isometries (RingHom.id K) B)) T
+def DFA.Verification.Models.Omega : (T K : Type) → [inst : Group T] → [inst : Field K] → ℕ → ℕ → Prop :=
+fun T K [Group T] [Field K] k r =>
+  let I := DFA.Verification.Models.Coord k;
+  let B := Matrix.fromBlocks 0 1 0 0;
+  ∃ D,
+    DFA.Verification.Models.Projective (↥(commutator ↥(DFA.Verification.Models.orthogonal (Matrix.fromBlocks B 0 0 D))))
+      T
+def DFA.Verification.Models.planeForm : {L : Type} →
+  [inst : Field L] → L → Matrix DFA.Verification.Models.Plane DFA.Verification.Models.Plane L :=
+fun {L} [Field L] c => Matrix.fromBlocks 0 (Matrix.of fun x x => c) (Matrix.of fun x x => -c) 0
+def DFA.Verification.Models.pull : {I K : Type} →
+  [inst : Fintype I] →
+    [inst_1 : DecidableEq I] →
+      [inst_2 : Field K] → (K →+* K) → Matrix I I K → DFA.Verification.Models.SL I K → Matrix I I K :=
+fun {I K} [Fintype I] [DecidableEq I] [Field K] σ B A => (↑((Matrix.SpecialLinearGroup.map σ) A)).transpose * B * ↑A
+def DFA.Verification.Models.isometries : {I K : Type} →
+  [inst : Fintype I] →
+    [inst_1 : DecidableEq I] →
+      [inst_2 : Field K] → (K →+* K) → Matrix I I K → Subgroup (DFA.Verification.Models.SL I K) :=
+fun {I K} [Fintype I] [DecidableEq I] [Field K] σ B =>
+  { carrier := {A | DFA.Verification.Models.pull σ B A = B}, mul_mem' := ⋯, one_mem' := ⋯, inv_mem' := ⋯ }
+def DFA.Verification.Models.quad : {I K : Type} →
+  [inst : Fintype I] → [inst : Field K] → Matrix I I K → Matrix I Unit K → Matrix Unit Unit K :=
+fun {I K} [Fintype I] [Field K] B x => x.transpose * B * x
+def DFA.Verification.Models.orthogonal : {I K : Type} →
+  [inst : Fintype I] →
+    [inst_1 : DecidableEq I] → [inst_2 : Field K] → Matrix I I K → Subgroup (DFA.Verification.Models.SL I K) :=
+fun {I K} [Fintype I] [DecidableEq I] [Field K] B =>
+  {
+    carrier :=
+      {A | ∀ (x : Matrix I Unit K), DFA.Verification.Models.quad B (↑A * x) = DFA.Verification.Models.quad B x},
+    mul_mem' := ⋯, one_mem' := ⋯, inv_mem' := ⋯ }
+def DFA.Verification.Models.fixed : {G : Type} → [inst : Group G] → (G →* G) → Subgroup G :=
+fun {G} [Group G] σ => { carrier := {x | σ x = x}, mul_mem' := ⋯, one_mem' := ⋯, inv_mem' := ⋯ }
+def DFA.Verification.Models.Root : (T K : Type) → [inst : Group T] → [inst : Field K] → ℕ → Prop :=
+fun T K [Group T] [Field K] q =>
+  ∃ L x x_1 G x_2 σ ι,
+    Function.Injective ⇑ι ∧
+      (∀ (i j : DFA.Verification.Models.Plane) (h : i ≠ j) (x_3 : L),
+          σ (ι (DFA.Verification.Models.shear h x_3)) = ι (DFA.Verification.Models.shear h (x_3 ^ q))) ∧
+        DFA.Verification.Models.Projective (↥(DFA.Verification.Models.fixed σ)) T
+def DFA.Verification.Models.DirectProduct : (T G H : Type) →
+  [inst : Group T] → [inst : Group G] → [inst : Group H] → Prop :=
+fun T G H [Group T] [Group G] [Group H] => ∃ S, Nonempty (G × H ≃* ↥S)
+def DFA.Verification.Models.SmallRee : (T K : Type) → [inst : Group T] → [inst : Field K] → Prop :=
+fun T K [Group T] [Field K] =>
+  DFA.Verification.Models.DirectProduct T (Multiplicative (ZMod 2))
+    (DFA.Verification.Models.SL DFA.Verification.Models.Plane K ⧸
+      Subgroup.center (DFA.Verification.Models.SL DFA.Verification.Models.Plane K))
+def DFA.Verification.Models.LargeRee : (T K : Type) → [inst : Group T] → [inst : Field K] → Prop :=
+fun T K [Group T] [Field K] =>
+  DFA.Verification.Models.DirectProduct T Kˣ (DFA.Verification.Models.SL DFA.Verification.Models.Plane K)
+def DFA.Verification.Suzuki.Model : (T K : Type) → [inst : Group T] → [inst : Field K] → Prop :=
+fun T K [Group T] [Field K] =>
+  1 + 1 = 0 ∧
+    ∃ τ,
+      (∀ (x : K), τ (τ x) = x ^ 2) ∧
+        ∃ ρ,
+          Function.Injective ⇑ρ ∧
+            (∃ g, ρ g = DFA.Verification.Suzuki.root K) ∧ ∀ (v : Kˣ), ∃ g, ρ g = DFA.Verification.Suzuki.torus τ v
+def DFA.Verification.Suzuki.root : (K : Type) → [inst : Field K] → DFA.Verification.Suzuki.Mat K :=
+fun K [Field K] => Matrix.fromBlocks !![1, 1; 0, 1] !![0, 1; 1, 1] 0 !![1, 1; 0, 1]
+def DFA.Verification.Suzuki.torus : {K : Type} → [inst : Field K] → K ≃+* K → Kˣ → DFA.Verification.Suzuki.Mat K :=
+fun {K} [Field K] τ v =>
+  let w := τ.symm ↑v;
+  Matrix.fromBlocks !![w, 0; 0, ↑v / w] 0 0 !![w / ↑v, 0; 0, w⁻¹]
+def DFA.Verification.Suzuki.translation : {K : Type} → [inst : Field K] → K ≃+* K → K → DFA.Verification.Suzuki.Mat K :=
+fun {K} [Field K] τ b => Matrix.fromBlocks 1 !![b, τ b; 0, b] 0 1
+DFA.Verification.Models.generated {I K : Type} [Fintype I] [DecidableEq I] [Field K]
+  (U : Subgroup (DFA.Verification.Models.SL I K))
+  (elem : ∀ (i j : I) (h : i ≠ j) (c : K), DFA.Verification.Models.shear h c ∈ U) (A : DFA.Verification.Models.SL I K) :
+  A ∈ U
+DFA.Verification.Models.shear_commutator {I K : Type} [Fintype I] [DecidableEq I] [Field K] {i j k : I} (h : i ≠ j)
+  (ik : i ≠ k) (kj : k ≠ j) (a : K) :
+  ⁅DFA.Verification.Models.shear ik a, DFA.Verification.Models.shear kj 1⁆ = DFA.Verification.Models.shear h a
+DFA.Verification.Models.perfect {I K : Type} [Fintype I] [DecidableEq I] [Field K] (n : 3 ≤ Fintype.card I)
+  (A : DFA.Verification.Models.SL I K) : A ∈ commutator (DFA.Verification.Models.SL I K)
+DFA.Verification.Models.dual_preserves {I K : Type} [Fintype I] [DecidableEq I] [Field K]
+  (A : DFA.Verification.Models.SL I K) {D : Matrix I I K} (low : D = 1 ∨ D = -1 ∨ D = 0) :
+  (↑(DFA.Verification.Models.dualPair A)).transpose * Matrix.fromBlocks 0 1 D 0 *
+      ↑(DFA.Verification.Models.dualPair A) =
+    Matrix.fromBlocks 0 1 D 0
+DFA.Verification.Models.orthogonal_of_pull {I K : Type} [Fintype I] [DecidableEq I] [Field K] {B : Matrix I I K}
+  {A : DFA.Verification.Models.SL I K} (h : (↑A).transpose * B * ↑A = B) : A ∈ DFA.Verification.Models.orthogonal B
+DFA.Verification.Models.plane_identity {L : Type} [Field L] (c : L)
+  (A : DFA.Verification.Models.SL DFA.Verification.Models.Plane L) :
+  (↑A).transpose * DFA.Verification.Models.planeForm c * ↑A = DFA.Verification.Models.planeForm c
+DFA.Verification.Models.unitary_plane {K L : Type} [Field K] [Field L] {σ : L →+* L} {e : K →+* L}
+  (fix : ∀ (x : K), σ (e x) = e x) (c : L) (A : DFA.Verification.Models.SL DFA.Verification.Models.Plane K) :
+  (DFA.Verification.Models.pad Unit) ((Matrix.SpecialLinearGroup.map e) A) ∈
+    DFA.Verification.Models.isometries σ (Matrix.fromBlocks (DFA.Verification.Models.planeForm c) 0 0 1)
+DFA.Verification.Models.unitary_pairs {I J K L : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] [Field K]
+  [Field L] {σ : L →+* L} {e : K →+* L} (fix : ∀ (x : K), σ (e x) = e x) (A : DFA.Verification.Models.SL I K) :
+  (DFA.Verification.Models.pad J) (DFA.Verification.Models.dualPair ((Matrix.SpecialLinearGroup.map e) A)) ∈
+    DFA.Verification.Models.isometries σ (Matrix.fromBlocks (Matrix.fromBlocks 0 1 1 0) 0 0 1)
+DFA.Verification.Models.restrict_kernel {G H T : Type} [Group G] [Group H] [Group T] (p : G →* T)
+  (z : p.ker ≤ Subgroup.center G) (i : H →* G) (inj : Function.Injective ⇑i) : (p.comp i).ker ≤ Subgroup.center H
+DFA.Verification.Models.subfield_fixed {K : Type} [Field K] {q : ℕ} [Fintype K] {L : Type} [Field L]
+  (card : Fintype.card K = q) (e : K →+* L) (x : K) : e x ^ q = e x
+DFA.Verification.Models.Line.block {T K : Type} [Group T] [Field K] {q : ℕ} [Fintype K]
+  (h : DFA.Verification.Models.Line T K) (card : Fintype.card K = q) : DFA.Verification.LinearBlock T q 1
+DFA.Verification.Models.Linear.block {T K : Type} [Group T] [Field K] {q d : ℕ} [Fintype K]
+  (h : DFA.Verification.Models.Linear T K d) (card : Fintype.card K = q) :
+  DFA.Verification.LinearBlock T q (DFA.Verification.Models.width d)
+DFA.Verification.Models.Unitary.block {T K : Type} [Group T] [Field K] {q d : ℕ} [Fintype K]
+  (h : DFA.Verification.Models.Unitary T K q d) (card : Fintype.card K = q) :
+  DFA.Verification.LinearBlock T q (DFA.Verification.Models.width d)
+DFA.Verification.Models.Symplectic.block {T K : Type} [Group T] [Field K] {q t : ℕ} [Fintype K]
+  (h : DFA.Verification.Models.Symplectic T K t) (card : Fintype.card K = q) : DFA.Verification.LinearBlock T q (t - 1)
+DFA.Verification.Models.Omega.block {T K : Type} [Group T] [Field K] {q k : ℕ} [Fintype K] {r : ℕ}
+  (h : DFA.Verification.Models.Omega T K k r) (card : Fintype.card K = q) (big : 2 ≤ k) :
+  DFA.Verification.LinearBlock T q k
+DFA.Verification.Models.Root.block {T K : Type} [Group T] [Field K] {q : ℕ} [Fintype K]
+  (h : DFA.Verification.Models.Root T K q) (card : Fintype.card K = q) : DFA.Verification.LinearBlock T q 1
+DFA.Verification.Models.SmallRee.block {T K : Type} [Group T] [Field K] {q : ℕ} [Fintype K]
+  (h : DFA.Verification.Models.SmallRee T K) (card : Fintype.card K = q) : DFA.Verification.LinearBlock T q 1
+DFA.Verification.Models.LargeRee.block {T K : Type} [Group T] [Field K] {q : ℕ} [Fintype K]
+  (h : DFA.Verification.Models.LargeRee T K) (card : Fintype.card K = q) : DFA.Verification.LinearBlock T q 1
+DFA.Verification.Suzuki.root_square {K : Type} [Field K] (τ : K ≃+* K) (two : 1 + 1 = 0) :
+  DFA.Verification.Suzuki.root K * DFA.Verification.Suzuki.root K = DFA.Verification.Suzuki.translation τ 1
+DFA.Verification.Suzuki.commute {K : Type} [Field K] (τ : K ≃+* K) (frob : ∀ (x : K), τ (τ x) = x ^ 2) (v : Kˣ)
+  (b : K) :
+  DFA.Verification.Suzuki.torus τ v * DFA.Verification.Suzuki.translation τ b =
+    DFA.Verification.Suzuki.translation τ (↑v * b) * DFA.Verification.Suzuki.torus τ v
+DFA.Verification.Suzuki.faithful {K : Type} [Field K] (τ : K ≃+* K) (x y : K) (u v : Kˣ)
+  (h :
+    DFA.Verification.Suzuki.translation τ x * DFA.Verification.Suzuki.torus τ u =
+      DFA.Verification.Suzuki.translation τ y * DFA.Verification.Suzuki.torus τ v) :
+  x = y ∧ u = v
+DFA.Verification.Suzuki.Model.block {K T : Type} [Field K] [Group T] {q : ℕ} [Fintype K]
+  (h : DFA.Verification.Suzuki.Model T K) (card : Fintype.card K = q) : DFA.Verification.AffineBlock T q
+DFA.Verification.Family.entry {T : Type} [Group T] {o b : ℕ} (F : DFA.Verification.Family)
+  (ord : DFA.Verification.Family.orders o b F) (rep : DFA.Verification.Family.model T F) : DFA.Verification.Entry T o b
+DFA.Verification.Coverage.standard (h : DFA.Verification.Coverage) : DFA.Verification.StandardData
 def DFA.Verification.StandardData : Prop :=
 ∀ (T : Type) [inst : Group T] [inst_1 : Fintype T] [inst_2 : IsSimpleGroup T],
   (∃ x y, x * y ≠ y * x) →
@@ -917,6 +1354,39 @@ DFA.DiameterProof.splitting {E : Type} [Fintype E] [DecidableEq E] {S : Set (Equ
       20 * (DFA.DiameterProof.targets S (DFA.DiameterProof.splitLength (Fintype.card E)) B a).card ≤
         19 * Fintype.card E) :
   Fintype.card ↑S ≤ Fintype.card E ^ (B.card * (300 * (Nat.log 2 (Fintype.card E) + 1)))
+def DFA.DiameterProof.PairAction : {E : Type} → Set (Equiv.Perm E) → Prop :=
+fun {E} S => ∀ (x y a b : E), x ≠ y → a ≠ b → ∃ g ∈ Subgroup.closure S, g x = a ∧ g y = b
+def DFA.DiameterProof.powerTargets : {E : Type} →
+  [inst : Fintype E] → [inst : DecidableEq E] → Set (Equiv.Perm E) → ℕ → Finset E → E → Finset E :=
+fun {E} [Fintype E] [DecidableEq E] S n B x => {y | ∃ g ∈ S ^ n, (∀ b ∈ B, g b = b) ∧ g x = y}
+DFA.DiameterProof.tuple_samples {E : Type} [Fintype E] [DecidableEq E] {S : Set (Equiv.Perm E)} {k : ℕ}
+  (h :
+    ∀ (I : Type) [inst : Fintype I], Fintype.card I ≤ k → DFA.DiameterProof.reachesAll S (DFA.DiameterProof.relabel I))
+  (room : 2 ≤ Fintype.card E) :
+  ∃ M,
+    (∀ (g : Equiv.Perm E), M.ok g → DFA.Sampling.Cost S (Fintype.card E ^ (6 * k + 31)) g) ∧
+      DFA.DiameterProof.Samples M k
+DFA.DiameterProof.PairAction.tuples {E : Type} [Fintype E] {S : Set (Equiv.Perm E)} (h : DFA.DiameterProof.PairAction S)
+  (room : 2 ≤ Fintype.card E) (I : Type) [Fintype I] (hi : Fintype.card I ≤ 2) :
+  DFA.DiameterProof.reachesAll S (DFA.DiameterProof.relabel I)
+DFA.DiameterProof.pair_splitting {E : Type} [Fintype E] [DecidableEq E] {S : Set (Equiv.Perm E)} {B : Finset E}
+  (h : DFA.DiameterProof.PairAction S) (big : 100 ≤ Fintype.card E)
+  (gap :
+    ∀ (a : E),
+      20 * (DFA.DiameterProof.targets S (DFA.DiameterProof.splitLength (Fintype.card E)) B a).card ≤
+        19 * Fintype.card E) :
+  Fintype.card ↑S ≤ Fintype.card E ^ (B.card * (300 * (Nat.log 2 (Fintype.card E) + 1)))
+DFA.DiameterProof.splitting_all_degrees {E : Type} [Fintype E] [DecidableEq E] {S : Set (Equiv.Perm E)} {B : Finset E}
+  (h : DFA.DiameterProof.PairAction S) (lo : 2 ≤ Fintype.card E)
+  (gap :
+    ∀ (a : E),
+      20 * (DFA.DiameterProof.targets S (DFA.DiameterProof.splitLength (Fintype.card E)) B a).card ≤
+        19 * Fintype.card E) :
+  Fintype.card ↑S ≤ Fintype.card E ^ (B.card * (300 * (Nat.log 2 (Fintype.card E) + 1)))
+DFA.DiameterProof.splitting_log {E : Type} [Fintype E] [DecidableEq E] {S : Set (Equiv.Perm E)} {B : Finset E}
+  (h : DFA.DiameterProof.PairAction S) (lo : 2 ≤ Fintype.card E) (one : 1 ∈ S) (sym : ∀ g ∈ S, g⁻¹ ∈ S)
+  (gap : ∀ (a : E), 20 * (DFA.DiameterProof.powerTargets S (Fintype.card E ^ 1200) B a).card < 19 * Fintype.card E) :
+  Real.log ↑(Fintype.card ↑S) ≤ 1200 * ↑B.card * Real.log ↑(Fintype.card E) ^ 2
 def DFA.scale : ℕ → ℕ → ℕ :=
 fun e r => (r + 1) ^ e * (Nat.log 2 (r + 1) + 1)
 def DFA.SharpInput : ℕ → Prop :=
@@ -967,6 +1437,55 @@ DFA.SharpInput.real_identities.{u} (h : DFA.SharpInput 4) :
                 (∀ (b : Bool), List.count b x = List.count b y) ∧
                   ↑x.length ≤ Real.exp (C * Real.log ↑k ^ 4 * Real.log (Real.log ↑k)) ∧
                     ∀ (σ : Type u) [inst : Fintype σ] (A : DFA Bool σ), Fintype.card σ ≤ k → A.eval x = A.eval y
+DFA.SharpInput.real_lengths (h : DFA.SharpInput 4) :
+  ∃ C, 0 < C ∧ ∃ N, ∀ k ≥ N, DFA.hS k ≤ DFA.hT k ∧ ↑(DFA.hT k) ≤ Real.exp (C * Real.log ↑k ^ 4 * Real.log (Real.log ↑k))
+DFA.separation_of_references.{u} (m : DFA.Reference.Maroti) (k : DFA.Reference.Kohl)
+  (h : DFA.Reference.HelfgottSeress) :
+  ∃ c,
+    0 < c ∧
+      ∃ N,
+        ∀ n ≥ N,
+          ∃ x y,
+            x ≠ y ∧
+              x.length = n ∧
+                y.length = n ∧
+                  (∀ (b : Bool), List.count b x = List.count b y) ∧
+                    ∀ (σ : Type u) [inst : Fintype σ] (A : DFA Bool σ),
+                      ¬(x ∈ A.accepts ↔ y ∈ A.accepts) →
+                        Real.exp (c * (Real.log ↑n / Real.log (Real.log ↑n)) ^ (1 / 4)) ≤ ↑(Fintype.card σ)
+DFA.superpolylog_of_references (m : DFA.Reference.Maroti) (k : DFA.Reference.Kohl) (h : DFA.Reference.HelfgottSeress)
+  (a : ℝ) : Filter.Tendsto (fun n => ↑(DFA.separationNumber n) / Real.log ↑n ^ a) Filter.atTop Filter.atTop
+DFA.separation_from_structure.{u} (data : DFA.Verification.StandardData) :
+  ∃ c,
+    0 < c ∧
+      ∃ N,
+        ∀ n ≥ N,
+          ∃ x y,
+            x ≠ y ∧
+              x.length = n ∧
+                y.length = n ∧
+                  (∀ (b : Bool), List.count b x = List.count b y) ∧
+                    ∀ (σ : Type u) [inst : Fintype σ] (A : DFA Bool σ),
+                      ¬(x ∈ A.accepts ↔ y ∈ A.accepts) →
+                        Real.exp (c * (Real.log ↑n / Real.log (Real.log ↑n)) ^ (1 / 4)) ≤ ↑(Fintype.card σ)
+DFA.superpolylog_from_structure (data : DFA.Verification.StandardData) (a : ℝ) :
+  Filter.Tendsto (fun n => ↑(DFA.Search.states n) / Real.log ↑n ^ a) Filter.atTop Filter.atTop ∧
+    Filter.Tendsto (fun n => ↑(DFA.separationNumber n) / Real.log ↑n ^ a) Filter.atTop Filter.atTop
+DFA.separation_from_classification.{u} (data : DFA.Verification.SimpleGroupData) :
+  ∃ c,
+    0 < c ∧
+      ∃ N,
+        ∀ n ≥ N,
+          ∃ x y,
+            x ≠ y ∧
+              x.length = n ∧
+                y.length = n ∧
+                  (∀ (b : Bool), List.count b x = List.count b y) ∧
+                    ∀ (σ : Type u) [inst : Fintype σ] (A : DFA Bool σ),
+                      ¬(x ∈ A.accepts ↔ y ∈ A.accepts) →
+                        Real.exp (c * (Real.log ↑n / Real.log (Real.log ↑n)) ^ (1 / 4)) ≤ ↑(Fintype.card σ)
+DFA.superpolylog_from_classification (data : DFA.Verification.SimpleGroupData) (a : ℝ) :
+  Filter.Tendsto (fun n => ↑(DFA.separationNumber n) / Real.log ↑n ^ a) Filter.atTop Filter.atTop
 DFA.SharpInput.witnesses.{u} (h : DFA.SharpInput 4) :
   ∃ c,
     0 < c ∧
@@ -983,6 +1502,10 @@ DFA.SharpInput.witnesses.{u} (h : DFA.SharpInput 4) :
 DFA.SharpInput.ratios (h : DFA.SharpInput 4) (a : ℝ) :
   Filter.Tendsto (fun n => ↑(DFA.Search.states n) / Real.log ↑n ^ a) Filter.atTop Filter.atTop ∧
     Filter.Tendsto (fun n => ↑(DFA.separationNumber n) / Real.log ↑n ^ a) Filter.atTop Filter.atTop
+'DFA.DiameterProof.splitting_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFA.Verification.Coverage.standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFA.Verification.IndexCoverage.actions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFA.Verification.IndexCoverage.references' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFA.helfgott_seress_from_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFA.from_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFA.separation_from_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -998,8 +1521,23 @@ DFA.SharpInput.ratios (h : DFA.SharpInput 4) (a : ℝ) :
 'DFA.separation_from_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFA.superpolylog_from_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DFA.SharpInput.real_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
-'DFA.separation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'DFA.superpolylog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFA.simple_degree' depends on axioms: [propext, Classical.choice, Quot.sound, DFA.Cited.finiteSimpleGroups]
+'DFA.transitive_diameter' depends on axioms: [propext, Classical.choice, Quot.sound, DFA.Cited.finiteSimpleGroups]
+'DFA.integer_separation' depends on axioms: [propext, Classical.choice, Quot.sound, DFA.Cited.finiteSimpleGroups]
+'DFA.kohl' depends on axioms: [propext, Classical.choice, Quot.sound, DFA.Cited.finiteSimpleGroups]
+'DFA.helfgott_seress' depends on axioms: [propext, Classical.choice, Quot.sound, DFA.Cited.finiteSimpleGroups]
+'DFA.permutation_bound' depends on axioms: [propext, Classical.choice, Quot.sound, DFA.Cited.finiteSimpleGroups]
+'DFA.identity_lengths' depends on axioms: [propext, Classical.choice, Quot.sound, DFA.Cited.finiteSimpleGroups]
+'DFA.balanced_identities' depends on axioms: [propext, Classical.choice, Quot.sound, DFA.Cited.finiteSimpleGroups]
+'DFA.separation_bound' depends on axioms: [propext, Classical.choice, Quot.sound, DFA.Cited.finiteSimpleGroups]
+'DFA.family_bound' depends on axioms: [propext, Classical.choice, Quot.sound, DFA.Cited.finiteSimpleGroups]
+'DFA.family_superpolylog' depends on axioms: [propext, Classical.choice, Quot.sound, DFA.Cited.finiteSimpleGroups]
+'DFA.superpolylog' depends on axioms: [propext, Classical.choice, Quot.sound, DFA.Cited.finiteSimpleGroups]
+'DFA.automorphism_index' depends on axioms: [propext, Classical.choice, Quot.sound, DFA.Cited.subgroupIndices]
+'DFA.index_estimates' depends on axioms: [propext, Classical.choice, Quot.sound, DFA.Cited.subgroupIndices]
+'DFA.maroti' depends on axioms: [propext, Classical.choice, Quot.sound, DFA.Cited.subgroupIndices]
+'DFA.comparison_results' depends on axioms: [propext, Classical.choice, Quot.sound, DFA.Cited.subgroupIndices]
+'DFA.comparison_bound' depends on axioms: [propext, Classical.choice, Quot.sound, DFA.Cited.subgroupIndices]
 Project module DFA.Averages: 52 theorem declarations
 Project module DFA.Mixing: 94 theorem declarations
 Project module DFA.Products: 69 theorem declarations
@@ -1074,13 +1612,14 @@ Project module DFA.TableChecks: 54 theorem declarations
 Project module DFA.SparseDescent: 13 theorem declarations
 Project module DFA.DiameterRecursion: 29 theorem declarations
 Project module DFA.OrbitRounds: 26 theorem declarations
-Project module DFA.OrbitMixing: 44 theorem declarations
-Project module DFA.SupportSplit: 16 theorem declarations
+Project module DFA.OrbitMixing: 46 theorem declarations
+Project module DFA.SupportSplit: 21 theorem declarations
 Project module DFA.LogEstimates: 10 theorem declarations
+Project module DFA.SplittingBound: 13 theorem declarations
 Project module DFA.GrowthLimits: 10 theorem declarations
 Project module DFA.IdentityBounds: 4 theorem declarations
 Project module DFA.DiameterReference: 7 theorem declarations
-Project module DFA.MainResults: 8 theorem declarations
+Project module DFA.MainResults: 11 theorem declarations
 Project module DFA.SmallSupport: 49 theorem declarations
 Project module DFA.InstructionPaths: 42 theorem declarations
 Project module DFA.Centralizer: 34 theorem declarations
@@ -1100,18 +1639,42 @@ Project module DFA.Classification: 8 theorem declarations
 Project module DFA.ScaledCalendar: 11 theorem declarations
 Project module DFA.OrbitIndex: 22 theorem declarations
 Project module DFA.ConjugateRows: 15 theorem declarations
-Project module DFA.ClassicalOrders: 67 theorem declarations
+Project module DFA.ClassicalOrders: 69 theorem declarations
 Project module DFA.ExceptionalOrders: 60 theorem declarations
 Project module DFA.LinearBlock: 11 theorem declarations
 Project module DFA.Catalogue: 12 theorem declarations
 Project module DFA.Structure: 5 theorem declarations
+Project module DFA.Elementary: 6 theorem declarations
+Project module DFA.DualPairs: 25 theorem declarations
+Project module DFA.Hermitian: 14 theorem declarations
+Project module DFA.ClassicalModels: 11 theorem declarations
+Project module DFA.ExceptionalModels: 9 theorem declarations
+Project module DFA.SuzukiMatrices: 15 theorem declarations
+Project module DFA.SuzukiModel: 3 theorem declarations
+Project module DFA.Families: 26 theorem declarations
+Cited axiom DFA.Cited.finiteSimpleGroups in DFA.Cited has type DFA.Verification.Coverage
+Project module DFA.Cited: 0 theorem declarations
+Project module DFA.Paper: 14 theorem declarations
 Project module DFA.BlockIndex: 27 theorem declarations
 Project module DFA.IndexRows: 31 theorem declarations
 Project module DFA.ComponentOrders: 56 theorem declarations
 Project module DFA.LocalStabilizer: 9 theorem declarations
 Project module DFA.SubsetCoordinates: 10 theorem declarations
 Project module DFA.MarotiDerivation: 5 theorem declarations
+Project module DFA.IndexFormulas: 0 theorem declarations
+Project module DFA.ClassicalIndices: 42 theorem declarations
+Project module DFA.OrderProducts: 31 theorem declarations
+Project module DFA.FiniteRows: 12 theorem declarations
+Project module DFA.LinearRows: 32 theorem declarations
+Project module DFA.OrthogonalRows: 24 theorem declarations
+Project module DFA.ExceptionalIndices: 88 theorem declarations
+Project module DFA.ExceptionalRows: 13 theorem declarations
+Project module DFA.IndexDerivation: 5 theorem declarations
+Cited axiom DFA.Cited.subgroupIndices in DFA.IndexCited has type DFA.Verification.IndexCoverage
+Project module DFA.IndexCited: 0 theorem declarations
+Project module DFA.ReferenceResults: 5 theorem declarations
 Project module DFA: 0 theorem declarations
+Excluded 563 unsafe compiler placeholders outside the logical declarations.
 Selected DFA.regularizer_bound
 Selected DFA.shortest_transfer
 Selected DFA.balanced
@@ -1220,6 +1783,11 @@ Selected DFA.separation_from_classification
 Selected DFA.superpolylog_from_classification
 Selected DFA.DiameterProof.Rich.samples
 Selected DFA.DiameterProof.splitting
+Selected DFA.DiameterProof.tuple_samples
+Selected DFA.DiameterProof.PairAction.tuples
+Selected DFA.DiameterProof.pair_splitting
+Selected DFA.DiameterProof.splitting_all_degrees
+Selected DFA.DiameterProof.splitting_log
 Selected DFA.Reference.diameter_of_helfgott_seress
 Selected DFA.SuperPolylog.tendsto
 Selected DFA.real_lower_bound
@@ -1249,10 +1817,93 @@ Selected DFA.Verification.Primitive.tuple_base
 Selected DFA.Verification.ActionData.maroti
 Selected DFA.references_from_indices
 Selected DFA.from_tables
+Selected DFA.SharpInput.real_lengths
+Selected DFA.separation_of_references
+Selected DFA.superpolylog_of_references
+Selected DFA.Verification.Models.generated
+Selected DFA.Verification.Models.shear_commutator
+Selected DFA.Verification.Models.perfect
+Selected DFA.Verification.Models.dual_preserves
+Selected DFA.Verification.Models.orthogonal_of_pull
+Selected DFA.Verification.Models.plane_identity
+Selected DFA.Verification.Models.unitary_plane
+Selected DFA.Verification.Models.unitary_pairs
+Selected DFA.Verification.Models.restrict_kernel
+Selected DFA.Verification.Models.subfield_fixed
+Selected DFA.Verification.Models.Line.block
+Selected DFA.Verification.Models.Linear.block
+Selected DFA.Verification.Models.Unitary.block
+Selected DFA.Verification.Models.Symplectic.block
+Selected DFA.Verification.Models.Omega.block
+Selected DFA.Verification.Models.Root.block
+Selected DFA.Verification.Models.SmallRee.block
+Selected DFA.Verification.Models.LargeRee.block
+Selected DFA.Verification.Suzuki.root_square
+Selected DFA.Verification.Suzuki.commute
+Selected DFA.Verification.Suzuki.faithful
+Selected DFA.Verification.Suzuki.Model.block
+Selected DFA.Verification.Family.entry
+Selected DFA.Verification.Coverage.standard
+Selected DFA.Verification.Indices.points_lower
+Selected DFA.Verification.Indices.unitary_lower
+Selected DFA.Verification.Indices.symplectic_lower
+Selected DFA.Verification.Indices.orthogonal_lower
+Selected DFA.Verification.Indices.lie_lower
+Selected DFA.Verification.Indices.lie_order
+Selected DFA.Verification.Catalogue.product_bound
+Selected DFA.Verification.Catalogue.binary_bound
+Selected DFA.Verification.Catalogue.even_product
+Selected DFA.Verification.Indices.finite_checked
+Selected DFA.Verification.Indices.line_checked
+Selected DFA.Verification.Indices.linear_checked
+Selected DFA.Verification.Indices.symplectic_checked
+Selected DFA.Verification.Indices.orthogonal_checked
+Selected DFA.Verification.Indices.lie_checked
+Selected DFA.Verification.Indices.ree_checked
+Selected DFA.Verification.Indices.suzuki_checked
+Selected DFA.Verification.Family.checked
+Selected DFA.Verification.automorphism_order
+Selected DFA.Verification.IndexCoverage.actions
+Selected DFA.Verification.IndexCoverage.references
+Selected DFA.simple_degree
+Selected DFA.transitive_diameter
+Selected DFA.integer_separation
+Selected DFA.kohl
+Selected DFA.helfgott_seress
+Selected DFA.permutation_bound
+Selected DFA.identity_lengths
+Selected DFA.balanced_identities
 Selected DFA.separation_bound
+Selected DFA.family_bound
+Selected DFA.family_superpolylog
 Selected DFA.superpolylog
-Combined axiom dependencies: #[propext, Quot.sound, Classical.choice]
-Included 6791 project declarations.
-Replaying 30231 declarations beyond Init.Prelude
-Kernel replay accepted all 4771 theorem declarations in 112 project modules.
+Selected DFA.automorphism_index
+Selected DFA.index_estimates
+Selected DFA.maroti
+Selected DFA.comparison_results
+Selected DFA.comparison_bound
+Core axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Paper axiom dependencies: #[propext, Quot.sound, Classical.choice, DFA.Cited.finiteSimpleGroups]
+Comparison axiom dependencies: #[propext, Quot.sound, Classical.choice, DFA.Cited.subgroupIndices]
+Theorem DFA.simple_degree axiom dependencies: #[propext, Quot.sound, Classical.choice, DFA.Cited.finiteSimpleGroups]
+Theorem DFA.transitive_diameter axiom dependencies: #[propext, Quot.sound, Classical.choice, DFA.Cited.finiteSimpleGroups]
+Theorem DFA.integer_separation axiom dependencies: #[propext, Quot.sound, Classical.choice, DFA.Cited.finiteSimpleGroups]
+Theorem DFA.kohl axiom dependencies: #[propext, Quot.sound, Classical.choice, DFA.Cited.finiteSimpleGroups]
+Theorem DFA.helfgott_seress axiom dependencies: #[propext, Quot.sound, Classical.choice, DFA.Cited.finiteSimpleGroups]
+Theorem DFA.permutation_bound axiom dependencies: #[propext, Quot.sound, Classical.choice, DFA.Cited.finiteSimpleGroups]
+Theorem DFA.identity_lengths axiom dependencies: #[propext, Quot.sound, Classical.choice, DFA.Cited.finiteSimpleGroups]
+Theorem DFA.balanced_identities axiom dependencies: #[propext, Quot.sound, Classical.choice, DFA.Cited.finiteSimpleGroups]
+Theorem DFA.separation_bound axiom dependencies: #[propext, Quot.sound, Classical.choice, DFA.Cited.finiteSimpleGroups]
+Theorem DFA.family_bound axiom dependencies: #[propext, Quot.sound, Classical.choice, DFA.Cited.finiteSimpleGroups]
+Theorem DFA.family_superpolylog axiom dependencies: #[propext, Quot.sound, Classical.choice, DFA.Cited.finiteSimpleGroups]
+Theorem DFA.superpolylog axiom dependencies: #[propext, Quot.sound, Classical.choice, DFA.Cited.finiteSimpleGroups]
+Theorem DFA.automorphism_index axiom dependencies: #[propext, Quot.sound, Classical.choice, DFA.Cited.subgroupIndices]
+Theorem DFA.index_estimates axiom dependencies: #[propext, Quot.sound, Classical.choice, DFA.Cited.subgroupIndices]
+Theorem DFA.maroti axiom dependencies: #[propext, Quot.sound, Classical.choice, DFA.Cited.subgroupIndices]
+Theorem DFA.comparison_results axiom dependencies: #[propext, Quot.sound, Classical.choice, DFA.Cited.subgroupIndices]
+Theorem DFA.comparison_bound axiom dependencies: #[propext, Quot.sound, Classical.choice, DFA.Cited.subgroupIndices]
+Combined axiom dependencies: #[propext, Quot.sound, Classical.choice, DFA.Cited.finiteSimpleGroups, DFA.Cited.subgroupIndices]
+Included 7268 project declarations.
+Replaying 31062 declarations beyond Init.Prelude
+Kernel replay accepted all 5171 theorem declarations in 134 project modules.
 Clean build and kernel replay passed.

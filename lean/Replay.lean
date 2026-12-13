@@ -118,6 +118,11 @@ def roots : List Name :=
    `DFA.superpolylog_from_classification,
    `DFA.DiameterProof.Rich.samples,
    `DFA.DiameterProof.splitting,
+   `DFA.DiameterProof.tuple_samples,
+   `DFA.DiameterProof.PairAction.tuples,
+   `DFA.DiameterProof.pair_splitting,
+   `DFA.DiameterProof.splitting_all_degrees,
+   `DFA.DiameterProof.splitting_log,
    `DFA.Reference.diameter_of_helfgott_seress,
    `DFA.SuperPolylog.tendsto,
    `DFA.real_lower_bound,
@@ -147,10 +152,119 @@ def roots : List Name :=
    `DFA.Verification.ActionData.maroti,
    `DFA.references_from_indices,
    `DFA.from_tables,
+   `DFA.SharpInput.real_lengths,
+   `DFA.separation_of_references,
+   `DFA.superpolylog_of_references,
+   `DFA.Verification.Models.generated,
+   `DFA.Verification.Models.shear_commutator,
+   `DFA.Verification.Models.perfect,
+   `DFA.Verification.Models.dual_preserves,
+   `DFA.Verification.Models.orthogonal_of_pull,
+   `DFA.Verification.Models.plane_identity,
+   `DFA.Verification.Models.unitary_plane,
+   `DFA.Verification.Models.unitary_pairs,
+   `DFA.Verification.Models.restrict_kernel,
+   `DFA.Verification.Models.subfield_fixed,
+   `DFA.Verification.Models.Line.block,
+   `DFA.Verification.Models.Linear.block,
+   `DFA.Verification.Models.Unitary.block,
+   `DFA.Verification.Models.Symplectic.block,
+   `DFA.Verification.Models.Omega.block,
+   `DFA.Verification.Models.Root.block,
+   `DFA.Verification.Models.SmallRee.block,
+   `DFA.Verification.Models.LargeRee.block,
+   `DFA.Verification.Suzuki.root_square,
+   `DFA.Verification.Suzuki.commute,
+   `DFA.Verification.Suzuki.faithful,
+   `DFA.Verification.Suzuki.Model.block,
+   `DFA.Verification.Family.entry,
+   `DFA.Verification.Coverage.standard,
+   `DFA.Verification.Indices.points_lower,
+   `DFA.Verification.Indices.unitary_lower,
+   `DFA.Verification.Indices.symplectic_lower,
+   `DFA.Verification.Indices.orthogonal_lower,
+   `DFA.Verification.Indices.lie_lower,
+   `DFA.Verification.Indices.lie_order,
+   `DFA.Verification.Catalogue.product_bound,
+   `DFA.Verification.Catalogue.binary_bound,
+   `DFA.Verification.Catalogue.even_product,
+   `DFA.Verification.Indices.finite_checked,
+   `DFA.Verification.Indices.line_checked,
+   `DFA.Verification.Indices.linear_checked,
+   `DFA.Verification.Indices.symplectic_checked,
+   `DFA.Verification.Indices.orthogonal_checked,
+   `DFA.Verification.Indices.lie_checked,
+   `DFA.Verification.Indices.ree_checked,
+   `DFA.Verification.Indices.suzuki_checked,
+   `DFA.Verification.Family.checked,
+   `DFA.Verification.automorphism_order,
+   `DFA.Verification.IndexCoverage.actions,
+   `DFA.Verification.IndexCoverage.references,
+   `DFA.simple_degree,
+   `DFA.transitive_diameter,
+   `DFA.integer_separation,
+   `DFA.kohl,
+   `DFA.helfgott_seress,
+   `DFA.permutation_bound,
+   `DFA.identity_lengths,
+   `DFA.balanced_identities,
    `DFA.separation_bound,
-   `DFA.superpolylog]
+   `DFA.family_bound,
+   `DFA.family_superpolylog,
+   `DFA.superpolylog,
+   `DFA.automorphism_index,
+   `DFA.index_estimates,
+   `DFA.maroti,
+   `DFA.comparison_results,
+   `DFA.comparison_bound]
 
 def permitted : List Name := [`propext, `Classical.choice, `Quot.sound]
+
+def mainInput : Name := `DFA.Cited.finiteSimpleGroups
+def tableInput : Name := `DFA.Cited.subgroupIndices
+
+def mainResults : List Name :=
+  [`DFA.simple_degree,
+   `DFA.transitive_diameter,
+   `DFA.integer_separation,
+   `DFA.kohl,
+   `DFA.helfgott_seress,
+   `DFA.permutation_bound,
+   `DFA.identity_lengths,
+   `DFA.balanced_identities,
+   `DFA.separation_bound,
+   `DFA.family_bound,
+   `DFA.family_superpolylog,
+   `DFA.superpolylog]
+
+def tableResults : List Name :=
+  [`DFA.automorphism_index,
+   `DFA.index_estimates,
+   `DFA.maroti,
+   `DFA.comparison_results,
+   `DFA.comparison_bound]
+
+/-- Validate the name, module, universe parameters and entire type of
+each project axiom. Each type is a closed proposition in the core. -/
+def cited (n : Name) : Option (Name × Name) :=
+  if n == mainInput then some (`DFA.Cited, `DFA.Verification.Coverage)
+  else if n == tableInput then some (`DFA.IndexCited, `DFA.Verification.IndexCoverage)
+  else none
+
+/-- Traverse types and proof terms, including the prelude. Check the
+external dependencies for equality, so a missing citation is also an error. -/
+def inspect (src : Environment) (label : String) (names : List Name)
+    (expected : List Name) : IO Unit := do
+  let visit : CollectAxioms.M Unit := do
+    for n in names do CollectAxioms.collect n
+  let (_, state) := (visit.run src).run {}
+  for n in state.axioms do
+    unless permitted.contains n || expected.contains n do
+      throw (IO.userError s!"Unexpected axiom {n} in {label}")
+  for n in expected do
+    unless state.axioms.contains n do
+      throw (IO.userError s!"Missing cited axiom {n} in {label}")
+  IO.println s!"{label} axiom dependencies: {state.axioms}"
 
 abbrev Decls := Std.HashMap Name ConstantInfo
 
@@ -159,7 +273,8 @@ partial def gather (src pre : Environment) (n : Name) : StateT Decls IO Unit := 
   let some ci := src.find? n | throw (IO.userError s!"Missing declaration {n}")
   if ci.isUnsafe || ci.isPartial then throw (IO.userError s!"Unsafe dependency {n}")
   if let .axiomInfo _ := ci then
-    unless permitted.contains n do throw (IO.userError s!"Unexpected axiom {n}")
+    unless permitted.contains n || (cited n).isSome do
+      throw (IO.userError s!"Unexpected axiom {n}")
   modify fun s => s.insert n ci
   for d in ci.getUsedConstantsAsSet do gather src pre d
   if let .inductInfo info := ci then
@@ -173,6 +288,10 @@ def main : IO Unit := do
   -- regardless of namespace, including those unused in the main argument.
   let mut project : NameSet := {}
   let mut logical : NameSet := {}
+  let mut core : NameSet := {}
+  let mut paper : NameSet := {}
+  let mut tables : NameSet := {}
+  let mut compilerAux := 0
   let mut modules := 0
   for i in [:src.header.moduleNames.size] do
     let m := src.header.moduleNames[i]!
@@ -182,28 +301,52 @@ def main : IO Unit := do
     for c in src.header.moduleData[i]!.constants do
       -- Compiler auxiliaries marked unsafe or partial are not logical
       -- declarations. Any dependency on one is rejected by gather.
+      if let .axiomInfo a := c then
+        if c.isUnsafe then
+          -- In Lean 4.19 the compiler registers erased lambdas and
+          -- specializations as unsafe declarations of this kind.
+          let .str _ suffix := c.name
+            | throw (IO.userError s!"Unknown compiler declaration {c.name}")
+          unless ["_elambda_", "_spec_"].any (fun p =>
+              suffix.startsWith p && (suffix.drop p.length).toNat?.isSome) do
+            throw (IO.userError s!"Unknown compiler declaration {c.name}")
+          compilerAux := compilerAux + 1
+        else
+          let some (owner, prop) := cited c.name
+            | throw (IO.userError s!"Undeclared project axiom {c.name}")
+          unless m == owner && a.levelParams.isEmpty && a.type == mkConst prop do
+            throw (IO.userError s!"Wrong module or type for {c.name}")
+          IO.println s!"Cited axiom {c.name} in {m} has type {prop}"
       if !c.isUnsafe && !c.isPartial then
-        if let .axiomInfo _ := c then throw (IO.userError s!"Project axiom {c.name}")
         logical := logical.insert c.name
+        if m == `DFA.Paper || m == `DFA.Cited then
+          paper := paper.insert c.name
+        else if m == `DFA.ReferenceResults || m == `DFA.IndexCited then
+          tables := tables.insert c.name
+        else
+          core := core.insert c.name
       if let .thmInfo _ := c then
         if c.isUnsafe || c.isPartial then throw (IO.userError s!"Unsafe theorem {c.name}")
         unless project.contains c.name do
           project := project.insert c.name
           count := count + 1
     IO.println s!"Project module {m}: {count} theorem declarations"
+  IO.println s!"Excluded {compilerAux} unsafe compiler placeholders outside the logical declarations."
   let total := project.toList.length
   if total == 0 then throw (IO.userError "No project theorems")
   for root in roots do
     unless project.contains root do throw (IO.userError s!"Missing project theorem {root}")
     IO.println s!"Selected {root}"
-  -- Traverse the union once, with a shared visited set. In particular the
-  -- axiom check also descends into the prelude.
-  let checkAll : CollectAxioms.M Unit := do
-    for n in logical do CollectAxioms.collect n
-  let (_, s) := (checkAll.run src).run {}
-  for n in s.axioms do
-    if !(permitted.contains n) then throw (IO.userError s!"Unexpected axiom {n}")
-  IO.println s!"Combined axiom dependencies: {s.axioms}"
+  inspect src "Core" core.toList []
+  inspect src "Paper" paper.toList [mainInput]
+  inspect src "Comparison" tables.toList [tableInput]
+  for n in mainResults do
+    unless paper.contains n && project.contains n do throw (IO.userError s!"Missing main result {n}")
+    inspect src s!"Theorem {n}" [n] [mainInput]
+  for n in tableResults do
+    unless tables.contains n && project.contains n do throw (IO.userError s!"Missing comparison {n}")
+    inspect src s!"Theorem {n}" [n] [tableInput]
+  inspect src "Combined" logical.toList [mainInput,tableInput]
   let gatherAll : StateT Decls IO Unit := do
     for n in logical do gather src pre n
   let (_, declarations) ← gatherAll.run {}

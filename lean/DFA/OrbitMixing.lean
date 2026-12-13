@@ -318,7 +318,8 @@ def Samples (M : Law (Perm E)) (k : ℕ) : Prop :=
   ∀ I : Type, ∀ [Fintype I], Fintype.card I ≤ k →
     mixing M (relabel I) (Fintype.card E ^ 2)
 
-theorem Rich.samples (h : Rich S) (room : k+2 ≤ Fintype.card E) :
+theorem tuple_samples (h : ∀ I : Type, ∀ [Fintype I], Fintype.card I ≤ k →
+    reachesAll S (relabel I)) (room : 2 ≤ Fintype.card E) :
     ∃ M : Law (Perm E), (∀ g, M.ok g → Sampling.Cost S (Fintype.card E^(6*k+31)) g) ∧ Samples M k := by
   let r := Fintype.card E
   have p : 0 < r := by unfold r; omega
@@ -328,10 +329,14 @@ theorem Rich.samples (h : Rich S) (room : k+2 ≤ Fintype.card E) :
   obtain ⟨M,b⟩ := short_walk S e
   refine ⟨M,fun g hg => (b.1 g hg).weaken (walk_budget (by omega) _),?_⟩
   intro I _ hi
-  apply b.mixes (h.tuples (by omega)) (Nat.pow_pos p)
+  apply b.mixes (h I hi) (Nat.pow_pos p)
   rw [Fintype.card_embedding_eq,pow_add]
   exact Nat.mul_le_mul_left _ ((Nat.descFactorial_le_pow _ _).trans
     (Nat.pow_le_pow_right p hi))
+
+theorem Rich.samples (h : Rich S) (room : k+2 ≤ Fintype.card E) :
+    ∃ M : Law (Perm E), (∀ g, M.ok g → Sampling.Cost S (Fintype.card E^(6*k+31)) g) ∧ Samples M k :=
+  tuple_samples (fun _ _ _ => h.tuples (by omega)) (by omega)
 
 omit [DecidableEq E] in
 theorem Samples.event (h : Samples M k) (x y : I ↪ E) (hi : Fintype.card I ≤ k) :

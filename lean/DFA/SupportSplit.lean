@@ -144,7 +144,53 @@ def targets (S : Set (Perm E)) (l : ℕ) (B : Finset E) (x : E) : Finset E :=
 
 def splitLength (n : ℕ) := 2*n^43+2
 
-theorem missed_pairs (h : Rich S) (big : 100 ≤ Fintype.card E)
+/-- The generated group is transitive on ordered pairs of distinct points. -/
+def PairAction (S : Set (Perm E)) :=
+  ∀ x y a b : E, x ≠ y → a ≠ b →
+    ∃ g ∈ Subgroup.closure S, g x=a ∧ g y=b
+
+lemma Rich.pairs (h : Rich S) (room : 4 ≤ Fintype.card E) : PairAction S := by
+  intro x y a b xy ab
+  obtain ⟨g,hg,eq⟩ := h.tuples (I:=Bool) (by simpa) (two xy) (two ab)
+  exact ⟨g,hg,DFunLike.congr_fun eq false,DFunLike.congr_fun eq true⟩
+
+omit [DecidableEq E] in
+lemma PairAction.single (h : PairAction S) (room : 2 ≤ Fintype.card E) (x a : E) :
+    ∃ g ∈ Subgroup.closure S, g x=a := by
+  haveI : Nontrivial E := Fintype.one_lt_card_iff_nontrivial.mp room
+  obtain ⟨y,yx⟩ := exists_ne x
+  obtain ⟨b,ba⟩ := exists_ne a
+  obtain ⟨g,hg,hx,_⟩ := h x y a b yx.symm ba.symm
+  exact ⟨g,hg,hx⟩
+
+omit [DecidableEq E] in
+lemma PairAction.tuples (h : PairAction S) (room : 2 ≤ Fintype.card E)
+    (I : Type) [Fintype I] (hi : Fintype.card I ≤ 2) : reachesAll S (relabel I) := by
+  intro x y
+  cases isEmpty_or_nonempty I with
+  | inl empty =>
+    exact ⟨1, (Subgroup.closure S).one_mem, Function.Embedding.ext fun i => isEmptyElim i⟩
+  | inr inhabited =>
+    obtain ⟨i⟩ := inhabited
+    by_cases lone : ∀ j : I, i=j
+    · obtain ⟨g,hg,eq⟩ := h.single room (x i) (y i)
+      refine ⟨g,hg,Function.Embedding.ext ?_⟩
+      intro j
+      rw [← lone j]
+      exact eq
+    obtain ⟨j,ij⟩ := not_forall.mp lone
+    obtain ⟨g,hg,gi,gj⟩ := h _ _ _ _ (x.injective.ne ij) (y.injective.ne ij)
+    have all : ({i,j} : Finset I)=univ :=
+      eq_of_subset_of_card_le (subset_univ _) (by simp [ij]; exact hi)
+    refine ⟨g,hg,Function.Embedding.ext ?_⟩
+    intro t
+    have mem : t ∈ ({i,j} : Finset I) := all.symm ▸ mem_univ t
+    rcases mem_insert.mp mem with rfl|tj
+    · exact gi
+    rw [mem_singleton.mp tj]
+    exact gj
+
+theorem missed_pairs (h : PairAction S) (big : 100 ≤ Fintype.card E)
     (s : E → Finset E) (gap : ∀ a, 20*(s a).card ≤ 19*Fintype.card E) :
     ∃ T : Finset (Perm E), T.card ≤ 300*(Nat.log 2 (Fintype.card E)+1) ∧
       (∀ g ∈ T, Sampling.Cost S (Fintype.card E^43) g) ∧
@@ -157,7 +203,7 @@ theorem missed_pairs (h : Rich S) (big : 100 ≤ Fintype.card E)
     apply (card_le_univ _).trans
     rw [Fintype.card_prod,pow_add]
     exact Nat.mul_le_mul p.le p.le
-  obtain ⟨M,cost,test⟩ := h.samples (show 2+2 ≤ Fintype.card E by omega)
+  obtain ⟨M,cost,test⟩ := tuple_samples (h.tuples (by omega)) (by omega)
   obtain ⟨w,len,good,all⟩ := covers_static M U
     (fun z g => g z.2 ∉ s (g z.1)) (by decide : 0<100) size
     (fun _ hz => pair_gap test big (mem_filter.mp hz).2 s gap)
@@ -170,7 +216,7 @@ theorem missed_pairs (h : Rich S) (big : 100 ≤ Fintype.card E)
   obtain ⟨g,hg,e⟩ := all (x,y) (mem_filter.mpr ⟨mem_univ _,ne⟩)
   exact ⟨g,List.mem_toFinset.mpr hg,e⟩
 
-theorem splitting (h : Rich S) (big : 100 ≤ Fintype.card E)
+theorem pair_splitting (h : PairAction S) (big : 100 ≤ Fintype.card E)
     (gap : ∀ a, 20*(targets S (splitLength (Fintype.card E)) B a).card
       ≤ 19*Fintype.card E) :
     Fintype.card S ≤ Fintype.card E ^ (B.card * (300*(Nat.log 2 (Fintype.card E)+1))) := by
@@ -197,6 +243,12 @@ theorem splitting (h : Rich S) (big : 100 ≤ Fintype.card E)
   apply (Fintype.card_le_of_injective f inj).trans
   rw [Fintype.card_fun,Fintype.card_fun,Fintype.card_coe,Fintype.card_coe,← pow_mul]
   exact Nat.pow_le_pow_right (by omega) (Nat.mul_le_mul_left _ size)
+
+theorem splitting (h : Rich S) (big : 100 ≤ Fintype.card E)
+    (gap : ∀ a, 20*(targets S (splitLength (Fintype.card E)) B a).card
+      ≤ 19*Fintype.card E) :
+    Fintype.card S ≤ Fintype.card E ^ (B.card * (300*(Nat.log 2 (Fintype.card E)+1))) :=
+  pair_splitting (h.pairs (by omega)) big gap
 
 end
 end DFA.DiameterProof

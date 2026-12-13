@@ -1,14 +1,14 @@
 # Positive identities and deterministic word separation
 
 Lean 4.19.0 and Mathlib v4.19.0. Start with
-[Structure.lean](DFA/Structure.lean) for the proof from basic facts about
-finite simple groups. The accompanying documents are the
+[Paper.lean](DFA/Paper.lean) and the [verification report](verification.txt).
+The accompanying documents are the
 [manuscript](../quasipolynomial_identities.tex) and the
 [group input note](../group_inputs.tex).
 
-## The statement
+## The statements
 
-`DFA.separation_from_structure` says that for some absolute $c>0$
+`DFA.separation_bound` says that for some absolute $c>0$
 and every sufficiently large $n$, two distinct binary words of length
 $n$, with the same letter counts, require at least
 
@@ -16,28 +16,77 @@ $$\exp\left(c\left(\frac{\log n}{\log\log n}\right)^{1/4}\right)$$
 
 states to separate. It quantifies over Mathlib automata `A : DFA Bool σ`
 on arbitrary finite state types and uses membership in `A.accepts`.
-All logs in this statement are natural. In
-`DFA.superpolylog_from_structure` the exact-length separation number and
-the cost of a single computable sequence of balanced pairs, each divided
-by $(\log n)^a$, tend to infinity for every real $a$.
+All logs in this statement are natural.
 
-**The asymptotic results are conditional.** The input to this proof is
-[`DFA.Verification.StandardData`](DFA/Catalogue.lean). Every nonabelian
-finite simple group must be alternating of degree at least nine or have
-one of the listed sets of data. These consist of order formulas for the
-group and its outer automorphism group and, for groups of Lie type,
-standard subgroups. Section 6 of the note justifies these facts from the
-classification and the literature. This part is outside Lean.
+| Result | Lean statement |
+| --- | --- |
+| Bound on both shortest identity lengths | `DFA.identity_lengths` |
+| Balanced witnesses from every start | `DFA.balanced_identities` |
+| Integer form of the separation estimate | `DFA.integer_separation` |
+| Lower bound for one computable sequence | `DFA.family_bound` |
+| Divergence after division by $(\log n)^a$ for every fixed real $a$ | `DFA.superpolylog` and `DFA.family_superpolylog` |
+
+## External facts
+
+None of the statements above takes a group theorem as an argument.
+The project has two cited mathematical axioms. They are used in
+separate proofs. Each packages several published facts.
+
+* **Main proof.** [`DFA.Cited.finiteSimpleGroups`](DFA/Cited.lean)
+  has type [`DFA.Verification.Coverage`](DFA/Families.lean).
+  Every nonabelian finite simple group is alternating of degree at
+  least nine or has one of the listed sets of data. These are the
+  group and outer automorphism orders and standard realizations
+  for the groups of Lie type. Section 6 of the note explains the
+  classification, models and sources.
+* **Independent comparison.** [`DFA.Cited.subgroupIndices`](DFA/IndexCited.lean)
+  has type [`DFA.Verification.IndexCoverage`](DFA/IndexFormulas.lean).
+  This uses the classification and order data with lower bounds
+  on indices of proper subgroups in place of matrix models. See
+  Appendices A and B of the note. `DFA.Paper` does not import this axiom.
+
+The kernel checks the deductions from the cited facts. Establishing
+the cited facts themselves and matching the Lean formulations to
+the original sources remain external to that check. For example,
+the main proof uses central quotients of classical groups, two root
+subgroups with a specified field action, two Ree direct products,
+and particular matrices in the Suzuki group. It does not assume a
+bound on a permutation degree, a diameter, or a word length.
+
+To inspect just the main proof after building, run
+
+```sh
+lake env lean --stdin <<'LEAN'
+import DFA.Paper
+#check DFA.separation_bound
+#print axioms DFA.separation_bound
+#print DFA.Verification.Coverage
+#print axioms DFA.Verification.Coverage.standard
+LEAN
+```
 
 ## Proof without minimum permutation degrees
 
+* [Elementary](DFA/Elementary.lean) proves generation of the special
+  linear group by elementary matrices and perfectness in dimensions
+  at least three. [DualPairs](DFA/DualPairs.lean),
+  [Hermitian](DFA/Hermitian.lean) and [ClassicalModels](DFA/ClassicalModels.lean)
+  construct the linear subgroups, check preservation of the forms
+  and control the kernel after passing to a central quotient.
+* [ExceptionalModels](DFA/ExceptionalModels.lean) passes from the
+  action of Frobenius on two root subgroups to the fixed copy of
+  the special linear group over the base field. It also handles the
+  two Ree cases. [SuzukiMatrices](DFA/SuzukiMatrices.lean) and
+  [SuzukiModel](DFA/SuzukiModel.lean) construct a faithful affine
+  subgroup from a root matrix and a torus.
+  [Families](DFA/Families.lean) proves `Coverage.standard`, which
+  supplies the intermediate statement `StandardData`.
 * [ClassicalOrders](DFA/ClassicalOrders.lean) contains the exact finite
   list and the order formulas for classical groups. Appendix A of
-  the note gives the finite cases in source order, with links to the
-  ATLAS and GAP tables.
+  the note links the finite cases to the ATLAS and GAP tables.
   [ExceptionalOrders](DFA/ExceptionalOrders.lean) treats exceptional
-  groups. [Catalogue](DFA/Catalogue.lean) specifies the hypothesis and
-  proves the two estimates used in both degree inductions.
+  groups. [Catalogue](DFA/Catalogue.lean) proves the two estimates
+  used in both degree inductions.
 * [OrbitIndex](DFA/OrbitIndex.lean) applies the orbit counting formula
   to the coset action on an arbitrary proper subgroup.
   [ConjugateRows](DFA/ConjugateRows.lean) and
@@ -67,85 +116,66 @@ classification and the literature. This part is outside Lean.
 * [ListAccounting](DFA/ListAccounting.lean), [OrbitRounds](DFA/OrbitRounds.lean),
   [DiameterReduction](DFA/DiameterReduction.lean) and [DiameterRecursion](DFA/DiameterRecursion.lean)
   account for word lengths and finish both inductions.
-  `DFA.helfgott_seress_from_structure` proves the undirected alternating-group
-  diameter bound, uniformly over all generating sets. `DFA.from_structure`
-  concludes `DFA.SharpInput 4`, the dyadic permutation identity estimate.
+  [Structure](DFA/Structure.lean) combines the estimates.
+  `DFA.helfgott_seress` gives the undirected alternating-group
+  diameter estimate uniformly over all generating sets.
+  `DFA.permutation_bound` proves `DFA.SharpInput 4`, the dyadic
+  permutation identity estimate. [MainResults](DFA/MainResults.lean)
+  converts the estimates to real logarithms, and [Paper](DFA/Paper.lean)
+  gives the final theorems.
 
-## Proof with subgroup indices
+## Independent proof of the reference statements
 
-[Classification](DFA/Classification.lean) gives
-`DFA.separation_from_classification` and
-`DFA.superpolylog_from_classification` from a different data set.
-[`DFA.Verification.SimpleGroupData`](DFA/SimpleGroupData.lean) bounds
-the index of each proper subgroup as well as the group and outer
-orders. [TableChecks](DFA/TableChecks.lean) derives Kohl's inequality
-and the sharper degree bound used in Section 5 of the note. The
-diameter proof is shared between the two versions.
-
-## Proof using the three references
-
-[MainResults](DFA/MainResults.lean) also gives `DFA.separation_bound`
-and `DFA.superpolylog` under three explicit hypotheses closer to the
-published statements.
+[ReferenceResults](DFA/ReferenceResults.lean) proves
+`DFA.comparison_results` from the numerical table alone. It is the
+conjunction of the following three statements, with exactly the
+scope needed here.
 
 * [MarotiReference](DFA/MarotiReference.lean) defines `DFA.Reference.Maroti`
-  for primitive actions on more than 64 points, including the action
-  on tuples of subsets.
+  for primitive actions on more than 64 points. It gives the strict
+  order threshold $n^{1+\lfloor\log_2 n\rfloor}$ or an action on tuples
+  of subsets containing all independent even permutations. The stronger
+  product bound in Maróti’s paper and small degrees lie outside this claim.
 * [OuterReference](DFA/OuterReference.lean) defines `DFA.Reference.Kohl`
-  as $2^{|\operatorname{Out}(T)|}<|T|$ for each nonabelian finite simple $T$.
+  as $2^{|\operatorname{Out}(T)|}<|T|$ for every nonabelian finite simple $T$.
 * [DiameterReference](DFA/DiameterReference.lean) defines
   `DFA.Reference.HelfgottSeress` for all sufficiently large alternating
   degrees. Words can use generators and their inverses.
 
-`DFA.from_references` converts the three inputs and proves `DFA.SharpInput 4`.
-The intermediate theorem `DFA.from_tables` takes the classification data
-and the diameter estimate. All routes give the same conclusions through
-`DFA.SharpInput.witnesses`, `DFA.SharpInput.ratios` and
-`DFA.SharpInput.real_identities`. [Audit.lean](Audit.lean) prints the
-hypotheses, conclusions and axiom dependencies.
+[ClassicalIndices](DFA/ClassicalIndices.lean), [ExceptionalIndices](DFA/ExceptionalIndices.lean)
+and [OrderProducts](DFA/OrderProducts.lean) estimate the exact formulas.
+[FiniteRows](DFA/FiniteRows.lean), [LinearRows](DFA/LinearRows.lean),
+[OrthogonalRows](DFA/OrthogonalRows.lean) and [ExceptionalRows](DFA/ExceptionalRows.lean)
+check the numerical inequalities. [IndexDerivation](DFA/IndexDerivation.lean)
+proves `IndexCoverage.actions`, deriving [`ActionData`](DFA/IndexRows.lean)
+and hence [`SimpleGroupData`](DFA/SimpleGroupData.lean).
+[TableChecks](DFA/TableChecks.lean) and [Classification](DFA/Classification.lean)
+use these estimates for the sharper degree bound and the diameter theorem.
 
-## Verification of the three group statements
-
-[MarotiDerivation](DFA/MarotiDerivation.lean) proves
-`DFA.references_from_indices`. Its conclusion is the conjunction of
-the three reference statements above. Its input,
-[`DFA.Verification.ActionData`](DFA/IndexRows.lean), consists of the
-simple group data of Section 5 of the note, the lower bound of 32
-on the order, and the automorphism order and index bounds of
-Section 3.2. These facts about simple groups are external. Appendix A
-links the 32 finite entries to ATLAS orders and GAP character tables.
-Appendix B checks the powers of the field size needed for the index
-bounds in the remaining families.
-
-The proof of `DFA.Verification.ActionData.maroti` recovers the
-strict order bound in degrees above 64 or the full action on tuples
-of subsets, including the independent even permutations. For the
-steps see [BlockIndex](DFA/BlockIndex.lean),
-[ComponentOrders](DFA/ComponentOrders.lean),
-[LocalStabilizer](DFA/LocalStabilizer.lean) and
-[SubsetCoordinates](DFA/SubsetCoordinates.lean). The stronger
-numerical product in Maróti’s original theorem and the small
-degrees lie outside the claim. The diameter statement covers
-alternating groups. The proof in [Structure](DFA/Structure.lean)
-is independent of this extra index data.
+[BlockIndex](DFA/BlockIndex.lean), [ComponentOrders](DFA/ComponentOrders.lean),
+[LocalStabilizer](DFA/LocalStabilizer.lean) and [SubsetCoordinates](DFA/SubsetCoordinates.lean)
+recover the primitive action. [MarotiDerivation](DFA/MarotiDerivation.lean)
+combines the three arguments. `DFA.comparison_bound` then applies
+`DFA.from_references` to give a second proof of `DFA.SharpInput 4`.
+The two proofs share the diameter argument and the identity construction.
 
 ## Numbered results in the group note
 
-The table points to the versions used by the formal proof. In particular,
-Lemma 4.6 in the note treats doubly transitive groups. Its application
-and the Lean statement use groups containing the alternating group.
+The links point to the statements and their proofs. Lemma 4.6 is
+checked for every doubly transitive group of degree at least two,
+with constant $1200$ for both occurrences in the lemma.
 
 | Group note | Step | Lean declarations |
 | --- | --- | --- |
-| 3.1 | Order versus proper subgroup index | [IndexRows](DFA/IndexRows.lean) `ActionRow.price` |
+| 3.1 | Order versus proper subgroup index | [ReferenceResults](DFA/ReferenceResults.lean) `automorphism_index` · [IndexRows](DFA/IndexRows.lean) `ActionRow.price` |
 | 4.1 | Diameter of products with simple factors | [PowerDiameter](DFA/PowerDiameter.lean) `comm_power`, `nonabelian_power`, `alt_power` |
-| 4.2 | Transitive groups | [TransitiveDiameter](DFA/TransitiveDiameter.lean) `transitive_estimate` |
+| 4.2 | Transitive groups | [Paper](DFA/Paper.lean) `transitive_diameter` · [TransitiveDiameter](DFA/TransitiveDiameter.lean) `transitive_estimate` |
 | 4.3 | Small support | [SmallSupport](DFA/SmallSupport.lean) `small_support` |
 | 4.4 | Common centralizer of five words | [Centralizer](DFA/Centralizer.lean) `central_words` |
 | 4.5 | Large alternating action and orbit | [TripleComponents](DFA/TripleComponents.lean) `giant` · [LocalAction](DFA/LocalAction.lean) `layer` · [LayerDescent](DFA/LayerDescent.lean) `Layer.orbit` |
-| 4.6 | Splitting in the alternating group case | [SupportSplit](DFA/SupportSplit.lean) `splitting` |
-| 5.1 | Degree and outer order from index bounds | [TableChecks](DFA/TableChecks.lean) `SimpleGroupData.degree`, `SimpleGroupData.kohl` |
-| 6.1 | Degree from standard subgroups | [Catalogue](DFA/Catalogue.lean) `StandardData.degree` |
+| 4.6 | Splitting under double transitivity | [SplittingBound](DFA/SplittingBound.lean) `splitting_log` · [SupportSplit](DFA/SupportSplit.lean) `pair_splitting` |
+| 5.1 | Degree and outer order from index bounds | [ReferenceResults](DFA/ReferenceResults.lean) `index_estimates` · [TableChecks](DFA/TableChecks.lean) `SimpleGroupData.degree`, `SimpleGroupData.kohl` |
+| 6.1 | Degree from standard subgroups | [Paper](DFA/Paper.lean) `simple_degree` · [Catalogue](DFA/Catalogue.lean) `StandardData.degree` |
 
 ## Reproduce the verification
 
@@ -182,13 +212,21 @@ project module with automatic implicit parameters disabled and warnings
 treated as errors, then runs the audit and [Replay.lean](Replay.lean).
 Replay enumerates declarations by their defining modules, covering
 every theorem in the project, including private and generated lemmas.
-It checks the combined axiom dependencies and replays the logical
-declarations and their dependencies in a new Lean kernel environment
-starting with `Init.Prelude`. The only permitted axioms are `propext`,
-`Classical.choice` and `Quot.sound`. No external mathematical hypothesis
-is installed as an axiom. The replay skips compiler-generated unsafe
-code and rejects any proof dependency on unsafe or partial declarations.
-It uses the same trusted Lean kernel and prelude.
+It checks the name, defining module and full type of both cited axioms.
+It traverses the dependencies of each of the 12 main results and 5
+comparison results and checks them against the two separate lists.
+Apart from `propext`, `Classical.choice` and `Quot.sound`, each result
+must use exactly the indicated axiom. The remaining proof modules
+use only the three foundations, including the proofs of the intermediate
+implications with their inputs abstracted. [Audit.lean](Audit.lean)
+prints the actual statements, definitions and axiom dependencies.
+
+Replay checks the logical declarations and their dependencies in a
+fresh Lean kernel environment starting with `Init.Prelude`. The two
+cited axioms are accepted as axioms during replay. Compiler-generated
+unsafe code is skipped and the checker rejects any proof dependency
+on unsafe or partial declarations beyond the prelude. It uses the
+same trusted Lean kernel and prelude.
 
 The short list of named results in `Replay.lean` checks that the
 expected entry points are still present. The number of theorem
@@ -208,8 +246,8 @@ The names are given without the enclosing namespaces.
 
 | Paper | Step | Lean declarations |
 | --- | --- | --- |
-| 1.1 | All sufficiently large lengths | [Structure](DFA/Structure.lean) `separation_from_structure`, `superpolylog_from_structure` · [MainResults](DFA/MainResults.lean) `separation_bound` |
-| 1.2, 2.1–2.2 | Length estimates and the transfer | [Transfer](DFA/Transfer.lean) `regularizer_bound`, `shortest_transfer` · [SharpThree](DFA/SharpThree.lean) `direct_input` · [IdentityBounds](DFA/IdentityBounds.lean) `SharpInput.real_identities` |
+| 1.1 | All sufficiently large lengths | [Paper](DFA/Paper.lean) `separation_bound`, `superpolylog`, `family_bound`, `family_superpolylog` |
+| 1.2, 2.1–2.2 | Length estimates and the transfer | [Paper](DFA/Paper.lean) `identity_lengths`, `balanced_identities` · [Transfer](DFA/Transfer.lean) `regularizer_bound`, `shortest_transfer` · [SharpThree](DFA/SharpThree.lean) `direct_input` · [IdentityBounds](DFA/IdentityBounds.lean) `SharpInput.real_identities` |
 | 2.3–2.4 | Common lists and stopped walks | [Averages](DFA/Averages.lean) `covers` · [LocalMoves](DFA/LocalMoves.lean) `descent` · [StoppedWalk](DFA/StoppedWalk.lean) `local_lists` |
 | 2.5–2.7 | Contraction, counts and a stable image | [LocalMoves](DFA/LocalMoves.lean) `contract`, `test_menu` · [Regularizer](DFA/Regularizer.lean) `common_gain`, `advance_twice`, `stable_word` |
 | 3.1–3.2 | Escape from a subgroup and the common replacement | [Mixing](DFA/Mixing.lean) `short_shift` · [Isolation](DFA/Isolation.lean) `escape` · [Differences](DFA/Differences.lean) `normal_replacement`, `quotient_replacement` |
@@ -229,7 +267,7 @@ The names are given without the enclosing namespaces.
 | Sections 11–13 | Leaves, offsets and rows | [LocalSignals](DFA/LocalSignals.lean) `literal_leaves` · [Residues](DFA/Residues.lean) `universal_gaps` · [RowLayout](DFA/RowLayout.lean) `avoiding_rows` · [Rows](DFA/Rows.lean) `See.right` |
 | Sections 12–13 | Merging schedules | [Requests](DFA/Requests.lean) `one_mask` · [Sheets](DFA/Sheets.lean) `one_mask` |
 | Section 14 | Total expanded length and agreement | [Summation](DFA/Summation.lean) `level_cost` · [Calendar](DFA/Calendar.lean) `direct_cost` · [SharpThree](DFA/SharpThree.lean) `direct_agreement` |
-| Section 15 | Extrema, balanced search and limits | [Search](DFA/Search.lean) `price_minimal` · [Inversion](DFA/Inversion.lean) `bounds` · [Automata](DFA/Automata.lean) `exact_extremum`, `Search.le_card` · [MainResults](DFA/MainResults.lean) `SharpInput.ratios` |
+| Section 15 | Extrema, balanced search and limits | [Search](DFA/Search.lean) `price_minimal` · [Inversion](DFA/Inversion.lean) `bounds` · [Automata](DFA/Automata.lean) `exact_extremum`, `Search.le_card` · [MainResults](DFA/MainResults.lean) `SharpInput.ratios` · [Paper](DFA/Paper.lean) `integer_separation` |
 
 The entries track the proof of the two main theorems. Some arguments
 are split across files or use different parameters. Lean uses inverse
@@ -253,14 +291,14 @@ $(t+1)2^{O((b+D)\log(b+2))}$. This rounding explains both the
 dependence on circuit depth and the linear dependence on word length.
 
 `DFA.shortest_transfer` proves the two-sided comparison between the
-shortest identity lengths without the group hypotheses.
+shortest identity lengths using only the usual Lean foundations.
 `DFA.exact_extremum` and `DFA.separation_threshold` identify the maximum
 of the least separating state counts and its relation to identity length.
 `DFA.Search.pair` computes a single balanced pair for each $n\ge2$ by
 maximizing at half the length, swapping the blocks and padding if needed.
 `DFA.Search.bounds` brackets its exact cost between the unrestricted
 extrema at $\lfloor n/2\rfloor$ and $n$. These finite statements also
-have no group hypotheses.
+use only the usual Lean foundations.
 
 To reproduce the length-eight example in Section 15.1 after `lake build DFA`, run
 

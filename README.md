@@ -40,33 +40,40 @@ and for permutations on $k$ points, respectively.
 
 ## What Lean verifies
 
-The transfer, the exact relationship between separation and identity
-length, and the finite witness search are proved without group theory
-hypotheses. The asymptotic lower bound has explicit external inputs.
+Start with [Paper.lean](lean/DFA/Paper.lean).
+`DFA.separation_bound` gives the bound for every sufficiently large
+length using Mathlib's `DFA.accepts`. `DFA.superpolylog` proves the
+limit for every real exponent. `DFA.identity_lengths` bounds both
+shortest lengths and `DFA.balanced_identities` gives witnesses.
+None of these statements takes group-theoretic arguments.
 
-The main formal proof starts from
-[`DFA.Verification.StandardData`](lean/DFA/Catalogue.lean).
-This hypothesis specifies which families cover the nonabelian finite
-simple groups, their group and outer automorphism orders, and certain
-standard subgroups. The [companion note](pdf/group_inputs.pdf) gives
-the mathematical justification in Section 6. These facts, including
-the classification of finite simple groups, remain outside Lean.
+**What the main proof trusts.** The one external mathematical axiom,
+[`DFA.Cited.finiteSimpleGroups`](lean/DFA/Cited.lean), collects the
+classification of nonabelian finite simple groups, group and outer
+automorphism orders, and standard realizations. Its
+[precise statement](lean/DFA/Families.lean) specifies each family.
+Section 6 of the [companion note](pdf/group_inputs.pdf) explains
+the sources and the matrix models. These cited facts remain external.
 
-From these inputs Lean derives the subgroup index estimate by counting
-fixed points, proves the primitive action reduction and the alternating
-group diameter bound, and checks the remaining argument through
-Mathlib's `DFA.accepts`. Start with
-[`DFA.separation_from_structure` and `DFA.superpolylog_from_structure`](lean/DFA/Structure.lean).
-A separate [proof from three references](lean/DFA/MainResults.lean)
-uses the results of Maróti, Kohl, and Helfgott and Seress directly.
+**What follows in Lean.** From the models Lean constructs the linear
+and affine subgroups used to count fixed points on cosets. It derives
+Kohl's outer automorphism inequality, a primitive action reduction
+and the alternating-group diameter estimate of Helfgott and Seress.
+It then proves the identity and DFA bounds. The transfer, the exact
+relationship between separation and identity length, and the finite
+witness search use only Lean's usual foundations.
 
-For a check of all three group statements in the forms used by the
-paper, see [`DFA.references_from_indices`](lean/DFA/MarotiDerivation.lean).
-That proof uses the [order and subgroup index data](lean/DFA/IndexRows.lean)
-described in Sections 3 and 5 of the companion note. It includes
-the full action on tuples of subsets in the primitive case.
-Appendices A and B give the sources for the finite cases and the
-calculations behind the index bounds for groups of Lie type.
+**Independent comparison.** [ReferenceResults.lean](lean/DFA/ReferenceResults.lean)
+derives the statements of Maróti, Kohl, and Helfgott and Seress in
+the forms used here, including the action on tuples of subsets.
+Its own [cited axiom](lean/DFA/IndexCited.lean) combines the
+classification and orders with [subgroup index bounds](lean/DFA/IndexFormulas.lean)
+from Appendices A and B. This comparison gives a second proof of the
+permutation estimate. The main proof uses no subgroup index tables.
+
+The [verification report](lean/verification.txt) lists the dependencies
+of each public theorem. The kernel replay checks that the two sets of
+results each use exactly their intended external axiom.
 
 ## Reproduce the checks
 

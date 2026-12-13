@@ -207,11 +207,12 @@ theorem \cite{Maroti}, Kohl's outer automorphism bound \cite{Kohl},
 and the alternating-group diameter theorem of Helfgott and Seress
 \cite{HS}. They use the classification of finite simple groups.
 The transfer \eqref{eq:transferbound} is independent of them.
-A second proof in Lean starts with orders and standard subgroups
-of finite simple groups. It includes the diameter argument and
-avoids minimum permutation degree tables
-(Section~\ref{sec:verification}). The length bounds concern the
-resulting words. The searches for common choices can take much longer.
+The main Lean proof starts from the classification, order formulas
+and standard group models. It constructs the subgroups it needs,
+derives the diameter estimate and avoids tables of minimum
+permutation degrees (Section~\ref{sec:verification}).
+The length bounds concern the resulting words. The searches for
+common choices can take much longer.
 
 \begingroup
 \makeatletter
@@ -3121,68 +3122,64 @@ n/(\log\log n)^5$ does. Thresholds can depend on~$c$.
 
 \subsection{Formal statements}
 
-The accompanying Lean~4 project proves the transfer and the
-identity--separation equivalence without hypotheses from finite
-group theory. For the full bound the theorem
-\texttt{DFA.separation\_bound} in \texttt{MainResults.lean} takes
-the following three explicit hypotheses as arguments.
+In the Lean~4 file \texttt{lean/DFA/Paper.lean}, both main
+theorems are stated without group-theoretic arguments.
+Theorem~1.1 appears as \texttt{DFA.separation\_bound}, with
+Mathlib's \texttt{DFA.accepts} for arbitrary finite state types,
+starts and accepting sets. Theorem~1.2 appears as
+\texttt{DFA.identity\_lengths}, bounding $h_S(k)$ and $h_T(k)$
+for all sufficiently large $k$. The theorem \texttt{DFA.balanced\_identities}
+also gives balanced witnesses acting identically from every start.
 
-\begin{enumerate}
-\item For $n>64$, a primitive subgroup $G$ of $\Sym_n$ has order
-less than $n^{1+\lfloor\log_2 n\rfloor}$ or acts on tuples of
-subsets as in Theorem~1.1(i) of \cite{Maroti}, containing the
-alternating base group. The four Mathieu exceptions have degree at most~24.
-\item For nonabelian finite simple $T$,
-$|\operatorname{Out}(T)|<\log_2|T|$ \cite{Kohl}.
-\item Helfgott and Seress \cite{HS} bound the undirected Cayley
-diameter of $\A_d$ by $\exp(O((\log d)^4\log\log d))$ with a
-constant independent of the generating set.
-\end{enumerate}
+These proofs use one external mathematical axiom,
+\texttt{DFA.Cited.finiteSimpleGroups}. It collects several results
+from the literature. The statement in \texttt{Families.lean} gives
+the classification of nonabelian finite simple groups in the form
+needed here, with formulas for group and outer automorphism orders
+and standard realizations of the groups of Lie type. The sources
+for its clauses are in \texttt{Cited.lean} and Section~6 of the
+companion note \emph{The group-theoretic inputs to deterministic
+word separation}.
 
-The file \texttt{lean/Audit.lean} displays the statements and their
-axiom dependencies. The integral form of the main estimate, in
-\texttt{DFA.direct\_separation}, uses
-$L(n)=\lfloor\log_2 n\rfloor$ and proves that for an absolute $C$
-and every sufficiently large $n$,
+From these facts Lean constructs the linear and affine subgroups
+used to count fixed points on cosets. This gives a bound on simple
+groups in terms of their permutation degree. Lean proves Kohl's
+inequality \cite{Kohl}, a reduction by component orbits in place of
+the primitive-group theorem and the alternating-group diameter
+estimate of Helfgott and Seress \cite{HS}. The transfer and the
+identity--separation equivalence use no external group results.
+
+An independent comparison uses the axiom
+\texttt{DFA.Cited.subgroupIndices}. It combines the classification
+and orders with lower bounds on proper subgroup indices.
+The sources are in \texttt{IndexCited.lean} and Appendices~A and~B
+of the note. From these data \texttt{DFA.comparison\_results}
+derives all three results in the forms used here. This includes
+Mar\'oti's alternative \cite{Maroti} in degree $n>64$ with
+the order threshold $n^{1+\lfloor\log_2 n\rfloor}$ and the action
+on tuples of subsets. The main proof uses no index tables.
+
+For $L(n)=\lfloor\log_2 n\rfloor$ the integral form
+\texttt{DFA.integer\_separation} gives an absolute $C$ such that,
+for every sufficiently large $n$,
 \[
              L(n)< C\,L(\Sep_{=}(n))^4\,(1+L(L(n))).
 \]
-The code uses inverse transitions to implement the right-action
-convention in groups of permutations with ordinary function
-composition. Its natural comparison allows degrees through $2^{g+4}$,
-which ensures a nonempty family even at the smallest scale. This
-changes only absolute constants in the cost. The project also
-checks the finite search for the balanced sequence, including
-the comparison with the unrestricted extremum at half the length.
+The code implements right actions by inverse permutations under
+ordinary function composition. The natural comparison allows
+degrees through $2^{g+4}$, ensuring a nonempty family even at the
+smallest scale. This changes only absolute constants in the cost.
 
 The theorem \texttt{DFA.exact\_extremum} identifies the separation
 number for $n>0$ with the maximum of the minima defined using
-Mathlib's \texttt{DFA.accepts}. The final lower bound applies to
-every finite state type, every start and every accepting set.
-The theorem \texttt{DFA.superpolylog} states the limit for arbitrary
-real exponents. The proof of \texttt{DFA.SharpInput.real\_identities}
-also gives the balanced identities for all sufficiently large
-degrees in the natural-logarithm form of \eqref{eq:permbound}.
-
-A second proof starts with the classification of finite simple
-groups, the order formulas for the groups and their outer
-automorphism groups, and certain standard subgroups. The hypothesis
-\texttt{DFA.Verification.StandardData} in \texttt{Catalogue.lean}
-lists exactly what is needed. An orbit count on cosets gives a
-sufficient lower bound on proper subgroup indices. Lean checks
-this argument, the numerical inequalities, a replacement for the
-primitive-group reduction, and the alternating-group diameter
-estimate. The resulting theorems are
-\texttt{DFA.separation\_from\_structure} and
-\texttt{DFA.superpolylog\_from\_structure} in \texttt{Structure.lean}.
-
-The companion note \emph{The group-theoretic inputs to deterministic
-word separation} checks the references and gives this derivation.
-It also describes a proof from order and subgroup index tables.
-From those data, \texttt{DFA.references\_from\_indices} proves all
-three group statements above in the forms used here, including the
-action on tuples of subsets. The classification and the listed
-simple group facts remain external to the Lean proofs.
+\texttt{DFA.accepts}. Lean checks the finite search above, including
+the comparison at half the length. The theorems
+\texttt{DFA.family\_superpolylog} and \texttt{DFA.superpolylog}
+prove the two limits for arbitrary real exponents.
+The file \texttt{lean/Audit.lean} displays the statements and
+their axiom dependencies. The kernel replay checks every theorem
+and records which cited axiom each main result uses. The cited
+facts themselves remain external.
 
 \paragraph{AI disclosure.}
 The argument was developed with OpenAI's ChatGPT and Codex in

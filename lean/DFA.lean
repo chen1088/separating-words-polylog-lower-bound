@@ -7,6 +7,7 @@ import DFA.SparseDescent
 import DFA.DiameterRecursion
 import DFA.OrbitRounds
 import DFA.SupportSplit
+import DFA.SplittingBound
 import DFA.MainResults
 import DFA.SmallSupport
 import DFA.InstructionPaths
@@ -32,9 +33,11 @@ import DFA.ExceptionalOrders
 import DFA.LinearBlock
 import DFA.Catalogue
 import DFA.Structure
+import DFA.Paper
 import DFA.BlockIndex
 import DFA.IndexRows
 import DFA.ComponentOrders
 import DFA.LocalStabilizer
 import DFA.SubsetCoordinates
 import DFA.MarotiDerivation
+import DFA.ReferenceResults

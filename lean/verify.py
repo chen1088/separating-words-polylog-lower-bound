@@ -39,9 +39,43 @@ def verify(directory: Path) -> tuple[int, int, int]:
     total = sum(int(count) for _, count in entries)
     if total < len(chosen):
         raise ValueError("Too few theorem declarations in the kernel replay.")
-    deps = re.findall(r"^Combined axiom dependencies: #\[(.*?)\]$", report, re.M)
-    if len(deps) != 1 or not set(deps[0].split(", ")) <= {"Classical.choice", "propext", "Quot.sound"}:
-        raise ValueError("Missing or unexpected axiom dependencies.")
+    # Read the same list of public statements that Replay checks one at a time.
+    replay_src = (base / "Replay.lean").read_text()
+    main = "DFA.Cited.finiteSimpleGroups"
+    table = "DFA.Cited.subgroupIndices"
+    statements = {
+        main: ("DFA.Cited", "DFA.Verification.Coverage"),
+        table: ("DFA.IndexCited", "DFA.Verification.IndexCoverage"),
+    }
+    cited = re.findall(r"^Cited axiom (\S+) in (\S+) has type (\S+)$", report, re.M)
+    if len(cited) != 2 or {n: (owner, prop) for n, owner, prop in cited} != statements:
+        raise ValueError("Wrong external axiom declarations or types.")
+    foundations = {"Classical.choice", "propext", "Quot.sound"}
+    expected_deps = {"Core": set(), "Paper": {main}, "Comparison": {table},
+                     "Combined": {main, table}}
+    for group, external in (("mainResults", main), ("tableResults", table)):
+        block = replay_src.split(f"def {group} : List Name :=", 1)[1].split("]", 1)[0]
+        public = re.findall(r"\x60(DFA(?:\.\w+)+)", block)
+        if not public or not set(public) <= set(chosen):
+            raise ValueError(f"Missing public results for {group}.")
+        for name in public:
+            label = "Theorem " + name
+            if label in expected_deps:
+                raise ValueError(f"Duplicate result {name}.")
+            expected_deps[label] = {external}
+    deps = re.findall(r"^(.+?) axiom dependencies: #\[(.*?)\]$", report, re.M)
+    if len(deps) != len(expected_deps) or {name for name, _ in deps} != set(expected_deps):
+        raise ValueError("Incomplete axiom checks.")
+    for label, names in deps:
+        actual = set(names.split(", ")) if names else set()
+        if actual - foundations != expected_deps[label]:
+            raise ValueError(f"Unexpected axiom dependencies for {label}.")
+        if label.startswith("Theorem "):
+            name = label.removeprefix("Theorem ")
+            printed = re.findall(rf"^'{re.escape(name)}' depends on axioms:\s*\[([^\]]*)\]",
+                                 report, re.M)
+            if len(printed) != 1 or set(re.split(r",\s*", printed[0].strip())) != actual:
+                raise ValueError(f"The Lean audit differs from the replay for {name}.")
     expected = (r"Replaying (\d+) declarations beyond Init\.Prelude\n"
                 rf"Kernel replay accepted all {total} theorem declarations in {len(modules)} project modules\.\n"
                 r"Clean build and kernel replay passed\.\s*\Z")
