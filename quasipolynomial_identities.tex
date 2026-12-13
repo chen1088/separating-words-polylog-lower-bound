@@ -316,8 +316,8 @@ permutation identity and prefix $W$. To find $W$ we repeatedly change
 the alphabet, retaining three distinguished words. A stopped walk
 supplies a list of local moves. Inserting the moves at common positions
 halves a measure of the incompleteness of the strongly connected
-components. Once every component is complete, two counts into one
-unchanged fiber certify a permutation action.
+components. Once every component is complete, we prove bijectivity
+by comparing how many states from each of two sets reach a common target set.
 
 \paragraph{Groups.}
 Factoring out $x$ leaves conjugates at prescribed times. For example,
@@ -411,10 +411,15 @@ use the linked text or the journal pagination.
 \section{A common return word for transformations}\label{sec:transfer}
 
 A \emph{binary table} is a nonempty finite state set $E$ with two
-maps $x,y:E\to E$. It records the transitions of a complete DFA
-before we choose a start or an accepting set. Words act in reading
-order. For $S\subseteq E$ and a word $W$ write
-$SW=\{aW:a\in S\}$, and let $\eps$ denote the empty word.
+maps $x,y:E\to E$. It records the transitions of a complete DFA.
+Words act in reading order, and $\eps$ is the empty word.
+For $S\subseteq E$ and a word $W$ write $SW=\{aW:a\in S\}$.
+The \emph{preimage} (or \emph{fiber}) of $z\in E$ under $W$ in $S$
+is the set $\{a\in S:aW=z\}$ of all starting states in $S$ from which
+reading $W$ leads to $z$ \cite[Section~1]{Szykula}.
+As $z$ ranges over $SW$, these sets partition $S$ into the
+\emph{kernel classes} of $W$ on $S$ \cite[Section~3]{MPV}.
+
 Fix $k\ge 2$ and put $r=\lceil\log_2 k\rceil$.
 
 \begin{theorem}[A common return word]\label{th:regularizer}
@@ -475,11 +480,10 @@ rank is one. A word of rank one must send the empty prefix there too,
 and hence must contain $z$. A universal minimum-rank word must therefore
 contain all $2^{k-1}$ patterns and have length at least $2^{k-1}+k-2$.
 
-For the corollary we only need $a=x,y$. We keep $a=\eps$ as well
-to certify that the local images we find cover $EW$ exactly. This
-leaves us free to change the other moves. First we make every
-strongly connected component of a new graph complete. Then we
-compare two counts on one unchanged fiber to force bijectivity.
+The corollary needs only $a=x,y$. We keep $a=\eps$ to show that the
+local images cover $EW$ exactly. We first make each strongly connected
+component of a new graph complete, then prove bijectivity by comparing
+two counts on a common kernel class.
 
 \paragraph{Fixing the state set.}
 Work on a fixed set of size $k$. All word lists will be chosen simultaneously for
@@ -809,8 +813,9 @@ Any further extension can only decrease the image size, so
 $|CZ'|\le |I|$.
 
 \emph{Choosing $V$.} We use the singleton-preimage argument for
-avoiding words \cite[Lemmas~7--8]{Szykula}. Prepending a word that
-misses a unique preimage removes its output. We can only omit points
+avoiding words \cite[Lemmas~7--8]{Szykula}. If only one state leads to
+an output, prepending a word that misses that state removes the output.
+We can only omit points
 missed by a member of our common list, so we keep track of exactly
 those points. Form the common set of words
 \[
@@ -820,10 +825,11 @@ including the choice $U_j=\eps$. Let $D$ consist of the points
 of $S$ missed by at least one $Sh$ with $h\in\cH$.
 Starting with the empty word, now
 \emph{prepend} uniform choices from $\cH$. If the current word $V$ maps $S$ onto
-$|S|-e$ points, at least $|S|-2e$ of those outputs have a unique preimage in $S$.
-Indeed the remaining fibers each use at least two inputs.
+$|S|-e$ points, at least $|S|-2e$ kernel classes of $V$ on $S$ are singletons.
+Indeed each larger class uses at least one of the $e$ inputs left
+after choosing one per class.
 
-If $|D|>2e$, one of the unique preimages belongs to $D$. Some $h\in\cH$ misses it,
+If $|D|>2e$, some state in $D$ forms a singleton class. Some $h\in\cH$ misses it,
 so $ShV\subsetneq SV$. Prepending any $h$ never increases the image, since
 $Sh\subseteq S$. Until $|D|\le 2e$, the probability of a drop
 is at least $1/|\cH|$. The potential argument after
@@ -845,18 +851,19 @@ at most $k^{18}+1$ blocks. In total we append at most
 $k^{18}+k^{37}(k^{18}+1)\le k^{60}$ blocks.
 \end{proof}
 
-\subsection{An unchanged fiber forces a permutation}
+\subsection{An unchanged kernel class forces a permutation}
 
-The sets $I$ in successive extensions may differ. To compare
-their sizes by Lemma~\ref{lem:count}, we need a single target set
-$L$ for both counts. A fiber of $Z$ that survives the extension
-without merging with another fiber will serve.
+Appending a word to $Z$ can merge kernel classes on $C$ but cannot
+split them. A class that does not merge consists of the same starting
+states even if its output changes. We use this class as the common
+target $L$ in Lemma~\ref{lem:count} to compare the sets $I$ from
+successive extensions.
 
-\begin{lemma}[Stability from an unchanged fiber]\label{lem:unchanged}
+\begin{lemma}[Stability from an unchanged kernel class]\label{lem:unchanged}
 \resultmark{Lemma}
-Extend $Z$ to $Z'$ and then to $Z''$ as in Lemma~\ref{lem:gain}.
-On any closed component $C$, if $4|CZ''|>3|CZ|$, then every $fZ'$,
-$f\in\cF$, permutes $CZ'$.
+Extend $Z$ twice as in Lemma~\ref{lem:gain}, obtaining $Z'$ and $Z''$.
+If $4|CZ''|>3|CZ|$ on a closed component $C$, then each $fZ'$ with
+$f\in\cF$ permutes $CZ'$.
 \end{lemma}
 \begin{proof}
 Write $S=CZ$, $S'=CZ'$ and take $I,I'$ from the two applications
@@ -864,20 +871,20 @@ of Lemma~\ref{lem:gain}. Let $D$ be the points of $S$ missed by
 some $IfZ$, and $D'$ the points of $S'$ missed by some $I'fZ'$.
 Put $s=|S|$, $s'=|S'|$ and $s''=|CZ''|$, so
 $s\ge s'\ge s''$. Write $Z'=Zw$. Of the $s'$ outputs in $Sw=CZ'$,
-at least $2s'-s$ have a single preimage in $S$, since each other
+at least $2s'-s$ have a singleton preimage in $S$, since each other
 output uses at least two inputs. The number in $Dw\cup D'$ is at most
 \[
           |D|+|D'|\le 2(s-s'')<2s''-s\le 2s'-s .
 \]
-Choose a remaining singleton output $z'$ and let $z$ be
-its preimage. Thus $z\notin D$ and $z'\notin D'$. For every $a\in C$,
+Choose $z'\notin Dw\cup D'$ with preimage $\{z\}$ under $w$ in $S$.
+Then $z\notin D$. For $a\in C$, the state $aZ$ lies in $S$, so
+$aZ'=z'$ exactly when $aZ=z$. Thus $Z$ and $Z'$ share the kernel class
 \[
-                                 aZ=z\quad\Longleftrightarrow\quad aZ'=z'.
+               L=\{a\in C:aZ=z\}=\{a\in C:aZ'=z'\}.
 \]
-The reverse implication uses $aZ\in S$ and uniqueness. Denote the common
-fiber in $C$ by $L$. For each $f$, exactly one point of $I$ maps
-to $z$ under $fZ$, by the choice of $z$ and injectivity. Its
-image under $f$ therefore lies in $L$. The same argument with
+For each $f\in\cF$, exactly one point of $I$ maps to $z$ under $fZ$,
+by the choice of $z$ and injectivity. Equivalently, $f$ sends exactly
+one point of $I$ into $L$. The same argument with
 $I',z',Z'$ gives
 \[
                  N_{I,L}(f)=N_{I',L}(f)=1\qquad(f\in\cF).
