@@ -317,7 +317,7 @@ budget. The formal proof fixes a budget sufficient for the comparison.
 | Lemma 2.7 | Entry into closed components | LocalMoves [`enter_all`](DFA/LocalMoves.lean#L285) |
 | Lemma 2.8 | Comparing sizes by counts | LocalMoves [`same_size`](DFA/LocalMoves.lean#L527), [`test_menu`](DFA/LocalMoves.lean#L604) |
 | Lemma 2.9 | Injectivity and omitted points | Regularizer [`common_gain`](DFA/Regularizer.lean#L413) |
-| Lemma 2.10 | Stability from an unchanged fiber | Regularizer [`shared_single`](DFA/Regularizer.lean#L478), [`same_fiber`](DFA/Regularizer.lean#L491), [`stabilize`](DFA/Regularizer.lean#L502) |
+| Lemma 2.10 | Stability from an unchanged kernel class | Regularizer [`shared_single`](DFA/Regularizer.lean#L478), [`same_fiber`](DFA/Regularizer.lean#L491), [`stabilize`](DFA/Regularizer.lean#L502) |
 | Lemma 2.11 | Simultaneous stabilization | Regularizer [`Stable.persists`](DFA/Regularizer.lean#L219), [`advance_twice`](DFA/Regularizer.lean#L540), [`advance_six`](DFA/Regularizer.lean#L555), [`stable_word`](DFA/Regularizer.lean#L575) |
 | Lemma 3.1 | Consecutive generators for the difference group | Differences [`diff_min`](DFA/Differences.lean#L234), [`diff_normal`](DFA/Differences.lean#L259) · Preparation [`window_generates`](DFA/Preparation.lean#L144) |
 | Lemma 3.2 | Escaping a subgroup by conjugation | Mixing [`short_shift`](DFA/Mixing.lean#L427) · Isolation [`escape`](DFA/Isolation.lean#L403) |
@@ -357,10 +357,16 @@ budget. The formal proof fixes a budget sufficient for the comparison.
 | Corollary 8.7 | First matching value | Coordinates [`Context.first`](DFA/Coordinates.lean#L114) |
 | Corollary 8.8 | Conjugator recovery | BoundedInverse [`Context.recover`](DFA/BoundedInverse.lean#L201) |
 | Lemma 8.9 | A common inverse template | BoundedInverse [`Context.recipe`](DFA/BoundedInverse.lean#L264) |
-| Lemma 9.1 | A signature that detects the period | Signatures [`same_signature`](DFA/Signatures.lean#L382), [`key_iff`](DFA/Signatures.lean#L502), [`canonical`](DFA/Signatures.lean#L525) · Windows [`key_iff`](DFA/Windows.lean#L211), [`normalize`](DFA/Windows.lean#L231) |
-| Lemma 9.2 | Signed operations in a fixed model | Grid [`natural_test`](DFA/Grid.lean#L365) · NaturalMixed [`natural_power`](DFA/NaturalMixed.lean#L309), [`spell_slots`](DFA/NaturalMixed.lean#L409) |
-| Proposition 9.3 | Reading a natural request | WindowSelection [`seat_gate`](DFA/WindowSelection.lean#L225), [`local_inputs`](DFA/WindowSelection.lean#L353) · Grid [`Term.cost`](DFA/Grid.lean#L424) · Signatures [`form_cost`](DFA/Signatures.lean#L61) |
-| Proposition 9.4 | Reading a bounded request | Windows [`Context.read`](DFA/Windows.lean#L280) · WindowTests [`public_known`](DFA/WindowTests.lean#L327), [`test_focus`](DFA/WindowTests.lean#L408), [`read_target`](DFA/WindowTests.lean#L455) |
+| Proposition 9.1 | Undoing the preceding mark | Signatures [`opposite_form`](DFA/Signatures.lean#L78), [`first_mark`](DFA/Signatures.lean#L83) · Sheets [`mark_known`](DFA/Sheets.lean#L325), [`mark_done`](DFA/Sheets.lean#L332) · Apply the reading bounds of Propositions 9.9 and 9.10 |
+| Lemma 9.2 | Recognizing a generating window | GroupInputs [`natural_book`](DFA/GroupInputs.lean#L87) · Signatures [`sign_test`](DFA/Signatures.lean#L371), [`same_signature`](DFA/Signatures.lean#L382) · Coordinates [`diagram_iso`](DFA/Coordinates.lean#L27), [`pattern_eq`](DFA/Coordinates.lean#L62) |
+| Lemma 9.3 | Detecting a return | SimpleRounds [`project_distinct`](DFA/SimpleRounds.lean#L72) · Signatures [`key_iff`](DFA/Signatures.lean#L502), [`canonical`](DFA/Signatures.lean#L525) · Windows [`key_iff`](DFA/Windows.lean#L211), [`normalize`](DFA/Windows.lean#L231) |
+| Lemma 9.4 | Recovering the return element and the entries | WindowSelection [`anchor_return`](DFA/WindowSelection.lean#L282), [`chosen_turn`](DFA/WindowSelection.lean#L298), [`from_next`](DFA/WindowSelection.lean#L324), [`chosen_letter`](DFA/WindowSelection.lean#L336) · Windows [`Context.read`](DFA/Windows.lean#L280) · WindowTests [`public_known`](DFA/WindowTests.lean#L327) |
+| Lemma 9.5 | Concatenating schedules | Residues [`join`](DFA/Residues.lean#L97) · Signatures [`read_at`](DFA/Signatures.lean#L470) · Grid [`rotate_pow`](DFA/Grid.lean#L590), [`rotate_period`](DFA/Grid.lean#L598), [`Form.undo`](DFA/Grid.lean#L511) |
+| Lemma 9.6 | Testing the period and phase | WindowSelection [`seat_gate`](DFA/WindowSelection.lean#L225) · Coordinates [`Context.least`](DFA/Coordinates.lean#L199) · WindowTests [`located`](DFA/WindowTests.lean#L85), [`test_focus`](DFA/WindowTests.lean#L408) |
+| Lemma 9.7 | Conditional values in the fixed model | Grid [`natural_test`](DFA/Grid.lean#L365), [`circuit`](DFA/Grid.lean#L254), [`Gate.apply`](DFA/Grid.lean#L274) |
+| Lemma 9.8 | Powers and individual factors | NaturalMixed [`natural_power`](DFA/NaturalMixed.lean#L309), [`spell_slots`](DFA/NaturalMixed.lean#L409) |
+| Proposition 9.9 | Reading a natural request | WindowSelection [`local_inputs`](DFA/WindowSelection.lean#L353), [`upper_local`](DFA/WindowSelection.lean#L405) · Grid [`Term.cost`](DFA/Grid.lean#L424) · Signatures [`form_cost`](DFA/Signatures.lean#L61) |
+| Proposition 9.10 | Reading a bounded request | WindowTests [`public_known`](DFA/WindowTests.lean#L327), [`test_focus`](DFA/WindowTests.lean#L408), [`read_target`](DFA/WindowTests.lean#L455) |
 | Lemma 10.1 | A shallow tree of periods | Periods [`narrow_tree`](DFA/Periods.lean#L352), [`narrowWidth`](DFA/Periods.lean#L198) |
 | Lemma 10.2 | A leaf from frequent primes | Splitting [`low_leaf`](DFA/Splitting.lean#L686), [`low_recurs`](DFA/Splitting.lean#L689), [`other_avoids`](DFA/Splitting.lean#L695), [`nth_upper`](DFA/Splitting.lean#L633) · Periods [`multiples_narrow`](DFA/Periods.lean#L243) |
 | Lemma 10.3 | A balanced split by quadratic residues | Splitting [`random_cut`](DFA/Splitting.lean#L372), [`blocker_bounds`](DFA/Splitting.lean#L265), [`balanced`](DFA/Splitting.lean#L204) |
@@ -383,6 +389,14 @@ comparisons in Section 4.4. [SharpThree](DFA/SharpThree.lean)
 `direct_agreement` gives the resulting identity. Lean uses inverse
 permutations for right actions and allows natural degrees through
 $2^{g+4}$, as explained in Section 15.2.
+
+In Section 9 the paper states the first cancellation as Proposition 9.1.
+In Lean, `opposite_form` and `mark_known` express the required suffix
+as a request in the two families. Its signed length follows by applying
+the general reading results in the last two rows for Section 9.
+The lemmas `first_mark` and `mark_done` check cancellation once a schedule
+realizes that request. For the shifts following Lemma 9.5, Lean treats
+forward shifts and inverse shifts separately.
 
 For example, to read Proposition 8.1 in `Context.gate`, take $r=b$,
 $L=1+\lfloor\log_2(b+1)\rfloor$ and $S=(b+1)L$. Choose a fixed integer
