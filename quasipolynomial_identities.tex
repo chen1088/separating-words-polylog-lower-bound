@@ -190,6 +190,45 @@ $c(\log n/\log\log n)^{1/4}-a\log\log n\to\infty$, as
 $\log n/(\log\log n)^5\to\infty$.
 \end{proof}
 
+\paragraph{How short must the identities be?}
+To force a lower bound of order $(\log n)^C$ for fixed $C>1$, solve
+$k=(\log n)^C$ for $n$. The target length is $\exp(k^{1/C})$. By
+Lemma~\ref{lem:threshold} the two bounds in each row below are
+equivalent. Theorems~\ref{th:separation} and~\ref{th:bounds} give
+the third row.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Length scale & Upper bound on $h_T(k)$ & Lower bound on $\Sep_{=}(n)$\\
+\midrule
+Exponential & $\exp(O(k))$ & $\Omega(\log n)$\\[3pt]
+Stretched exponential & $\exp(O(k^{1/C}))$ & $\Omega((\log n)^C)$\\[3pt]
+Quasipolynomial & $\exp(O((\log k)^4\log\log k))$ &
+$\exp(\Omega((\log n/\log\log n)^{1/4}))$\\[3pt]
+Polynomial & $O(k^C)$ & $\Omega(n^{1/C})$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, to read the third row from right to left, put
+$n=\lceil\exp(A(\log k)^4\log\log k)\rceil$. Then
+$\log n/\log\log n\sim (A/4)(\log k)^4$, so for sufficiently large
+fixed $A$ the state bound exceeds $k$.
+
+The function $\exp(k/C)$ still has a linear exponent, as in the
+Exponential Time Hypothesis \cite[p.~368]{IP}. The step from the
+second row to the third parallels Babai's improvement from a
+\emph{moderately exponential} to a \emph{quasipolynomial} time bound
+for graph isomorphism \cite[Sections~1.1.1 and~13.4]{BabaiGI}.
+Here the quantity we bound is the length of an identity.
+
+To see why our bound is closer in character to polynomial length,
+put $k=2^b$ and count the bits needed to write the length in binary.
+A polynomial length takes $O(b)$ bits. Our bound still takes
+polynomially many bits, $O(b^4\log b)$, whereas writing
+$\lceil\exp(k^{1/C})\rceil$ takes $\Theta(2^{b/C})$ bits.
+The state bound in \eqref{eq:headline} nevertheless grows more
+slowly than every positive power of $n$.
+
 \subsection{Earlier work and the role of positivity}
 
 \paragraph{Separation bounds.}
@@ -242,9 +281,8 @@ same scale. The distinction is in the permitted words.
 A positive identity $u=v$ gives the law $uv^{-1}$
 \cite[Section~8]{DESW}. After free
 reduction all positive letters still precede all inverse letters.
-A general law need not have this form
-\cite[Section~1]{BKSS}. For instance, the nested commutators
-used to combine laws in \cite[Lemma~2.2]{KT} can interleave the signs.
+General laws can interleave the signs \cite[Section~1]{BKSS}, as
+the nested commutators in \cite[Lemma~2.2]{KT} illustrate.
 
 One can always spell an inverse as a positive power using the
 exponent $\operatorname{lcm}(1,\ldots,k)$ of $\Sym_k$, but this
@@ -256,35 +294,29 @@ that works wherever any candidate is correct.
 
 \subsection{Outline of the proof}
 
-The quantifiers matter throughout. At a given $k$ the same pair of
-binary words must work on every assignment of the two maps. A
-choice that depends on the assignment is useful only if we can
-implement it inside a fixed word. In particular, when we say that
-a word \emph{tests} an equality, the letters of the word have
-already been fixed. It is the value of the product that depends on
-the outcome.
+For each $k$ the same two words must work on every input. A fixed
+word can \emph{test} an equality by encoding the outcome in the value
+of its product.
 
 \paragraph{Transformations.}
-Section~\ref{sec:transfer} constructs one short word $W$ such that
-$xW$ and $yW$ permute the image of $W$ on every table. We can then
-substitute $xW,yW$ in a permutation identity and prefix $W$. To
-obtain this return property, we replace the alphabet repeatedly
-while retaining three distinguished words. A stopped walk supplies
-a list of local moves. Inserting these moves at common positions
+Section~\ref{sec:transfer} finds a short word $W$ such that $xW,yW$
+permute its image on every table. We substitute $xW,yW$ in a
+permutation identity and prefix $W$. To find $W$ we repeatedly change
+the alphabet, retaining three distinguished words. A stopped walk
+supplies a list of local moves. Inserting the moves at common positions
 halves a measure of the incompleteness of the strongly connected
 components. Once every component is complete, two counts into one
 unchanged fiber certify a permutation action.
 
 \paragraph{Groups.}
-For permutations, factoring out the first generator turns a word
-into a product of conjugates at prescribed times. For example, if
-$D=yx^{-1}$, then
+Factoring out $x$ leaves conjugates at prescribed times. For example,
+with $D=yx^{-1}$,
 \[
                  xyxy=(xDx^{-1})(x^3Dx^{-3})x^4.
 \]
-We arrange for these products to agree first in simple quotients,
-then in the whole group. The new group of differences is normal in the previous one. This lets us bound
-the number of comparisons on a given scale
+We make the products agree first in simple quotients, then in the
+whole group. Each group of differences is normal in the preceding
+one, which bounds the number of comparisons at each scale
 (Sections~\ref{sec:reduce}--\ref{sec:rounds}).
 
 \paragraph{Prescribed times.}
@@ -312,11 +344,6 @@ counting matrices. It proves the diameter bound without tables of
 minimum permutation degrees (Section~\ref{sec:verification}).
 The length bounds concern the resulting words. The searches for
 common choices can take much longer.
-
-\paragraph{Reference conventions.}
-When the bibliography links an arXiv version, section, theorem
-and page numbers refer to that version. For other articles we
-use the linked text or the journal pagination.
 
 \clearpage
 \begingroup
@@ -364,6 +391,11 @@ Lemma~\ref{lem:merge-inv} combines the candidates used in
 Lemma~\ref{lem:invert} and Proposition~\ref{prop:uniform}.\\
 \bottomrule
 \end{tabular}
+
+\paragraph{Reference conventions.}
+When the bibliography links an arXiv version, section, theorem
+and page numbers refer to that version. For other articles we
+use the linked text or the journal pagination.
 \clearpage
 \section{A common return word for transformations}\label{sec:transfer}
 
@@ -4309,6 +4341,12 @@ L.~Babai.
 \newblock \href{https://doi.org/10.1145/1109557.1109648}{On the diameter of Eulerian orientations of graphs}.
 \newblock In \emph{17th Annual ACM--SIAM Symposium on Discrete Algorithms}, 2006, pp.~822--831.
 
+\bibitem{BabaiGI}
+L.~Babai.
+\newblock \href{https://doi.org/10.1145/2897518.2897542}{Graph isomorphism in quasipolynomial time} (extended abstract).
+\newblock In \emph{48th Annual ACM Symposium on Theory of Computing}, 2016, pp.~684--697.
+\href{https://arxiv.org/abs/1512.03547v2}{arXiv:1512.03547v2}.
+
 \bibitem{BB}
 L.~Babai and R.~Beals.
 \newblock \href{https://doi.org/10.1017/CBO9781107360228.004}{A polynomial-time theory of black box groups I}.
@@ -4456,6 +4494,12 @@ W.~Howe, G.~Huffman, J.~Kohlmeyer and L.~Kruer.
 \newblock A superlogarithmic lower bound for deterministic word separation.
 \newblock Preprint, November 7, 2026.
 \newblock \href{https://hexagonmath.org/pdf/2611.00314v1}{hexagon:2611.00314v1}.
+
+\bibitem{IP}
+R.~Impagliazzo and R.~Paturi.
+\newblock \href{https://doi.org/10.1006/jcss.2000.1727}{On the complexity of $k$-SAT}.
+\newblock \emph{J. Comput. System Sci.} \textbf{62} (2001), 367--375.
+\href{https://cseweb.ucsd.edu/~paturi/myPapers/pubs/ImpagliazzoPaturi_2001_jcss.pdf}{Publisher's text}.
 
 \bibitem{JLNP}
 S.~Jambor, M.~Leuner, A.~C.~Niemeyer and W.~Plesken.
