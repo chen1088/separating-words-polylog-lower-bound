@@ -2667,13 +2667,18 @@ of points.
 
 \subsubsection{Selecting a labeled element}
 
-Fix a 3-cycle $z_0$ of $\A_5$. Use as candidates all tables $(T_f)_{f\in\A_5}$ of
-signed words of length at most five in $Y$. There are at most $(2|Y|+1)^{300}$
-such candidates by padding with empty symbols. For an output slot requesting a
+Fix a 3-cycle $z_0$ of $\A_5$. A candidate is a table $(T_f)_{f\in\A_5}$
+of signed words of length at most five in $Y$. Padding each word to
+length five gives $5|\A_5|=5\cdot 60=300$ positions. Each holds a letter
+of $Y$, its inverse or an empty symbol, so there are at most
+$(2|Y|+1)^{300}$ candidates.
+
+For an output slot requesting a
 particular labeled 3-cycle or the identity, select the first table preserving
 multiplication for which $T_{z_0}$ has the requested point table. A table exists
 for any 3-cycle. Embed the five points so that $z_0$ is carried to that cycle and
-express each image using at most five 3-cycles supported on those points. For an
+express each image using at most five 3-cycles supported on those points
+by the decomposition at the start of Section~\ref{sec:mixed}. For an
 identity request the trivial table works.
 
 For each candidate apply Lemma~\ref{lem:candidate-circuit} with target $z_0$ and the
