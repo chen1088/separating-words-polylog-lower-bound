@@ -289,37 +289,92 @@ rebuild command above.
 
 ## Guide to the proof
 
-The numbers refer to the paper’s named results unless a section is
-indicated. Each link opens the file containing the listed declarations.
-The names are given without the enclosing namespaces.
+The table follows the manuscript’s numbered statements in order.
+Each declaration links to its source line. Some results use several
+declarations, and the formalization sometimes proves the instance
+needed in a later argument. For example, the threshold entries in
+Lemma 1.3 cover the DFA case. The paper gives the parallel permutation
+argument. Proposition 11.1 allows any fixed constant in the depth
+budget. The formal proof fixes a budget sufficient for the comparison.
 
-| Paper | Step | Lean declarations |
+| Result | Statement | Lean source and declarations |
 | --- | --- | --- |
-| 1.1 | All sufficiently large lengths | [Paper](DFA/Paper.lean) `separation_bound`, `superpolylog`, `family_bound`, `family_superpolylog` |
-| 1.2, 2.1–2.2 | Length estimates and the transfer | [Paper](DFA/Paper.lean) `identity_lengths`, `balanced_identities` · [Transfer](DFA/Transfer.lean) `regularizer_bound`, `shortest_transfer` · [SharpThree](DFA/SharpThree.lean) `direct_input` · [IdentityBounds](DFA/IdentityBounds.lean) `SharpInput.real_identities` |
-| 2.3–2.4 | Common lists and stopped walks | [Averages](DFA/Averages.lean) `covers` · [LocalMoves](DFA/LocalMoves.lean) `descent` · [StoppedWalk](DFA/StoppedWalk.lean) `local_lists` |
-| 2.5–2.7 | Contraction, counts and a stable image | [LocalMoves](DFA/LocalMoves.lean) `contract`, `test_menu` · [Regularizer](DFA/Regularizer.lean) `common_gain`, `advance_twice`, `stable_word` |
-| 3.1–3.2 | Escape from a subgroup and the common replacement | [Mixing](DFA/Mixing.lean) `short_shift` · [Isolation](DFA/Isolation.lean) `escape` · [Differences](DFA/Differences.lean) `normal_replacement`, `quotient_replacement` |
-| 3.2–3.3 | Return phases, preparation and abelian images | [Phases](DFA/Phases.lean) `phase_return` · [Preparation](DFA/Preparation.lean) `prepare_preserves` · [Abelian](DFA/Abelian.lean) `abelian_pair` |
-| 4.1 | One comparison for both families | [GroupInputs](DFA/GroupInputs.lean) `natural_mask` · [Comparison](DFA/Comparison.lean) `comparison` · [Comparisons](DFA/Comparisons.lean) `uniform_both` |
-| 4.2–4.4 | Vanishing on actions and simple components | [Descent](DFA/Descent.lean) `strong_actions`, `strong_vanish`, `jointly_faithful` · [Stages](DFA/Stages.lean) `wait_simple` · [Automorphisms](DFA/Automorphisms.lean) `order_steps` · [Socle](DFA/Socle.lean) `Component.simple`, `piece_count` |
-| 5.1–5.2 | Direct products and consecutive choices | [Products](DFA/Products.lean) `product_diameter` · [NaturalProducts](DFA/NaturalProducts.lean) `natural_marking` · [Reachability](DFA/Reachability.lean) `all_values` |
-| Lemma 5.3 and the rest of Section 5 | Positive sampling, inversion and padding | [Mixing](DFA/Mixing.lean) `positive_walk` · [PositiveInverse](DFA/PositiveInverse.lean) `merge_correct`, `exact_length` |
-| 6.1–6.2 | Reading a conjugator and the mixed identity | [NaturalRead](DFA/NaturalRead.lean) `natural_read` · [NaturalProducts](DFA/NaturalProducts.lean) `conditional_cycle` · [NaturalMixed](DFA/NaturalMixed.lean) `natural_mixed` |
-| 7.1–7.3 | Enlarging a list and detecting errors | [Sampling](DFA/Sampling.lean) `Sampler.enlarge`, `triple_hit` · [Circuits](DFA/Circuits.lean) `err_diameter`, `detector` · [Tests](DFA/Tests.lean) `power_condition` |
-| 7.4–7.5 | Recovering labels and positive inverses | [Recognition](DFA/Recognition.lean) `recognize` · [Labels](DFA/Labels.lean) `natural_labels` · [NaturalInverse](DFA/NaturalInverse.lean) `natural_inverses` |
-| 8.1–8.2 | Conditional words and sampling | [OpenDictionary](DFA/OpenDictionary.lean) `Context.gate`, `sample`, `Sample.truth`, `Sample.cover` · [BoundedInverse](DFA/BoundedInverse.lean) `open_inverse` |
-| 8.3–8.4 | Signal propagation and equality tests | [Isolation](DFA/Isolation.lean) `trees_chance`, `equality_leaves`, `conditional_tower` |
-| 8.5–8.7 | First match, conjugator and common template | [Coordinates](DFA/Coordinates.lean) `Context.first` · [BoundedInverse](DFA/BoundedInverse.lean) `Context.recover`, `Context.recipe` |
-| Section 9 | Generating windows and signatures | [Windows](DFA/Windows.lean) `Context.read` · [Signatures](DFA/Signatures.lean) `canonical` |
-| 10.1 | A shallow tree of periods | [Splitting](DFA/Splitting.lean) `random_cut` · [Periods](DFA/Periods.lean) `narrow_tree`, `narrowWidth` |
-| Sections 11–13 | Leaves, offsets and rows | [LocalSignals](DFA/LocalSignals.lean) `literal_leaves` · [Residues](DFA/Residues.lean) `universal_gaps` · [RowLayout](DFA/RowLayout.lean) `avoiding_rows` · [Rows](DFA/Rows.lean) `See.right` |
-| Sections 12–13 | Merging schedules | [Requests](DFA/Requests.lean) `one_mask` · [Sheets](DFA/Sheets.lean) `one_mask` |
-| Section 14 | Total expanded length and agreement | [Summation](DFA/Summation.lean) `level_cost` · [Calendar](DFA/Calendar.lean) `direct_cost` · [SharpThree](DFA/SharpThree.lean) `direct_agreement` |
-| Section 15 | Extrema, balanced search and limits | [Search](DFA/Search.lean) `price_minimal` · [Inversion](DFA/Inversion.lean) `bounds` · [Automata](DFA/Automata.lean) `exact_extremum`, `Search.le_card` · [MainResults](DFA/MainResults.lean) `SharpInput.ratios` · [Paper](DFA/Paper.lean) `integer_separation` |
+| Theorem 1.1 | Separation at every sufficiently large length | Paper [`separation_bound`](DFA/Paper.lean#L61), [`superpolylog`](DFA/Paper.lean#L86) |
+| Theorem 1.2 | Transfer and positive identities | Paper [`identity_lengths`](DFA/Paper.lean#L42), [`balanced_identities`](DFA/Paper.lean#L48) · SharpThree [`direct_input`](DFA/SharpThree.lean#L91) · IdentityBounds [`SharpInput.real_identities`](DFA/IdentityBounds.lean#L31) |
+| Lemma 1.3 | Separation threshold and balancing | Automata [`law_iff_automata`](DFA/Automata.lean#L45), [`exact_extremum`](DFA/Automata.lean#L89) · Search [`price_iff`](DFA/Search.lean#L90) · Transfer [`separation_threshold`](DFA/Transfer.lean#L407) · Inversion [`balanced`](DFA/Inversion.lean#L184), [`balanced_half`](DFA/Inversion.lean#L205) |
+| Theorem 2.1 | A common return word | Transfer [`regularizer_bound`](DFA/Transfer.lean#L94), [`universal_regularizer`](DFA/Transfer.lean#L102) |
+| Corollary 2.2 | Transfer of permutation identities | Transfer [`transfer`](DFA/Transfer.lean#L222), [`shortest_transfer`](DFA/Transfer.lean#L318) |
+| Lemma 2.3 | Simultaneous choices | Averages [`covers`](DFA/Averages.lean#L299) · LocalMoves [`descent`](DFA/LocalMoves.lean#L137) |
+| Lemma 2.4 | Entry and local moves of the stopped walk | StoppedWalk [`enters`](DFA/StoppedWalk.lean#L321), [`local_lower`](DFA/StoppedWalk.lean#L351) |
+| Lemma 2.5 | A common list of local moves | StoppedWalk [`local_lists`](DFA/StoppedWalk.lean#L440) |
+| Lemma 2.6 | Halving the width | LocalMoves [`contract`](DFA/LocalMoves.lean#L19), [`alphabet`](DFA/LocalMoves.lean#L77) |
+| Lemma 2.7 | Entry into closed components | LocalMoves [`enter_all`](DFA/LocalMoves.lean#L285) |
+| Lemma 2.8 | Comparing sizes by counts | LocalMoves [`same_size`](DFA/LocalMoves.lean#L527), [`test_menu`](DFA/LocalMoves.lean#L604) |
+| Lemma 2.9 | Injectivity and omitted points | Regularizer [`common_gain`](DFA/Regularizer.lean#L413) |
+| Lemma 2.10 | Stability from an unchanged fiber | Regularizer [`shared_single`](DFA/Regularizer.lean#L478), [`same_fiber`](DFA/Regularizer.lean#L491), [`stabilize`](DFA/Regularizer.lean#L502) |
+| Lemma 2.11 | Simultaneous stabilization | Regularizer [`Stable.persists`](DFA/Regularizer.lean#L219), [`advance_twice`](DFA/Regularizer.lean#L540), [`advance_six`](DFA/Regularizer.lean#L555), [`stable_word`](DFA/Regularizer.lean#L575) |
+| Lemma 3.1 | Consecutive generators for the difference group | Differences [`diff_min`](DFA/Differences.lean#L234), [`diff_normal`](DFA/Differences.lean#L259) · Preparation [`window_generates`](DFA/Preparation.lean#L144) |
+| Lemma 3.2 | Escaping a subgroup by conjugation | Mixing [`short_shift`](DFA/Mixing.lean#L427) · Isolation [`escape`](DFA/Isolation.lean#L403) |
+| Lemma 3.3 | Normal replacement | Differences [`normal_replacement`](DFA/Differences.lean#L345), [`quotient_replacement`](DFA/Differences.lean#L409) |
+| Lemma 3.4 | Period of a simple quotient | Phases [`independent_quotients`](DFA/Phases.lean#L17), [`kernel_bound`](DFA/Phases.lean#L35), [`return_iff`](DFA/Phases.lean#L68), [`phase_return`](DFA/Phases.lean#L110) |
+| Lemma 3.5 | Removing small prime factors | Preparation [`preparation`](DFA/Preparation.lean#L321), [`prepare_preserves`](DFA/Preparation.lean#L233), [`strip_prime`](DFA/Preparation.lean#L310), [`prep_cost`](DFA/Preparation.lean#L363) |
+| Lemma 3.6 | Inner action after one period | Phases [`inner_return`](DFA/Phases.lean#L171), [`faithful_conjugation`](DFA/Phases.lean#L147) |
+| Lemma 3.7 | One comparison for all abelian images | Abelian [`abelian_pair`](DFA/Abelian.lean#L472) |
+| Proposition 4.1 | Cost of a nonabelian comparison | GroupInputs [`natural_mask`](DFA/GroupInputs.lean#L119) · Comparison [`comparison`](DFA/Comparison.lean#L187) · Comparisons [`uniform_both`](DFA/Comparisons.lean#L211) |
+| Proposition 4.2 | Time to clear an action | Descent [`strong_actions`](DFA/Descent.lean#L167), [`strong_vanish`](DFA/Descent.lean#L194), [`jointly_faithful`](DFA/Descent.lean#L44) · Automorphisms [`order_steps`](DFA/Automorphisms.lean#L99) |
+| Lemma 4.3 | Waiting times for composition factors | Stages [`wait_simple`](DFA/Stages.lean#L337) |
+| Lemma 4.4 | Solvable images in one stage | Calendar [`SolvableStep.next`](DFA/Calendar.lean#L38), [`solvable_rounds`](DFA/Calendar.lean#L82), [`solvable_budget`](DFA/Calendar.lean#L91) |
+| Lemma 4.5 | Action on the socle | Socle [`Component.simple`](DFA/Socle.lean#L215), [`piece_count`](DFA/Socle.lean#L324) |
+| Lemma 5.1 | Products of simple groups | Products [`product_diameter`](DFA/Products.lean#L373) · NaturalProducts [`natural_marking`](DFA/NaturalProducts.lean#L557) |
+| Lemma 5.2 | Consecutive choices | Reachability [`all_values`](DFA/Reachability.lean#L369) |
+| Lemma 5.3 | Positive random words | Mixing [`positive_walk`](DFA/Mixing.lean#L617) |
+| Lemma 5.4 | Merging positive inverse candidates | PositiveInverse [`merge_correct`](DFA/PositiveInverse.lean#L178), [`merge_cost`](DFA/PositiveInverse.lean#L186), [`merge_uniform`](DFA/PositiveInverse.lean#L222) |
+| Lemma 5.5 | Exact positive length | PositiveInverse [`two_sizes`](DFA/PositiveInverse.lean#L339), [`prescribed`](DFA/PositiveInverse.lean#L368), [`exact_length`](DFA/PositiveInverse.lean#L424) |
+| Lemma 6.1 | Lookup on separated labels | NaturalRead [`table`](DFA/NaturalRead.lean#L400), [`read_label`](DFA/NaturalRead.lean#L523) |
+| Lemma 6.2 | Reading an even conjugator | NaturalRead [`point_read`](DFA/NaturalRead.lean#L539), [`rank_read`](DFA/NaturalRead.lean#L597), [`natural_read`](DFA/NaturalRead.lean#L679) |
+| Proposition 6.3 | A mixed identity with small supports | NaturalMixed [`power_slots`](DFA/NaturalMixed.lean#L158), [`natural_mixed`](DFA/NaturalMixed.lean#L202) |
+| Lemma 6.4 | A conditional cycle in prescribed positions | NaturalProducts [`local_word`](DFA/NaturalProducts.lean#L702), [`conditional_cycle`](DFA/NaturalProducts.lean#L836) |
+| Lemma 7.1 | A common list containing all 3-cycles | Sampling [`Sampler.enlarge`](DFA/Sampling.lean#L158), [`triple_hit`](DFA/Sampling.lean#L360) |
+| Lemma 7.2 | Randomization by nontrivial errors | Circuits [`err_diameter`](DFA/Circuits.lean#L56) |
+| Lemma 7.3 | An exact value when all errors vanish | Circuits [`detector`](DFA/Circuits.lean#L91) · Tests [`power_condition`](DFA/Tests.lean#L497) |
+| Lemma 7.4 | Boolean evaluation in a candidate group | Circuits [`circuit`](DFA/Circuits.lean#L459), [`signed_bit`](DFA/Circuits.lean#L470) |
+| Proposition 7.5 | Reading and selecting permutations | Labels [`natural_labels`](DFA/Labels.lean#L689) |
+| Lemma 7.6 | Recognizing a single 3-cycle | Recognition [`recognize`](DFA/Recognition.lean#L268) |
+| Lemma 7.7 | Reading point images from supports | Recognition [`acts_iff`](DFA/Recognition.lean#L452), [`valid_iff`](DFA/Recognition.lean#L476), [`any_point`](DFA/Recognition.lean#L496), [`action`](DFA/Recognition.lean#L491) |
+| Lemma 7.8 | Positive inverses in the natural family | NaturalInverse [`natural_inverses`](DFA/NaturalInverse.lean#L59) |
+| Proposition 8.1 | Conditional values and positive inverses | OpenDictionary [`Context.gate`](DFA/OpenDictionary.lean#L209) · BoundedInverse [`open_inverse`](DFA/BoundedInverse.lean#L413) |
+| Lemma 8.2 | Representatives of the inputs | OpenDictionary [`sample`](DFA/OpenDictionary.lean#L40), [`Sample.truth`](DFA/OpenDictionary.lean#L118), [`Sample.cover`](DFA/OpenDictionary.lean#L166) |
+| Lemma 8.3 | A nontrivial signal at every height | Isolation [`trees_chance`](DFA/Isolation.lean#L540) |
+| Lemma 8.4 | Leaf words for an equality | Isolation [`equality_leaves`](DFA/Isolation.lean#L87) |
+| Lemma 8.5 | Switching a prescribed tree | Circuits [`shared_tests`](DFA/Circuits.lean#L409) · Isolation [`ready_circuit`](DFA/Isolation.lean#L155), [`conditional_tower`](DFA/Isolation.lean#L565) |
+| Lemma 8.6 | Covering a target by trial products | Isolation [`chosen_seeds`](DFA/Isolation.lean#L671) |
+| Corollary 8.7 | First matching value | Coordinates [`Context.first`](DFA/Coordinates.lean#L114) |
+| Corollary 8.8 | Conjugator recovery | BoundedInverse [`Context.recover`](DFA/BoundedInverse.lean#L201) |
+| Lemma 8.9 | A common inverse template | BoundedInverse [`Context.recipe`](DFA/BoundedInverse.lean#L264) |
+| Lemma 9.1 | A signature that detects the period | Signatures [`same_signature`](DFA/Signatures.lean#L382), [`key_iff`](DFA/Signatures.lean#L502), [`canonical`](DFA/Signatures.lean#L525) · Windows [`key_iff`](DFA/Windows.lean#L211), [`normalize`](DFA/Windows.lean#L231) |
+| Lemma 9.2 | Signed operations in a fixed model | Grid [`natural_test`](DFA/Grid.lean#L365) · NaturalMixed [`natural_power`](DFA/NaturalMixed.lean#L309), [`spell_slots`](DFA/NaturalMixed.lean#L409) |
+| Proposition 9.3 | Reading a natural request | WindowSelection [`seat_gate`](DFA/WindowSelection.lean#L225), [`local_inputs`](DFA/WindowSelection.lean#L353) · Grid [`Term.cost`](DFA/Grid.lean#L424) · Signatures [`form_cost`](DFA/Signatures.lean#L61) |
+| Proposition 9.4 | Reading a bounded request | Windows [`Context.read`](DFA/Windows.lean#L280) · WindowTests [`public_known`](DFA/WindowTests.lean#L327), [`test_focus`](DFA/WindowTests.lean#L408), [`read_target`](DFA/WindowTests.lean#L455) |
+| Lemma 10.1 | A shallow tree of periods | Periods [`narrow_tree`](DFA/Periods.lean#L352), [`narrowWidth`](DFA/Periods.lean#L198) |
+| Lemma 10.2 | A leaf from frequent primes | Splitting [`low_leaf`](DFA/Splitting.lean#L686), [`low_recurs`](DFA/Splitting.lean#L689), [`other_avoids`](DFA/Splitting.lean#L695), [`nth_upper`](DFA/Splitting.lean#L633) · Periods [`multiples_narrow`](DFA/Periods.lean#L243) |
+| Lemma 10.3 | A balanced split by quadratic residues | Splitting [`random_cut`](DFA/Splitting.lean#L372), [`blocker_bounds`](DFA/Splitting.lean#L265), [`balanced`](DFA/Splitting.lean#L204) |
+| Lemma 10.4 | Offsets realizing the split | Periods [`adjusted_includes`](DFA/Periods.lean#L158), [`adjusted_excludes`](DFA/Periods.lean#L177), [`adjusted_narrow`](DFA/Periods.lean#L227) |
+| Proposition 11.1 | One schedule for a leaf | LocalSignals [`flat_leaf`](DFA/LocalSignals.lean#L251), [`literal_leaves`](DFA/LocalSignals.lean#L268) · Comparison [`leaves`](DFA/Comparison.lean#L72) · PositiveInverse [`exact_length`](DFA/PositiveInverse.lean#L424) |
+| Lemma 12.1 | Gap values independent of the repeated tuple | Residues [`universal_gaps`](DFA/Residues.lean#L23) |
+| Lemma 12.2 | A root for repeated rows | RowControl [`row_power`](DFA/RowControl.lean#L433), [`shortRoot_eq`](DFA/RowControl.lean#L478) · Requests [`shared_root`](DFA/Requests.lean#L65) |
+| Proposition 12.3 | Gap requests for periods with a zero residue | Residues [`plug`](DFA/Residues.lean#L56) · Requests [`left_child`](DFA/Requests.lean#L84), [`left_tasks`](DFA/Requests.lean#L147) · Sheets [`left_tasks`](DFA/Sheets.lean#L51) |
+| Proposition 13.1 | Row requests for periods without a zero residue | RowLayout [`avoiding_rows`](DFA/RowLayout.lean#L656), [`avoiding_control`](DFA/RowLayout.lean#L630) · Rows [`See.right`](DFA/Rows.lean#L215) · Requests [`right_tasks`](DFA/Requests.lean#L162) · Sheets [`right_tasks`](DFA/Sheets.lean#L66) |
+| Lemma 13.2 | Isolating a 3-cycle | Tests [`deterministic_gate`](DFA/Tests.lean#L147) · Columns [`named_slot`](DFA/Columns.lean#L178) · RowLayout [`Offered.name`](DFA/RowLayout.lean#L58) |
+| Lemma 13.3 | Positive block inverses | RowControl [`trial_correct`](DFA/RowControl.lean#L32), [`coordinate_inverses`](DFA/RowControl.lean#L59) · RowLayout [`Offered.inverses`](DFA/RowLayout.lean#L164) |
+| Lemma 13.4 | Testing a singleton | RowControl [`identify`](DFA/RowControl.lean#L141) · Avoidance [`Context.isolate`](DFA/Avoidance.lean#L151) |
+| Lemma 14.1 | One schedule for both children | Requests [`combine`](DFA/Requests.lean#L263), [`merge`](DFA/Requests.lean#L296) · Sheets [`combine`](DFA/Sheets.lean#L93), [`merge`](DFA/Sheets.lean#L125) |
+| Lemma 14.2 | Duration of a period tree | Requests [`assemble`](DFA/Requests.lean#L324), [`one_mask`](DFA/Requests.lean#L339) · Sheets [`assemble`](DFA/Sheets.lean#L154), [`one_mask`](DFA/Sheets.lean#L179), [`split_bound`](DFA/Sheets.lean#L253) · RowCosts [`upper_rows`](DFA/RowCosts.lean#L86) · Rows [`row_price`](DFA/Rows.lean#L243) |
+| Theorem 15.1 | One computable sequence of witnesses | Search [`worst_value`](DFA/Search.lean#L153) · Inversion [`pair_valid`](DFA/Inversion.lean#L248), [`bounds`](DFA/Inversion.lean#L274) · Paper [`family_bound`](DFA/Paper.lean#L72), [`family_superpolylog`](DFA/Paper.lean#L81) |
 
-The entries track the proof of the two main theorems. Some arguments
-are split across files or use different parameters. Lean uses inverse
+[Summation](DFA/Summation.lean) `level_cost` and
+[Calendar](DFA/Calendar.lean) `direct_cost` account for the successive
+comparisons in Section 4.4. [SharpThree](DFA/SharpThree.lean)
+`direct_agreement` gives the resulting identity. Lean uses inverse
 permutations for right actions and allows natural degrees through
 $2^{g+4}$, as explained in Section 15.2.
 
