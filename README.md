@@ -1,4 +1,4 @@
-# Quasipolynomial positive identities and deterministic word separation
+# Superpolylogarithmic Lower Bound For the Separating Words Problem
 
 **Chen Xu and Kenneth Regan · December 13, 2026**
 
