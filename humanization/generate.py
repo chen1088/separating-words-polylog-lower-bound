@@ -1,0 +1,432 @@
+"""Build the offline proof explorer from the review copy beside this script."""
+
+import hashlib
+import html
+import json
+from pathlib import Path
+import re
+import subprocess
+
+HERE = Path(__file__).resolve().parent
+SOURCE = HERE / "quasipolynomial_identities.tex"
+OUTPUT = HERE / "data.js"
+KINDS = "definition|theorem|lemma|proposition|corollary|example"
+LABEL = r"\\label\{([^}]+)\}"
+REFERENCE = re.compile(r"\\(eqref|ref)\{([^}]+)\}")
+BLOCK = re.compile(
+    r"\\begin\{(?P<kind>" + KINDS + r"|proof)\}(?:\[(?P<title>[^\]]+)\])?"
+    r"\s*(?P<body>.*?)\\end\{(?P=kind)\}", re.S
+)
+HEADING = re.compile(
+    r"^\\(?P<kind>(?:sub){0,2}section)(?P<star>\*?)\{(?P<title>(?:[^{}\n]|\{[^}]*\})+)\}"
+    r"(?P<labels>(?:\s*\\label\{[^}]+\})*)", re.M
+)
+PARTS = ("statement", "proof", "context")
+SIGNED = "text:uniform-signed"
+
+
+def slug(title):
+    return "text:" + re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+
+
+def clean(text):
+    return re.sub(r"\\resultmark\{[^}]+\}", "", text).strip()
+
+
+def extract(source):
+    # Preserve newlines for links to the review file. Ignore headings inside
+    # proofs, e.g. the subsubsections in the proof of the selector.
+    text = re.sub(r"(?m)(?<!\\)%[^\n]*", "", source)
+    text = text[:text.index(r"\begin{thebibliography}")]
+    text = re.sub(r"\\clearpage\s*\\begingroup.*?(?:\\endgroup|$)",
+                  lambda m: "\n" * m[0].count("\n"), text, flags=re.S)
+    blocks = list(BLOCK.finditer(text))
+    headings = [m for m in HEADING.finditer(text)
+                if not any(b.start() < m.start() < b.end() for b in blocks)]
+    items, sections = {}, {}
+    section = ""
+    subsection = None
+    sec = sub = subsub = counter = 0
+    last = None
+
+    def line(offset):
+        return 1 + text.count("\n", 0, offset)
+
+    def add(key, kind, number, title, body, position, context=""):
+        if key in items:
+            raise ValueError(f"Duplicate TeX label or reader ID {key}")
+        items[key] = dict(id=key, kind=kind, number=number, title=title, section=section,
+                          statement=clean(body), context=clean(context), proof="", line=line(position))
+        if subsection:
+            items[key]["subsection"] = subsection
+        return key
+
+    abstract = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", text, re.S)
+    if abstract:
+        add("text:abstract", "Overview", "", "Abstract",
+            abstract[1] + text[abstract.end():headings[0].start()], abstract.start())
+
+    for index, head in enumerate(headings):
+        end = headings[index+1].start() if index+1 < len(headings) else len(text)
+        title = head["title"].replace("---", "—").replace("--", "–")
+        labels = re.findall(LABEL, head["labels"])
+        is_section = head["kind"] == "section"
+        if head["star"]:
+            number, section, subsection = "", title, None
+        elif is_section:
+            sec += 1
+            section, subsection = title, None
+            sub = subsub = counter = 0
+            number = str(sec)
+        elif head["kind"] == "subsection":
+            sub += 1
+            subsub = 0
+            number = f"{sec}.{sub}"
+            subsection = dict(number=number, title=title)
+        else:
+            subsub += 1
+            number = f"{sec}.{sub}.{subsub}"
+            subsection = dict(number=number, title=title)
+
+        group = [b for b in blocks if head.end() <= b.start() < end]
+        target = None
+        cursor = head.end()
+        if not group and clean(text[cursor:end]):
+            kind = "Overview" if head["star"] else ("Section" if is_section else "Subsection")
+            target = add(labels[0] if labels else slug(title), kind, number, title,
+                         text[cursor:end], head.start())
+            cursor = end
+        for block in group:
+            gap = clean(text[cursor:block.start()])
+            cursor = block.end()
+            body = clean(block["body"])
+            name = block["title"] or ""
+            if block["kind"] == "proof":
+                # In Section 4 the proof is anonymous but its subsection names the result.
+                ref = REFERENCE.search(name or (title if title.startswith("Proof of ") else ""))
+                key = ref[2] if ref else last
+                if key not in items:
+                    raise ValueError(f"Unattached proof at line {line(block.start())}")
+                if name.startswith("Signed part of "):
+                    # The signed assertion is used to prove the positive assertion.
+                    # Give it its own node so that the corollaries fit between them.
+                    parent = items[key]
+                    key = add(SIGNED, "Proof", parent["number"] + "a", "Signed part of " + parent["title"],
+                              r"This step establishes the signed assertion of Proposition~\ref{prop:uniform}."
+                              + "\n\n" + parent["statement"], block.start())
+                item = items[key]
+                if item["proof"] and key != "prop:avoid":
+                    raise ValueError(f"Unexpected second proof of {key}")
+                if key == "prop:uniform":
+                    body = (r"The signed part is proved " + r"\href{explorerref:" + SIGNED +
+                            r"}{separately}." + "\n\n" + r"\paragraph{Positive part.} " + body)
+                if key == "prop:avoid":
+                    heading = name.split(" in ", 1)[1].capitalize()
+                    body = r"\paragraph{" + heading + ".} " + body
+                item.setdefault("proofLine", line(block.start()))
+                item.setdefault("proofLines", []).append(line(block.start()))
+                item["proof"] = "\n\n".join(filter(None, (item["proof"], gap, body)))
+            else:
+                counter += 1
+                label = re.match(LABEL, body)
+                if label:
+                    body = body[label.end():].strip()
+                key = label[1] if label else slug(name or f"{block['kind']}-{sec}-{counter}")
+                last = add(key, block["kind"].title(), f"{sec}.{counter}", name, body, block.start(), gap)
+            target = target or key
+        tail = clean(text[cursor:end])
+        if tail:
+            if target is None:
+                raise ValueError(f"Unassigned text in {title}")
+            if tail.startswith(r"\paragraph{How short must"):
+                add("text:length-scales", "Overview", "", "How short must the identities be?",
+                    tail, cursor + len(text[cursor:end]) - len(text[cursor:end].lstrip()))
+            else:
+                items[key]["context"] = (items[key]["context"] + "\n\n" + tail).strip()
+        for label in labels:
+            sections[label] = dict(number=number, item=target)
+    for item in items.values():
+        if item["kind"] in {"Theorem", "Lemma", "Proposition", "Corollary"} and not item["proof"]:
+            raise ValueError(f"Missing proof for {item['id']}")
+    if sum(len(i.get("proofLines", [])) for i in items.values()) != text.count(r"\begin{proof}"):
+        raise ValueError("Some proofs were not attached")
+    return items, sections
+
+
+# Links in the prose include previews and applications as well as hypotheses.
+# These extra dependencies record proofs elsewhere in the paper, including
+# arguments made between numbered environments and uses by name.
+USES = {
+    "th:bounds": ["sec:sum", "prop:stages", "lem:abelian", "lem:normal", "lem:preparation"],
+    "th:regularizer": ["text:returning-to-the-original-table", "lem:stable-word", "lem:contract"],
+    "text:returning-to-the-original-table": ["lem:closed-entry", "lem:stable-word"],
+    "lem:closed-entry": ["lem:contract"],
+    "lem:count": ["lem:closed-entry"],
+    "lem:diffwindow": ["sec:reduce"],
+    "lem:innerreturn": ["prop:selector"],
+    "lem:crude": ["lem:normal", "lem:preparation", "lem:abelian", "prop:control"],
+    "sec:sum": ["prop:control", "prop:stages", "lem:abelian"],
+    "lem:product": ["sec:tools"],
+    "lem:lookup": ["sec:mixed"],
+    "lem:dict": ["sec:names"],
+    "prop:selector": ["lem:recognize-triple"],
+    SIGNED: ["raw:count"],
+    "prop:uniform": [SIGNED],
+    "lem:detect-return": ["lem:innerreturn"],
+    "lem:schedule-concat": ["lem:innerreturn"],
+    "sec:merge": ["lem:periodtree"],
+    "text:physical-positions": ["sec:merge", "lem:frequent"],
+    "prop:zero": ["lem:universal-gaps", "text:physical-positions"],
+    "text:blocks-of-rows": ["text:physical-positions", "lem:padding"],
+    "lem:row-slot": ["prop:mixed", "text:blocks-of-rows"],
+    "lem:row-inverses": ["text:blocks-of-rows"],
+    "lem:row-test": ["text:blocks-of-rows"],
+    "prop:avoid": ["text:blocks-of-rows"],
+    "th:sequence": ["sec:verification"],
+}
+
+def dependencies(items, owners):
+    edges = {(dep, key) for key, deps in USES.items() for dep in deps}
+    for key, item in items.items():
+        if item["kind"] in {"Section", "Subsection", "Overview"}:
+            continue
+        for field in ("statement", "proof"):
+            for _, label in REFERENCE.findall(item[field]):
+                # The compactness and local response formulas are hypotheses
+                # set up *before* the respective results, not their conclusions.
+                if label in {"eq:compact", "eq:local"} and key in {
+                    "lem:frequent", "lem:offsets", "lem:row-slot", "lem:row-inverses", "lem:row-test"
+                }:
+                    continue
+                dep = owners.get(label, label)
+                if dep not in items or dep == key:
+                    continue
+                # "and hence" and "also gives ... used in" point forward.
+                if (key, dep) in {("th:bounds", "th:separation"),
+                                   ("prop:selector", "lem:innerreturn"), (SIGNED, "prop:uniform")}:
+                    continue
+                if dep == "prop:uniform" and key in {"raw:first", "prop:bounded-window", "lem:row-test"}:
+                    dep = SIGNED
+                edges.add((dep, key))
+    return [{"from": a, "to": b} for a, b in sorted(edges)]
+
+
+def merge_figure(match):
+    # Reuse the vector rendering offline. Only changes to the TikZ picture
+    # require pdflatex and PyMuPDF. Captions are always read from this copy.
+    import tempfile
+    tikz, caption = match.groups()
+    path = HERE / "merge.svg"
+    stamp = "<!-- " + hashlib.sha256(tikz.encode()).hexdigest() + " -->"
+    if not path.exists() or not path.read_text(encoding="utf-8").startswith(stamp):
+        import pymupdf
+        with tempfile.TemporaryDirectory() as folder:
+            tex = (r"\documentclass[11pt]{article}\usepackage{lmodern,tikz}"
+                   r"\pagestyle{empty}\begin{document}\noindent " + tikz + r"\end{document}")
+            (Path(folder) / "merge.tex").write_text(tex, encoding="utf-8")
+            subprocess.run(["pdflatex", "-no-shell-escape", "-halt-on-error", "-interaction=batchmode",
+                            "merge.tex"], cwd=folder, check=True)
+            with pymupdf.open(Path(folder) / "merge.pdf") as pdf:
+                page = pdf[0]
+                box = pymupdf.Rect()
+                for _, bounds, *_ in page.get_bboxlog():
+                    box |= pymupdf.Rect(bounds)
+                page.set_cropbox(box + (-3, -3, 3, 3))
+                svg = page.get_svg_image()
+            path.write_text(stamp + "\n" + svg, encoding="utf-8")
+    return "\n\nEXPLORERFIGURE\n\n" + r"\textbf{Figure 1.} " + caption + "\n\n"
+
+
+FIGURE = re.compile(r"\\begin\{figure\}.*?(\\begin\{tikzpicture\}.*?\\end\{tikzpicture\})"
+                    r"\s*\\caption\{(.*?)\}\\label\{fig:merge\}\s*\\end\{figure\}", re.S)
+EQUATION = re.compile(r"\\begin\{equation\}\s*" + LABEL + r"(.*?)\\end\{equation\}", re.S)
+ALIGN = re.compile(r"\\begin\{align\}(.*?)\\end\{align\}", re.S)
+
+
+def align_rows(match):
+    def row(line):
+        key = re.search(LABEL, line)[1]
+        return (r"\begin{equation}\label{" + key + "}" + re.sub(LABEL, "", line).replace("&", "")
+                + r"\end{equation}")
+    return "\n\n".join(row(line) for line in match[1].split(r"\\") if line.strip())
+
+
+def bibliography(source):
+    entries = {}
+    for index, match in enumerate(re.finditer(
+        r"\\bibitem\{([^}]+)\}(.*?)(?=\\bibitem|\\end\{thebibliography\})", source, re.S
+    ), 1):
+        text = match[2].strip()
+        link = re.search(r"\\(?:url|href)\{([^}]+)\}", text)
+        entries[match[1]] = {"number": index, "tex": text.split("\n\n")[0],
+                             "url": link[1] if link else ""}
+    return entries
+
+
+def render(source, items, sections):
+    # Compile in a single Pandoc process so all fragments share exactly the
+    # manuscript's macro definitions; the unique headings delimit the output.
+    expanded = ALIGN.sub(align_rows, source)
+    equations = {m[1]: str(i) for i, m in enumerate(EQUATION.finditer(expanded), 1)}
+    owners = {label: key for key, item in items.items() for part in PARTS
+              for label in re.findall(LABEL, item[part])}
+    if set(owners) != set(equations) | {"fig:merge"}:
+        raise ValueError(f"Unknown or missing labeled equations: {set(owners) ^ set(equations)}")
+    if len(equations) != expanded.count(r"\begin{equation}"):
+        raise ValueError("Give each numbered equation a unique opening label")
+    cites = bibliography(source)
+    citation_targets = []
+    edges = dependencies(items, owners)
+
+    def reference(match):
+        kind, label = match.groups()
+        if label in items:
+            number = items[label]["number"]
+        elif label == "fig:merge":
+            number = "1"
+        elif label in sections:
+            number = sections[label]["number"]
+        else:
+            number = equations[label]
+        return r"\href{explorerref:" + label + "}{" + (f"({number})" if kind == "eqref" else number) + "}"
+
+    def citation(label, locator, url):
+        number = cites[label]["number"]
+        caption = f"[{number}, {locator}]" if locator else f"[{number}]"
+        index = len(citation_targets)
+        citation_targets.append((label, url))
+        return f"\\href{{explorercite:{index}}}{{{caption}}}"
+
+    def equation(match):
+        label, formula = match.groups()
+        return r"\[" + formula + r"\]EXPLOREREQUATION" + equations[label] + "END"
+
+    fragments = []
+    for item in items.values():
+        for part in ("statement", "proof", "context"):
+            original = item[part]
+            if not original:
+                continue
+            fragment = REFERENCE.sub(reference, original).replace(r"\qedhere", "")
+            fragment = FIGURE.sub(merge_figure, ALIGN.sub(align_rows, fragment))
+            fragment = re.sub(r"\\cite(?:\[([^\]]+)\])?\{([^}]+)\}",
+                              lambda m: citation(m[2], m[1], cites[m[2]]["url"]), fragment)
+            # Pandoc's TeX math reader accepts the modern math font command.
+            fragment = re.sub(r"\{\\rm\s+([a-zA-Z]+)\}", r"{\\mathrm{\1}}", fragment)
+            fragment = fragment.replace(r"[label=(\roman*)]", "[(i)]")
+            fragments.append((item, part, EQUATION.sub(equation, fragment)))
+
+    for entry in cites.values():
+        # Only the bibliographic entry is needed for the citation tooltip.
+        tex = entry["tex"].replace(r"\newblock", " ")
+        fragments.append((entry, "text", tex))
+
+    macros = re.findall(r"(?m)^\\newcommand(?!\{\\resultmark\})[^\n]+", source)
+    for command, name in re.findall(r"\\DeclareMathOperator\{(\\\w+)\}\{([^}]+)\}", source):
+        macros.append(r"\newcommand{" + command + r"}{\operatorname{" + name + "}}")
+    document = "\n".join(macros) + "\n\n" + "\n\n".join(
+        r"\section*{ExplorerFragment" + str(i) + "}\n\n" + frag
+        for i, (_, _, frag) in enumerate(fragments)
+    )
+    result = subprocess.run(["pandoc", "-f", "latex", "-t", "html5", "--mathml", "--wrap=none"],
+                            input=document, encoding="utf-8", capture_output=True, check=True)
+    if result.stderr.strip():
+        raise RuntimeError(result.stderr)
+    rendered = re.split(r'<h1[^>]*>ExplorerFragment\d+</h1>\s*', result.stdout)
+    if len(rendered) != len(fragments) + 1 or rendered[0].strip():
+        raise RuntimeError("Unexpected Pandoc fragment boundaries")
+    for (record, key, _), value in zip(fragments, rendered[1:]):
+        record[key] = value.strip()
+
+    equation_ids = {value: key for key, value in equations.items()}
+
+    def equation_number(match):
+        math, number = match.groups()
+        if not number:
+            return math
+        return (f'<span class="numbered-equation" data-equation-target="{equation_ids[number]}">{math}'
+                f'<span class="equation-number">({number})</span></span>')
+
+    def link(match):
+        family, label, caption = match.groups()
+        if family == "cite":
+            label, url = citation_targets[int(label)]
+            entry = cites[label]
+            tip = html.escape(" ".join(html.unescape(re.sub("<[^>]+>", "", entry["text"])).split()), quote=True)
+            if url:
+                return f'<a class="citation" href="{html.escape(url, quote=True)}" title="{tip}">{caption}</a>'
+            return f'<span class="citation" tabindex="0" title="{tip}">{caption}</span>'
+        target = sections.get(label, {}).get("item", owners.get(label, label))
+        eq_attr = f' data-equation="{label}"' if label in equations or label == "fig:merge" else ""
+        return f'<a href="#{target}" data-ref="{target}"{eq_attr}>{caption}</a>'
+
+    for item in items.values():
+        for part in ("statement", "proof", "context"):
+            fragment = re.sub(r'<a href="explorer(ref|cite):([^"]+)">(.*?)</a>', link,
+                              item[part], flags=re.S)
+            fragment = fragment.replace("<p>EXPLORERFIGURE</p>", '<img src="merge.svg" style="max-width:100%" data-equation-target="fig:merge" alt="Repeated T schedules in rows and S schedules in columns">')
+            item[part] = re.sub(r"(<math\b[^>]*>.*?</math>)(?:\s*EXPLOREREQUATION(\d+)END)?",
+                                equation_number, fragment, flags=re.S)
+    return edges
+
+
+def build():
+    from graph_layout import build_graph
+    from symbols import annotate, glossary
+
+    source = SOURCE.read_text(encoding="utf-8")
+    by_id, sections = extract(source)
+    edges = render(source, by_id, sections)
+    items = list(by_id.values())
+    for item in items:
+        for part in PARTS:
+            if item[part]:
+                item[part] = annotate(item[part], item["id"])
+    notes = glossary(by_id=by_id)
+    targets = {entry["id"] for entry in items + notes}
+    for entry in items + notes:
+        for field in PARTS:
+            links = re.findall(r'\bdata-ref="([^"]+)"', entry.get(field, ""))
+            missing = set(links) - targets
+            if missing:
+                raise ValueError(f"Unknown references in {entry['id']}: {sorted(missing)}")
+    return {"source": SOURCE.name, "sha256": hashlib.sha256(source.encode()).hexdigest(),
+            "items": items, "edges": edges, "glossary": notes, "graph": build_graph(items, edges)}
+
+
+def generate():
+    data = build()
+    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    # Publish only a complete snapshot. A failed rebuild leaves the reader usable.
+    temporary = OUTPUT.with_suffix(".js.tmp")
+    temporary.write_text("window.PROOF_DATA=" + payload + ";\n", encoding="utf-8", newline="\n")
+    temporary.replace(OUTPUT)
+    print(f"{OUTPUT.name}: {len(data['items'])} entries, {len(data['edges'])} links, "
+          f"{len(data['glossary'])} glossary entries.", flush=True)
+
+
+if __name__ == "__main__":
+    import argparse
+    import time
+    import traceback
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--watch", action="store_true", help="rebuild on each saved review TeX change")
+    if not parser.parse_args().watch:
+        generate()
+    else:
+        print(f"Watching {SOURCE}. Refresh the page after each build. Ctrl+C to stop.", flush=True)
+        previous = None
+        try:
+            while True:
+                # Editors may replace the file instead of writing it in place.
+                if SOURCE.is_file() and (stamp := SOURCE.stat().st_mtime_ns) != previous:
+                    previous = stamp
+                    try:
+                        generate()
+                    except Exception:
+                        traceback.print_exc()
+                time.sleep(1)
+        except KeyboardInterrupt:
+            pass
+

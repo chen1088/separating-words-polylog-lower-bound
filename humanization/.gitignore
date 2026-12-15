@@ -1,0 +1,10 @@
+__pycache__/
+data.js.tmp
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+quasipolynomial_identities.pdf
