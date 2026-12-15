@@ -26,6 +26,13 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
 \newtheorem{example}[theorem]{Example}
+% Independent numbers preserve the paper's theorem, lemma and example references.
+\newtheorem{definition}{Definition}[section]
+\renewcommand{\thedefinition}{D\thesection.\arabic{definition}}
+\makeatletter
+\newcommand{\definitionmark}{%
+  \bookmark[level=2,dest=\@currentHref]{Definition \thedefinition. \@currentlabelname}}
+\makeatother
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\E}{\mathbb E}
 \newcommand{\A}{\mathfrak A}
@@ -73,20 +80,37 @@ controls simple quotients with many different periods.
 
 \section{Introduction}\label{sec:intro}
 
-A complete deterministic finite automaton (DFA) \emph{separates}
-two words if it accepts exactly one of them. For distinct binary
-words $u,v$ write $\Sep(u,v)$ for the least number of states of
-such an automaton \cite[Section~1]{BKSS} \cite[p.~67]{KS}.
-Write $|u|$ for the length of $u$. For $n\ge1$ put
+How many states does a machine need to tell two given words apart?
+We work over the binary alphabet $\{x,y\}$. Logarithms are natural
+unless a base is shown.
+
+\begin{definition}[Binary words and automata]\label{def:automata}
+\definitionmark
+For a word $u\in\{x,y\}^*$, write $|u|$ for its length and $|u|_a$
+for the number of occurrences of $a\in\{x,y\}$. The empty word is $\eps$.
+A \emph{complete deterministic finite automaton} (DFA) consists of
+a finite state set $E$, two maps $x,y:E\to E$, a start state $s\in E$
+and a set $F\subseteq E$ of accepting states. Words act on the right
+in reading order, so $p\eps=p$ and $p(ua)=(pu)a$ for $p\in E$.
+The DFA accepts $u$ if $su\in F$. In a \emph{permutation automaton}
+both letter maps are permutations of $E$ \cite[Section~1]{Robson}.
+\end{definition}
+
+\begin{definition}[Separation and worst-case state counts]\label{def:separation}
+\definitionmark
+A DFA as in Definition~\ref{def:automata} \emph{separates} two words
+if it accepts exactly one of them. For distinct binary words $u,v$,
+let $\Sep(u,v)$ be the least number of states of a separating DFA
+\cite[Section~1]{BKSS} \cite[p.~67]{KS}. For $n\ge1$ put
 \[
  \Sep(n)=\max_{\substack{u\ne v\\|u|,|v|\le n}}\Sep(u,v),
  \qquad
  \Sep_{=}(n)=\max_{\substack{u\ne v\\|u|=|v|=n}}\Sep(u,v).
 \]
-In a \emph{permutation automaton} each letter must permute the
-states \cite[Section~1]{Robson}. Write $\Sepp(u,v),\Sepp(n)$ and
-$\Sepp_{=}(n)$ for the corresponding quantities under this restriction
-\cite[Section~1]{BKSS}. Logarithms are natural unless a base is shown.
+Restricting the minimum to permutation automata gives $\Sepp(u,v)$
+and the corresponding maxima $\Sepp(n),\Sepp_{=}(n)$
+\cite[Section~1]{BKSS}.
+\end{definition}
 
 \begin{theorem}[Separation at every sufficiently large length]\label{th:separation}
 \resultmark{Theorem}
@@ -110,23 +134,43 @@ cycle then separates the words even by a permutation automaton
 
 \subsection{Identities and the two length bounds}
 
-For $k\ge1$ let $\mathcal T_k$ be the monoid of all maps on $[k]=\{1,\ldots,k\}$,
-and $\Sym_k,\A_k$ the symmetric and alternating groups. We write
-actions on the right, so a point $p$ moves to $p(uv)=(pu)v$.
-Write $u(X,Y)$ for the product obtained by substituting $X,Y$ for
-$x,y$ in $u$, in that order. A
-\emph{positive binary identity} for a monoid $M$ consists of distinct
-words $u,v$ over $\{x,y\}$, with no inverse letters, such that
+\begin{definition}[Transformations and permutations]\label{def:monoids}
+\definitionmark
+A \emph{monoid} is a set with an associative product and an identity
+element $1$. A \emph{group} is a monoid in which every element has an
+inverse. For $k\ge1$ the \emph{full transformation monoid} $\mathcal T_k$
+consists of all maps on $[k]=\{1,\ldots,k\}$, with product given by
+$p(XY)=(pX)Y$. The \emph{symmetric group} $\Sym_k$ consists of all
+permutations of $[k]$. A \emph{transposition} exchanges two points
+and fixes all others. A permutation is \emph{even} if it is a product
+of an even number of transpositions. These permutations form the
+\emph{alternating group} $\A_k$.
+\end{definition}
+
+\begin{definition}[Positive binary identities and balance]\label{def:identity}
+\definitionmark
+For $X,Y$ in a monoid $M$ (Definition~\ref{def:monoids}), evaluate a
+binary word $u$ by substituting $X,Y$ for $x,y$ and multiplying in
+reading order. The empty product is $1$. A \emph{positive binary
+identity} $u=v$ for $M$ consists of distinct words $u,v\in\{x,y\}^*$
+with no inverse letters such that
 \[
                          u(X,Y)=v(X,Y)\quad(\forall X,Y\in M).
 \]
-Write $|u|_a$ for the number of occurrences of a letter $a$ in $u$. Following
-\cite[Section~2]{BKSS}, we call the identity \emph{balanced} if
-$|u|_x=|v|_x$ and $|u|_y=|v|_y$.
-Let $h_T(k)$ and $h_S(k)$ be the least common lengths of equal-length
-identities for $\mathcal T_k$ and $\Sym_k$, respectively. These
-minima are finite. At a large enough length there are more words
-than functions $M^2\to M$, so two words agree on every input.
+We call the pair \emph{balanced} if $|u|_x=|v|_x$ and $|u|_y=|v|_y$
+in the notation of Definition~\ref{def:automata} \cite[Section~2]{BKSS}.
+\end{definition}
+
+\begin{definition}[Shortest equal-length identities]\label{def:lengths}
+\definitionmark
+For $k\ge1$, let $h_T(k)$ be the least $n$ for which two distinct
+words $u,v\in\{x,y\}^n$ form an identity for $\mathcal T_k$.
+Define $h_S(k)$ in the same way for $\Sym_k$
+(Definitions~\ref{def:monoids} and~\ref{def:identity}).
+\end{definition}
+
+These minima are finite. At a large enough length there are more
+words than functions $M^2\to M$, so two words agree on every input.
 In \cite[Section~1]{BKSS} the length of a general
 identity is the longer of its two sides. Here we require equal lengths
 and count them after all substitutions.
@@ -153,7 +197,7 @@ Both monoids therefore admit balanced positive binary identities of
 common length at most $\exp(O((\log k)^4\log\log k))$.
 \end{theorem}
 
-Testing all tables up to and including size $k$ gives a strict
+Testing all pairs of letter maps on up to $k$ states gives a strict
 inequality for the number of states.
 
 \begin{lemma}[Separation threshold and balancing]\label{lem:threshold}
@@ -412,17 +456,34 @@ use the linked text or the journal pagination.
 \clearpage
 \section{A common return word for transformations}\label{sec:transfer}
 
-A \emph{binary table} is a nonempty finite state set $E$ with two
-maps $x,y:E\to E$. It records the transitions of a complete DFA.
-Words act in reading order, and $\eps$ is the empty word.
-For $S\subseteq E$ and a word $W$ write $SW=\{aW:a\in S\}$.
-The \emph{preimage} (or \emph{fiber}) of $z\in E$ under $W$ in $S$
-is the set $\{a\in S:aW=z\}$ of all starting states in $S$ from which
-reading $W$ leads to $z$ \cite[Section~1]{Szykula}.
-As $z$ ranges over $SW$, these sets partition $S$ into the
-\emph{kernel classes} of $W$ on $S$ \cite[Section~3]{MPV}.
+\begin{definition}[Binary tables, images and rank]\label{def:table}
+\definitionmark
+A \emph{binary table} consists of a nonempty finite set $E$ and two
+maps $x,y:E\to E$. These are the transitions of a DFA
+(Definition~\ref{def:automata}). For $S\subseteq E$ and a binary word
+$W$, its \emph{image} on $S$ is $SW=\{aW:a\in S\}$. The \emph{rank}
+of $W$ on the table is $|EW|$.
+\end{definition}
 
-Fix $k\ge 2$ and put $r=\lceil\log_2 k\rceil$.
+\begin{definition}[Fibers and kernel classes]\label{def:kernel}
+\definitionmark
+On a binary table (Definition~\ref{def:table}), fix $S\subseteq E$
+and a word $W$. The \emph{preimage} or \emph{fiber} of $z\in E$ under
+$W$ in $S$ is $\{a\in S:aW=z\}$ \cite[Section~1]{Szykula}.
+For $z\in SW$ these nonempty fibers partition $S$ into the
+\emph{kernel classes} of $W$ on $S$ \cite[Section~3]{MPV}.
+\end{definition}
+
+\begin{definition}[Common return word]\label{def:return}
+\definitionmark
+For $k\ge2$, a \emph{common return word} is a nonempty binary word
+$W$ such that on every binary table of at most $k$ states
+(Definition~\ref{def:table}), each of $W,xW,yW$ restricts to a
+bijection $EW\to EW$. The same $W$ must work for every table,
+although its image $EW$ can depend on the table.
+\end{definition}
+
+Fix $k\ge2$ and put $r=\lceil\log_2 k\rceil$.
 
 \begin{theorem}[A common return word]\label{th:regularizer}
 \resultmark{Theorem}
@@ -460,8 +521,7 @@ $|W|+(1+|W|)|u|\le (1+2|W|)|u|$, which gives the stated bound.
 \end{proof}
 
 \paragraph{Why three returns suffice.}
-The \emph{rank} of $W$ on a table is $|EW|$. If this is the minimum
-rank of a word on the table, then for every word $a$,
+If a word $W$ has minimum rank on a table, then for every word $a$,
 \[
                  EWaW\subseteq EW,\qquad |EWaW|\ge |EW|.
 \]
@@ -503,11 +563,19 @@ and the local task changes with the current image. We use the method
 of conditional expectations \cite[Section~3.4]{Vadhan} to bound the
 length of the sequence. Finding the best next choice may be expensive.
 
-At each step we draw from a finite distribution common to all tables.
-It may depend on the preceding choices. Different requirements can be
-met at different steps. For instance, two tables may enter their
-prescribed sets at different times. Fix integers $q\ge0$ and $m\ge1$,
-and consider at most $2^q$ requirements.
+\begin{definition}[Choices and requirements]\label{def:choices}
+\definitionmark
+A list is built one choice at a time. At each step the distribution
+of the next choice has finite support and is common to all tables.
+It may depend on the prefix already chosen. A \emph{requirement}
+specifies a condition on prefixes. It is \emph{met} once some prefix
+satisfies the condition. A choice succeeds for an unmet requirement
+if appending it meets that requirement. Different tables may enter
+their prescribed sets at different steps.
+\end{definition}
+
+Fix integers $q\ge0$ and $m\ge1$, and consider at most $2^q$
+requirements.
 
 \begin{lemma}[Simultaneous choices]\label{lem:choose}
 \resultmark{Lemma}
@@ -535,27 +603,50 @@ $(k+1)m(q+1)$ choices, since its potential can drop at most $k$ times.
 
 \subsection{Moving between nearby points}
 
-Let $\cA$ be an alphabet of $m\ge1$ binary words. For every state
-$a$ and letter $w\in\cA$ draw the edge $a\to aw$. Write $B_j(a)$
-for the states reachable from $a$ in at most $j$ steps.
+\begin{definition}[Current alphabet and reachability]\label{def:alphabet}
+\definitionmark
+On a binary table (Definition~\ref{def:table}), a \emph{current alphabet}
+$\cA$ is a finite nonempty set of binary words. One step reads one
+letter $w\in\cA$, regardless of its binary length. The graph on $E$
+has edges $a\to aw$ for $a\in E$ and $w\in\cA$. For $j\ge0$ let
+\[
+ B_j(a)=\{aw_1\cdots w_i:0\le i\le j,\ w_1,\ldots,w_i\in\cA\}.
+\]
+Thus $B_0(a)=\{a\}$. Two points belong to the same \emph{strongly
+connected component}, or \emph{component}, if each can reach the other.
+\end{definition}
 
 We want a random word that often moves the whole table into a set
 of states and can also move between nearby states of that set.
-Fix the probability threshold $\delta=1/(8k^2)$. Set the stopping
-probability $p$ and the step limit $N$ to
-\[
-       p=\frac{\delta^2}{8(4m)^3},\qquad N=\frac{1}{p\delta}.
-\]
 A geometric stopping time averages over walk lengths
-\cite[Sections~2 and~5]{PS}. Here we truncate it to bound every word
-length. Before each step stop with probability $p$ and otherwise take
-an independent uniform letter. Force a stop after $N$ steps. Apply
-the resulting word $v$ to all starts of a table.
+\cite[Sections~2 and~5]{PS}. We truncate it to bound every word length.
 
-On each table let $G(a,b)$ be the probability that the walk from
-$a$ stops at $b$ \emph{before} the forced stop. Keep the states
-with return probability at least $\delta$, forming the set
-$H=\{b:G(b,b)\ge\delta\}$.
+\begin{definition}[Stopped walk and return probabilities]\label{def:walk}
+\definitionmark
+On a table of $k\ge2$ states with current alphabet $\cA$ of size $m$
+(Definition~\ref{def:alphabet}), put
+\[
+ \delta=\frac{1}{8k^2},\qquad p=\frac{\delta^2}{8(4m)^3},
+ \qquad N=\frac{1}{p\delta}.
+\]
+Before each step stop with probability $p$ and otherwise append an
+independent uniform letter of $\cA$. Force a stop after $N$ steps.
+Let $T$ be the number of steps taken and apply the resulting word
+$v$ to all starts. Put
+\[
+ G(a,b)=\Pr(av=b,\ T<N),\qquad
+ H=\{b\in E:G(b,b)\ge\delta\}.
+\]
+\end{definition}
+
+\begin{definition}[Local moves]\label{def:local}
+\definitionmark
+With the reachability sets and return probabilities of
+Definitions~\ref{def:alphabet} and~\ref{def:walk}, a move from $a$ to
+$b$ is \emph{local} if $a,b\in H$ and
+$B_3(a)\cap B_3(b)\ne\varnothing$. A word $v$ realizes the move
+when $av=b$. Locality is symmetric.
+\end{definition}
 
 \begin{lemma}[Entry and local moves of the stopped walk]\label{lem:stopped}
 \resultmark{Lemma}
@@ -613,9 +704,6 @@ to both columns gives
 The event counted by $G(a,b)$ implies $av=b$.
 \end{proof}
 
-Call a move from $a$ to $b$ \emph{local} if $a,b\in H$ and
-$B_3(a)\cap B_3(b)\ne\varnothing$. Both directions are then local.
-
 \begin{lemma}[A common list of local moves]\label{lem:list}
 \resultmark{Lemma}
 One list of $M=16k^2(2k^2+2k+2)$ words, each of at most $N$ letters
@@ -636,14 +724,21 @@ associate two separated old points to each separated new point.
 
 \subsection{Making each component complete}
 
-We use the following measure of missing edges. Call a set in one
-strongly connected component \emph{separated} if no two distinct
-points in it have edges in both directions. The width of a table is the largest
-size of such a set. Width one means that every two distinct points of a component
-have both directed edges.
+\begin{definition}[Separated sets and width]\label{def:width}
+\definitionmark
+In the graph of a current alphabet (Definition~\ref{def:alphabet}),
+a set within one component is \emph{separated} if no two distinct
+points in it have edges in both directions. The \emph{width} of the
+table for this alphabet is the largest size of such a set. Width one
+means that every two distinct points of a component have both directed
+edges.
+\end{definition}
 
-Start with the alphabet $\{\eps,x,y\}$. At every stage three marked words
-$R,xR,yR$ belong to the current alphabet, with $R=\eps$ initially.
+\begin{definition}[Alphabet replacement and marked words]\label{def:replacement}
+\definitionmark
+On tables of $k$ states start with $\cA=\{\eps,x,y\}$ and $R=\eps$.
+At every stage the current alphabet (Definition~\ref{def:alphabet})
+contains the three marked words $R,xR,yR$.
 Choose $v_1,\ldots,v_M$ as in Lemma~\ref{lem:list} and write
 \[
             F=v_1\cdots v_M=U_iV_i,\qquad
@@ -656,6 +751,8 @@ consists of $R',xR',yR'$ and the words
          \qquad 0\le i\le M,\quad 1\le j\le M,\quad k\le b<2k .
 \end{equation}
 Every new letter is a word of old letters. Each ends in $F^k$.
+The new marked words are $R',xR',yR'$.
+\end{definition}
 
 \begin{lemma}[Halving the width]\label{lem:contract}
 \resultmark{Lemma}
@@ -697,7 +794,13 @@ Every component is now complete, including its loops.
 
 \subsection{Testing counts in the closed components}
 
-A component $C$ of the final graph is closed if every letter maps $C$ into $C$.
+\begin{definition}[Closed components]\label{def:closed}
+\definitionmark
+A component $C$ of the graph in Definition~\ref{def:alphabet}
+is \emph{closed} if $Cw\subseteq C$ for every letter $w$ of the
+current alphabet. Equivalently, no edge leaves $C$.
+\end{definition}
+
 We first send all starts into closed components, then compare the
 sizes of subsets within one component. We will repeatedly apply the
 potential argument following Lemma~\ref{lem:choose} with at most
@@ -730,14 +833,23 @@ entered a closed component and remains there. Append the marked
 letter $xR$ to ensure a nonempty binary expansion.
 \end{proof}
 
-Fix such a $B$. A test word $f$ counts how many points of a set
-$I$ in a closed component $C$ it sends into a target $L\subseteq E$.
-Write this count as
+\begin{definition}[Test words and counts]\label{def:tests}
+\definitionmark
+On tables of $k$ states, use the final alphabet obtained after
+$\lceil\log_2 k\rceil$ replacements (Definition~\ref{def:replacement})
+and adjoining $\eps$. Let $R,xR,yR$ be its marked words and take
+$B$ from Lemma~\ref{lem:closed-entry}. A \emph{test} is a word $f$
+over the final alphabet. For a subset $I$ of a closed component $C$
+(Definition~\ref{def:closed}) and $L\subseteq E$, its count is
 \[
                          N_{I,L}(f)=|\{a\in I:af\in L\}|.
 \]
-We include $RB,(xR)B,(yR)B$ among the tests because these are
-the three words we will eventually extend.
+The three marked tests are $RB,(xR)B,(yR)B$.
+\end{definition}
+
+We include these three tests because they are the words we will
+eventually extend.
+
 \begin{lemma}[Comparing sizes by counts]\label{lem:count}
 \resultmark{Lemma}
 There is a common family $\cF$ of at most $k^{12}$ tests, including
@@ -783,13 +895,22 @@ $8k^2(2k^2+4k+1)+3\le k^{12}$ tests.
 
 \subsection{Controlling omissions on one common word}
 
-Starting with $Z=\eps$, repeatedly extend the current word $Z$ over the final
-alphabet. On a closed component $C$ put $S=CZ$. Each block in
+\begin{definition}[Blocks and stability]\label{def:stability}
+\definitionmark
+Let $\cF$ be the family of tests (Definition~\ref{def:tests}) from
+Lemma~\ref{lem:count}.
+For a word $Z$ over the final alphabet, put
 \[
-                              \cG=\{fZ:f\in\cF\}
+        S=CZ,\qquad \cG=\{fZ:f\in\cF\}
 \]
-maps $S$ into $S$. Indeed $S\subseteq C$ and $Cf\subseteq C$. Our aim is that each
-block map $S$ onto itself. Call this condition \emph{stability} on $C$.
+on each closed component $C$ (Definition~\ref{def:closed}).
+Each \emph{block} $fZ$ maps $S$ into $S$ since $S\subseteq C$ and
+$Cf\subseteq C$. We call $Z$ \emph{stable} on $C$ if every block
+permutes $S$, equivalently if $SfZ=S$ for all $f\in\cF$.
+\end{definition}
+
+Starting with $Z=\eps$, we repeatedly extend $Z$ by blocks from
+its current family $\cG$.
 
 \begin{lemma}[Injectivity and omitted points]\label{lem:gain}
 \resultmark{Lemma}
@@ -1001,11 +1122,18 @@ For $g=16$ and $a=12$ the respective widths are
 $176,16,1$. This example uses lists tailored to the table. Lemma~\ref{lem:list}
 supplies the common lists in the theorem.
 \end{example}
+
 \section{The reduction to quotient groups}\label{sec:reduce}
 
 We turn to the permutation estimate \eqref{eq:permbound}. Adjoining
-fixed points lets us round $k$ up to a power of two. We now use
-$r$ for the base-two logarithm of the window length $R$ and set
+fixed points lets us round $k$ up to a power of two. We seek two
+distinct words that agree under every choice of the two permutations.
+We will compare their values in smaller groups before we compare
+them in the full permutation group.
+
+\begin{definition}[Window length and log length]\label{def:parameters}
+\definitionmark
+For the permutation estimate take $k$ to be a power of two. Set
 \[
  \begin{gathered}
   k=2^{r_*},\qquad r_*\ge64,\qquad
@@ -1013,27 +1141,102 @@ $r$ for the base-two logarithm of the window length $R$ and set
   R=k^2,\qquad r=\log_2 R=2r_*.
  \end{gathered}
 \]
+Here $R$ is the window length. From this point on $r$ denotes its
+base-two logarithm. By \emph{log length} we mean the logarithm of a
+common upper bound, at least two, on the expanded word lengths in
+the indicated alphabet. We allow the empty word in intermediate
+calculations.
+\end{definition}
+
 In particular $|\Sym_k|=k!\le k^k\le 2^R$. Our target is a positive
 identity of log length $O(\La^4\Lb)$, with absolute implied constants.
-By \emph{log length} we mean the logarithm of a common upper bound,
-at least two, on the expanded lengths in the indicated alphabet.
-We allow the empty word in intermediate calculations.
 
-Write $\ord(x)$ for the order of a group element $x$,
-$\Ad_x(g)=xgx^{-1}$ for conjugation and $[p,q]=p^{-1}q^{-1}pq$
-for the commutator. The support $\supp(g)$ of a permutation $g$
-consists of the points it moves. Our commutator and right action
-conventions agree with \cite[p.~620]{HS}.
+\begin{definition}[Groups and generators]\label{def:group}
+\definitionmark
+Recall that a \emph{group} $G$ is a monoid (Definition~\ref{def:monoids}) in
+which each $x$ has an inverse $x^{-1}$ with $xx^{-1}=x^{-1}x=1$.
+We also write $1$ for the trivial group $\{1\}$. A subgroup $H\le G$
+contains $1$ and is closed under products and inverses. For a list
+$Y$ in $G$, the subgroup $\langle Y\rangle$ consists of all products
+of entries of $Y$ and their inverses, including the empty product.
+We say $Y$ \emph{generates} $G$ if $\langle Y\rangle=G$.
+A group generated by one element is \emph{cyclic}. A group in which
+$xy=yx$ for all $x,y$ is \emph{abelian}.
+
+The order of $G$ is $|G|$. For $x$ in a finite group,
+$\ord(x)=\min\{t\ge1:x^t=1\}$.
+\end{definition}
+
+\begin{definition}[Conjugation, commutators and support]\label{def:conjugation}
+\definitionmark
+For elements $x,g,p,q$ of a group $G$ (Definition~\ref{def:group}), write
+\[
+         \Ad_x(g)=xgx^{-1},\qquad [p,q]=p^{-1}q^{-1}pq.
+\]
+The first expression is the conjugate of $g$ by $x$, and the second
+is the commutator of $p,q$. Thus $[p,q]=1$ exactly when $pq=qp$.
+The \emph{centralizer} of $S\subseteq G$ consists of the $x\in G$
+commuting with every $g\in S$. The centralizer of $G$ in itself is
+its \emph{center}.
+
+For a permutation $g$ on $[k]$, write
+$\supp(g)=\{a\in[k]:ag\ne a\}$. A $3$-cycle $(a\,b\,c)$ sends
+$a$ to $b$, $b$ to $c$, and $c$ to $a$, and fixes all other points.
+Its support is $\{a,b,c\}$.
+\end{definition}
+
+Our commutator and right action conventions agree with \cite[p.~620]{HS}.
+
+\begin{definition}[Normal subgroups and quotients]\label{def:quotient}
+\definitionmark
+An element $x\in G$ \emph{normalizes} $H\le G$ if $xHx^{-1}=H$.
+If every $x\in G$ normalizes $H$, we call $H$ \emph{normal} in $G$,
+written $H\trianglelefteq G$. Its quotient group $G/H$ has elements
+$gH=\{gh:h\in H\}$ and product $(gH)(g'H)=gg'H$.
+In particular $gH=g'H$ exactly when $g^{-1}g'\in H$.
+A nontrivial group is \emph{simple} if its only normal subgroups
+are $1$ and the whole group.
+
+The \emph{normal closure} of a subset $S$ in $G$ is the smallest
+normal subgroup containing $S$. It is generated by
+$\{\Ad_x(s):x\in G,\ s\in S\}$ (Definition~\ref{def:conjugation}).
+We write $N_w$ for the normal closure of $\{w\}$.
+\end{definition}
+
+\begin{definition}[Homomorphisms and automorphisms]\label{def:maps}
+\definitionmark
+A \emph{homomorphism} $\pi:H\to G$ of groups satisfies
+$\pi(uv)=\pi(u)\pi(v)$ for all $u,v\in H$. Its image is
+$\pi(H)=\{\pi(u):u\in H\}$ and its kernel is
+$\ker\pi=\{u\in H:\pi(u)=1\}$. An \emph{epimorphism} here is a
+surjective homomorphism. It identifies $H/\ker\pi$ with $G$
+by $u\ker\pi\mapsto\pi(u)$ (Definition~\ref{def:quotient}).
+
+An injective homomorphism is an \emph{embedding}.
+A bijective homomorphism is an \emph{isomorphism}. Those from $G$
+to itself are its \emph{automorphisms}, forming the group $\Aut(G)$
+under composition. A subgroup preserved by every automorphism
+is \emph{characteristic}. The inner and outer automorphism groups are
+\[
+ \operatorname{Inn}(G)=\{\Ad_x:x\in G\},\qquad
+ \operatorname{Out}(G)=\Aut(G)/\operatorname{Inn}(G).
+\]
+\end{definition}
 
 \subsection{Differences and masks}
 
+\begin{definition}[Current alphabet and difference group]\label{def:differences}
+\definitionmark
 An \emph{assignment} substitutes a pair $(X,Y)\in\Sym_k^2$ for the
-original binary letters $x,y$. Our current alphabet is an ordered list
-of $m\ge2$ distinct binary words of one positive length, initially
-just $x,y$. We write $x,y_1,\ldots,y_{m-1}$ for the current letters
-and, on each assignment, for their values. Those values may coincide.
-Define the group $\Gamma$ they generate, the differences $D_j$ and
-the \emph{difference group} $H$ by
+original binary letters $x,y$. Our \emph{current alphabet} is an
+ordered list of $m\ge2$ distinct binary words of one positive length,
+initially just $x,y$. We write $x,y_1,\ldots,y_{m-1}$ for the current
+letters and, on each assignment, for their values. Those values may
+coincide.
+
+For a fixed assignment, write $\Gamma$ for the group generated by the
+current values. The differences $D_j$, their conjugates $D_{i,j}$
+and the \emph{difference group} $H$ are given by
 \[
  \begin{aligned}
    \Gamma&=\langle x,y_1,\ldots,y_{m-1}\rangle,\qquad \alpha=\Ad_x,\\
@@ -1042,6 +1245,8 @@ the \emph{difference group} $H$ by
    H&=\langle D_{i,j}:i\in\Z,\ 1\le j<m\rangle .
  \end{aligned}
 \]
+Here $\alpha^i(D_j)=x^iD_jx^{-i}$ by Definition~\ref{def:conjugation}.
+\end{definition}
 
 \begin{lemma}[Consecutive generators for the difference group]\label{lem:diffwindow}
 \resultmark{Lemma}
@@ -1064,19 +1269,36 @@ least doubles the order, giving $|U_R|\ge 2^R\ge |H|$.
 In either case $U_R=H$. Apply $\alpha^s$ for arbitrary $s$.
 \end{proof}
 
-A \emph{mask} of length $L$ is a list $a=(a_0,\ldots,a_{L-1})$ with entries in
-$\{0,\ldots,m-1\}$. A blank $0$ selects $x$ and a mark $j>0$
-selects $y_j$. Set $D_{i,0}=1$. Moving the copies of $x$ to the
-right gives the value $W_a x^L$ for the selected word, where
+\begin{definition}[Masks, blanks and marks]\label{def:mask}
+\definitionmark
+In the current alphabet of Definition~\ref{def:differences}, a
+\emph{mask} of length $L$ is a list $a=(a_0,\ldots,a_{L-1})$ with
+entries in $\{0,\ldots,m-1\}$. A \emph{blank} $0$ selects $x$ and a
+\emph{mark} $j>0$ selects $y_j$. Set $D_{i,0}=1$ and put
 \[
-                          W_a=\prod_{i=0}^{L-1} D_{i,a_i}.
+                      W_a=\prod_{i=0}^{L-1}D_{i,a_i}
 \]
-For a family $\mathcal C$ of groups, a \emph{comparison} is a pair
-of distinct masks $a,b$ of the same length satisfying, on every assignment,
+in increasing order of $i$.
+\end{definition}
+
+Moving the copies of $x$ to the right gives the value $W_a x^L$
+for the selected word. For example, the mask $(0,1,1)$ selects
+$xy_1y_1$, with value $D_{1,1}D_{2,1}x^3$.
+
+\begin{definition}[Comparison for a family of groups]\label{def:comparison}
+\definitionmark
+For a family $\mathcal C$ of groups, a \emph{comparison} is one
+pair of distinct masks $a,b$ of the same length
+(Definition~\ref{def:mask}) satisfying, on every assignment,
 \begin{equation}\label{eq:goal}
                   \pi(W_a)=\pi(W_b)
         \qquad\text{for all epimorphisms }\pi:H\longrightarrow G,\quad G\in\mathcal C .
 \end{equation}
+Here $H$ is the difference group for that assignment. The masks
+are fixed before the assignment and the map $\pi$ of
+Definition~\ref{def:maps} are chosen.
+\end{definition}
+
 We turn a comparison into a new alphabet. Using many variants of
 one word makes the new difference group normal in the old $\Gamma$.
 
@@ -1233,9 +1455,12 @@ normal in $\Gamma$. It contains $w$, so it contains $H'$.
 
 \subsection{Two families of quotients}\label{sec:phase}
 
-Let $g_*$ be the least power of two at least $\La$. At each
-\emph{scale} $g=1,2,4,\ldots,g_*$ we use one comparison for each
-nonempty family in the following list.
+\begin{definition}[Scales and the two families]\label{def:families}
+\definitionmark
+For the parameters of Definition~\ref{def:parameters}, let $g_*$
+be the least power of two at least $\La$. At each \emph{scale}
+$g=1,2,4,\ldots,g_*$ we consider two families of simple groups
+(Definition~\ref{def:quotient}).
 \[
 \begin{array}{ll}
 \text{Natural}&G=\A_d,\quad 10\le d\le \min(k,2^g),\\[2pt]
@@ -1243,15 +1468,28 @@ nonempty family in the following list.
 \end{array}
 \]
 Both families consist of nonabelian simple groups. In the natural
-family only the degree cutoff applies. For each epimorphism $\pi:H\to G$
-in \eqref{eq:goal} for either family, define its \emph{stream} of lists by
+family only the degree cutoff applies.
+\end{definition}
+
+We use one comparison for each nonempty family at a given scale.
+
+\begin{definition}[Streams and their periods]\label{def:period}
+\definitionmark
+Fix an assignment and an epimorphism $\pi:H\to G$ from the
+difference group in Definition~\ref{def:differences} to a group
+in either family of Definition~\ref{def:families}. Its \emph{stream}
+is the doubly infinite sequence of lists
 \[
      d_{i,j}=\pi(D_{i,j}),\qquad d_i=(d_{i,1},\ldots,d_{i,m-1})
        \quad(i\in\Z).
 \]
 Two streams are equivalent if one isomorphism of their target groups
-matches all the lists entry by entry. Write $\Aut(G)$ for the
-automorphism group of $G$.
+matches all the lists entry by entry. The \emph{period} $h$ is the
+least positive shift to an equivalent stream. Thus a single
+$\beta\in\Aut(G)$ must satisfy $d_{i+h,j}=\beta(d_{i,j})$
+for every $i,j$ (Definition~\ref{def:maps}). A shift by $\ord(x)$
+always works with the identity automorphism.
+\end{definition}
 
 \begin{lemma}[Period of a simple quotient]\label{lem:phaseorder}
 \resultmark{Lemma}
@@ -1295,12 +1533,20 @@ proving the divisibility.
 To restrict cycle lengths, Howe et al.\ \cite[(2.1) and Lemma~2.1]{HH}
 use exponents divisible by every prime power $p^e\le k$ with
 $p\le\sqrt{k}$. We need a smaller cutoff and must also preserve $H$.
-Before each nonabelian comparison we prepare the alphabet using the
-cutoff $B$ and length $L$ given by
+\begin{definition}[Preparation of the alphabet]\label{def:preparation}
+\definitionmark
+Before each nonabelian comparison (Definition~\ref{def:comparison})
+we prepare the alphabet using the parameters of
+Definition~\ref{def:parameters}. Set
 \[
  B=512\La^2\ \ge\ 64(r+1),
  \qquad L=R\prod_{\substack{p\le B\\p\ \mathrm{prime}}}p^{\lfloor\log_p k\rfloor}.
 \]
+From the current letters $x,y_1,\ldots,y_{m-1}$ take $x^L$ as the
+first letter and $x^iy_jx^{L-i-1}$ for $0\le i<R$, $1\le j<m$
+as the remaining letters. A stream of this new alphabet is a
+\emph{prepared stream}.
+\end{definition}
 
 \begin{lemma}[Removing small prime factors]\label{lem:preparation}
 \resultmark{Lemma}
@@ -1329,10 +1575,20 @@ Lemma~\ref{lem:normal} resets the alphabet size to $1+2(R+1)^2(2R+1)$
 after each comparison. Even after Lemma~\ref{lem:preparation} this
 gives at most $1+2R(R+1)^2(2R+1)\le k^{12}$ letters.
 
+\begin{definition}[Return element of a stream]\label{def:inner-return}
+\definitionmark
+Let $h$ be the period of a stream $(d_i)$ in a group $G$ as in
+Definition~\ref{def:period}.
+A \emph{return element} is a $v\in G$ for which
+\[
+                    d_{i+h,j}=v d_{i,j}v^{-1}\qquad(i\in\Z,\ 1\le j<m).
+\]
+Equivalently the shift automorphism $\beta$ is the inner
+automorphism $\Ad_v$ (Definition~\ref{def:maps}).
+\end{definition}
+
 For the next lemma $x$ denotes the first letter after preparation.
-Write $\operatorname{Inn}(G)$ for the group of inner automorphisms
-(conjugations by elements of $G$) and
-$\operatorname{Out}(G)=\Aut(G)/\operatorname{Inn}(G)$.
+We show that every prepared stream has exactly one return element.
 
 \begin{lemma}[Inner action after one period]\label{lem:innerreturn}
 \resultmark{Lemma}
@@ -1458,25 +1714,49 @@ with $a$ gives a comparison, since the masks differ at time zero.
 
 \subsection{Stages and subnormality}
 
+\begin{definition}[Actions, orbits and blocks]\label{def:action}
+\definitionmark
+An \emph{action} of $H$ on $n$ points is a homomorphism
+$f:H\to\Sym_n$ (Definition~\ref{def:maps}). It is \emph{faithful}
+if $\ker f=1$ and \emph{trivial} if $f(H)=1$. To \emph{kill} or
+\emph{clear} the action means to pass to a subgroup on which it is
+trivial. The \emph{orbit} of $a$ is $\{af(h):h\in H\}$.
+The action is \emph{transitive} if every orbit is the whole set.
+
+A \emph{block} in a transitive action is a nonempty set $S$ for
+which every $Sf(h)$ is equal to $S$ or disjoint from it. A transitive
+action is \emph{primitive} if only singletons and the full set are
+blocks \cite[p.~620]{HS}. Otherwise it is \emph{imprimitive}.
+\end{definition}
+
 The proof of the signed law in \cite[Section~4]{KT} uses induction
 on permutation actions. One can pass to the kernel of the action on
 blocks and then treat the actions within blocks. Here the block
 systems vary with the assignment. We fix one sequence of comparisons
 and bound how long each action survives along it.
 
-Number the stages $1,2,\ldots$. Begin each with $\La^2+1$ abelian
-comparisons. Then visit the scales $g$ dividing the stage number in
-increasing order. At each such scale use the natural comparison
-and then the bounded one, skipping empty families and preparing
-the alphabet before each nonabelian comparison. Every comparison includes
-the normal replacement of Lemma~\ref{lem:normal}. Each nonempty family
-at scale $g$ thus occurs once in any $g$ consecutive stages and
-$\lfloor t/g\rfloor$ times in the first $t$ stages.
+\begin{definition}[Stages and stage boundaries]\label{def:stage}
+\definitionmark
+At stage $t=1,2,\ldots$ begin with $\La^2+1$ abelian comparisons
+(Definition~\ref{def:comparison}). Then visit the scales $g$ of
+Definition~\ref{def:families} in increasing order, using only those that divide $t$.
+At each such scale use the natural comparison and then the bounded one,
+skipping empty families and preparing the alphabet
+(Definition~\ref{def:preparation}) before each nonabelian comparison.
+Every comparison includes the normal replacement of Lemma~\ref{lem:normal}.
 
 A \emph{stage boundary} is the start of a stage, including the first.
-On a fixed assignment each subsequent difference group is a subgroup
-of the current $H$, by Lemmas~\ref{lem:normal} and~\ref{lem:preparation}.
-Thus any action or homomorphism of $H$ restricts to all later groups.
+For a fixed assignment let $H_0=H$ be the difference group at that
+boundary. Write $H_j$ for the group after the first $j$ abelian
+comparisons of that stage, including their normal replacements.
+\end{definition}
+
+Each nonempty family at scale $g$ thus occurs once in any $g$
+consecutive stages and $\lfloor t/g\rfloor$ times in the first $t$
+stages. On a fixed assignment each subsequent difference group is
+a subgroup of the current $H$, by Lemmas~\ref{lem:normal}
+and~\ref{lem:preparation}. Thus any action or homomorphism of $H$
+restricts to all later groups.
 
 \begin{proposition}[Time to clear an action]\label{prop:stages}
 \resultmark{Proposition}
@@ -1485,10 +1765,19 @@ $1\le n\le k$, becomes trivial on the subsequent difference group
 within $256\lfloor\log_2 n\rfloor$ further stages.
 \end{proposition}
 
-A subgroup is \emph{subnormal} if some descending chain from the whole
-group to that subgroup has each term normal in its predecessor.
-If all successive quotients are simple and the chain ends in $1$,
-it is a \emph{composition series} \cite[p.~87]{Milne}.
+\begin{definition}[Subnormality and composition series]\label{def:subnormal}
+\definitionmark
+A subgroup $U$ is \emph{subnormal} in $G$ if there is a chain
+\[
+                   G=G_0\ge G_1\ge\cdots\ge G_t=U
+\]
+with $G_{i+1}$ normal in $G_i$ at every step
+(Definition~\ref{def:quotient}). If $U=1$ and every quotient
+$G_i/G_{i+1}$ is simple, the chain is a \emph{composition series}
+and the quotients are its \emph{composition factors}
+\cite[p.~87]{Milne}.
+\end{definition}
+
 Normal replacement gives a subnormal chain of difference
 groups, even between comparisons within a stage. Preparation leaves
 these groups unchanged. Applying a homomorphism to the chain gives
@@ -1526,15 +1815,21 @@ factors. Thus at most $b+2b/\La\le2b$ stages suffice.
 
 \subsection{Solvable images and simple components}
 
-For a group $V$, its \emph{derived series} starts at $V^{(0)}=V$
-and takes $V^{(i+1)}$ to be the subgroup generated by commutators
-in $V^{(i)}$. The group is \emph{solvable} if this series reaches
-$1$. We use closure of solvable groups under quotients and extensions
-\cite[Propositions~6.6, 6.9 and~6.10]{Milne}.
+\begin{definition}[Derived series and solvable groups]\label{def:solvable}
+\definitionmark
+For a group $V$, its \emph{derived series} is given by
+\[
+          V^{(0)}=V,\qquad
+          V^{(i+1)}=\langle [p,q]:p,q\in V^{(i)}\rangle ,
+\]
+where $[p,q]$ is the commutator in Definition~\ref{def:conjugation}.
+The group is \emph{solvable} if $V^{(j)}=1$ for some $j$.
+\end{definition}
 
-At the start of any stage put $H_0=H$. Write $H_j$ for the difference
-group after the first $j$ abelian comparisons of that stage, including
-their normal replacements.
+We use closure of solvable groups under quotients and extensions
+\cite[Propositions~6.6, 6.9 and~6.10]{Milne}. Let $H_j$ denote the
+difference group after $j$ abelian comparisons in
+Definition~\ref{def:stage}.
 
 \begin{lemma}[Solvable images in one stage]\label{lem:solvable}
 \resultmark{Lemma}
@@ -1554,20 +1849,28 @@ order. Hence $V^{(j)}=1$.
 \end{proof}
 
 We use the Babai--Beals filtration \cite{BB}, as described in
-\cite[Section~8.2, (9)]{GroQ}. For a finite group $G$ let $V$ be its
-\emph{solvable radical}, the largest solvable normal subgroup.
-It exists since the product of two solvable normal subgroups is
-again solvable, by closure under quotients and extensions. Put
-$\bar G=G/V$. Every solvable normal subgroup of $\bar G$ has solvable
-inverse image in $G$, so must be trivial.
+\cite[Section~8.2, (9)]{GroQ}.
+
+\begin{definition}[Solvable radical, socle and components]\label{def:socle}
+\definitionmark
+For a finite group $G$, its \emph{solvable radical} $V$ is the
+largest solvable normal subgroup (Definitions~\ref{def:quotient}
+and~\ref{def:solvable}). Put $\bar G=G/V$.
 
 The \emph{socle} of $\bar G$ is generated by its minimal nontrivial
-normal subgroups $N$. For each such $N$, call its minimal nontrivial
-normal subgroups $T$ the \emph{components}. Conjugation by $\bar G$
-preserves these defining conditions, so it permutes the components.
-Write $K$ for the kernel of this permutation action. We will remove
-the permutation action first, then the outer and inner actions on
-the individual components, and finally the solvable radical.
+normal subgroups $N$. For each such $N$, call the minimal nontrivial
+normal subgroups $T$ of $N$ the \emph{components}. Conjugation by
+$\bar G$ permutes the components. Write $K$ for the kernel of this
+action (Definition~\ref{def:action}), so $g\in K$ exactly when
+$gTg^{-1}=T$ for every component $T$.
+\end{definition}
+
+The radical exists since the product of two solvable normal subgroups
+is again solvable, by closure under quotients and extensions.
+Every solvable normal subgroup of $\bar G$ has solvable inverse image
+in $G$, so must be trivial. We will remove the permutation action
+first, then the outer and inner actions on the individual components,
+and finally the solvable radical.
 
 \begin{lemma}[Action on the socle]\label{lem:pieces}
 \resultmark{Lemma}
@@ -1601,11 +1904,9 @@ automorphisms.
 
 \subsection{Proof of Proposition~\ref{prop:stages}}
 
-A \emph{block} in a transitive action is a nonempty set whose
-translates are equal to it or disjoint from it. The action is
-\emph{primitive} if only singletons and the full set are blocks
-\cite[p.~620]{HS}. Otherwise the translates of a nontrivial block
-partition the points into smaller sets of equal size.
+In a transitive action, the translates of a nontrivial block
+(Definition~\ref{def:action}) partition the points into smaller
+sets of equal size.
 
 \begin{proof}
 We induct on $n$, with $n=1$ immediate. Let $G\le\Sym_n$ be the
@@ -1731,14 +2032,22 @@ in the exponent, proving \eqref{eq:permbound} subject to
 Proposition~\ref{prop:control}.
 \section{Group words and positive inversion}\label{sec:tools}
 
-A \emph{positive} word uses only the input letters. A \emph{signed}
-word may also use their inverses, and a \emph{mixed} word may use
-constants from a specified group \cite[pp.~1--2]{ST}. We count
-each occurrence of a letter or its inverse once. The \emph{signed
-diameter} of a generating list is the least $\Delta$ such that every
-group element has a signed word of length at most $\Delta$ in that
-list. We first give three tools for building words. Then we explain
-how to remove inverses and prescribe the final length.
+\begin{definition}[Positive, signed and mixed words]\label{def:words}
+\definitionmark
+Let $Y$ be a list of elements of a group $G$. The input letters
+are the positions of $Y$, even when two entries have the same value.
+A \emph{positive} word uses only these letters. A \emph{signed} word
+may also use their inverses, and a \emph{mixed} word may use constants
+from a specified group \cite[pp.~1--2]{ST}. We count each occurrence
+of a letter or its inverse once. The empty word represents $1$.
+
+If $Y$ generates $G$ (Definition~\ref{def:group}), its \emph{signed
+diameter} is the least $\Delta$ such that every group element has a
+signed word of length at most $\Delta$ in $Y$.
+\end{definition}
+
+We first give three tools for building words. Then we explain how
+to remove inverses and prescribe the final length.
 
 \subsection{Products of groups, fixed positions and sampling}
 
@@ -1748,11 +2057,20 @@ argument of Babai and Seress \cite[Lemma~5.4]{BS}, in the form
 developed in \cite[Lemmas~4.9--4.13]{Hel}. We keep track of which
 generators are available in each alternating factor.
 
+\begin{definition}[Direct products and projections]\label{def:products}
+\definitionmark
+The direct product $G_1\times\cdots\times G_s$ of groups consists
+of tuples with multiplication in each coordinate. For an ordered
+list $Y$ of tuples, its projection $Y_i$ lists their $i$th entries
+in the same order. For a word $w$ in the list positions
+(Definition~\ref{def:words}), write $w(i)$ for its value on $Y_i$.
+The word \emph{isolates} $i$ if $w(i)\ne1$ and $w(j)=1$ for all
+$j\ne i$.
+\end{definition}
+
 Let $G_1,\ldots,G_s$ be nonabelian finite simple groups, $s\ge1$.
 Fix a list $Y$ in their product whose projection $Y_i$ generates
-$G_i$ for each $i$. For a
-word $w$ in the list positions, write $w(i)$ for its value on
-$Y_i$. Let $K\ge1$ be a size bound.
+$G_i$ for each $i$. Let $K\ge1$ be a size bound.
 
 \begin{lemma}[Products of simple groups]\label{lem:product}
 \resultmark{Lemma}
@@ -1828,9 +2146,17 @@ is the directed versus undirected Cayley diameter problem
 Here the allowed set may change at every position. The identity
 lets us wait for a desired generator within a block.
 
-Let $S_1,S_2,\ldots$ be subsets of a finite group $G$, each
-containing $1$. The product set $S_1\cdots S_n$ consists of all
-$s_1\cdots s_n$ with $s_i\in S_i$, in this order.
+\begin{definition}[Ordered product sets]\label{def:product-sets}
+\definitionmark
+For subsets $S_1,S_2,\ldots$ of one group $G$
+(Definition~\ref{def:group}), the product set is
+\[
+          S_1\cdots S_n=\{s_1\cdots s_n:s_i\in S_i,\ 1\le i\le n\}.
+\]
+Each position uses a single choice from its own set in the indicated
+order. We assume $1\in S_i$ for every $i$ so that a position can
+be left unused.
+\end{definition}
 
 \begin{lemma}[Consecutive choices]\label{lem:slots}
 \resultmark{Lemma}
@@ -1864,13 +2190,22 @@ than half have product $G$, since the first meets every left
 translate of the inverse of the second.
 \end{proof}
 
-A random word will mean a distribution on words in the list
-positions. We measure the distance between two laws on a finite
-group by \emph{total variation}, the maximum absolute difference
-of their probabilities of the same event. Fix an alphabet size
-$m\ge1$, an order bound $M\ge1$ and a diameter bound $\Delta\ge0$.
-Consider all generating lists of this size with signed diameter at
-most $\Delta$ in groups of order at most $M$.
+\begin{definition}[Random words and total variation]\label{def:sampling}
+\definitionmark
+A \emph{random word} is a distribution on words in the positions
+of a list (Definition~\ref{def:words}). Each assignment to the
+positions induces a distribution on values in its group $G$.
+For two probability laws $\mu,\nu$ on a finite $G$ the
+\emph{total variation distance} is
+\[
+                 \max_{A\subseteq G}|\mu(A)-\nu(A)|.
+\]
+For the uniform law $\nu$ one has $\nu(A)=|A|/|G|$.
+\end{definition}
+
+Fix an alphabet size $m\ge1$, an order bound $M\ge1$ and a diameter
+bound $\Delta\ge0$. Consider all generating lists of this size with
+signed diameter at most $\Delta$ in groups of order at most $M$.
 
 \begin{lemma}[Positive random words]\label{lem:walk}
 \resultmark{Lemma}
@@ -1904,10 +2239,14 @@ a balanced tree of commutators gives $1$ whenever one leaf gives $1$
 \cite[Lemma~2.2]{KT}.
 
 We need a tree whose output is the \emph{inverse itself} whenever
-one candidate works. Fix an alphabet $Y$ and a family of assignments
-of its letters to group elements. The group $G$ may vary with the
-assignment. Fix $L\ge1$ and signed words $C_1,\ldots,C_L$ in $Y$
-such that on every assignment
+one candidate works.
+
+\begin{definition}[Inverse candidates and templates]\label{def:template}
+\definitionmark
+Fix an alphabet $Y$ and a family of assignments of its letters to
+group elements. The group $G$ may vary with the assignment.
+For $L\ge1$ fix signed words $C_1,\ldots,C_L$ in $Y$
+(Definition~\ref{def:words}) such that on every assignment
 \begin{equation}\label{eq:template}
                     (zC_1)\cdots(zC_L)=1\qquad(z\in G).
 \end{equation}
@@ -1915,10 +2254,12 @@ A \emph{candidate} is a tuple of positive words $(P_y)_{y\in Y}$.
 It is correct on an assignment if $P_y$ evaluates to $y^{-1}$
 for every $y$ there. Replace each $y^{-1}$ in the coefficients
 $C_i$ by $P_y$, obtaining positive words $C'_i$. Removing the
-initial $z$ from the resulting product gives the template
+initial $z$ from the resulting product gives the \emph{template}
 \[
                       A(z)=C'_1 z C'_2 z\cdots z C'_L.
 \]
+\end{definition}
+
 There are $L-1$ copies of the argument $z$. If the candidate is
 correct, \eqref{eq:template} gives $A(z)=z^{-1}$ for every $z\in G$.
 
@@ -1966,12 +2307,18 @@ $\max(1,t)|C_i|$. The common output length is therefore at most
 
 \subsection{Padding to a prescribed length}\label{sec:pad}
 
-The \emph{degree} of a signed word in a given alphabet is its
-number of forward occurrences minus its number of inverse occurrences.
-For each letter $y\in Y$ fix a positive word representing $y^{-1}$
+\begin{definition}[Degree and positive expansion]\label{def:degree}
+\definitionmark
+The \emph{degree} of a signed word $W$ in the alphabet $Y$
+(Definition~\ref{def:words}) is its number of forward occurrences
+minus its number of inverse occurrences. For example,
+$y_1y_2^{-1}$ has degree zero.
+
+Suppose each $y\in Y$ has a fixed positive spelling of $y^{-1}$
 on every admissible assignment, all of one common length $u$.
-For a signed word $W$ let $W^+$ be the positive word obtained
-by replacing its inverse letters by these spellings.
+Write $W^+$ for the positive word obtained by replacing all inverse
+letters by those spellings.
+\end{definition}
 
 \begin{lemma}[Exact positive length]\label{lem:padding}
 \resultmark{Lemma}
@@ -2006,10 +2353,22 @@ independently of $n$.
 \section{A mixed identity in natural degree}\label{sec:mixed}
 
 In this section and the next let $10\le d\le k$. Until the end
-of this section $g$ denotes a permutation on $[d]$. Write
-$\mathcal D$ for the list of all 3-cycles in $\A_d$, in a fixed
-order. Every even permutation is
-a product of at most $d$ such cycles. Indeed, factor it into at
+of this section $g$ denotes a permutation on $[d]$.
+
+\begin{definition}[Alternating groups on subsets and the list of cycles]\label{def:support}
+\definitionmark
+For $S\subseteq[d]$ write
+\[
+  \A(S)=\{u\in\A_d:\supp(u)\subseteq S\},
+  \qquad \supp(u)=\{i\in[d]:iu\ne i\}.
+\]
+Thus $\A(S)$ acts by even permutations on $S$ and fixes all
+other points. Let $\mathcal D$ be the list of all 3-cycles
+in $\A_d$, in a fixed order. Each three-point subset contributes
+both orientations of its cycle.
+\end{definition}
+
+Every even permutation is a product of at most $d$ such cycles. Indeed, factor it into at
 most $d-1$ transpositions and take them in pairs. Two equal
 transpositions cancel, two meeting in one point give a 3-cycle,
 and two disjoint transpositions are a product of two 3-cycles.
@@ -2029,11 +2388,23 @@ for quantitative bounds. We use diagonal constants as in
 number of possible labels and in $d$, since even a polynomial in
 $|\A_d|$ would be too expensive.
 
-For the next lemma, give each input a label with $s\ge1$ possible
-values. Fix $m\ge1$. Suppose we have signed words of length at most $m$ whose
-tuple of values in $\A_d$ depends only on the label and is
-distinct for distinct labels. Allow constants of $\A_d$ at
-unit cost.
+\begin{definition}[Separated labels]\label{def:labels}
+\definitionmark
+Assign each input one of $s\ge1$ labels. A list of signed words
+$w_1,\ldots,w_j$ in the input letters
+(Definition~\ref{def:words}) \emph{separates the labels} if for
+any inputs $X,X'$ we have
+\[
+   \big(w_i(X)\big)_{i=1}^j=\big(w_i(X')\big)_{i=1}^j
+   \quad\Longleftrightarrow\quad
+   X\text{ and }X'\text{ have the same label}.
+\]
+Here the values lie in $\A_d$. A constant $c\in\A_d$ is allowed
+at unit cost and has the same value on every input.
+\end{definition}
+
+Fix $m\ge1$ and suppose words of length at most $m$ separate
+the labels in Definition~\ref{def:labels}.
 
 \begin{lemma}[Lookup on separated labels]\label{lem:lookup}
 \resultmark{Lemma}
@@ -2050,6 +2421,20 @@ This would contradict the distinctness of the tuples.
 Lemma~\ref{lem:product} now gives the requested tuple at polynomial
 cost in $s,d$. Expanding each letter costs at most $m$.
 \end{proof}
+
+\begin{definition}[Conjugator of a list of cycles]\label{def:even-reader}
+\definitionmark
+Fix the ordered list $\mathcal D$ of Definition~\ref{def:support}.
+For $g\in\A_d$ let $g\mathcal Dg^{-1}$ list the conjugates
+$gzg^{-1}$ in the same order. A signed word $\Phi$ in the positions
+of two lists \emph{reads the even conjugator} if
+\[
+               \Phi(\mathcal D,g\mathcal Dg^{-1})=g
+                         \qquad(g\in\A_d).
+\]
+The positions and signs in $\Phi$ may depend on $d$ and the order
+of $\mathcal D$, but are fixed before $g$ is given.
+\end{definition}
 
 \begin{lemma}[Reading an even conjugator]\label{lem:read}
 \resultmark{Lemma}
@@ -2126,13 +2511,23 @@ identities is the identity.
 
 \subsection{An identity at any sufficiently large even length}
 
-A \emph{mixed identity} is a nontrivial word with constants that
-always evaluates to $1$. Schneider and Thom \cite[pp.~1--3]{ST}
-call it \emph{strong} if deleting the constants from its reduced
-form causes no cancellation of variables. Their example
-$[g,\tau]^6$ for a transposition $\tau$ is an identity of $\Sym_d$
-since the commutator is a product of two transpositions. Removing
-$\tau$ makes the variable cancel.
+\begin{definition}[Mixed identities and strong mixed identities]\label{def:mixed}
+\definitionmark
+A \emph{mixed identity} for $G$ is a mixed word
+(Definition~\ref{def:words}) that is nontrivial after formal
+reduction but evaluates to $1$ for every substitution of elements
+of $G$ for its variables. Formal reduction multiplies adjacent
+constants, removes identities and cancels adjacent inverse pairs.
+The identity is \emph{strong} if deleting all constants from the
+reduced word leaves no adjacent inverse pair of variable letters
+\cite[pp.~1--3]{ST}.
+\end{definition}
+
+Consider the example of Schneider and Thom \cite[pp.~1--3]{ST}.
+For a transposition $\tau$, the word $[g,\tau]^6$ is an identity
+of $\Sym_d$ since the commutator is a product of two transpositions.
+It fails the strong condition because removing $\tau$ makes the
+variable cancel.
 
 We seek an identity of the form \eqref{eq:template} on $\Sym_d$
 with even constants. Here length $L$ counts occurrences of the
@@ -2153,20 +2548,27 @@ points, with $c_L=1$ and
 \]
 \end{proposition}
 
-For an interval $I$ of consecutive nonnegative integers and
-constants $c_t$ at its positions, write
+\begin{definition}[Product over prescribed positions]\label{def:interval-product}
+\definitionmark
+For an interval $I$ of consecutive nonnegative integers, choose
+a constant $c_t\in\Sym_d$ for each $t\in I$. The product
 \[
                    F_I(g)=\prod_{t\in I}g^t c_t g^{-t}
+                       \qquad(g\in\Sym_d)
 \]
-in increasing order of $t$. Moving the copies of $g$ to the right
+uses increasing order of $t$. A position with $c_t=1$ contributes
+the identity. Each factor is a conjugate as in
+Definition~\ref{def:conjugation}.
+\end{definition}
+
+Moving the copies of $g$ to the right
 in the proposition gives $F_{[1,L]}(g)g^L$. We thus want to
 produce $g^{-L}$. We first use a short interval to test the effect
 of conjugation by $g^L$ on a single 3-cycle. The time $L$ can
 lie outside that interval.
 
-For $S\subseteq[d]$ let $\A(S)$ denote the alternating group on
-$S$, acting trivially off $S$. Fix a set $S$ of eight points,
-two 3-cycles $a,b$ on $S$ and an integer $L\ge0$.
+Fix a set $S$ of eight points, two 3-cycles $a,b\in\A(S)$
+as in Definition~\ref{def:support}, and an integer $L\ge0$.
 
 \begin{lemma}[A conditional cycle in prescribed positions]\label{lem:conditional-cycle}
 \resultmark{Lemma}
@@ -2309,20 +2711,35 @@ move at most eight points.
 \end{proof}
 \section{Reading and inverting an alternating group}\label{sec:names}
 
-Fix a scale $g$ in the natural family of Section~\ref{sec:phase}.
-An input is an ordered generating list $X=(X_1,\ldots,X_m)$ for
-$G=\A_d$, where $10\le d\le\min(k,2^g)$. Fix the list length $m$
-and a bound $K\ge\max(k,m)$ with $K=k^{O(1)}$. Thus $\log K=O(\La)$.
-Our words use the positions of $X$ as letters. The same words must
-work for every generating list of this length in every allowed degree.
+\begin{definition}[Inputs in the natural family]\label{def:natural}
+\definitionmark
+Fix a scale $g$ in Definition~\ref{def:families}, a list length
+$m$ and a bound $K\ge\max(k,m)$ with $K=k^{O(1)}$.
+An input is an ordered list $X=(X_1,\ldots,X_m)$ with
+\[
+      \langle X_1,\ldots,X_m\rangle=G=\A_d,
+          \qquad 10\le d\le\min(k,2^g).
+\]
+A word in $X$ uses the indices $1,\ldots,m$ as letters. We require
+the same word to work on every input, across all allowed degrees.
+\end{definition}
 
-We first enlarge the list so that every 3-cycle occurs. From the
-enlarged list we recover the points in an order determined by the
-list itself. This lets us specify constants for the mixed identity
-of Proposition~\ref{prop:mixed} and ultimately obtain positive
-inverses in $X$. Boolean circuits here have fan-in at most two.
-Input tests have depth zero. Depth counts the largest number of
-gates along a path from an input to the output.
+Here $\log K=O(\La)$. We first enlarge $X$ to a list $Y$ containing
+every 3-cycle. From $Y$ we recover the points in an order determined
+by the list itself. This lets us specify constants for the mixed
+identity of Proposition~\ref{prop:mixed} and ultimately obtain
+positive inverses in $X$.
+
+\begin{definition}[Boolean circuits and equality tests]\label{def:circuit}
+\definitionmark
+A Boolean circuit combines input bits by gates of fan-in at most
+two. Its \emph{depth} is the maximum number of gates on a path
+from an input to the output. An input bit has depth zero.
+An \emph{equality test} is a bit that is true exactly when two
+specified signed words (Definition~\ref{def:words}) have equal
+values on the current input. The length bound $t$ on a test
+applies to each of its two words.
+\end{definition}
 
 \subsection{Enlarging a generating list once}
 
@@ -2386,11 +2803,15 @@ We pay for the diameter theorem only when expanding $Y$ back into $X$.
 
 \subsection{A word that detects a list of errors}
 
-We may now take any list $Y$ of a fixed length polynomial in $K$
-containing all 3-cycles of $G$. We also allow additional elements of $G$ as
-input letters. An \emph{error} is a signed word in these letters
-and $Y$. It \emph{vanishes} when its value is $1$. For instance,
-the equality $u=v$ has error $uv^{-1}$.
+\begin{definition}[Errors and vanishing]\label{def:error}
+\definitionmark
+In $G=\A_d$ as in Definition~\ref{def:natural}, let $Y$ be a
+list of fixed length polynomial in $K$ containing every 3-cycle.
+Allow additional elements of $G$ as input letters. An \emph{error}
+is a signed word $E$ in these letters and $Y$. It \emph{vanishes}
+on an input when it evaluates to $1$. Thus the equality test
+$u=v$ of Definition~\ref{def:circuit} has error $E=uv^{-1}$.
+\end{definition}
 
 For a common choice of words we need distinguish only the values of
 $Y$ and the auxiliary words used in that choice. A list
@@ -2433,18 +2854,28 @@ When all errors vanish every choice gives $1$.
 We now use this randomization to return a specified element
 exactly when all the errors vanish.
 
-Fix an alternating group $F$ on at least five points, and write
-$\mathcal S$ for its set of 3-cycles. A \emph{name} for $z\in\mathcal S$
-is a signed word $T_z$ whose value lies in $G$ on every input.
-We use $K^{O(1)}$ names and errors. Every target $z\in\mathcal S$
-is $[p,q]$ for two targets $p,q\in\mathcal S$, by the five-point calculation
-in the proof of Lemma~\ref{lem:conditional-cycle}. Each target has order three, and its
-inverse belongs to $\mathcal S$.
+\begin{definition}[Names consistent when errors vanish]\label{def:names}
+\definitionmark
+Fix an alternating group $F$ on at least five points, with set
+$\mathcal S$ of 3-cycles. A \emph{name} for $z\in\mathcal S$ is
+a signed word $T_z$ taking values in the input group $G$.
+Given errors as in Definition~\ref{def:error}, the names are
+\emph{consistent} if on each input where all errors vanish,
+one of the following holds.
+\begin{itemize}
+\item $T_z=1$ for every $z\in\mathcal S$.
+\item There is one embedding $\iota:F\hookrightarrow G$
+(Definition~\ref{def:maps}) with
+$T_z=\iota(z)$ for every $z\in\mathcal S$.
+\end{itemize}
+The embedding may depend on the input. If any error survives,
+there is no restriction on the names.
+\end{definition}
 
-When all errors vanish, we require the names to be consistent.
-Either they all equal $1$, or a single embedding $F\hookrightarrow G$
-sends every $z\in\mathcal S$ to $T_z$. This embedding may depend on
-the input. When an error survives, we impose no condition on the names.
+We use $K^{O(1)}$ names and errors. Every target $z\in\mathcal S$
+is $[p,q]$ for two targets $p,q\in\mathcal S$, by the five-point
+calculation in the proof of Lemma~\ref{lem:conditional-cycle}.
+Each target has order three, and its inverse belongs to $\mathcal S$.
 
 \begin{lemma}[An exact value when all errors vanish]\label{lem:exact}
 \resultmark{Lemma}
@@ -2493,11 +2924,23 @@ true bit gives a prescribed 5-cycle and a false bit gives $1$.
 Here we use 3-cycles. The copy of $\A_5$ in which to compute is
 itself a guess, so even a negation must give $1$ on a failed guess.
 
-Call a table of signed words $(T_f)_{f\in F}$ \emph{faithful} on
-an input if $f\mapsto T_f$ evaluates to an embedding of $F$ in $G$.
-Here $F$ is a fixed alternating group of degree at least five.
+\begin{definition}[Faithful tables]\label{def:faithful}
+\definitionmark
+Let $F$ be a fixed alternating group of degree at least five.
+A table $(T_f)_{f\in F}$ of signed words is \emph{faithful} on an
+input with group $G$ if their values define an embedding
+$f\mapsto T_f$ of $F$ into $G$. Equivalently,
+\[
+      T_fT_{f'}=T_{ff'}\quad(f,f'\in F),\qquad
+      T_f\ne T_{f'}\quad(f\ne f').
+\]
+Restricting a faithful table to the 3-cycles gives names as in
+the embedding case of Definition~\ref{def:names}.
+\end{definition}
+
 Consider a Boolean circuit of depth $D$ whose input bits test
-equalities of signed words. Let $t\ge1$ bound the length of each
+equalities of signed words (Definition~\ref{def:circuit}).
+Let $t\ge1$ bound the length of each
 side of each equality and of each $T_f$, in $Y$ and the additional
 input letters.
 
@@ -2536,12 +2979,22 @@ in Lemma~\ref{lem:exact} and the simulation.
 
 \subsection{Labeling by signed words}\label{sec:read}
 
-We still have an ordered list $Y$ of $K^{O(1)}$ entries containing
-every 3-cycle of $G=\A_d$. A labeling numbers the points from
-$1$ to $d$. In these labels the \emph{point table} of a permutation
-$s$ records the bits $is=j$ for all $i,j\in[d]$. We can use the
-same circuit for all degrees by padding the table with zeros
-through degree $k$.
+\begin{definition}[Labeling and point tables]\label{def:point-table}
+\definitionmark
+A \emph{labeling} numbers the $d$ points acted on by $\A_d$
+from $1$ to $d$. In these labels the \emph{point table} of a
+permutation $s$ is the matrix of bits
+\[
+            \big(\mathbf{1}_{is=j}\big)_{i,j\in[d]} .
+\]
+With the right action of Definition~\ref{def:monoids}, row $i$
+has its unique $1$ in the column of the image of $i$. To use
+one circuit for all $d\le k$ we pad the table with zero rows and
+columns to size $k$.
+\end{definition}
+
+We still have an ordered list $Y$ of $K^{O(1)}$ entries
+containing every 3-cycle of $G=\A_d$.
 
 \begin{proposition}[Reading and selecting permutations]\label{prop:selector}
 \resultmark{Proposition}
@@ -2606,16 +3059,26 @@ first support. If the second cycle meets that support, all its points belong to
 it, so the two cycles are equal or inverse. Thus the test for disjointness uses
 only signed equalities.
 
-For an ordered pair $p=(u,v)$ of recognized entries write
+\begin{definition}[Point names, witnesses and the intersection test]\label{def:point-name}
+\definitionmark
+Let $Y$ contain all 3-cycles in $\A_d$. For an ordered pair
+$p=(u,v)$ of 3-cycle entries of $Y$ put
 \[
-             S_p=\supp(u)\setminus\supp(v) .
+             S_p=\supp(u)\setminus\supp(v).
 \]
-Call a recognized entry a \emph{witness} for $p$ if its support
-meets that of $u$ and misses that of $v$. We can test this by
-disjointness even before we know the individual points.
-For pairs $p,q$ and $s\in\A_d$, the \emph{intersection test}
-asks whether $\supp(s^{-1}ts)$ meets $\supp(t')$ for every
-witness $t$ for $p$ and every witness $t'$ for $q$.
+If $S_p=\{i\}$, then $p$ is a \emph{point name} for $i$.
+A \emph{witness} for $p$ is a 3-cycle entry $t$ of $Y$ whose
+support meets that of $u$ and misses that of $v$
+(Definition~\ref{def:support}). For pairs $p,q$ and $s\in\A_d$,
+the \emph{intersection test} passes if
+\[
+          \supp(s^{-1}ts)\cap\supp(t')\ne\varnothing
+\]
+for every witness $t$ for $p$ and every witness $t'$ for $q$.
+\end{definition}
+
+We can identify the witnesses by disjointness tests even before
+we know the individual points.
 
 \begin{lemma}[Reading point images from supports]\label{lem:point-images}
 \resultmark{Lemma}
@@ -2767,33 +3230,49 @@ of its expansion in $X$. Every original position has weight one.
 \end{proof}
 \section{Words for simple groups of bounded order}\label{sec:uniform}
 
-Fix an integer $b\ge1$ and put
+\begin{definition}[Inputs of bounded order]\label{def:bounded}
+\definitionmark
+For an integer $b\ge1$ put
 \[
           q=2^b,\qquad \pay=(b+1)(1+\lfloor\log_2(b+1)\rfloor).
 \]
-An input is a generating list $X=(X_1,\ldots,X_m)$ in a nonabelian
-finite simple group $G$ with $|G|\le q$. Fix $m\le q^C$ for a
-constant $C$. As in the natural family, the letters are positions
-in the list. Each word must work for every input, even as the
-isomorphism type of $G$ varies. We need no list of the possible
-simple groups.
+Fix a list length $m\le q^C$ for a constant $C$. An input consists
+of a nonabelian finite simple group $G$ with $|G|\le q$ and a list
+$X=(X_1,\ldots,X_m)$ generating $G$. Words use the positions of
+$X$ as letters. Each word must work for all inputs of this size
+bound, even as the isomorphism type of $G$ varies.
+\end{definition}
 
+We need no list of the possible simple groups.
 For a fixed nonsolvable group, Barrington
 \cite[proof of Theorem~5]{Barrington} uses products of commutators
 in a perfect subgroup. For Boolean functions over a fixed finite
 nonabelian simple group see also \cite[Theorem~7]{HN}. Our words
 have to work across groups without group-specific constants.
 
-A word can use a group element as a signal. When a condition holds, it returns
-that element. When the condition fails, it returns the identity. In a simple group
-one can combine two signals by a commutator, but two nonidentity elements can
-commute. Here we use products of randomly selected commutators to keep a supply of
-nonidentity signals at every depth. A second selection then returns the exact
-requested value.
+\begin{definition}[Conditional values and signals]\label{def:signal}
+\definitionmark
+For inputs as in Definition~\ref{def:bounded}, let $P$ be a
+Boolean circuit testing equalities of signed words in $X$
+(Definition~\ref{def:circuit}). A word $W$ carries a \emph{signal}
+with target word $Z$ and condition $P$ if on every input
+\[
+ W(X)=
+ \begin{cases}
+ Z(X) &\text{if } P(X) \text{ is true},\\
+ 1 &\text{otherwise}.
+ \end{cases}
+\]
+The target itself may evaluate to $1$.
+\end{definition}
 
-Consider a Boolean circuit $P$ of depth $D$ built from binary AND
-and NOT gates. Its input bits test equalities of signed words in
-$X$. Let $t$ bound the length of each side of each equality.
+One can combine two signals by a commutator, but two nonidentity
+elements can commute. Here we use products of randomly selected
+commutators to keep a supply of nonidentity signals at every depth.
+A second selection then returns the exact requested value.
+
+Take $P$ of depth $D$ built from binary AND and unary NOT gates.
+Let $t$ bound the length of each side of each input equality.
 
 \begin{proposition}[Conditional values and positive inverses]\label{prop:uniform}
 \resultmark{Proposition}
@@ -2817,8 +3296,17 @@ depth is essential.
 
 \subsection{Sampling without choosing a model}\label{raw:sample}
 
-Say a list is \emph{complete} if every group element occurs in it.
-Repetitions and occurrences of the identity are allowed.
+\begin{definition}[Complete lists and dictionaries]\label{def:dictionary}
+\definitionmark
+A list $Y=(Y_1,\ldots,Y_s)$ in a group $G$ is \emph{complete}
+if $\{Y_1,\ldots,Y_s\}=G$. Repetitions are allowed.
+For inputs $X$ as in Definition~\ref{def:bounded}, a
+\emph{dictionary} is a fixed list of positive words in $X$
+that retains the original letters, is complete on every input
+and has both its size and each word length polynomial in $q$.
+We use the list by index, without knowing which position realizes
+a given group element.
+\end{definition}
 
 \begin{lemma}[Representatives of the inputs]\label{raw:count}
 \resultmark{Lemma}
@@ -2850,19 +3338,24 @@ With success probability at least $1/4$, the same argument takes
 $4(a+1)$ trials. In each application below $a$ can be chosen
 polynomial in $q$.
 
-In particular, augment $X$ by a fixed list of positive words to give a complete
-list $Y$. Apply Lemmas~\ref{raw:count} and~\ref{lem:walk} with one requirement per
-retained input and desired element, retaining the original positions as well. Both
-the number of positions of $Y$ and each expansion length are polynomial in $q$. We
-call such a list a dictionary. It is used by index, without knowing which position
-realizes a given group element.
+In particular, we can build a dictionary $Y$ as in
+Definition~\ref{def:dictionary}. Apply Lemmas~\ref{raw:count}
+and~\ref{lem:walk} with one requirement per retained input and
+desired element. Adjoin the resulting positive words to $X$.
+Both the number of positions of $Y$ and each expansion length are
+polynomial in $q$.
 
 \subsection{A signal carried through many tests}\label{raw:signal}
 
 For now take as alphabet any complete list $Y$ with a fixed
 number of positions polynomial in $q$. Lemma~\ref{raw:count}
-applies with $|Y|$ in place of $m$. Words are signed. Fix
-a letter $z$ of $Y$. We define a tree of words based at $z$.
+applies with $|Y|$ in place of $m$. Words are signed.
+
+\begin{definition}[Signal trees]\label{def:signal-tree}
+\definitionmark
+Let $q=2^b$ as in Definition~\ref{def:bounded}, let $Y$ be a
+complete list as in Definition~\ref{def:dictionary} and fix a
+letter $z$ of $Y$. A tree based at $z$ represents a signed word.
 At height zero the word is $z$. At height $H+1$ the word is a
 product of at most $32(b+1)$ commutators of the form
 \begin{equation}\label{raw:term}
@@ -2870,11 +3363,14 @@ product of at most $32(b+1)$ commutators of the form
 \end{equation}
 where $u,v$ are words of height-$H$ trees based at $z$, and $a$
 is a positive word in $Y$ of length bounded by a fixed polynomial
-in $q$, chosen to allow the walk in the next proof at every
-height. We allow the empty product. Recall that $[x,y]=(yx)^{-1}xy$
-is $1$ exactly when the operands commute. We call the value of the
-word just defined the \emph{unmodified} tree value, since later
-we will change the leaves to impose a condition.
+in $q$, large enough to sample with accuracy $1/(2(b+1))$.
+We allow the empty product. Recall that $[x,y]=(yx)^{-1}xy$
+is $1$ exactly when the operands commute. The \emph{unmodified}
+tree value is the value of this word with every leaf still equal
+to $z$.
+\end{definition}
+
+We will later change the leaves to impose a condition.
 
 \begin{lemma}[A nontrivial signal at every height]\label{raw:law}
 \resultmark{Lemma}
@@ -2998,9 +3494,16 @@ We will test several products of trees for equality with the
 requested target and select the first match. The depth of that
 test determines how tall the trees must be. To avoid circularity
 we first bound the number of products independently of their height.
-For a fixed height $H\ge0$, each factor is a height-$H$ tree
-based at a letter of the complete list $Y$ and conjugated by
-a letter of $Y$.
+
+\begin{definition}[Trial products]\label{def:trial-product}
+\definitionmark
+Fix $H\ge0$ and a complete list $Y$
+(Definition~\ref{def:dictionary}). A \emph{trial product} is an
+ordered product of factors $yUy^{-1}$, where $y$ is a letter of
+$Y$ and $U$ is the word of a height-$H$ signal tree based at a
+letter of $Y$ (Definition~\ref{def:signal-tree}). Each factor
+may use a different tree, base letter and conjugating letter.
+\end{definition}
 
 \begin{lemma}[Covering a target by trial products]\label{lem:trial-products}
 \resultmark{Lemma}
@@ -3082,6 +3585,19 @@ multiply. Exactly one position is selected. Since
 $\pay=\Theta((b+1)\log(b+2))$, the stated bound absorbs the
 number of positions.
 \end{proof}
+
+\begin{definition}[Reading a conjugator from a complete list]\label{def:bounded-reader}
+\definitionmark
+Fix $q=2^b$ and a list length polynomial in $q$. A signed word
+$\free$ in two lists \emph{reads the conjugator} if
+\[
+                  \free(Y,gYg^{-1})=g
+\]
+for every group $G$ of Definition~\ref{def:bounded}, every complete
+list $Y$ of the fixed length in $G$ (Definition~\ref{def:dictionary})
+and every $g\in G$. The second list has $gY_i g^{-1}$ in position
+$i$. The word uses only positions of the lists and their inverses.
+\end{definition}
 
 \begin{corollary}[Conjugator recovery]\label{raw:conj}
 \resultmark{Corollary}
@@ -3172,6 +3688,7 @@ original positions have the same length by \eqref{eq:invcost}
 at the root, weighting each dictionary position by its length
 in $X$. Every original letter has weight one.
 \end{proof}
+
 \section{One signed word for all starting phases}\label{sec:schedule}
 
 Proposition~\ref{prop:control} asks for a mask that starts with
@@ -3180,21 +3697,38 @@ The suffix following the first mark must cancel its contribution.
 How can the suffix undo a mark at time $i-1$ using only the lists
 from time $i$ onward?
 
-Fix a scale $g$ and one family from Section~\ref{sec:phase}.
-Use the alphabet after preparation. Each assignment and epimorphism
-$\pi:H\to G$ in this family gives a stream of lists $d_i$ with
-entries $d_{i,\nu}=\pi(D_{i,\nu})$.
-A \emph{schedule} is a mask in this alphabet. At time $i$ a blank
-selects $x$ and contributes $1$, while a mark $\nu>0$ selects
-$y_\nu$ and contributes $d_{i,\nu}$. Each position costs one
-current letter. Starting at zero and multiplying in time order
-gives $\pi(W_a)$ for the mask $a$ of Section~\ref{sec:reduce}.
+Fix a scale $g$ and a family from Definition~\ref{def:families}.
+Use the alphabet after preparation. An assignment and an epimorphism
+$\pi:H\to G$ give the stream $d_i$ of Definition~\ref{def:period}.
 
-We first allow a simpler operation. At a starting time $i$ take
-as \emph{raw letters} the entries of the lists $d_i,\ldots,d_{i+3R}$.
-A signed word specifies offsets and marks, with a sign for each
-occurrence. It may reuse a position, take inverses and multiply
-in any order. All offsets refer to the same starting time.
+\begin{definition}[Schedule and duration]\label{def:schedule}
+\definitionmark
+A \emph{schedule} of duration $t$ is a mask
+$a=(a_0,\ldots,a_{t-1})$ in the prepared alphabet
+(Definition~\ref{def:mask}). On a stream
+(Definition~\ref{def:period}) with entries $d_{i,\nu}=\pi(D_{i,\nu})$, put $d_{i,0}=1$. Starting at time $i$,
+the schedule has value
+\[
+                     \prod_{s=0}^{t-1}d_{i+s,a_s}
+\]
+in increasing order of $s$. A blank $a_s=0$ selects $x$, and a
+mark $a_s=\nu>0$ selects $y_\nu$. Each uses one current letter.
+At time zero the product is $\pi(W_a)$.
+\end{definition}
+
+We first allow a simpler operation.
+
+\begin{definition}[Raw letters at a starting time]\label{def:raw-letters}
+\definitionmark
+For a stream of lists $d_i$ (Definition~\ref{def:period}) and
+window length $R=k^2$, the
+\emph{raw letters} at time $i$ are the entries $d_{i+s,\nu}$ for
+$0\le s\le 3R$ and all marks $\nu>0$. A signed word
+(Definition~\ref{def:words}) specifies a sequence of triples
+$(s,\nu,\epsilon)$ with $\epsilon\in\{-1,1\}$. Each triple
+contributes $d_{i+s,\nu}^{\epsilon}$. All offsets refer to the same
+start $i$, so the word may reuse positions and visit them in any order.
+\end{definition}
 
 \begin{proposition}[Undoing the preceding mark]\label{prop:preceding-mark}
 \resultmark{Proposition}
@@ -3218,8 +3752,8 @@ is that both its offset $h-1$ and the conjugator $v$ depend on the
 stream, whereas the signed word must be fixed in advance.
 
 We will recover $h$ and $v$ and use them to solve a more general
-problem. A \emph{request} specifies a value for each starting
-phase by a fixed expression in the data of one period.
+problem. A request (Definition~\ref{def:request}) specifies a value
+for each starting phase by a fixed expression in the data of one period.
 Propositions~\ref{prop:natural-window} and~\ref{prop:bounded-window}
 describe the allowed expressions and give one signed word returning
 the requested value at each phase. We deduce
@@ -3233,27 +3767,42 @@ correct for these changes.
 
 \subsection{Finding the period and the starting phase}
 
-The \emph{window} $A(i)=(d_i,\ldots,d_{i+R-1})$ keeps the order
-within each list. Its entries generate $G$ by Lemma~\ref{lem:diffwindow}
-and surjectivity of $\pi$. We compare windows up to an isomorphism
-that matches their entries position by position. Literal equality
-could miss a return because of the conjugation by $v$.
+\begin{definition}[Generating windows and matching]\label{def:window}
+\definitionmark
+The \emph{window} at time $i$ in a stream
+(Definition~\ref{def:period}) is the ordered list
+\[
+                  A(i)=(d_i,\ldots,d_{i+R-1}),\qquad R=k^2,
+\]
+with the order within each $d_j$ preserved. A window is
+\emph{generating} if its entries generate the target group $G$.
+An isomorphism $\theta:G\to G'$ \emph{matches} windows $A,A'$ if
+$\theta(A_p)=A'_p$ at every position $p$.
 
 We use the following size bounds throughout. The $3R+1$ raw lists
 have at most $(3R+1)k^{12}$ entries by Section~\ref{sec:prime}.
 In the natural family take the polynomial bound $K=k^{O(1)}$ of
-Section~\ref{sec:names} large enough to include these entries and
-one extra letter. In the bounded family take
+Definition~\ref{def:natural} large enough to include these entries and
+one extra letter. In the bounded family (Definition~\ref{def:bounded}) take
 \[
        b=32\La g,\qquad q=2^b,\qquad
        \pay=(b+1)(1+\lfloor\log_2(b+1)\rfloor).
 \]
 Then $|G|\le 2^{\La g}\le q$ and $(3R+1)k^{12}+1\le q$.
+\end{definition}
 
-Fix the ordered positions of the window and, in the natural family,
-the degree $d$. A \emph{signature} $\chi(A)$ is the bit string of
-answers to a fixed ordered list of equality tests on signed words
-in the entries of $A$.
+Our windows generate $G$ by Lemma~\ref{lem:diffwindow} and
+surjectivity of $\pi$. We compare them up to a matching isomorphism,
+since literal equality could miss a return by conjugation.
+
+\begin{definition}[Signature of a window]\label{def:signature}
+\definitionmark
+Fix the positions of a window $A$ (Definition~\ref{def:window}) and,
+in the natural family, the degree $d$. A \emph{signature} $\chi(A)$
+records the answers to a fixed ordered list of equality tests
+on signed words in the entries of $A$. Its bit at position $l$ is
+$1$ if the $l$th equality holds and $0$ otherwise.
+\end{definition}
 
 \begin{lemma}[Recognizing a generating window]\label{lem:window-signature}
 \resultmark{Lemma}
@@ -3330,14 +3879,19 @@ element $h$, hence are exactly $h\Z$. Conversely, a shift by
 $nh$ matches the windows by $\Ad_{v^n}$.
 \end{proof}
 
-\paragraph{Where a period ends.}
-The first $h$ signatures are distinct. Give the window with
-lexicographically least signature phase $h-1$ and the preceding
-$h-1$ windows phases $0,\ldots,h-2$ in order. Repeat these numbers
-every $h$ steps. From phase $j$ the least signature lies at offset
-\[
-                          s=h-1-j .
-\]
+\begin{definition}[Starting phase and offset to the minimum]\label{def:phase}
+\definitionmark
+For a prepared stream of period $h$
+(Definitions~\ref{def:period} and~\ref{def:preparation}) use the signature $\chi$
+(Definition~\ref{def:signature}) furnished by
+Lemma~\ref{lem:window-signature}. By Lemma~\ref{lem:detect-return}
+any $h$ consecutive signatures are distinct and recur every $h$ steps.
+Give the window of lexicographically least signature \emph{phase}
+$h-1$ and the preceding $h-1$ windows phases $0,\ldots,h-2$ in order.
+Repeat the phases every $h$ steps. From phase $j$ the least signature
+lies at offset $s=h-1-j$.
+\end{definition}
+
 Thus $R+1$ consecutive windows determine $h$ by the first return
 and $j$ by the position of the minimum. Placing the minimum
 \emph{last} lets every start in one period see the very same
@@ -3345,14 +3899,20 @@ window by looking forward. When $h=1$ we have $j=s=0$.
 
 \subsection{Recovering the entries of one period}
 
-Choose a time $t_0$ of phase zero. We compare the $h$ starts
-$t_0+j$ for $0\le j<h$. Use the window $A=A(t_0+h-1)$ of least
-signature to label the group for all these starts. In the natural
-family use $\eta_A^{-1}$ on every entry and on $v$. In the bounded
-family keep the original group and use the ordered dictionary of
-$A$ to refer to its elements. Continue to write $G,v$ for the group
-and the return element in these labels. Write $u_{j,\nu}$ for the
-entry of mark $\nu$ at time $t_0+j$.
+\begin{definition}[Common labels and entries of one period]\label{def:period-data}
+\definitionmark
+Choose a time $t_0$ of phase zero (Definition~\ref{def:phase}).
+For all $h$ starts $t_0+j$, $0\le j<h$, use the same window
+$A=A(t_0+h-1)$ of least signature to label the group.
+In the natural family let $\eta_A:\A_d\to G$ be the isomorphism
+specified by the cycle names in the proof of
+Lemma~\ref{lem:window-signature}. Apply $\eta_A^{-1}$ to every entry and to the return
+element $v$ of Lemma~\ref{lem:innerreturn}. In the bounded family
+keep the original group and use the ordered dictionary of $A$
+(Definition~\ref{def:dictionary}) to refer to its elements.
+Write $G,v$ in these labels and let $u_{j,\nu}$ denote the entry
+$d_{t_0+j,\nu}$ in the common labels.
+\end{definition}
 
 \begin{lemma}[Recovering the return element and the entries]\label{lem:recover-period}
 \resultmark{Lemma}
@@ -3391,10 +3951,14 @@ with the $h$ starts of one chosen period.
 
 \subsection{What a suffix must produce}\label{sec:suffix}
 
-Record the values of a schedule at these $h$ starts as a tuple
-$Z$ in $K_0=G^h$. A second schedule starts later, so its coordinates
-must be shifted before we multiply the two tuples. Define
-$\sigma\in\Aut(K_0)$ by
+\begin{definition}[Schedule tuple and shift]\label{def:shift}
+\definitionmark
+A schedule (Definition~\ref{def:schedule}) gives a tuple
+$Z\in K_0=G^h$ with coordinate $Z_j$ equal to its value starting
+at $t_0+j$ in the common labels of Definition~\ref{def:period-data}.
+Multiply tuples coordinatewise. The shift $\sigma\in\Aut(K_0)$
+advances each starting time by one, using the return element $v$
+when the period ends.
 \[
         (\sigma Z)_j=
         \begin{cases}
@@ -3402,9 +3966,27 @@ $\sigma\in\Aut(K_0)$ by
               vZ_0v^{-1} & j=h-1 .
         \end{cases}
 \]
-For example, the tuple contributed by mark $\nu$ at offset $i$
-is $\mathbf d_{i,\nu}=\sigma^i((u_{j,\nu})_{0\le j<h})$.
+Write $\mathbf d_{i,\nu}=\sigma^i((u_{j,\nu})_{0\le j<h})$
+for the tuple contributed by mark $\nu$ at offset $i$.
+\end{definition}
+
 A full turn gives $\sigma^h=\Ad_a$ with $a=(v,\ldots,v)$.
+
+\begin{definition}[Semidirect product by a shift]\label{def:semidirect}
+\definitionmark
+For a group $K$ (Definition~\ref{def:group}) and an
+automorphism $\rho$ of $K$, the
+\emph{semidirect product} $K\rtimes_\rho\Z$ consists of pairs
+$(z,t)\in K\times\Z$ with multiplication
+\[
+                 (z,t)(w,\ell)=(z\,\rho^t(w),t+\ell).
+\]
+Here $\rho^0$ is the identity map and negative powers iterate
+$\rho^{-1}$ \cite[Definition~3.1 and (3.3)]{ConradSD}.
+Replacing $t$ by the automorphism $\rho^t$ gives the related
+product $K\rtimes\langle\rho\rangle$, where
+$(z,\rho^t)(w,\rho^\ell)=(z\,\rho^t(w),\rho^{t+\ell})$.
+\end{definition}
 
 \begin{lemma}[Concatenating schedules]\label{lem:schedule-concat}
 \resultmark{Lemma}
@@ -3422,7 +4004,7 @@ $t$ times gives $\sigma^t(W)$, which follows $Z$ in the product.
 \end{proof}
 
 This is multiplication in the semidirect product
-$K_0\rtimes_\sigma\Z$ \cite[Definition~3.1 and (3.3)]{ConradSD}.
+$K_0\rtimes_\sigma\Z$ of Definition~\ref{def:semidirect}.
 For any integer $t$, divide $j+t$ by $h$ with remainder in
 $[0,h-1]$. Each forward crossing of the end of the period
 conjugates by $v$ and each backward crossing by $v^{-1}$. Thus
@@ -3451,21 +4033,31 @@ $U_0vU_0^{-1}v^{-1}$, which need not be $1$.
 The inverse shift specifies a value.
 The suffix itself must run forward for a positive duration.
 
-A signed word \emph{reads} a request if its value from each phase
-$j$ is coordinate $j$ of the requested tuple, in the common labels.
-In particular \eqref{eq:first} asks for the inverse of the preceding
-mark in Proposition~\ref{prop:preceding-mark}. At later stages we
+A signed word can return the requested value without respecting
+the order of the raw letters. In particular \eqref{eq:first} asks
+for the inverse of the preceding mark in
+Proposition~\ref{prop:preceding-mark}. At later stages we
 also need products, powers and shifts of the entries. We next
 specify which requests we can read and at what cost.
 
 \subsection{Testing which request applies}\label{sec:case-tests}
 
-In the natural family the case is the pair $(d,h)$. In the bounded
-family we use $(h,m)$, where $m$ now denotes the exponent of $G$,
-the least positive integer with $y^m=1$ for all $y\in G$.
-By Lagrange's theorem $m$ divides $|G|$, so $m\le q$. A request
-gives one expression for each coordinate in each case. To use
-the correct expression we must also identify the starting phase $j$.
+\begin{definition}[Requests, cases and reading]\label{def:request}
+\definitionmark
+In the natural family a \emph{case} is a degree and period $(d,h)$.
+In the bounded family a case is $(h,m)$, where $m$ now denotes the
+\emph{exponent} of $G$, the least positive integer satisfying
+$y^m=1$ for all $y\in G$. A \emph{request} prescribes a tuple
+$W\in G^h$ by one expression per coordinate, fixed throughout
+the case. A signed word in the raw letters
+(Definition~\ref{def:raw-letters}) \emph{reads} the request if,
+from every starting phase $j$, its value in the common labels of
+Definition~\ref{def:period-data} is $W_j$.
+\end{definition}
+
+By Lagrange's theorem the exponent $m$ divides $|G|$, so $m\le q$.
+We must identify the case and starting phase to use the correct
+expression.
 
 \begin{lemma}[Testing the period and phase]\label{lem:case-tests}
 \resultmark{Lemma}
@@ -3534,12 +4126,17 @@ operations together cost a polynomial factor in $K$.
 Large powers occur when a schedule is shifted through many
 periods. Section~\ref{sec:noroot} will also need to use a single
 factor of a varying permutation at a specified position.
+
+\begin{definition}[Factorization rule and slots]\label{def:factorization-rule}
+\definitionmark
+Let $\mathcal D$ be the list of all $3$-cycles in $\A_d$.
 A \emph{factorization rule} assigns to each $w\in\A_d$ a product
 \[
           w=z_1(w)\cdots z_{d^2}(w),\qquad
           z_i(w)\in\mathcal D\cup\{1\}.
 \]
-Call $z_i(w)$ the value of slot $i$.
+Call $z_i(w)$ the value of \emph{slot} $i$.
+\end{definition}
 
 \begin{lemma}[Powers and individual factors]\label{lem:fixed-operations}
 \resultmark{Lemma}
@@ -3579,13 +4176,20 @@ a factor $t$.
 
 \subsection{Reading natural requests}\label{sec:local-inputs}
 
-For fixed $(d,h)$ a \emph{natural request} specifies a tuple in
-$\A_d^h$ by fixed expressions in the normalized entries $u_{i,\nu}$,
-the conjugator $v$ and model constants. These inputs have depth
-zero. A binary product, a product of at most $h$ terms, inversion,
-a fixed integer power or a function of one factor slot from
-Lemma~\ref{lem:fixed-operations} adds one layer above its deepest
-input. The depth of the request is the maximum over coordinates.
+\begin{definition}[Natural request and depth]\label{def:natural-request}
+\definitionmark
+For a case $(d,h)$ of Definition~\ref{def:request}, a
+\emph{natural request} specifies a tuple in $\A_d^h$ by fixed
+expressions in the normalized entries $u_{i,\nu}$, the conjugator
+$v$ (Definition~\ref{def:period-data}) and constants in $\A_d$.
+These inputs have depth zero. Each binary product, product of
+at most $h$ terms, inversion, fixed integer power or function of
+one factor slot (Definition~\ref{def:factorization-rule}, with the
+rule of Lemma~\ref{lem:fixed-operations}) adds one layer above
+its deepest input. The depth of the request is the maximum over
+coordinates.
+\end{definition}
+
 By \eqref{eq:shift}, shifting a tuple by any fixed integer adds
 only a bounded number of layers, regardless of the size of the shift.
 
@@ -3639,15 +4243,20 @@ correct triple can contribute, giving the stated value and length.
 
 \subsection{Reading bounded requests}\label{sec:boundedlocal}
 
-Here the group itself may vary even at fixed $(h,m)$. The
+\begin{definition}[Public letters and bounded requests]\label{def:bounded-request}
+\definitionmark
+Fix a case $(h,m)$ of Definition~\ref{def:request}. The
 \emph{public letters} are the complete dictionary at phase $h-1$,
-the element $v$ and the entries of one normalized period.
-A \emph{bounded request} of cost at most $u$ prescribes a tuple
-in $G^h$ by one signed word of length at most $u$ in these letters
-per coordinate. For each $(h,m)$ the words are fixed across all
-groups and generating lists in the case. In particular a power
-of $a=(v,\ldots,v)$ with exponent prescribed by $(h,m)$ costs
-at most $m$, by reducing the exponent modulo $m$.
+the return element $v$ and the entries of one normalized period
+(Definition~\ref{def:period-data}). A \emph{bounded request}
+prescribes a tuple in $G^h$ by one signed word in these letters
+per coordinate. The words are fixed across all groups and generating
+lists in the case. Their maximum length is the \emph{cost} of
+the request.
+\end{definition}
+
+For example, a power of $a=(v,\ldots,v)$ with exponent prescribed by
+$(h,m)$ costs at most $m$, by reducing the exponent modulo $m$.
 
 \begin{proposition}[Reading a bounded request]\label{prop:bounded-window}
 \resultmark{Proposition}
@@ -3705,17 +4314,29 @@ Here $h$ is the orbit length of a kernel. A multiple of $h$ returns
 to the same phase, but the entries may still have been conjugated.
 Even at a leaf we must correct this inner automorphism.
 
-Recall that $R=2^r$ and $B\ge64(r+1)$. We call an integer $h$
-\emph{eligible} if $1\le h\le R$ and every prime divisor of $h$
-exceeds $B$. The tree below groups the eligible periods into leaves
-with short common multiples. At a split we need offsets at which
-to repeat a schedule. For each period on one side some copy must
-return to the initial phase. For each period on the other side
-every copy at a positive offset must miss that phase.
+\begin{definition}[Eligible periods and a period tree]\label{def:period-tree}
+\definitionmark
+For $R=2^r$ and the cutoff $B\ge64(r+1)$ of
+Definition~\ref{def:preparation}, an integer $h$ is \emph{eligible}
+if $1\le h\le R$ and every prime divisor of $h$ exceeds $B$.
+A \emph{period tree} is a rooted binary tree with the set of all
+eligible periods at the root. Each internal node partitions its
+set of periods into two nonempty child sets $S,T$. At each leaf
+we specify one positive integer divisible by all its periods.
+Depth counts edges from the root.
+\end{definition}
 
-At each split, partition the periods into two nonempty sets $S,T$.
-We require strictly increasing positive integer offsets
-$f_0,f_1,\ldots$ with two properties.
+We seek a shallow tree with short common multiples at its leaves.
+At each split, the offsets below say when to repeat a schedule.
+For every period on one side some copy must return to the initial
+phase. For every period on the other side all copies at positive
+offsets must miss that phase.
+
+\begin{definition}[Offsets at a split]\label{def:offsets}
+\definitionmark
+For child sets $S,T$ in a period tree (Definition~\ref{def:period-tree}),
+the \emph{offsets} are strictly increasing positive integers
+$f_0,f_1,\ldots$ satisfying two residue conditions.
 \begin{enumerate}[label=(\roman*)]
 \item If $h\in S$, then $f_{i+h}\equiv f_i\pmod h$ for every
 $i\ge0$, and $h\mid f_i$ for some $0\le i<h$.
@@ -3727,6 +4348,7 @@ $s\ge0$ and $0\le i\le2^s$,
        \log_2 f_i \le 512(r+1)^2+
           2(\lfloor\log_2(r+1)\rfloor+5)s .
 \end{equation}
+\end{definition}
 
 \begin{lemma}[A shallow tree of periods]\label{lem:periodtree}
 \resultmark{Lemma}
@@ -3738,17 +4360,21 @@ only on the eligible periods and the bounds.
 
 \subsection{Frequent prime divisors}
 
-Fix a nonempty set $\mathcal H$ of eligible periods at a node and
-write $n=|\mathcal H|$. A prime is \emph{frequent} at this node
+\begin{definition}[Frequent prime divisors]\label{def:frequent}
+\definitionmark
+Let $\mathcal H$ be the nonempty set of eligible periods at a node
+of a period tree (Definition~\ref{def:period-tree}), and let
+$n=|\mathcal H|$. A prime is \emph{frequent} at this node
 if it divides at least $n/8$ periods in $\mathcal H$. Put
 \[
  D_*=\prod_{p\ \mathrm{frequent}}p,\qquad
  \mathcal P(h)=\{p:p\mid h,\ p\text{ prime},\ p\nmid D_*\}
                   \quad(h\in\mathcal H).
 \]
-We first set aside the periods supported entirely on frequent primes,
-namely $\mathcal H_0=\{h\in\mathcal H:\mathcal P(h)=\varnothing\}$.
+The periods supported entirely on frequent primes form
+$\mathcal H_0=\{h\in\mathcal H:\mathcal P(h)=\varnothing\}$.
 Number all primes as $p_0=2,p_1=3,\ldots$ in increasing order.
+\end{definition}
 
 \begin{lemma}[A leaf from frequent primes]\label{lem:frequent}
 \resultmark{Lemma}
@@ -3796,15 +4422,21 @@ $|\mathcal H_0|<n/2$.
 
 \subsection{A split using only one- and two-prime counts}
 
-For a positive integer $j$ choose integers $Z_1,\ldots,Z_j$ in
-$[0,R^4)$ and form the list $D_l=1+D_*Z_l$ for $1\le l\le j$.
+\begin{definition}[Blocked primes and the induced partition]\label{def:blocked}
+\definitionmark
+At a node with data $\mathcal H,D_*,\mathcal P(h)$ from
+Definition~\ref{def:frequent}, choose a positive integer $j$
+and integers $Z_1,\ldots,Z_j$ in $[0,R^4)$.
+Put $D_l=1+D_*Z_l$ for $1\le l\le j$.
 Call a prime $p$ in $\bigcup_{h\in\mathcal H}\mathcal P(h)$
 \emph{blocked} if none of the $D_l$ is a square modulo $p$.
-Zero counts as a square. The list determines the split
+Zero counts as a square. The list determines
 \[
     S=\{h\in\mathcal H:\text{no prime in }\mathcal P(h)\text{ is blocked}\},
     \qquad T=\mathcal H\setminus S .
 \]
+\end{definition}
+
 A single blocked prime puts a period in $T$. We choose the list
 length so that many pairs of periods fall on opposite sides.
 
@@ -3962,13 +4594,23 @@ root. Then pass the actual requests from the root down to the leaves.
 This order lets a request depend on the starting positions of the
 words that will realize it.
 
-Fix a scale $g$ and one of the two families at that scale.
-At a node we prescribe a tuple $W$ for each case whose period belongs
-to that node. As in Section~\ref{sec:schedule}, the cases are
-$(d,h)$ in the natural family and $(h,m)$ in the bounded family.
+\begin{definition}[Realizing requests at a node]\label{def:node-request}
+\definitionmark
+Fix a scale $g$ and one family. For a node in the period tree
+(Definition~\ref{def:period-tree}) prescribe one request for each
+case whose period $h$ belongs to the node. These are natural
+requests for $(d,h)$ or bounded requests for $(h,m)$, respectively
+(Definitions~\ref{def:natural-request} and~\ref{def:bounded-request}).
+A schedule \emph{realizes} the requests if, on every input in
+each such case, its tuple (Definition~\ref{def:shift}) is the
+prescribed $W$. Its values at other periods may be arbitrary.
+
+For a fixed constant $C\ge1$, the allowed requests have depth
+at most $C\La$ in the natural family and cost at most
+$2^{C(r+1)\pay}$ in the bounded family.
+\end{definition}
+
 The number of cases is polynomial in $k$ or $q$, respectively.
-One schedule must realize all these requests simultaneously.
-Its values at the other periods may be arbitrary.
 
 The root has the cancellation request \eqref{eq:first} of
 Section~\ref{sec:suffix}. Sections~\ref{sec:merge}
@@ -3976,17 +4618,14 @@ and~\ref{sec:noroot} will show that the depth of a natural request
 increases by at most an absolute constant at a split. In the bounded
 family a parent request of cost $u_0$ gives child requests of cost
 at most $(u_0+1)2^{O(\pay)}$. Along a path of length $O(r+1)$
-these estimates give the following bounds for a sufficiently
-large absolute constant $C$.
-\begin{itemize}
-\item In the natural family we allow depth at most $C\La$.
-\item In the bounded family we allow cost at most $2^{C(r+1)\pay}$.
-\end{itemize}
+these estimates give the bounds in Definition~\ref{def:node-request}
+for a sufficiently large absolute constant $C$.
 
 \begin{proposition}[One schedule for a leaf]\label{prop:leaf}
 \resultmark{Proposition}
 For fixed $C\ge1$ each leaf admits a single schedule for any
-collection of requests within these bounds. It works on every
+collection of requests within the bounds of
+Definition~\ref{def:node-request}. It works on every
 input at that leaf and at every starting phase. The duration
 $M_0\ge R$ can be common to all leaves and requests, with
 \begin{equation}\label{eq:leafcost}
@@ -4001,25 +4640,27 @@ The implied constants may depend on $C$.
 
 \subsection{Blocks whose shift is inner}
 
-\begin{proof}[Proof of Proposition~\ref{prop:leaf}]
-Fix a leaf and multiply its common multiple from
-Lemma~\ref{lem:periodtree} by $3R+1$ to obtain a block length
-$\ell>3R$ with $\log\ell=O((r+1)^2)$. Recall that $K_0=G^h$ and
-$\sigma^h=\Ad_a$, where $a=(v,\ldots,v)$. For each period $h$
-at the leaf define $c_\ell$ by
-\[
-                       c_\ell=a^{\ell/h},\qquad\text{so that}\qquad
-                       \sigma^\ell=\Ad_{c_\ell}.
-\]
-Recall that $\mathbf d_{i,\nu}$ gives the values of a single mark
-$\nu$ at offset $i$ across all starting phases. Represent each
-allowed block of duration $\ell$ by a letter in $K_0$ as follows.
+\begin{definition}[Block letters at a leaf]\label{def:leaf-block}
+\definitionmark
+For a leaf of a period tree (Definition~\ref{def:period-tree}),
+choose a block duration $\ell>3R$ divisible by every period at the
+leaf. For each such $h$ put $a=(v,\ldots,v)\in K_0=G^h$ and
+$c_\ell=a^{\ell/h}$, using the shift of Definition~\ref{def:shift}.
+Represent each allowed block by a letter in $K_0$ as follows.
 \[
   B_0=c_\ell\quad\text{for a blank block},\qquad
   G_{i,\nu}=\mathbf d_{i,\nu}c_\ell\quad
          \text{for mark $\nu$ alone at }0\le i\le3R.
 \]
-The factor $c_\ell$ accounts for the shift of the next block.
+\end{definition}
+
+\begin{proof}[Proof of Proposition~\ref{prop:leaf}]
+Fix a leaf and multiply its common multiple from
+Lemma~\ref{lem:periodtree} by $3R+1$ to obtain a block length
+$\ell>3R$ with $\log\ell=O((r+1)^2)$. Use the block letters of
+Definition~\ref{def:leaf-block}. Since $\sigma^h=\Ad_a$, we have
+$\sigma^\ell=\Ad_{c_\ell}$. The factor $c_\ell$ accounts for
+the shift of the next block.
 Indeed, if the unshifted block values are $z_0,\ldots,z_{n-1}$,
 then by \eqref{eq:times} their concatenation has value
 \[
@@ -4075,6 +4716,7 @@ $r=O(\La)$ and $r\le b$. Take $M_0$ to be the largest reserved
 duration over the leaves and append blanks on the right where
 necessary. This preserves every tuple and gives $M_0\ge R$.
 \end{proof}
+
 \section{Combining the two sets of periods}\label{sec:merge}
 
 Fix an internal node of Lemma~\ref{lem:periodtree} with children
@@ -4086,19 +4728,14 @@ which of the other side's unknown outputs are repeated.
 
 \subsection{Physical positions}
 
-Let $M$ be a positive integer bounding both child durations and
-pad each child schedule on the right with blanks to duration $M$.
-Let $N\ge1$ count the extra copies of the $T$ schedule in each
-row. A lower bound on $N$ will follow from
-Lemma~\ref{lem:universal-gaps}.
-
-Recall that the primes are numbered from $p_0=2$. Take $p$ to be
-the first positive power of $p_R$ exceeding $8M$. Since $p_R>R$,
-we have $p>R$ and $p$ is coprime to every eligible period. By the
-prime bound in the proof of Lemma~\ref{lem:frequent},
-\[
-                         p\le8M p_R\le M\,2^{2r+8}.
-\]
+\begin{definition}[Row layout and row shift]\label{def:row}
+\definitionmark
+At a split of the period tree (Definition~\ref{def:period-tree}),
+let $S,T$ be the children and $(f_i)$ the offsets of
+Definition~\ref{def:offsets}. Pad each child schedule on the right
+with blanks to the same positive duration $M$. Choose $N\ge1$ and
+let $p$ be the first positive power of $p_R$ exceeding $8M$, where
+$p_0=2$ is the first prime.
 In each row place $N+1$ copies of one $T$ schedule starting at
 \[
                        0,\quad p f_0,\quad\ldots,\quad p f_{N-1}
@@ -4110,8 +4747,17 @@ The row width and its associated shift are
 \[
                 \tau=p f_{N-1}+2M,\qquad \rho=\sigma^\tau.
 \]
-For each period $h$, put $c=a^\tau$. Thus $\rho^h=\Ad_c$ since
-$\sigma^h=\Ad_a$.
+Here $\sigma$ is the one-position shift of Definition~\ref{def:shift}.
+For period $h$ and return element $v$, put $a=(v,\ldots,v)$ and
+$c=a^\tau$ in $K_0=G^h$. Then $\rho^h=\Ad_c$ since $\sigma^h=\Ad_a$.
+\end{definition}
+
+Since $p_R>R$, we have $p>R$ and $p$ is coprime to every eligible
+period. By the prime bound in the proof of Lemma~\ref{lem:frequent},
+\[
+                         p\le8M p_R\le M\,2^{2r+8}.
+\]
+The lower bound on $N$ will follow from Lemma~\ref{lem:universal-gaps}.
 
 Take a prime number $P$ of rows, larger than $R$, every prime
 divisor of every eligible group order, and the further thresholds
@@ -4161,14 +4807,18 @@ $i\ge0$ and $h\mid f_{j_*}$ for some $0\le j_*<h$.
 The initial phase thus occurs again among the later copies.
 We first ignore the conjugations from shifts by whole periods.
 
+\begin{definition}[Allowed gap values]\label{def:gaps}
+\definitionmark
+Let $h\in S$ be a period at the split in Definition~\ref{def:row}.
 For arbitrary $X_0,\ldots,X_{h-1}\in K_0=G^h$, consider the
 sequence
 \[
                        V_i=X_{f_i\bmod h}\qquad(i\ge0).
 \]
-We seek a value $A_0$ for the gap after the initial $X_0$ and a
-value $A_{i+1}$ for the gap after each $V_i$, valid for all the
-$X_i$ at once. The two families allow different gap values.
+The \emph{gap values} $A_0,\ldots,A_N\in K_0$ go after the initial
+$X_0$ and after $V_0,\ldots,V_{N-1}$, respectively. They must be
+chosen independently of the $X_j$. In the two families of
+Definition~\ref{def:families} we allow the following choices.
 \begin{itemize}
 \item In natural degree we may use constants in the chosen model.
 \item In the bounded family we require $A_0=1$. Each later gap
@@ -4176,6 +4826,7 @@ uses $1$ or the same signed public dictionary letter in every
 coordinate. Its index and sign may depend only on $h,m,N$ and
 the offsets for the given family.
 \end{itemize}
+\end{definition}
 
 \begin{lemma}[Gap values independent of the repeated tuple]\label{lem:universal-gaps}
 \resultmark{Lemma}
@@ -4263,7 +4914,10 @@ interval, provided $N\ge3s_{\free}hm$. The threshold has the
 claimed size since $h,m\le q$.
 \end{proof}
 
-\paragraph{Restoring the shifts.}
+\begin{definition}[Shift correction for a gap]\label{def:gap-shift}
+\definitionmark
+Fix $h\in S$ in Definition~\ref{def:row} and gap values as in
+Definition~\ref{def:gaps}.
 Let $X_0$ now denote the unknown tuple of the first $T$ copy
 in an actual row. Set $X_j=\sigma^{pj}(X_0)$ for $1\le j<h$
 and put $t_i=a^{p\lfloor f_i/h\rfloor}$ for $0\le i<N$.
@@ -4272,24 +4926,30 @@ The copy at $pf_i$ contributes
               \sigma^{pf_i}(X_0)=t_i V_i t_i^{-1}.
 \]
 For any desired relative row value $Z\in K_0$, set $t_N=Z^{-1}$.
-With the gap values from Lemma~\ref{lem:universal-gaps}, the
-required contributions relative to the row start are
+The corrected gap contributions relative to the row start are
 \[
               A_0 t_0^{-1},\qquad
               t_i A_{i+1} t_{i+1}^{-1}\quad(0\le i<N).
 \]
-The adjacent powers cancel, leaving the left side of
-\eqref{eq:universal-gaps} times $t_N^{-1}=Z$. For a gap starting
-at offset $s$ within the row, request the indicated contribution
-after applying $\sigma^{-s}$. These requests are identical across
-rows even when $X_0$ changes between rows.
+For a gap starting at offset $s$ within the row, the \emph{gap
+request} is the indicated contribution after applying $\sigma^{-s}$.
+\end{definition}
+
+With the gap values of Lemma~\ref{lem:universal-gaps}, the adjacent
+powers cancel, leaving the left side of \eqref{eq:universal-gaps}
+times $t_N^{-1}=Z$. These requests are identical across rows even
+when $X_0$ changes between rows.
 
 \subsection{One value repeated across all rows}
 
+\begin{definition}[Repeated rows and partial products]\label{def:row-root}
+\definitionmark
+Use $P$ rows of width $\tau$ with shift $\rho$ as in
+Definition~\ref{def:row}.
 For a parent request $W\in K_0$ we want all rows to have the same
 relative value $Z$. Because each new row starts $\tau$ steps later,
 the equation to solve is $(Z,\rho)^P=(W,\rho^P)$ in
-$K_0\rtimes\langle\rho\rangle$.
+$K_0\rtimes\langle\rho\rangle$ (Definition~\ref{def:semidirect}).
 
 Let $e_0\ge1$ be an integer with $x^{e_0}=1$ for every $x\in K_0$.
 If $\gcd(P,he_0)=1$, choose $0<e\le he_0^2$ with
@@ -4300,6 +4960,7 @@ short products
                 E_j=\prod_{i=0}^{j-1}\rho^{Pi}(W)
                        \qquad(0\le j\le h).
 \]
+\end{definition}
 
 \begin{lemma}[A root for repeated rows]\label{lem:row-root}
 \resultmark{Lemma}
@@ -4340,7 +5001,7 @@ Take $e_0=|G|$ in natural degree and $e_0=m$ in the bounded
 family. In both cases $e_0$ divides $|G|$, so the required
 modular inverse exists and can be fixed for each $(d,h)$ or
 $(h,m)$, respectively. Take $Z$ from Lemma~\ref{lem:row-root}
-and apply the shift correction of Section~\ref{sec:root}.
+and apply the shift correction of Definition~\ref{def:gap-shift}.
 Every row then gives $Z$ relative to its own start, and
 \eqref{eq:times} gives $W$ over all $P$ rows.
 
@@ -4361,6 +5022,9 @@ Use the layout of Section~\ref{sec:merge} and fix $h\in T$.
 Here the copies after the first one all miss the initial phase.
 We will use this fact to control one coordinate at a time.
 
+\begin{definition}[Row response and singleton tuple]\label{def:response}
+\definitionmark
+Fix a period $h\in T$ in Definition~\ref{def:row}.
 Recall that $K_0=G^h$, the row width is $\tau$, and
 $\rho=\sigma^\tau$ shifts a tuple by one row. The same $S$
 schedules occupy the gaps of every row. Their outputs, measured
@@ -4371,18 +5035,30 @@ its start. Normalize this response by setting
 \[
                 F_0(Q)=\mathcal R(Q)\mathcal R(1)^{-1}.
 \]
+For $0\le s<h$ and $z\in G$, the \emph{singleton} $I_s(z)\in K_0$
+has $z$ in coordinate $s$ and $1$ elsewhere.
+\end{definition}
+
 The first copy contributes $Q$ itself. Fix a coordinate $0\le s<h$.
 For $0\le i<N$ the copy at $p f_i$ uses entry $(s+p f_i)\bmod h$
 of $Q$ in this coordinate, up to the
 conjugation in \eqref{eq:shift}. This entry differs in index from
-$s$ since $h\nmid f_i$ and $\gcd(p,h)=1$. Thus there is a
+$s$ since $h\nmid f_i$ and $\gcd(p,h)=1$. Thus our row response
+satisfies the following condition.
+
+\begin{definition}[Local response condition]\label{def:local-response}
+\definitionmark
+A row response $\mathcal R$ as in Definition~\ref{def:response}
+is \emph{local} if for each $s$ there is a fixed
 function $b_s:G^{h-1}\to G$ with
 \begin{equation}\label{eq:local}
              F_0(Q)_s=Q_s b_s((Q_w)_{w\ne s}),\qquad b_s(1)=1 .
 \end{equation}
 The same functions work across all rows and all $Q$. They need
-not be homomorphisms. For $z\in G$ let $I_s(z)$ denote the
-\emph{singleton} with $z$ in coordinate $s$ and $1$ elsewhere. Then
+not be homomorphisms.
+\end{definition}
+
+In particular, for every $z\in G$,
 $F_0(I_s(z))_s=z$, although other coordinates may change.
 
 Write the number of rows as $P=nh+l$ with $0\le l<h$.
@@ -4407,6 +5083,10 @@ natural degree and $2^{O(\pay)}$ in the bounded family.
 
 \subsection{Blocks of rows}
 
+\begin{definition}[Block letters and trivial rows]\label{def:row-block}
+\definitionmark
+For $h\in T$ write $P=nh+l$, $0\le l<h$, and use the row
+response $\mathcal R$ of Definition~\ref{def:response}.
 Group the first $nh$ rows into blocks of $h$ rows. Recall that
 $c=a^\tau$ and $\rho^h=\Ad_c$. Represent a block of relative
 value $Z$ by the letter $Zc$. As for the blocks at a leaf, the
@@ -4420,16 +5100,22 @@ with all requests trivial. Thus
          \Pi_j=\prod_{i=0}^{j-1}\rho^i(\mathcal R(1)),\qquad
          B_0=\Pi_h c .
 \]
-In particular $\Pi_0=1$. For $0\le j<h$ let $G_j(Q)$ be the
-letter with request $Q$ only at row $j$ of this block and all
-other requests trivial. We call $Q$ a probe. Divide on the right
-by $B_0$ to define the response at row $j$. Cancellation of the
-common suffix gives
+In particular $\Pi_0=1$.
+\end{definition}
+
+\begin{definition}[Probes and responses]\label{def:probe}
+\definitionmark
+In a block of $h$ rows (Definition~\ref{def:row-block}), fix $0\le j<h$.
+A \emph{probe} $Q\in G^h$ at row $j$ is a request there with trivial
+requests at all other rows. Write $G_j(Q)$ for the corresponding block
+letter. Dividing on the right by $B_0$ defines the response at row $j$.
+Cancellation of the common suffix gives
 \begin{equation}\label{eq:res}
                 F_j(Q)=G_j(Q)B_0^{-1}=\Pi_j\rho^j(F_0(Q))\Pi_j^{-1}.
 \end{equation}
 This agrees at $j=0$ with our normalization. Each response $F_j(Q)$
-is a signed word of degree zero in the block letters.
+is a signed word of degree zero (Definition~\ref{def:degree}) in the block letters.
+\end{definition}
 
 To prove Proposition~\ref{prop:avoid} in either family, it suffices
 to find degree-zero signed spellings for
@@ -4465,12 +5151,18 @@ the right in the mixed identity therefore gives
                   \prod_{i=1}^L \alpha_i x \alpha_i^{-1}=1
                   \qquad\text{for every }x\in G .
 \end{equation}
-Use the trivial probe and all $I_s(z)$ for $z\in\mathcal D$.
-Also include the probes
+\begin{definition}[Probes in natural degree]\label{def:natural-probes}
+\definitionmark
+For $G=\A_d$ let $\mathcal D$ be the set of $3$-cycles. Take the
+constants $C_1,\ldots,C_L$ of Proposition~\ref{prop:mixed}
+with $L\equiv1\pmod 3$ and prefixes $\alpha_i=C_1\cdots C_{i-1}$. For the probes of Definition~\ref{def:probe}, take the trivial request
+and all singletons $I_s(z)$ with $z\in\mathcal D$
+(Definition~\ref{def:response}). Also include
 \[
        I_w(C_i),\qquad I_w(\alpha_i),\qquad
        I_s(z)I_w(\alpha_i)\quad(s\ne w,\ z\in\mathcal D).
 \]
+\end{definition}
 There are at most $2hL+h^2|\mathcal D|L$ additional probes. A
 prefix $\alpha_i$ may move more than eight points. We use these
 additional probes only at row zero, so no transport of constants
@@ -4644,9 +5336,16 @@ public dictionary at phase $h-1$ from Section~\ref{sec:boundedlocal}.
 It contains every element of $G$ and has polynomial size in $q$.
 We can therefore test equalities directly in the unknown group.
 
-Adjoin a desired value $z$ to $Y$. Offer as probes all singletons
-with entries of this enlarged list and all products of two such
-singletons. At every coordinate $s$ the list of responses
+\begin{definition}[Probes in the bounded family]\label{def:bounded-probes}
+\definitionmark
+For the bounded request of Definition~\ref{def:bounded-request}, let
+$Y$ be its public dictionary. At row zero in Definition~\ref{def:probe},
+adjoin a desired value $z$ to $Y$. Use all singleton tuples
+$I_w(y)$ with $0\le w<h$ and $y$ in this enlarged list and all products
+of two such tuples.
+\end{definition}
+
+At every coordinate $s$ the list of responses
 $F_0(Q)_s$ is complete, since it includes $F_0(I_s(y))_s=y$
 for every $y\in Y$.
 
@@ -4759,6 +5458,16 @@ Proposition~\ref{prop:avoid}. In either case the output is $W$.
 \end{proof}
 
 \subsection{Durations}
+
+\begin{definition}[Reserved duration]\label{def:duration}
+\definitionmark
+In the tree of Definition~\ref{def:period-tree} fix a common leaf
+duration $M_0\ge R$. At an internal node let $M$ be the larger
+of the two reserved child durations. For a layout of $P$ rows of
+width $\tau$ (Definition~\ref{def:row}), reserve $P\tau$ positions
+at the parent. The increase in log duration at this node is
+$\log(P\tau/M)$.
+\end{definition}
 
 Fix a tree as in Lemma~\ref{lem:periodtree} and let $d_0$ bound
 its depth. We reserve a duration at each node before assigning the
@@ -4883,14 +5592,19 @@ Theorem~\ref{th:sequence} gives a rule that uses finite search
 and requires no knowledge of the constants in the bound.
 
 \subsection{One sequence for all exponents}
+\begin{definition}[A sequence of balanced witnesses]\label{def:witness}
+\definitionmark
 For $n\ge2$ put $m=\lfloor n/2\rfloor$. Let $(u,v)$ be the
 lexicographically first ordered pair of distinct words of length
-$m$ maximizing $\Sep(u,v)$, taking $x<y$. Define
+$m$ maximizing $\Sep(u,v)$ (Definition~\ref{def:separation}), taking $x<y$.
+Define
 \[
     z=x^{n-2m},\qquad U_n=uvz,\qquad V_n=vuz,\qquad
     s_n=\Sep(U_n,V_n).
 \]
 The suffix $z$ is empty for even $n$ and is $x$ for odd $n$.
+\end{definition}
+
 To compute $\Sep(u,v)$ for each pair, enumerate transition tables in order of increasing
 size until the endpoints differ at some start. Relabeling covers
 every table. The prefix tree of the two words, completed by a

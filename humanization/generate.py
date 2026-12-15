@@ -30,7 +30,7 @@ def slug(title):
 
 
 def clean(text):
-    return re.sub(r"\\resultmark\{[^}]+\}", "", text).strip()
+    return re.sub(r"\\resultmark\{[^}]+\}|\\definitionmark\b", "", text).strip()
 
 
 def extract(source):
@@ -46,7 +46,7 @@ def extract(source):
     items, sections = {}, {}
     section = ""
     subsection = None
-    sec = sub = subsub = counter = 0
+    sec = sub = subsub = counter = definition = 0
     last = None
 
     def line(offset):
@@ -76,7 +76,7 @@ def extract(source):
         elif is_section:
             sec += 1
             section, subsection = title, None
-            sub = subsub = counter = 0
+            sub = subsub = counter = definition = 0
             number = str(sec)
         elif head["kind"] == "subsection":
             sub += 1
@@ -96,6 +96,12 @@ def extract(source):
             target = add(labels[0] if labels else slug(title), kind, number, title,
                          text[cursor:end], head.start())
             cursor = end
+        # Preserve section cards and their existing annotations when setup
+        # prose becomes numbered definitions. Link to each new card in place.
+        overview = bool(group) and all(b["kind"] == "definition" for b in group)
+        if overview:
+            kind = "Section" if is_section else "Subsection"
+            target = add(labels[0] if labels else slug(title), kind, number, title, "", head.start())
         for block in group:
             gap = clean(text[cursor:block.start()])
             cursor = block.end()
@@ -127,15 +133,29 @@ def extract(source):
                 item.setdefault("proofLines", []).append(line(block.start()))
                 item["proof"] = "\n\n".join(filter(None, (item["proof"], gap, body)))
             else:
-                counter += 1
+                is_def = block["kind"] == "definition"
+                if is_def:
+                    definition += 1
+                    display_number = f"D{sec}.{definition}"
+                else:
+                    counter += 1
+                    display_number = f"{sec}.{counter}"
                 label = re.match(LABEL, body)
                 if label:
                     body = body[label.end():].strip()
                 key = label[1] if label else slug(name or f"{block['kind']}-{sec}-{counter}")
-                last = add(key, block["kind"].title(), f"{sec}.{counter}", name, body, block.start(), gap)
+                if is_def and (not key.startswith("def:") or not name):
+                    raise ValueError(f"Definition at line {line(block.start())} needs a title and def: label")
+                if overview:
+                    heading = r"Definition~\ref{" + key + "} (" + name + ")."
+                    items[target]["statement"] += "\n\n" + gap + "\n\n" + heading
+                    gap = ""
+                last = add(key, block["kind"].title(), display_number, name, body, block.start(), gap)
             target = target or key
         tail = clean(text[cursor:end])
-        if tail:
+        if overview:
+            items[target]["statement"] = (items[target]["statement"] + "\n\n" + tail).strip()
+        elif tail:
             if target is None:
                 raise ValueError(f"Unassigned text in {title}")
             if tail.startswith(r"\paragraph{How short must"):
@@ -185,19 +205,122 @@ USES = {
     "th:sequence": ["sec:verification"],
 }
 
+# Mathematical notation is often used without an explicit TeX reference.
+# These are direct reading prerequisites, keyed by stable labels, never numbers.
+DEFINITIONS_USED = {
+    "th:separation": "automata separation identity",
+    "th:bounds": "identity monoids lengths",
+    "lem:threshold": "automata separation monoids lengths identity",
+    "th:regularizer": "table return replacement tests stability",
+    "cor:transfer": "lengths identity return",
+    "lem:choose": "choices",
+    "lem:stopped": "alphabet walk local",
+    "lem:list": "choices walk local",
+    "lem:contract": "width replacement local",
+    "lem:closed-entry": "closed width replacement",
+    "lem:count": "tests closed",
+    "lem:gain": "kernel stability tests",
+    "lem:unchanged": "kernel tests stability",
+    "lem:stable-word": "stability",
+    "text:returning-to-the-original-table": "stability tests return",
+    "text:a-cycle-with-local-resets": "width replacement",
+    "lem:diffwindow": "parameters differences quotient",
+    "lem:escape": "quotient conjugation group",
+    "lem:normal": "comparison differences maps",
+    "lem:phaseorder": "period families maps",
+    "lem:preparation": "preparation differences",
+    "lem:innerreturn": "inner-return preparation period",
+    "lem:abelian": "comparison group",
+    "prop:control": "families preparation mask comparison",
+    "prop:stages": "stage action subnormal socle",
+    "lem:crude": "stage subnormal",
+    "lem:solvable": "stage solvable",
+    "lem:pieces": "socle maps",
+    "sec:sum": "stage parameters",
+    "lem:product": "products words quotient conjugation",
+    "lem:slots": "product-sets words",
+    "lem:walk": "sampling words",
+    "lem:merge-inv": "template",
+    "lem:padding": "degree",
+    "lem:lookup": "labels",
+    "lem:read": "even-reader support",
+    "prop:mixed": "mixed interval-product support",
+    "lem:conditional-cycle": "interval-product support",
+    "lem:dict": "natural support",
+    "lem:randomize": "error",
+    "lem:exact": "names error",
+    "lem:candidate-circuit": "faithful circuit",
+    "prop:selector": "point-table point-name circuit natural",
+    "lem:recognize-triple": "support",
+    "lem:point-images": "point-name",
+    "lem:invert": "natural mixed template",
+    "prop:uniform": "bounded dictionary signal",
+    "text:uniform-signed": "signal dictionary bounded circuit",
+    "raw:count": "dictionary bounded",
+    "raw:law": "signal-tree",
+    "raw:leaves": "dictionary signal-tree",
+    "lem:switch-tree": "signal-tree circuit",
+    "lem:trial-products": "trial-product",
+    "raw:first": "signal",
+    "raw:conj": "bounded-reader",
+    "raw:recipe": "dictionary bounded-reader template",
+    "prop:preceding-mark": "schedule raw-letters request",
+    "lem:window-signature": "window signature dictionary",
+    "lem:detect-return": "period signature",
+    "lem:recover-period": "phase period-data raw-letters",
+    "lem:schedule-concat": "semidirect shift schedule",
+    "lem:case-tests": "request phase signature",
+    "lem:fixed-condition": "words support",
+    "lem:fixed-operations": "factorization-rule",
+    "prop:natural-window": "natural-request raw-letters",
+    "prop:bounded-window": "bounded-request raw-letters",
+    "lem:periodtree": "period-tree offsets",
+    "lem:frequent": "frequent offsets",
+    "lem:randomcut": "blocked frequent",
+    "lem:offsets": "blocked offsets",
+    "prop:leaf": "node-request leaf-block degree",
+    "sec:merge": "period-tree",
+    "text:physical-positions": "row",
+    "lem:universal-gaps": "gaps",
+    "lem:row-root": "row-root semidirect",
+    "prop:zero": "gap-shift row-root row node-request",
+    "prop:avoid": "local-response response row node-request",
+    "text:blocks-of-rows": "row-block probe",
+    "lem:row-slot": "natural-probes local-response probe",
+    "lem:row-inverses": "row-block natural-probes template",
+    "lem:row-test": "bounded-probes local-response probe",
+    "lem:joint-merge": "row node-request response",
+    "lem:tree-duration": "duration node-request",
+    "th:sequence": "witness separation identity",
+    "def:support": "conjugation monoids",
+    "def:bounded": "quotient",
+    "def:factorization-rule": "support",
+    "def:semidirect": "maps",
+    "def:signature": "words",
+    "def:raw-letters": "parameters",
+    "def:preparation": "differences",
+    "def:response": "shift",
+    "def:row-block": "shift",
+    "def:period-data": "inner-return",
+    "def:bounded-request": "dictionary",
+    "def:window": "parameters",
+    "def:request": "families",
+    "def:row-root": "node-request",
+    "def:natural-probes": "support",
+    "def:duration": "node-request",
+    "def:witness": "identity",
+}
+
+
 def dependencies(items, owners):
     edges = {(dep, key) for key, deps in USES.items() for dep in deps}
+    for key, names in DEFINITIONS_USED.items():
+        edges.update(("def:" + name, key) for name in names.split())
     for key, item in items.items():
         if item["kind"] in {"Section", "Subsection", "Overview"}:
             continue
         for field in ("statement", "proof"):
             for _, label in REFERENCE.findall(item[field]):
-                # The compactness and local response formulas are hypotheses
-                # set up *before* the respective results, not their conclusions.
-                if label in {"eq:compact", "eq:local"} and key in {
-                    "lem:frequent", "lem:offsets", "lem:row-slot", "lem:row-inverses", "lem:row-test"
-                }:
-                    continue
                 dep = owners.get(label, label)
                 if dep not in items or dep == key:
                     continue
@@ -321,7 +444,7 @@ def render(source, items, sections):
         tex = entry["tex"].replace(r"\newblock", " ")
         fragments.append((entry, "text", tex))
 
-    macros = re.findall(r"(?m)^\\newcommand(?!\{\\resultmark\})[^\n]+", source)
+    macros = re.findall(r"(?m)^\\newcommand(?!\{\\(?:resultmark|definitionmark)\})[^\n]+", source)
     for command, name in re.findall(r"\\DeclareMathOperator\{(\\\w+)\}\{([^}]+)\}", source):
         macros.append(r"\newcommand{" + command + r"}{\operatorname{" + name + "}}")
     document = "\n".join(macros) + "\n\n" + "\n\n".join(
@@ -372,7 +495,7 @@ def render(source, items, sections):
 
 def build():
     from graph_layout import build_graph
-    from symbols import annotate, glossary
+    from symbols import annotate, check_targets
 
     source = SOURCE.read_text(encoding="utf-8")
     by_id, sections = extract(source)
@@ -382,16 +505,16 @@ def build():
         for part in PARTS:
             if item[part]:
                 item[part] = annotate(item[part], item["id"])
-    notes = glossary(by_id=by_id)
-    targets = {entry["id"] for entry in items + notes}
-    for entry in items + notes:
+    check_targets(by_id)
+    targets = set(by_id)
+    for entry in items:
         for field in PARTS:
             links = re.findall(r'\bdata-ref="([^"]+)"', entry.get(field, ""))
             missing = set(links) - targets
             if missing:
                 raise ValueError(f"Unknown references in {entry['id']}: {sorted(missing)}")
     return {"source": SOURCE.name, "sha256": hashlib.sha256(source.encode()).hexdigest(),
-            "items": items, "edges": edges, "glossary": notes, "graph": build_graph(items, edges)}
+            "items": items, "edges": edges, "graph": build_graph(items, edges)}
 
 
 def generate():
@@ -402,7 +525,7 @@ def generate():
     temporary.write_text("window.PROOF_DATA=" + payload + ";\n", encoding="utf-8", newline="\n")
     temporary.replace(OUTPUT)
     print(f"{OUTPUT.name}: {len(data['items'])} entries, {len(data['edges'])} links, "
-          f"{len(data['glossary'])} glossary entries.", flush=True)
+          f"{sum(i['kind'] == 'Definition' for i in data['items'])} definitions.", flush=True)
 
 
 if __name__ == "__main__":

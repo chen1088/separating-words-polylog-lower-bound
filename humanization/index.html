@@ -31,7 +31,10 @@
   <header class="masthead">
     <div class="brand"><span class="brand-mark"><svg aria-hidden="true"><use href="#i-mark"/></svg></span><span>Proof explorer</span></div>
     <span id="paper-title">Superpolylogarithmic Lower Bound For the Separating Words Problem</span>
-    <a class="source-link" href="quasipolynomial_identities.tex" title="Open the local review copy" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-code"/></svg><span>Review TeX</span></a>
+    <nav class="review-files" aria-label="Review files">
+      <a class="source-link" href="quasipolynomial_identities.tex" title="Open the local review copy" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-code"/></svg><span>Review TeX</span></a>
+      <a class="source-link" href="quasipolynomial_identities.pdf" title="Open the review PDF with numbered definitions" target="_blank" rel="noopener">PDF</a>
+    </nav>
   </header>
   <nav class="mobile-views" aria-label="Panel"><button id="mobile-graph" type="button" aria-pressed="false">Dependency graph</button><button id="mobile-reader" type="button" aria-pressed="true">Proof reader</button></nav>
   <main class="workspace">
@@ -44,7 +47,8 @@
         <p class="verification-warning" hidden>Browser storage is unavailable. Checks, stars, and flags last until you close or reload this page.</p>
         <div class="search-wrap">
           <svg aria-hidden="true"><use href="#i-search"/></svg>
-          <input id="entry-search" role="combobox" type="search" placeholder="Find a result or section…" aria-label="Find entries by number, title, TeX label, or mark" title="Search by number, title or TeX label. Type starred or flagged to find marked entries." aria-controls="search-results" aria-autocomplete="list" aria-expanded="false" autocomplete="off" spellcheck="false">
+          <input id="entry-search" role="combobox" type="search" placeholder="Find an entry…" aria-label="Find entries by number, title, TeX label, or mark" title="Search by number, title or TeX label. Type starred or flagged to find marked entries." aria-controls="search-results" aria-autocomplete="list" aria-expanded="false" autocomplete="off" spellcheck="false">
+          <button id="definitions-toggle" type="button" aria-expanded="false" aria-controls="search-results" title="Browse the blue definition cards in manuscript order" hidden>Definitions</button>
           <div id="search-results" role="listbox" aria-label="Matching entries" hidden></div>
         </div>
       </div>
@@ -117,6 +121,10 @@
           <div class="entry-meta"><span id="entry-number" class="entry-number"></span><a id="entry-line" class="line-link" target="_blank" rel="noopener noreferrer" hidden></a><span class="notation-hint">Select a green symbol for its definition.</span><button id="comments-jump" class="comment-link" type="button" aria-controls="entry-comments">Comments</button></div>
           <h2 id="entry-title" tabindex="-1"></h2>
           <div id="statement" class="prose statement"></div>
+          <details id="definition-links" class="surrounding" hidden>
+            <summary></summary>
+            <div class="prose"></div>
+          </details>
           <details id="context" class="surrounding" hidden><summary>Surrounding text</summary><div class="prose"></div></details>
           <section id="proof-section" class="proof-section" aria-labelledby="proof-heading" hidden>
             <div class="proof-heading"><h3 id="proof-heading">Proof</h3><a id="proof-line" class="line-link" target="_blank" rel="noopener noreferrer" hidden></a><a id="second-proof-line" class="line-link" target="_blank" rel="noopener noreferrer" hidden></a></div>

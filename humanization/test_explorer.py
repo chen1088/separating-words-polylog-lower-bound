@@ -51,13 +51,9 @@ class ExplorerTest(unittest.TestCase):
         self.assertGreater(self.items["th:bounds"]["proofLine"], self.items["prop:control"]["proofLine"])
 
     def test_links_and_equations(self):
-        notes = self.data["glossary"]
-        known = set(self.items) | {x["id"] for x in notes}
-        self.assertEqual(len(known), len(self.items) + len(notes))
         entries = "\n".join(i[part] for i in self.items.values() for part in PARTS)
-        rendered = entries + "\n".join(note["statement"] for note in notes)
-        self.assertNotRegex(rendered, r"EXPLORER(?:EQUATION|FIGURE)|explorer(?:ref|cite):")
-        self.assertFalse(set(re.findall(r'data-ref="([^"]+)"', rendered)) - known)
+        self.assertNotRegex(entries, r"EXPLORER(?:EQUATION|FIGURE)|explorer(?:ref|cite):|notation:")
+        self.assertFalse(set(re.findall(r'data-ref="([^"]+)"', entries)) - set(self.items))
         equations = {m[1] for m in EQUATION.finditer(ALIGN.sub(align_rows, self.source))}
         destinations = re.findall(r'data-equation-target="([^"]+)"', entries)
         self.assertCountEqual(destinations, equations | {"fig:merge"})
@@ -65,6 +61,29 @@ class ExplorerTest(unittest.TestCase):
         self.assertTrue((HERE / "merge.svg").is_file())
         self.assertIn('src="merge.svg"', entries)
         self.assertIn('href="' + SOURCE.name + '"', (HERE / "index.html").read_text(encoding="utf-8"))
+
+    def test_definitions(self):
+        labels = re.findall(r"\\begin\{definition\}\[[^\]]+\]\\label\{(def:[^}]+)\}", self.source)
+        definitions = [i for i in self.items.values() if i["kind"] == "Definition"]
+        self.assertEqual(len(labels), self.source.count(r"\begin{definition}"))
+        self.assertEqual([i["id"] for i in definitions], labels)
+        counters = {}
+        for item in definitions:
+            key = item["id"]
+            section = item["number"].split(".")[0]
+            counters[section] = counters.get(section, 0) + 1
+            self.assertRegex(section, r"^D[0-9]+$")
+            self.assertEqual(item["number"], f"{section}.{counters[section]}")
+            self.assertTrue(item["statement"].strip(), key)
+            self.assertTrue(any(a == key for a, b in self.direct), f"Unused definition {key}")
+        for key, item in self.items.items():
+            if item["kind"] in {"Theorem", "Lemma", "Proposition", "Corollary", "Example"}:
+                self.assertTrue(any(a in labels and b == key for a, b in self.direct),
+                                f"No definitions attached to {key}")
+        for key, dep in (("th:separation", "def:separation"), ("def:separation", "def:automata"),
+                         ("def:phase", "def:period"), ("def:row-root", "def:row")):
+            self.assertIn(f'data-ref="{dep}"', self.items[key]["statement"])
+            self.assertIn((dep, key), self.direct)
 
     def test_graph(self):
         owners = {label: key for key, item in self.raw.items() for part in PARTS

@@ -37,9 +37,14 @@
   outline: none;
 }
 .proof-graph-box { fill: #fcfdf9; stroke: #8b9b8d; stroke-width: 1; }
-.proof-graph-node:is([data-kind="Definition"], [data-kind="Section"], [data-kind="Subsection"], [data-kind="Overview"]) .proof-graph-box {
-  fill: #e6eff4;
-  stroke: #8ba5b2;
+.proof-graph-node:is([data-kind="Section"], [data-kind="Subsection"], [data-kind="Overview"]) .proof-graph-box {
+  fill: #ebeeea;
+  stroke: #929d94;
+}
+.proof-graph-node[data-kind="Definition"] { color: var(--definition); }
+.proof-graph-node[data-kind="Definition"] .proof-graph-box {
+  fill: var(--definition-soft);
+  stroke: var(--definition-line);
 }
 :where(.is-tracing) .proof-graph-node.trace-endpoint .proof-graph-box {
   stroke: #47745e;

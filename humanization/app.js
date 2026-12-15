@@ -2,9 +2,9 @@
 
 function mountReader(paper) {
   const byId = (id) => document.getElementById(id);
-  const { items, edges, glossary = [] } = window.PROOF_DATA;
+  const { items, edges } = window.PROOF_DATA;
   const entries = new Map(items.map(item => [item.id, item]));
-  const allEntries = new Map([...items, ...glossary].map(item => [item.id, item]));
+  const definitions = items.filter(item => item.kind === "Definition");
   const orderedIds = items.map(item => item.id);
   const paperPrefix = paper.prefix;
   const marks = { verified: new Set(), important: new Set(), revisit: new Set() };
@@ -114,6 +114,10 @@ function mountReader(paper) {
     return item.title || entryLabel(item);
   }
 
+  function sectionOf(item) {
+    return String(item.number || "").replace(/^D/, "").split(".")[0];
+  }
+
   function readFragment() {
     try {
       return decodeURIComponent(location.hash.slice(1));
@@ -145,6 +149,20 @@ function mountReader(paper) {
     const box = byId("connections");
     const body = box.querySelector(".prose");
     body.replaceChildren();
+    const terms = byId("definition-links");
+    const prerequisites = new Set(edges.filter(edge => edge.to === id).map(edge => edge.from));
+    const related = definitions.filter(item => prerequisites.has(item.id));
+    terms.hidden = !related.length;
+    terms.open = false;
+    terms.querySelector("summary").textContent = "Definitions used (" + related.length + ")";
+    terms.querySelector(".prose").replaceChildren(...related.map(item => {
+      const link = document.createElement("button");
+      link.type = "button";
+      link.dataset.ref = item.id;
+      link.dataset.symbol = "";
+      link.textContent = item.number + " · " + titleOf(item);
+      return link;
+    }));
     const counts = [];
     for (const [label, here, other] of [["Prerequisites", "to", "from"], ["Used by", "from", "to"]]) {
       const ids = new Set(edges.filter(edge => edge[here] === id).map(edge => edge[other]));
@@ -198,7 +216,7 @@ function mountReader(paper) {
     refreshReaderMarks();
     if (updateURL && readFragment() !== id) location.hash = encodeURIComponent(id);
     document.title = entryLabel(item) + " · " + titleOf(item) + " | " + paper.title;
-    const sectionNumber = item.subsection?.number ?? String(item.number || "").split(".")[0];
+    const sectionNumber = item.subsection?.number ?? sectionOf(item);
     byId("section-label").textContent = [sectionNumber && "§ " + sectionNumber, item.subsection?.title ?? item.section]
       .filter(Boolean).join("  ·  ");
     sourceLine("entry-line", item.line);
@@ -206,6 +224,7 @@ function mountReader(paper) {
     sourceLine("second-proof-line", item.proofLines?.[1]);
     connections(id);
     byId("entry-number").textContent = entryLabel(item);
+    byId("entry-number").dataset.kind = item.kind;
     byId("entry-title").textContent = titleOf(item);
     byId("statement").innerHTML = item.statement;
     byId("context").hidden = !item.context;
@@ -248,24 +267,23 @@ function mountReader(paper) {
     dialog.setAttribute("aria-labelledby", titleId);
     dialog.innerHTML = '<div class="dialog-body"><div class="dialog-row"><span class="entry-number"></span><button type="button" class="dialog-close" aria-label="Close overlay" autofocus><svg aria-hidden="true"><use href="#i-close"/></svg></button></div><h2></h2><div class="prose"></div></div>';
     dialog.querySelector(".entry-number").textContent = entryLabel(item);
+    dialog.querySelector(".entry-number").dataset.kind = item.kind;
     const heading = dialog.querySelector("h2");
     heading.id = titleId;
     heading.textContent = titleOf(item);
     dialog.querySelector(".prose").innerHTML = item.statement;
-    if (entries.has(item.id) || depth) {
+    {
       const footer = document.createElement("div");
       footer.className = "dialog-footer";
-      if (entries.has(item.id)) {
-        const read = document.createElement("button");
-        read.type = "button";
-        read.textContent = "Open in reader";
-        read.addEventListener("click", () => select(item.id, { focus: true }));
-        footer.append(read);
-      }
+      const read = document.createElement("button");
+      read.type = "button";
+      read.textContent = "Open in reader";
+      read.addEventListener("click", () => select(item.id, { focus: true }));
+      footer.append(read);
       if (depth) {
         const back = document.createElement("button");
         back.type = "button";
-        const parent = allEntries.get(dialogs.at(-1).dataset.item);
+        const parent = entries.get(dialogs.at(-1).dataset.item);
         back.textContent = "Back to " + (parent.number ? entryLabel(parent) : parent.title);
         back.addEventListener("click", () => dismiss(dialog));
         footer.append(back);
@@ -291,12 +309,12 @@ function mountReader(paper) {
   function activateReference(event) {
     const link = event.target.closest?.("[data-ref]");
     if (!link || !link.closest(".prose")) return;
-    const item = allEntries.get(link.getAttribute("data-ref"));
+    const item = entries.get(link.getAttribute("data-ref"));
     if (!item) return;
     event.preventDefault();
     if (link.dataset.equation) {
       select(item.id, { focus: true, equation: link.dataset.equation });
-    } else if (link.hasAttribute("data-symbol") || item.kind === "Definition" || link.closest("dialog") || !entries.has(item.id)) {
+    } else if (link.hasAttribute("data-symbol") || link.closest("dialog")) {
       showOverlay(item, link);
     } else {
       select(item.id, { focus: true });
@@ -311,10 +329,27 @@ function mountReader(paper) {
 
   const input = byId("entry-search");
   const results = byId("search-results");
+  const definitionToggle = byId("definitions-toggle");
+  const searchPlaceholder = input.placeholder;
+  const searchLabel = input.getAttribute("aria-label");
+  // Include the actual term and its TeX notation even when the definition
+  // title only names a wider topic. Exact numbers and labels take priority.
+  const definitionText = new Map(definitions.map(item => {
+    const template = document.createElement("template");
+    template.innerHTML = item.statement;
+    return [item.id, template.content.textContent.toLowerCase()];
+  }));
+  definitionToggle.hidden = !definitions.length;
+  definitionToggle.textContent = "Definitions (" + definitions.length + ")";
+  let definitionsOnly = false;
   let options = [];
   let activeIndex = -1;
 
   function hideResults() {
+    definitionsOnly = false;
+    definitionToggle.setAttribute("aria-expanded", "false");
+    input.placeholder = searchPlaceholder;
+    input.setAttribute("aria-label", searchLabel);
     results.hidden = true;
     input.setAttribute("aria-expanded", "false");
     input.removeAttribute("aria-activedescendant");
@@ -346,31 +381,42 @@ function mountReader(paper) {
     const query = titleTerms.join(" ");
     const exact = [];
     const partial = [];
-    for (const item of items) {
+    const mentions = [];
+    for (const item of definitionsOnly ? definitions : items) {
       if (starred && !marks.important.has(item.id)) continue;
       if (flagged && !marks.revisit.has(item.id)) continue;
       const title = titleOf(item).toLowerCase();
       const label = entryLabel(item).toLowerCase();
-      if (query === String(item.number) || query === item.id.toLowerCase() || query === title || query === label) {
+      if (query && (query === String(item.number).toLowerCase() || query === item.id.toLowerCase() || query === title || query === label)) {
         exact.push(item);
       } else {
         const haystack = [label, title, item.id, item.section, item.subsection?.title].join(" ").toLowerCase();
         if (titleTerms.every(term => haystack.includes(term))) partial.push(item);
+        else if (definitionText.has(item.id) && titleTerms.every(term =>
+          haystack.includes(term) || definitionText.get(item.id).includes(term))) mentions.push(item);
       }
     }
     // A result and a subsection can share the same number, e.g. 1.1.
     const isHeading = item => ["Section", "Subsection", "Overview"].includes(item.kind);
     exact.sort((a, b) => isHeading(a) - isHeading(b));
-    options = exact.concat(partial);
+    options = exact.concat(partial, mentions);
     results.replaceChildren();
     options.forEach((item, i) => {
+      if (definitionsOnly && !query && (!i || item.section !== options[i - 1].section)) {
+        const heading = document.createElement("div");
+        heading.className = "search-section";
+        heading.setAttribute("role", "presentation");
+        heading.textContent = "§ " + sectionOf(item) + " · " + item.section;
+        results.append(heading);
+      }
       const node = document.createElement("div");
       node.id = "result-" + i;
       node.className = "search-option";
+      node.dataset.kind = item.kind;
       node.setAttribute("role", "option");
       node.setAttribute("aria-selected", "false");
       const label = document.createElement("small");
-      label.textContent = entryLabel(item);
+      label.textContent = definitionsOnly ? item.number : entryLabel(item);
       node.append(label, document.createTextNode(titleOf(item)));
       node.addEventListener("mousedown", event => event.preventDefault());
       node.addEventListener("click", () => openResult(item));
@@ -379,7 +425,7 @@ function mountReader(paper) {
     if (!options.length) {
       const message = document.createElement("div");
       message.className = "search-empty";
-      message.textContent = "No matching entries.";
+      message.textContent = definitionsOnly ? "No matching definitions." : "No matching entries.";
       results.append(message);
     }
     activeIndex = -1;
@@ -389,6 +435,20 @@ function mountReader(paper) {
     input.setAttribute("aria-expanded", "true");
   }
 
+  definitionToggle.addEventListener("mousedown", event => event.preventDefault());
+  definitionToggle.addEventListener("click", () => {
+    if (definitionsOnly) {
+      hideResults();
+      return;
+    }
+    definitionsOnly = true;
+    definitionToggle.setAttribute("aria-expanded", "true");
+    input.placeholder = "Filter definitions…";
+    input.setAttribute("aria-label", "Filter definitions by number, title, term or notation");
+    input.value = "";
+    if (document.activeElement === input) displayResults();
+    else input.focus();
+  });
   input.addEventListener("input", displayResults);
   input.addEventListener("focus", displayResults);
   input.addEventListener("click", () => { if (results.hidden) displayResults(); });

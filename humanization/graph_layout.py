@@ -1,5 +1,6 @@
 """Place manuscript entries in dependency layers and route their proof DAG."""
 
+from collections import Counter
 import json
 import re
 import subprocess
@@ -8,16 +9,24 @@ import subprocess
 # Card dimensions and board margins are in SVG points.
 CARD_WIDTH, CARD_HEIGHT = 90, 50
 BOARD_MARGIN = 40
+# Leave room for the long arrows that pass between the cards on a row.
+ROW_CAPACITY = 14
 
 
 def dependency_rows(items, edges, descendants):
     ids = [item["id"] for item in items]
     parents = {key: set() for key in ids}
+    users = {key: set() for key in ids}
     for start, end in edges:
         parents[end].add(start)
+        users[start].add(end)
 
     main = "th:separation"
     final = {main} | descendants[main]
+    # Keep the standalone reading material together. Otherwise the abstract,
+    # guide and other unconnected cards spread out across the first proof row.
+    standalone = [k for k in ids if k not in final and not parents[k] and not users[k]]
+    intro = [standalone[i:i + ROW_CAPACITY] for i in range(0, len(standalone), ROW_CAPACITY)]
 
     def layers(members):
         # Each pass removes nodes with no remaining prerequisite. The row
@@ -32,22 +41,36 @@ def dependency_rows(items, edges, descendants):
             remaining.difference_update(row)
         return rows
 
-    # Work backwards from the theorem. Shorter branches (especially the
-    # threshold lemma in Section 1) then stay close to the result using them.
-    # Side results like Example 2.12 sit just below their prerequisites.
-    middle = set(ids) - final
+    # Work backwards from the theorem and its corollaries. A definition
+    # sits just above its earliest user when possible. If a row fills up,
+    # move the next card up before placing its own prerequisites.
+    middle = set(ids) - final - set(standalone)
     ordered = [key for row in layers(middle) for key in row]
     distance = {key: 0 for key in final}
+    count = Counter()
     for key in reversed(ordered):
-        if main in descendants[key]:
-            distance[key] = 1 + max(distance[k] for k in descendants[key] if k in distance)
+        level = 1 + max((distance[k] for k in users[key]), default=0)
+        while count[level] >= ROW_CAPACITY:
+            level += 1
+        distance[key] = level
+        count[level] += 1
+
+    # Side branches (e.g. Example 2.12) also have space reserved above
+    # the final row. Move them closer to their parents in source order,
+    # without crossing a parent or pushing any user below the theorem.
     depth = max(distance.values())
     for key in ordered:
-        if key not in distance:
-            distance[key] = min((distance[k] - 1 for k in parents[key]), default=depth)
-    rows = [[key for key in ordered if distance[key] == level]
-            for level in range(depth, 0, -1)]
-    return rows + [[key for row in layers(final) for key in row]]
+        if not descendants[key].isdisjoint(final):
+            continue
+        level = min((distance[p] - 1 for p in parents[key]), default=depth)
+        while level > distance[key] and count[level] >= ROW_CAPACITY:
+            level -= 1
+        count[distance[key]] -= 1
+        distance[key] = level
+        count[level] += 1
+    rows = [[key for key in ids if distance.get(key) == level]
+            for level in range(depth, 0, -1) if count[level]]
+    return intro + rows + [[key for row in layers(final) for key in row]]
 
 
 def draw(lines, command):
@@ -91,12 +114,13 @@ def route_layers(ids, rows, overview, direct):
     for a, b in sorted(overview):
         weight = " [weight=1000]" if (a, b) in terminal else ""
         edges.append(f"{index[a]} -> {index[b]}{weight};")
-    # Both graphs below have the same mathematical ranks and arrows. The
-    # invisible rank guides give dot two deterministic initial orderings.
-    # Keep the one with fewer crossings in dot's layered graph.
+    # Try manuscript order and a second starting order that groups definitions
+    # within each row. Keep the drawing with fewer crossings at the same ranks.
     def ranked_drawing(spine):
         lines = [graph_style, *styles]
         for n, row in enumerate(rows):
+            if not spine:
+                row = sorted(row, key=lambda key: key.startswith("def:"))
             nodes = " ".join(f"{index[key]};" for key in row)
             anchor = f"r{n} [shape=point, width=0, height=0, style=invis];" if spine else ""
             lines.append(f"{{ rank=same; {anchor} {nodes} }}")
@@ -175,6 +199,10 @@ def build_graph(items, citations):
     }
     rows = dependency_rows(items, direct_edges, descendants)
     positions, routes, edge_bounds = route_layers(ids, rows, overview, direct_edges)
+    if missing := known - positions.keys():
+        raise ValueError(f"No graph position for: {sorted(missing)}")
+    if missing := direct_edges - routes.keys():
+        raise ValueError(f"No arrow route for: {sorted(missing)}")
     boxes = [(x - w / 2, y - h / 2, x + w / 2, y + h / 2)
              for x, y, w, h in positions.values()]
     left, top, right, bottom = zip(*boxes, *edge_bounds.values())
