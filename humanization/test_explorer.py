@@ -52,7 +52,7 @@ class ExplorerTest(unittest.TestCase):
 
     def test_links_and_equations(self):
         entries = "\n".join(i[part] for i in self.items.values() for part in PARTS)
-        self.assertNotRegex(entries, r"EXPLORER(?:EQUATION|FIGURE)|explorer(?:ref|cite):|notation:")
+        self.assertNotRegex(entries, r"EXPLORER(?:EQUATION|FIGURE|PAIR)|explorer(?:ref|cite):|notation:")
         self.assertFalse(set(re.findall(r'data-ref="([^"]+)"', entries)) - set(self.items))
         equations = {m[1] for m in EQUATION.finditer(ALIGN.sub(align_rows, self.source))}
         destinations = re.findall(r'data-equation-target="([^"]+)"', entries)
@@ -61,6 +61,48 @@ class ExplorerTest(unittest.TestCase):
         self.assertTrue((HERE / "merge.svg").is_file())
         self.assertIn('src="merge.svg"', entries)
         self.assertIn('href="' + SOURCE.name + '"', (HERE / "index.html").read_text(encoding="utf-8"))
+
+    def test_pair_and_rank_proofs(self):
+        for gone in ("lem:count", "lem:gain", "lem:unchanged", "lem:stable-word",
+                     "text:returning-to-the-original-table", "def:tests", "def:stability"):
+            self.assertNotIn(gone, self.items)
+        for target, sources in {
+            "lem:pair-return": ("def:pair-table", "def:closed", "def:kernel"),
+            "th:regularizer": ("lem:closed-entry", "lem:pair-return", "lem:contract"),
+            "cor:transfer": ("th:regularizer",),
+            "lem:small-image": ("def:image-code", "def:table"),
+            "th:short-ranks": ("lem:small-image", "th:sequence", "def:image-code"),
+        }.items():
+            for source in sources:
+                self.assertIn((source, target), self.direct)
+        for key, number in {"lem:pair-return": "2.8", "text:a-cycle-with-local-resets": "2.9",
+                            "lem:small-image": "2.10", "th:short-ranks": "15.2"}.items():
+            self.assertEqual(self.items[key]["number"], number)
+        self.assertIn('src="pair-return.svg"', self.items["lem:pair-return"]["proof"])
+        self.assertIn('data-ref="lem:pair-return"', self.items["th:regularizer"]["proof"])
+        from generate import PAIR_FIGURE
+        picture = PAIR_FIGURE.search(self.source)[1]
+        stamp = "<!-- " + hashlib.sha256(picture.encode()).hexdigest() + " -->"
+        self.assertTrue((HERE / "pair-return.svg").read_text(encoding="utf-8").startswith(stamp))
+        page = (HERE / "index.html").read_text(encoding="utf-8")
+        for link in ("/tree/main/humanization/lean", "/blob/main/humanization/HUMAN_INPUT.md"):
+            self.assertIn(link, page)
+
+    def test_lean_guide(self):
+        from generate import link_lean
+        copies = [dict(item) for item in self.raw.values()]
+        link_lean(copies)
+        for item in copies:
+            key = item["id"]
+            self.assertEqual(item.get("lean"), self.items[key].get("lean"), key)
+            if item["kind"] in {"Lemma", "Theorem", "Proposition", "Corollary"}:
+                self.assertTrue(item["lean"], key)
+        for key, name in {"lem:pair-return": "pair_never_merges",
+                          "th:regularizer": "pair_bound", "cor:transfer": "pair_shortest_transfer",
+                          "lem:small-image": "two_letter_images", "th:short-ranks": "short_word_ranks",
+                          "prop:rank-limit": "prefix_rank_log"}.items():
+            self.assertIn(name, {x["name"] for x in self.items[key]["lean"]})
+        self.assertTrue((HERE / "HUMAN_INPUT.md").is_file())
 
     def test_definitions(self):
         labels = re.findall(r"\\begin\{definition\}\[[^\]]+\]\\label\{(def:[^}]+)\}", self.source)
@@ -107,8 +149,22 @@ class ExplorerTest(unittest.TestCase):
             for endpoint in (a, b):
                 view = graph["focus"][endpoint]
                 self.assertIn((a, b), {(f, t) for f, t, _ in view["paths"]})
-                for k, pos in view["nodes"].items():
-                    self.assertEqual(pos, nodes[k])
+        # The compact neighborhood has its own coordinates. It preserves every
+        # direct connection at the selected node and all context between neighbors.
+        from itertools import combinations
+        reduced = {(a, b) for a, b, _ in full["paths"]}
+        for key, view in graph["focus"].items():
+            incident = {pair for pair in self.direct if key in pair}
+            members = {key} | {k for edge in incident for k in edge}
+            context = {(a, b) for a, b in reduced if a in members and b in members}
+            self.assertEqual(set(view["nodes"]), members)
+            self.assertEqual({(a, b) for a, b, _ in view["paths"]}, incident | context)
+            for k, (x, y, w, h) in view["nodes"].items():
+                self.assertEqual([w, h], nodes[k][2:])
+                self.assertTrue(x - w / 2 >= 0 and x + w / 2 <= view["width"], key)
+                self.assertTrue(y - h / 2 >= 0 and y + h / 2 <= view["height"], key)
+            for (x, y, w, h), (u, v, a, b) in combinations(view["nodes"].values(), 2):
+                self.assertTrue(abs(x-u) >= (w+a)/2 or abs(y-v) >= (h+b)/2, key)
         for k in ("cor:transfer", "prop:control", "prop:stages", "lem:threshold", "th:bounds"):
             self.assertIn(k, ancestors["th:separation"])
         self.assertIn(SIGNED, ancestors["raw:first"])

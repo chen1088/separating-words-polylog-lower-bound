@@ -26,8 +26,8 @@ ALIASES = {
     "width": r"separated sets?|(?<!row )widths?",
     "replacement": r"marked words?|alphabet replacement",
     "closed": r"closed components?",
-    "tests": r"test words?|marked tests?",
-    "stability": r"stability|stable image",
+    "pair-table": r"pair tables?",
+    "image-code": r"substitution with a common word",
     "parameters": r"log length|window length",
     "group": r"element orders?|cyclic groups?|abelian groups?",
     "conjugation": r"centralizers?|commutators?|conjugation|3-cycles?",
@@ -104,8 +104,7 @@ TOKENS = {
 }
 VARIANTS = {
     ("fraktur", "A"): "monoids", ("fraktur", "S"): "monoids",
-    ("script", "T"): "monoids", ("script", "F"): "tests",
-    ("script", "G"): "stability", ("script", "D"): "support", ("script", "R"): "response",
+    ("script", "T"): "monoids", ("script", "D"): "support", ("script", "R"): "response",
 }
 ROW_ITEMS = {"def:row", "def:gaps", "def:gap-shift", "def:row-root", "def:response",
              "def:row-block", "def:probe", "def:natural-probes", "def:bounded-probes",
@@ -136,6 +135,8 @@ def lookup(node, item):
     """Only link distinctive notation. H, ρ, τ and other local names change meaning."""
     if tag(node) in {"msub", "msubsup"}:
         base, index = map(glyphs, node[:2])
+        if base == "C" and index == "D" and item in {"lem:small-image", "th:short-ranks"}:
+            return "image-code"
         if base == "h" and index in {"S", "T"}:
             return "lengths"
         if base == "ℓ" and index == "b":

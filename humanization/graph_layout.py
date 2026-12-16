@@ -55,7 +55,7 @@ def dependency_rows(items, edges, descendants):
         distance[key] = level
         count[level] += 1
 
-    # Side branches (e.g. Example 2.12) also have space reserved above
+    # Side branches (e.g. Example 2.9) also have space reserved above
     # the final row. Move them closer to their parents in source order,
     # without crossing a parent or pushing any user below the theorem.
     depth = max(distance.values())
@@ -99,7 +99,7 @@ def read_routes(drawing, ids, point):
     return paths, bounds
 
 
-def route_layers(ids, rows, overview, direct):
+def route_layers(ids, rows, overview):
     index = {key: n for n, key in enumerate(ids)}
     shape = f'node [shape=box, fixedsize=true, label="", width={CARD_WIDTH / 72}, height={CARD_HEIGHT / 72}];'
     styles = [shape, "edge [arrowsize=.55];"]
@@ -149,21 +149,37 @@ def route_layers(ids, rows, overview, direct):
     }
     routes, edge_bounds = read_routes(drawing, ids, svg_point)
 
-    # A neighborhood can show additional direct citations condensed in the
-    # overview. Route only these against the pinned cards, so they cannot
-    # perturb the overview or displace its long-edge lanes.
-    extra = direct - overview
-    if extra:
-        lines = ["graph [notranslate=true, splines=true];", *styles]
-        for key, (x, y, _, _) in positions.items():
-            lines.append(f'{index[key]} [pos="{x},{-y}!"];')
-        for a, b in sorted(extra):
-            lines.append(f"{index[a]} -> {index[b]};")
-        drawing = json.loads(draw(lines, ["neato", "-n2", "-Tjson"]).stdout)
-        paths, bounds = read_routes(drawing, ids, lambda x, y: (round(x, 2), round(-y, 2)))
-        routes.update(paths)
-        edge_bounds.update(bounds)
     return positions, routes, edge_bounds
+
+
+def neighborhood(ids, edges):
+    """Lay out the selected results on their own, including the direct arrows."""
+    index = {key: n for n, key in enumerate(ids)}
+    lines = [f'node [shape=box, fixedsize=true, label="", width={CARD_WIDTH/72}, height={CARD_HEIGHT/72}];',
+             "edge [arrowsize=.55];", *[f"{i};" for i in range(len(ids))]]
+    lines += [f"{index[a]} -> {index[b]};" for a, b in sorted(edges)]
+    # A row of many prerequisites can be wider than a phone. Choose the
+    # orientation with the better fit in a typical portrait map panel.
+    def oriented(direction):
+        header = f"graph [rankdir={direction}, nodesep=.16, ranksep=.46, splines=true];"
+        drawing = json.loads(draw([header, *lines], ["dot", "-Tjson"]).stdout)
+        width, height = map(float, drawing["bb"].split(",")[2:])
+        return max(width, height * .86), width, height, drawing
+    best = oriented("TB")
+    if best[0] > 370:
+        best = min(best, oriented("LR"), key=lambda trial: trial[0])
+    _, width, height, drawing = best
+
+    def point(x, y):
+        return round(x, 2), round(height - y, 2)
+
+    nodes = {ids[int(obj["name"])]: [*point(*map(float, obj["pos"].split(","))), CARD_WIDTH, CARD_HEIGHT]
+             for obj in drawing["objects"]}
+    paths, _ = read_routes(drawing, ids, point)
+    if set(paths) != edges:
+        raise ValueError(f"Missing neighborhood arrows: {edges - set(paths)}")
+    return {"width": width, "height": height, "bounds": [0, 0, width, height],
+            "nodes": nodes, "paths": [paths[pair] for pair in sorted(paths)]}
 
 
 def build_graph(items, citations):
@@ -198,10 +214,10 @@ def build_graph(items, citations):
         if not any(end in descendants[via] for via in adjacency[start] if via != end)
     }
     rows = dependency_rows(items, direct_edges, descendants)
-    positions, routes, edge_bounds = route_layers(ids, rows, overview, direct_edges)
+    positions, routes, edge_bounds = route_layers(ids, rows, overview)
     if missing := known - positions.keys():
         raise ValueError(f"No graph position for: {sorted(missing)}")
-    if missing := direct_edges - routes.keys():
+    if missing := overview - routes.keys():
         raise ValueError(f"No arrow route for: {sorted(missing)}")
     boxes = [(x - w / 2, y - h / 2, x + w / 2, y + h / 2)
              for x, y, w, h in positions.values()]
@@ -211,25 +227,12 @@ def build_graph(items, citations):
     width = round(board_bounds[2] - board_bounds[0], 2)
     height = round(board_bounds[3] - board_bounds[1], 2)
 
-    def layout(keys, edges):
-        pairs = sorted(edges)
-        nodes = {key: positions[key] for key in keys}
-        boxes = [(x - w / 2, y - h / 2, x + w / 2, y + h / 2)
-                 for x, y, w, h in nodes.values()]
-        boxes.extend(edge_bounds[pair] for pair in pairs)
-        left, top, right, bottom = zip(*boxes)
-        bounds = [min(left) - 12, min(top) - 12, max(right) + 12, max(bottom) + 12]
-        return {"width": width, "height": height, "bounds": bounds,
-                "nodes": nodes, "paths": [routes[pair] for pair in pairs]}
-
-    full = layout(ids, overview)
-    full["bounds"] = board_bounds
+    full = {"width": width, "height": height, "bounds": board_bounds, "nodes": positions,
+            "paths": [routes[pair] for pair in sorted(overview)]}
     focus = {}
     for key in ids:
-        # The neighborhood keeps the source order, coordinates and routes of
-        # the board, including any direct arrows reduced in the overview.
         incident = {pair for pair in direct_edges if key in pair}
         neighbors = {key} | {endpoint for pair in incident for endpoint in pair}
         context = {(a, b) for a, b in overview if a in neighbors and b in neighbors}
-        focus[key] = layout([k for k in ids if k in neighbors], incident | context)
+        focus[key] = neighborhood([k for k in ids if k in neighbors], incident | context)
     return {"full": full, "focus": focus}

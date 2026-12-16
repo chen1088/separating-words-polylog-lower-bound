@@ -1,4 +1,4 @@
-"""Build the offline proof explorer from the review copy beside this script."""
+"""Build the offline explorer from the review TeX and the local Lean proof guide."""
 
 import hashlib
 import html
@@ -178,10 +178,8 @@ def extract(source):
 # arguments made between numbered environments and uses by name.
 USES = {
     "th:bounds": ["sec:sum", "prop:stages", "lem:abelian", "lem:normal", "lem:preparation"],
-    "th:regularizer": ["text:returning-to-the-original-table", "lem:stable-word", "lem:contract"],
-    "text:returning-to-the-original-table": ["lem:closed-entry", "lem:stable-word"],
+    "th:regularizer": ["lem:contract", "lem:closed-entry", "lem:pair-return"],
     "lem:closed-entry": ["lem:contract"],
-    "lem:count": ["lem:closed-entry"],
     "lem:diffwindow": ["sec:reduce"],
     "lem:innerreturn": ["prop:selector"],
     "lem:crude": ["lem:normal", "lem:preparation", "lem:abelian", "prop:control"],
@@ -211,18 +209,18 @@ DEFINITIONS_USED = {
     "th:separation": "automata separation identity",
     "th:bounds": "identity monoids lengths",
     "lem:threshold": "automata separation monoids lengths identity",
-    "th:regularizer": "table return replacement tests stability",
+    "th:regularizer": "table return replacement pair-table closed",
     "cor:transfer": "lengths identity return",
     "lem:choose": "choices",
     "lem:stopped": "alphabet walk local",
     "lem:list": "choices walk local",
     "lem:contract": "width replacement local",
     "lem:closed-entry": "closed width replacement",
-    "lem:count": "tests closed",
-    "lem:gain": "kernel stability tests",
-    "lem:unchanged": "kernel tests stability",
-    "lem:stable-word": "stability",
-    "text:returning-to-the-original-table": "stability tests return",
+    "lem:pair-return": "kernel pair-table closed alphabet",
+    "lem:small-image": "table monoids lengths identity image-code",
+    "def:image-code": "automata identity",
+    "prop:rank-limit": "table automata separation",
+    "th:short-ranks": "witness identity table image-code separation",
     "text:a-cycle-with-local-resets": "width replacement",
     "lem:diffwindow": "parameters differences quotient",
     "lem:escape": "quotient conjugation group",
@@ -334,22 +332,21 @@ def dependencies(items, owners):
     return [{"from": a, "to": b} for a, b in sorted(edges)]
 
 
-def merge_figure(match):
+def render_tikz(tikz, filename):
     # Reuse the vector rendering offline. Only changes to the TikZ picture
     # require pdflatex and PyMuPDF. Captions are always read from this copy.
     import tempfile
-    tikz, caption = match.groups()
-    path = HERE / "merge.svg"
+    path = HERE / filename
     stamp = "<!-- " + hashlib.sha256(tikz.encode()).hexdigest() + " -->"
     if not path.exists() or not path.read_text(encoding="utf-8").startswith(stamp):
         import pymupdf
         with tempfile.TemporaryDirectory() as folder:
             tex = (r"\documentclass[11pt]{article}\usepackage{lmodern,tikz}"
                    r"\pagestyle{empty}\begin{document}\noindent " + tikz + r"\end{document}")
-            (Path(folder) / "merge.tex").write_text(tex, encoding="utf-8")
+            (Path(folder) / "diagram.tex").write_text(tex, encoding="utf-8")
             subprocess.run(["pdflatex", "-no-shell-escape", "-halt-on-error", "-interaction=batchmode",
-                            "merge.tex"], cwd=folder, check=True)
-            with pymupdf.open(Path(folder) / "merge.pdf") as pdf:
+                            "diagram.tex"], cwd=folder, check=True)
+            with pymupdf.open(Path(folder) / "diagram.pdf") as pdf:
                 page = pdf[0]
                 box = pymupdf.Rect()
                 for _, bounds, *_ in page.get_bboxlog():
@@ -357,9 +354,21 @@ def merge_figure(match):
                 page.set_cropbox(box + (-3, -3, 3, 3))
                 svg = page.get_svg_image()
             path.write_text(stamp + "\n" + svg, encoding="utf-8")
+
+
+def pair_figure(match):
+    render_tikz(match[1], "pair-return.svg")
+    return "\n\nEXPLORERPAIR\n\n"
+
+
+def merge_figure(match):
+    tikz, caption = match.groups()
+    render_tikz(tikz, "merge.svg")
     return "\n\nEXPLORERFIGURE\n\n" + r"\textbf{Figure 1.} " + caption + "\n\n"
 
 
+PAIR_FIGURE = re.compile(r"\\begin\{center\}\s*(\\begin\{tikzpicture\}.*?\\end\{tikzpicture\})"
+                         r"\s*\\end\{center\}", re.S)
 FIGURE = re.compile(r"\\begin\{figure\}.*?(\\begin\{tikzpicture\}.*?\\end\{tikzpicture\})"
                     r"\s*\\caption\{(.*?)\}\\label\{fig:merge\}\s*\\end\{figure\}", re.S)
 EQUATION = re.compile(r"\\begin\{equation\}\s*" + LABEL + r"(.*?)\\end\{equation\}", re.S)
@@ -432,6 +441,7 @@ def render(source, items, sections):
                 continue
             fragment = REFERENCE.sub(reference, original).replace(r"\qedhere", "")
             fragment = FIGURE.sub(merge_figure, ALIGN.sub(align_rows, fragment))
+            fragment = PAIR_FIGURE.sub(pair_figure, fragment)
             fragment = re.sub(r"\\cite(?:\[([^\]]+)\])?\{([^}]+)\}",
                               lambda m: citation(m[2], m[1], cites[m[2]]["url"]), fragment)
             # Pandoc's TeX math reader accepts the modern math font command.
@@ -487,10 +497,37 @@ def render(source, items, sections):
         for part in ("statement", "proof", "context"):
             fragment = re.sub(r'<a href="explorer(ref|cite):([^"]+)">(.*?)</a>', link,
                               item[part], flags=re.S)
+            fragment = fragment.replace("<p>EXPLORERPAIR</p>",
+                '<img src="pair-return.svg" alt="The two runs from p and q meet at z after v. '
+                'The return word w takes both to zw, so p and q are equal.">')
             fragment = fragment.replace("<p>EXPLORERFIGURE</p>", '<img src="merge.svg" style="max-width:100%" data-equation-target="fig:merge" alt="Repeated T schedules in rows and S schedules in columns">')
             item[part] = re.sub(r"(<math\b[^>]*>.*?</math>)(?:\s*EXPLOREREQUATION(\d+)END)?",
                                 equation_number, fragment, flags=re.S)
     return edges
+
+
+def link_lean(items):
+    """Attach the checked links already maintained in the review proof guide."""
+    root = HERE / "lean"
+    guide = (root / "README.md").read_text(encoding="utf-8").split("## Guide to the proof", 1)[1]
+    targets = {item["kind"] + " " + item["number"]: item for item in items
+               if item["kind"] in {"Theorem", "Lemma", "Corollary", "Proposition"}}
+    rows = re.findall(r"^\| ((?:Theorem|Lemma|Corollary|Proposition) [\d.]+) \| (.*?) \| (.*) \|$", guide, re.M)
+    for number, title, row in rows:
+        item = targets.pop(number, None)
+        if not item or title != item["title"]:
+            raise ValueError(f"Update the Lean proof guide for {number}: {title}")
+        links = []
+        for name, source, line in re.findall(r"\[`([^`]+)`\]\((DFA/\w+\.lean)#L(\d+)\)", row):
+            lines = (root / source).read_text(encoding="utf-8").splitlines()
+            if not 1 <= int(line) <= len(lines) or name.split(".")[-1] not in lines[int(line)-1]:
+                raise ValueError(f"Stale declaration for {number}: {name} in {source} at line {line}")
+            links.append({"name": name, "source": source, "line": int(line)})
+        if not links:
+            raise ValueError(f"Missing Lean links for {number}")
+        item["lean"] = links
+    if targets:
+        raise ValueError(f"Missing rows in the Lean proof guide: {sorted(targets)}")
 
 
 def build():
@@ -501,6 +538,7 @@ def build():
     by_id, sections = extract(source)
     edges = render(source, by_id, sections)
     items = list(by_id.values())
+    link_lean(items)
     for item in items:
         for part in PARTS:
             if item[part]:
