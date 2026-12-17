@@ -206,7 +206,7 @@ structure Context (A : X → ∀ i, G i) (r c : ℕ) : Prop where
 
 def charge (c d : ℕ) := basicCharge (2+c) d
 
-theorem Context.gate [Fact Linear.TwoClasses] {D : ℕ} (ctx : Context A r c) (len : Upper (scale r) a t)
+theorem Context.gate {D : ℕ} (ctx : Context A r c) (len : Upper (scale r) a t)
     (dep : D≤d*(r+1)) (cost : Cost (Set.range A) t z)
     (test : Depth (Atom (Set.range A) t) D P) :
     Cost (Set.range A) (allowance r (a+charge c d)) (granted P z) := by

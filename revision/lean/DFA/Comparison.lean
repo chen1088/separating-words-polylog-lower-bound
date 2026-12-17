@@ -69,7 +69,7 @@ lemma leaf_capacity (b a u : ℕ) :
   budget_bound (le_refl (2^(requested a*(scale b+1))))
     (le_refl (2^((inversion 7*(u+1))*(scale b+1))))
 
-theorem leaves [Fact Linear.TwoClasses] {u : ℕ} (orders : FewOrders G u) (cap : R≤2^r) {a : ℕ} (pos : 0<a) :
+theorem leaves {u : ℕ} (orders : FewOrders G u) (cap : R≤2^r) {a : ℕ} (pos : 0<a) :
     (D.sheet c).Leaves r a (Physical.leafCost r (blockBits b a u)) := by
   intro S h W known
   obtain ⟨l,lo,hi,dv⟩ := leaf_block h cap
@@ -84,7 +84,7 @@ def price (r b u : ℕ) := Physical.leafCost r (blockBits b (Sheet.budgets r 3) 
   Sheet.splitCost r b 101+1
 
 include D in
-theorem compare [Fact Linear.TwoClasses] {u : ℕ} (orders : FewOrders G u) (le : r≤b) (pos : 0<R) (cap : R≤2^r) (cut : 64*(r+1)≤c) :
+theorem compare {u : ℕ} (orders : FewOrders G u) (le : r≤b) (pos : 0<R) (cap : R≤2^r) (cut : 64*(r+1)≤c) :
     Comparison X G R c (price r b u) := by
   intro x
   have live : 0<Sheet.budgets r 3 := by unfold Sheet.budgets; omega
@@ -183,7 +183,7 @@ lemma price_bound (le : r≤b) : Dictionary.price r b (orderBits r) ≤ maskPric
   rw [Nat.add_mul,Nat.add_mul]
   omega
 
-theorem comparison [Fact Linear.TwoClasses] (pos : 0<R) (period : R≤2^r)
+theorem comparison (pos : 0<R) (period : R≤2^r)
     (cut : 64*(r+1)≤c) (le : r≤b)
     (letters : Fintype.card X≤2^b) (size : ∀ i, Fintype.card (G i)≤2^b)
     (nonab : ∀ i, Nonabelian (G i)) (orders : FewOrders G (orderBits r)) :

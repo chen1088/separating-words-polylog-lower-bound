@@ -1,4 +1,4 @@
-import DFA.LinearGate
+import DFA.WalkGate
 
 /-!
 # Bounds for the dictionary and the tests
@@ -164,6 +164,55 @@ lemma gate_price (u : Upper r c q) (v : Upper r c x)
 end
 end DFA.Linear
 
+/-! The averaging construction fits the same logarithmic budget. -/
+namespace DFA.Averaging
+noncomputable section
+open Bounds
+variable {r a c d x q t D : ℕ}
+
+lemma power_charge (r k : ℕ) : Upper r k (2^k) :=
+  ⟨Nat.pow_le_pow_right (by decide) (Nat.le_mul_of_pos_right _ (by omega))⟩
+
+lemma base_charge (v : Upper r c x) : Upper r (c+44) (baseCost x r) := by
+  have k : Upper r 1 (2^r) := Upper.initial le_rfl
+  have j : Upper r 5 (16*2^r) := (power_charge r 4).mul k
+  have s : Upper r 16 (NormalWords.rate (16*2^r)) := (power_charge r 4).mul (j.plus.pow 2)
+  exact ((((power_charge r 5).mul (s.pow 2)).mul v.plus).mul j.plus).mono (by omega)
+
+lemma list_charge (u : Upper r c q) :
+    Upper r (c+3) (2*2^r*(q+1)) := by
+  have k : Upper r 1 (2^r) := Upper.initial le_rfl
+  exact (((power_charge r 1).mul k).mul u.plus).mono (by omega)
+
+lemma candidates {X : Type} [Fintype X] (u : Upper r c q) (v : Upper r c (Fintype.card X)) :
+    Upper r (2*c+3) (Fintype.card (Candidates X r q)) := by
+  rw [Fintype.card_prod,Fintype.card_fin]
+  exact (v.mul (list_charge u)).mono (by omega)
+
+lemma word_charge (u : Upper r c q) (v : Upper r c x)
+    (h : D≤d*(r+1)) (b : Upper r a t) :
+    Upper r (a+27*c+7*d+236) (wordCost x r q (Linear.depth ((2*c+3)*(r+1)) D) t) := by
+  have k : Upper r 1 (2^r) := Upper.initial le_rfl
+  have len : Uniform.testDepth (2^r) q+Linear.depth ((2*c+3)*(r+1)) D+1 ≤
+      (3*c+d+10)*(r+1) := by
+    have e := (list_charge u).clog
+    unfold Uniform.testDepth Linear.depth
+    simp only [Nat.add_mul,Nat.mul_assoc 2 c,Nat.mul_assoc 3 c] at e ⊢
+    omega
+  have price := (base_charge v).mul ((Upper.const 2).add (Linear.base_price v b))
+  exact (k.mul (Linear.rate_price len price)).mono (by omega)
+
+lemma gate_charge (u : Upper r c q) (v : Upper r c x)
+    (h : D≤d*(r+1)) (b : Upper r a t) :
+    Upper r (a+Linear.charge c d) (fee x r q ((2*c+3)*(r+1)) D t) := by
+  have z : Upper r 0 1 := ⟨by simp⟩
+  have p := ((word_charge u v h z).add b).plus
+  have w : Upper r (2*c+3) (2^((2*c+3)*(r+1))) := ⟨le_rfl⟩
+  exact (w.mul (word_charge u v h p)).mono (by unfold Linear.charge; omega)
+
+end
+end DFA.Averaging
+
 namespace DFA.Uniform
 noncomputable section
 open Bounds Sampling NormalWords Selector
@@ -189,13 +238,13 @@ structure Limited (A : X → ∀ i, G i) (r c : ℕ) : Prop where
 
 def allowance (r a : ℕ) := 2^(a*(scale r+1))
 
-lemma Limited.gate [Fact Linear.TwoClasses] (ctx : Limited A r c) (len : Upper (scale r) a t) (dep : D≤d*(r+1))
+lemma Limited.gate (ctx : Limited A r c) (len : Upper (scale r) a t) (dep : D≤d*(r+1))
     (cost : Cost (Set.range A) t z) (test : Depth (Atom (Set.range A) t) D P) :
     Cost (Set.range A) (allowance r (a+basicCharge c d)) (granted P z) := by
   have u : Upper r c (2^(c*(r+1))) := ⟨le_rfl⟩
-  have h := Linear.gate_price u ctx.width dep (show Upper r a t from len)
-  exact (Linear.universal_gate (Fact.out (p:=Linear.TwoClasses)) ctx.count ctx.size
-    ctx.nonab ctx.all cost test (Linear.count ctx.width).out).weaken h.out
+  have h := Averaging.gate_charge u ctx.width dep (show Upper r a t from len)
+  exact (Averaging.universal ctx.count ctx.size
+    ctx.nonab ctx.all cost test (Averaging.candidates u ctx.width).out).weaken h.out
 
 end
 end DFA.Uniform

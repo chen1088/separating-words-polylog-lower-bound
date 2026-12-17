@@ -15,7 +15,7 @@ variable {I X Y : Type} {G : I → Type} [∀ i, Group (G i)]
   [∀ i, Fintype (G i)] [∀ i, IsSimpleGroup (G i)] [Fintype X] [Fintype Y]
   {A : X → ∀ i, G i} {r a b c d t : ℕ} {u v z : ∀ i, G i} {P : I → Prop}
 
-theorem Context.read_from [Fact Linear.TwoClasses] {S : Set (∀ i, G i)} (ctx : Context A r c)
+theorem Context.read_from {S : Set (∀ i, G i)} (ctx : Context A r c)
     (given : ∀ x, Cost S t (A x)) (query : ∀ x, Cost S t (z*A x*z⁻¹)) :
     Cost S (allowance r (readCost c)*t) z := by
   apply (ctx.recover.cost.project (substitute z)).bind
@@ -36,7 +36,7 @@ variable {r c h m a b P N p M l : ℕ} {F : ℕ → ℕ}
   {D : Band r c h m} {W Z : D.Result}
 open Inverting
 
-lemma See.lifted [Fact Linear.TwoClasses] (w : D.See a W) (cap : a+1≤b) (l : ℕ) :
+lemma See.lifted (w : D.See a W) (cap : a+1≤b) (l : ℕ) :
     Cost (ratios (D.lifted b l)) (directFee h r c) (D.showTo W) := by
   apply (w.direct cap).mono
   rintro _ ⟨q,rfl⟩
@@ -51,7 +51,7 @@ lemma See.lifted [Fact Linear.TwoClasses] (w : D.See a W) (cap : a+1≤b) (l : �
   rw [Nat.mul_zero,pow_zero,MulAut.one_apply]
   rfl
 
-lemma moved_probe [Fact Linear.TwoClasses] (D : Band r c h m) (l : ℕ) (t : Fin h) (cap : 4≤b)
+lemma moved_probe (D : Band r c h m) (l : ℕ) (t : Fin h) (cap : 4≤b)
     (x : D.X) :
     Cost (ratios (D.lifted b l)) (directFee h r c)
       (D.beforeRow l t.val*D.public x*(D.beforeRow l t.val)⁻¹) := by
@@ -67,15 +67,15 @@ lemma moved_probe [Fact Linear.TwoClasses] (D : Band r c h m) (l : ℕ) (t : Fin
 
 def readingFee (h r c : ℕ) := allowance r (readCost c)*directFee h r c
 
-lemma public_cheap [Fact Linear.TwoClasses] (D : Band r c h m) (l : ℕ) (cap : 4≤b) (x : D.X) :
+lemma public_cheap (D : Band r c h m) (l : ℕ) (cap : 4≤b) (x : D.X) :
     Cost (ratios (D.lifted b l)) (directFee h r c) (D.public x) :=
   (See.const (D:=D) (Cheap.letter x)).lifted (by omega) _
 
-lemma read_before [Fact Linear.TwoClasses] (D : Band r c h m) (l : ℕ) (t : Fin h) (cap : 4≤b) :
+lemma read_before (D : Band r c h m) (l : ℕ) (t : Fin h) (cap : 4≤b) :
     Cost (ratios (D.lifted b l)) (readingFee h r c) (D.beforeRow l t.val) :=
   D.public_context.read_from (D.public_cheap l cap) (D.moved_probe l t cap)
 
-lemma read_base [Fact Linear.TwoClasses] (D : Band r c h m) (l : ℕ) (cap : 4≤b) :
+lemma read_base (D : Band r c h m) (l : ℕ) (cap : 4≤b) :
     Cost (balancedPairs (D.lifted b l) (D.defaultBlock b))
       (readingFee h r c) (D.lifted b l (D.defaultBlock b)) :=
   D.public_context.read_from
@@ -96,7 +96,7 @@ open Inverting
 def reserve (h m r c : ℕ) :=
   threshold ((directFee h r c+readingFee h r c)*4) (readingFee h r c*4) m
 
-theorem See.blocks [Fact Linear.TwoClasses] (w : D.See a W) (t : Fin h) (cap : a+1≤b) (min : 4≤b)
+theorem See.blocks (w : D.See a W) (t : Fin h) (cap : a+1≤b) (min : 4≤b)
     (l n : ℕ) (enough : reserve h m r c ≤ n) :
     ∃ u : List (D.Block b), u.length=n ∧
       val (D.lifted b l) u = D.showTo W*(D.beforeRow l t.val)⁻¹ := by
@@ -198,7 +198,7 @@ def Right (D : Band r c h m) (W : D.Result) (Q : ℕ → D.Result)
   ∀ i (U : Space (D.G i) h) (B : ℕ → Space (D.G i) h),
     timed (D.spin i^l) (fun t => row (D.spin i) p U (layout F N B) (Q t i)) P=W i
 
-theorem See.uniform [Fact Linear.TwoClasses] (w : D.See a W) (room : h*reserve h m r c≤P) (l : ℕ) :
+theorem See.uniform (w : D.See a W) (room : h*reserve h m r c≤P) (l : ℕ) :
     ∃ Q : ℕ → D.Result, (∀ j, D.See (a+4) (Q j)) ∧
       ∀ i (R : Hidden (D.G i) h),
         timed (D.spin i^l) (fun t => R.val (Q t i)) P=W i := by
@@ -212,7 +212,7 @@ theorem See.uniform [Fact Linear.TwoClasses] (w : D.See a W) (room : h*reserve h
   rw [len,Nat.div_add_mod] at ok
   exact ok
 
-theorem See.right [Fact Linear.TwoClasses] (w : D.See a W) (room : h*reserve h m r c≤P)
+theorem See.right (w : D.See a W) (room : h*reserve h m r c≤P)
     (avoid : ∀ j<N, ¬h ∣ F j) (cop : h.Coprime p) (l : ℕ) :
     ∃ Q, (∀ j, D.See (a+12) (Q j)) ∧ D.Right W Q F p N l P := by
   obtain ⟨Q,k,works⟩ := w.uniform room l

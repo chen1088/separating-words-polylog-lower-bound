@@ -1,45 +1,73 @@
 Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
-Proof sources and verification files, SHA-256 f29f1db0f98b851cd61ffc7bf021194767911cdcca12a76c918d6d2187c58e79
+Proof sources and verification files, SHA-256 85dbd2f6a16750fb1cd88676ea97744d74291bd591a2fa4d60610f4fb7c2a394
 Building DFA.Averages
 Building DFA.Elementary
+Building DFA.ClassAverage
 Building DFA.LogEstimates
 Building DFA.SuzukiMatrices
 Building DFA.Word
 Building DFA.DualPairs
 Building DFA.Mixing
+Building DFA.StableSpace
 Building DFA.StoppedWalk
 Building DFA.Hermitian
+Building DFA.InvariantSpace
 Building DFA.Products
 Building DFA.LocalMoves
+Building DFA.ClassProjection
+Building DFA.ClassTrace
+Building DFA.Regularizer
+Building DFA.FiniteAverages
 Building DFA.Phases
 Building DFA.Reachability
-Building DFA.Regularizer
 Building DFA.Transfer
+Building DFA.FiniteBias
+Building DFA.TraceBound
+Building DFA.BiasPowers
 Building DFA.PositiveInverse
 Building DFA.Search
-Building DFA.RowControl
+Building DFA.BiasAtoms
 Building DFA.Inversion
-Building DFA.Queries
+Building DFA.RowControl
 Building DFA.Automata
 Building DFA.GrowthLimits
 Building DFA.IdentityBounds
-Building DFA.Tests
+Building DFA.Queries
 Building DFA.MainResults
+Building DFA.CommSupport
+Building DFA.Tests
 Building DFA.SmallImage
+Building DFA.CommutatorWidth
+Building DFA.PrefixImages
 Building DFA.Circuits
 Building DFA.Columns
-Building DFA.PrefixImages
+Building DFA.LazyWalk
+Building DFA.UniformBrackets
+Building DFA.JoinCycles
 Building DFA.RowLayout
 Building DFA.Sampling
+Building DFA.WalkEnergy
+Building DFA.UniversalBlock
+Building DFA.BracketCorrelation
 Building DFA.ColorCost
 Building DFA.Residues
 Building DFA.NaturalRead
+Building DFA.SmallShift
+Building DFA.RankExtrema
 Building DFA.ColorRows
+Building DFA.StableBias
+Building DFA.ClassGap
 Building DFA.Frequent
 Building DFA.Frames
+Building DFA.CoveredRank
+Building DFA.RankPieces
 Building DFA.SingleCut
-Building DFA.Offsets
+Building DFA.BracketTree
+Building DFA.ClassDiameter
+Building DFA.RankMachine
 Building DFA.Isolation
+Building DFA.Offsets
+Building DFA.RankComparison
 Building DFA.Auxiliary
 Building DFA.Splitting
 Building DFA.CommonNames
@@ -47,16 +75,24 @@ Building DFA.Counting
 Building DFA.Differences
 Building DFA.ColorMotion
 Building DFA.SparseDescent
+Building DFA.WeightedCut
 Building DFA.LinearSignal
 Building DFA.Recognition
 Building DFA.Abelian
 Building DFA.Stages
 Building DFA.LinearCircuit
+Building DFA.WeightedFork
 Building DFA.Labels
-Building DFA.LinearGate
 Building DFA.PrimitiveInput
-Building DFA.Costs
+Building DFA.LinearGate
+Building DFA.PeriodMass
 Building DFA.MarotiReference
+Building DFA.BaseWalk
+Building DFA.ResilientTree
+Building DFA.SharedSignal
+Building DFA.SignalDepth
+Building DFA.WalkGate
+Building DFA.Costs
 Building DFA.Grid
 Building DFA.OpenDictionary
 Building DFA.NaturalProducts
@@ -70,6 +106,7 @@ Building DFA.RowCosts
 Building DFA.Preparation
 Building DFA.Signatures
 Building DFA.Coordinates
+Building DFA.SeedList
 Building DFA.Windows
 Building DFA.BoundedInverse
 Building DFA.Recurrence
@@ -79,86 +116,274 @@ Building DFA.Sheets
 Building DFA.WindowTests
 Building DFA.WindowSelection
 Building DFA.Comparison
+Building DFA.ExternalRows
 Building DFA.GroupInputs
 Building DFA.SimpleRounds
 Building DFA.DiameterRecursion
 Building DFA.OuterReference
 Building DFA.Comparisons
+Building DFA.PrimeCounts
 Building DFA.OrbitRounds
 Building DFA.Summation
 Building DFA.Automorphisms
 Building DFA.Calendar
 Building DFA.Socle
 Building DFA.Descent
+Building DFA.Monolith
 Building DFA.OrbitMixing
+Building DFA.SimplePower
 Building DFA.ComponentOrbits
 Building DFA.SharpThree
 Building DFA.SupportSplit
+Building DFA.RoughAction
 Building DFA.LargeFactors
-Building DFA.PrimitiveCheck
+Building DFA.SectionModels
 Building DFA.InstructionPaths
 Building DFA.SmallSupport
+Building DFA.PrimitiveCheck
+Building DFA.SignalWords
 Building DFA.AffineAtom
 Building DFA.OrbitIndex
 Building DFA.ScaledCalendar
 Building DFA.SimpleGroupData
 Building DFA.Centralizer
 Building DFA.TripleComponents
+Building DFA.SectionGates
 Building DFA.ConjugateRows
 Building DFA.TableChecks
+Building DFA.TupleSeparation
+Building DFA.VisibleModel
 Building DFA.LocalAction
+Building DFA.TupleGates
 Building DFA.LinearBlock
 Building DFA.SuzukiModel
 Building DFA.ClassicalOrders
 Building DFA.CubicDense
 Building DFA.LayerDescent
+Building DFA.CyclicLabels
 Building DFA.ClassicalModels
 Building DFA.ExceptionalOrders
+Building DFA.WindowLabels
 Building DFA.CoordinateBound
 Building DFA.LayerCreation
+Building DFA.PeriodicCases
+Building DFA.Catalogue
 Building DFA.ExceptionalModels
 Building DFA.ModelSize
-Building DFA.Catalogue
+Building DFA.PeriodFilter
 Building DFA.ExtendList
 Building DFA.FieldTrace
 Building DFA.LinearSize
 Building DFA.ThreeBlocks
 Building DFA.ListAccounting
-Building DFA.HyperbolicForm
-Building DFA.OppositeBlocks
+Building DFA.SignedRequests
 Building DFA.CubicList
 Building DFA.DiameterReduction
 Building DFA.PowerDiameter
 Building DFA.PrimitiveOrders
-Building DFA.OrthogonalRadical
-Building DFA.UnitaryCount
+Building DFA.HyperbolicForm
+Building DFA.OppositeBlocks
+Building DFA.PeriodicTapes
 Building DFA.CubicIndex
+Building DFA.ZeroWindow
 Building DFA.PrimitivePrice
-Building DFA.OrthogonalPairs
-Building DFA.TransitiveDiameter
+Building DFA.OrthogonalRadical
+Building DFA.SectionLeaf
+Building DFA.UnitaryCount
 Building DFA.AffineSize
 Building DFA.CubicLift
-Building DFA.TrialityCount
+Building DFA.CrossTape
+Building DFA.TransitiveDiameter
+Building DFA.OrthogonalPairs
+Building DFA.ProperImages
 Building DFA.AffineAction
-Building DFA.CubicLength
-Building DFA.MatrixEstimates
-Building DFA.MatrixOuter
 Building DFA.CubicAverage
 Building DFA.FactorKernel
-Building DFA.CubicTransitive
-Building DFA.Families
-Building DFA.CubicCorrection
+Building DFA.TrialityCount
+Building DFA.CubicLength
+Building DFA.FiniteControls
 Building DFA.QuotientBlocks
-Building DFA.OrderCodes
+Building DFA.CubicCorrection
+Building DFA.MatrixEstimates
+Building DFA.MatrixOuter
+Building DFA.CubicTransitive
+Building DFA.MapRows
+Building DFA.QuotientCount
 Building DFA.CubicMerge
+Building DFA.Families
+Building DFA.ProjectRows
+Building DFA.RowViews
+Building DFA.ProductStation
+Building DFA.OrderCodes
 Building DFA.CubicGrowth
+Building DFA.HighMask
+Building DFA.BinaryRows
+Building DFA.OrbitLoss
+Building DFA.CubicPhases
 Building DFA.OrderLists
 Building DFA.ReducedQuotient
-Building DFA.CubicPhases
+Building DFA.UnaryRows
 Building DFA.CubicDiameter
+Building DFA.SingleChart
+Building DFA.FullRows
 Building DFA.RankQuotient
 Building DFA.CubicPaper
+Building DFA.PackEight
 Building DFA.Fractions
+Building DFA.SectionTree
+Building DFA.IdentityDegrees
+Building DFA.LogGain
+Building DFA.FactorList
+Building DFA.LiteralImages
+Building DFA.RankScale
+Building DFA.PackedGrowth
+Building DFA.StableOutputs
+Building DFA.AllSections
+Building DFA.GainDiameter
+Building DFA.DeepRound
+Building DFA.DiameterConclusion
+Building DFA.VisitCosts
+Building DFA.FirstVisits
+Building DFA.SeriesCount
+Building DFA.LengthRules
+Building DFA.RadicalSweep
+Building DFA.LengthJoint
+Building DFA.Epochs
+Building DFA.LengthOuter
+Building DFA.CosetStages
+Building DFA.LengthOrbit
+Building DFA.SectionIndex
+Building DFA.LengthReduced
+Building DFA.OuterDays
+Building DFA.LengthPermutation
+Building DFA.EpochBudget
+Building DFA.PrimitiveDays
+Building DFA.ActionDays
+Building DFA.FrequencyGain
+Building DFA.EpochAssembly
+Building DFA.LastRange
+Building DFA.ClassicalRanges
+Building DFA.FastSeries
+Building DFA.FieldLimit
+Building DFA.LayerChain
+Building DFA.SimpleAxes
+Building DFA.SolvablePerm
+Building DFA.RangePrices
+Building DFA.SmallBrackets
+Building DFA.WeightAction
+Building DFA.HighVisit
+Building DFA.AbelianCost
+Building DFA.NormalWeights
+Building DFA.CentralLift
+Building DFA.Constituents
+Building DFA.LinearCenter
+Building DFA.SeriesDiameter
+Building DFA.FixedSpaces
+Building DFA.LastScalar
+Building DFA.OrbitSystem
+Building DFA.HalfModule
+Building DFA.KernelLabels
+Building DFA.OrbitSlots
+Building DFA.DifferenceFlag
+Building DFA.OrbitLaw
+Building DFA.LinearTiling
+Building DFA.OrbitBudget
+Building DFA.SimpleSections
+Building DFA.LengthTiling
+Building DFA.RankChange
+Building DFA.LinearParts
+Building DFA.NormalConstituent
+Building DFA.ShortSpan
+Building DFA.UpdateOrder
+Building DFA.CentralChanges
+Building DFA.SchurEvaluation
+Building DFA.OrbitTests
+Building DFA.CentralWeights
+Building DFA.SchurField
+Building DFA.ChiefPieces
+Building DFA.OrbitRecords
+Building DFA.CentralLayer
+Building DFA.ChiefAction
+Building DFA.PeelComponent
+Building DFA.MatrixSize
+Building DFA.MatrixRow
+Building DFA.MatrixSpan
+Building DFA.VisibleValues
+Building DFA.MaximalCenter
+Building DFA.FirstTrial
+Building DFA.MatrixUnits
+Building DFA.LengthLinear
+Building DFA.FieldCircuit
+Building DFA.ProjectiveLift
+Building DFA.ShortMatrix
+Building DFA.MatrixCircuit
+Building DFA.LengthPrimitive
+Building DFA.BooleanReader
+Building DFA.LogDiameter
+Building DFA.OutputValues
+Building DFA.ObserveMatrix
+Building DFA.ScalarCandidates
+Building DFA.CosetWords
+Building DFA.Reduction
+Building DFA.ReadFactors
+Building DFA.TwoDirections
+Building DFA.ColumnPlan
+Building DFA.PrefixLabels
+Building DFA.ColumnSteps
+Building DFA.SelectLift
+Building DFA.RankOneStep
+Building DFA.ReaderDepth
+Building DFA.LinearPivots
+Building DFA.ReaderPrice
+Building DFA.ReaderRow
+Building DFA.FormSpace
+Building DFA.FormReflection
+Building DFA.FormShear
+Building DFA.HyperbolicList
+Building DFA.ComparisonList
+Building DFA.FormCircuit
+Building DFA.FirstColumn
+Building DFA.SecondColumn
+Building DFA.FormReduction
+Building DFA.PairedBlock
+Building DFA.BlockForm
+Building DFA.BlockLift
+Building DFA.CoreGenerators
+Building DFA.AxisCycles
+Building DFA.OneLine
+Building DFA.ElementaryCore
+Building DFA.RootMotion
+Building DFA.RootBracket
+Building DFA.FormFrame
+Building DFA.AxisScaling
+Building DFA.ElementarySteps
+Building DFA.RootCenter
+Building DFA.LinearGenerators
+Building DFA.RootSpan
+Building DFA.RootOrbit
+Building DFA.FixedPairs
+Building DFA.FormGenerators
+Building DFA.ClearingPairs
+Building DFA.NaturalRows
+Building DFA.FormIndex
+Building DFA.CentralSection
+Building DFA.ScalarSection
+Building DFA.DeterminantSection
+Building DFA.IsometrySection
+Building DFA.PairedOrder
+Building DFA.GramRealization
+Building DFA.StandardForms
+Building DFA.PolarForm
+Building DFA.ReducedGeometry
+Building DFA.RadicalLift
+Building DFA.SplitQuadratic
+Building DFA.OrthogonalModel
+Building DFA.FieldTransport
+Building DFA.FieldCodes
+Building DFA.ClassicalTags
+Building DFA.ClassicalRegistry
+Building DFA.LogPaper
+Building DFA.LogResults
 Building DFA
 structure DFA.Cubic.Inputs : Prop
 number of parameters: 0
@@ -333,6 +558,572 @@ def DFA.separationNumber : ℕ → ℕ :=
 fun n => Nat.find ⋯
 def DFA.wordRank.{u} : {σ : Type u} → DFA Bool σ → DFA.Word → ℕ :=
 fun {σ} A z => (Set.range fun s => A.evalFrom s z).ncard
+def DFA.Descent.CoarseLength : Prop :=
+∀ (n : ℕ) (U : Subgroup (DFA.Descent.Sym n)),
+  2 ≤ n → DFA.Descent.Primitive U.subtype → ∃ c ≤ 128 * Nat.log 2 n, DFA.Descent.Factors (↥U) c
+def DFA.Revision.Short : (ℕ → ℕ) → Prop :=
+fun f => ∃ C N, ∀ r ≥ N, ∃ b, f (2 ^ r) ≤ 2 ^ b ∧ b * DFA.Revision.gain r ≤ C * (r + 1) ^ 3
+def DFA.Revision.Inverted : (ℕ → ℕ) → Prop :=
+fun f => ∃ C N, ∀ n ≥ N, (Nat.log 2 n + 1) * DFA.Revision.gain (Nat.log 2 n) ≤ C * Nat.log 2 (f n) ^ 3
+def DFA.Revision.gain : ℕ → ℕ :=
+fun r => Nat.log 2 (r + 1) + 1
+def DFA.Revision.saving : ℕ → ℕ :=
+fun j => Nat.log 2 (j + 1) / 512 + 1
+def DFA.Revision.diameterBits : ℕ → ℕ → ℕ :=
+fun c j => 22300 * (j + 1) ^ 2 + DFA.DiameterProof.Packing.expense c (DFA.Revision.saving j) j
+def DFA.Revision.Rank.Pair : Bool → ℕ → DFA.Word → DFA.Word → Prop :=
+fun b n x y =>
+  x ≠ y ∧ List.length x = n ∧ List.length y = n ∧ (b = true → ∀ (a : Bool), List.count a x = List.count a y)
+def DFA.Revision.Rank.ByStates : ℕ → DFA.Word → DFA.Word → Prop :=
+fun k x y => ∃ σ x_1 A, ¬(x ∈ A.accepts ↔ y ∈ A.accepts) ∧ Fintype.card σ ≤ k
+def DFA.Revision.Rank.ByRank : ℕ → ℕ → DFA.Word → DFA.Word → Prop :=
+fun d k x y => ∃ σ x_1 A, ¬(x ∈ A.accepts ↔ y ∈ A.accepts) ∧ ∃ z, List.length z = d ∧ A.wordRank z ≤ k
+def DFA.Revision.Rank.maximum : Bool → ℕ → ℕ → ℕ :=
+fun b n d => Nat.find ⋯
+def DFA.Revision.Rank.ordinary : Bool → ℕ → ℕ :=
+fun b n => Nat.find ⋯
+def DFA.Revision.Rank.atMost : ℕ → ℕ :=
+fun n => Nat.find ⋯
+def DFA.Revision.Tour.blockLength : ℕ → ℕ :=
+fun d => 2 ^ d + d - 1
+def DFA.Revision.Rank.shrink : ℕ → ℕ → ℕ :=
+fun n d => (n - DFA.Revision.Tour.blockLength d) / (DFA.Revision.Tour.blockLength d + 1)
+def DFA.Revision.Rank.scale : ℕ → ℕ → ℝ :=
+fun n d => ↑n / 2 ^ d
+DFA.Revision.Paper.separation_bound.{u} (h : DFA.Verification.Tables) :
+  ∃ c,
+    0 < c ∧
+      ∃ N,
+        ∀ n ≥ N,
+          ∃ x y,
+            x ≠ y ∧
+              x.length = n ∧
+                y.length = n ∧
+                  (∀ (b : Bool), List.count b x = List.count b y) ∧
+                    ∀ (σ : Type u) [inst : Fintype σ] (A : DFA Bool σ),
+                      ¬(x ∈ A.accepts ↔ y ∈ A.accepts) →
+                        Real.exp (c * (Real.log ↑n * Real.log (Real.log ↑n)) ^ (1 / 3)) ≤ ↑(Fintype.card σ)
+'DFA.Revision.Paper.separation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.Paper.extrema (h : DFA.Verification.Tables) :
+  ∃ c,
+    0 < c ∧
+      ∃ N,
+        ∀ n ≥ N,
+          Real.exp (c * (Real.log ↑n * Real.log (Real.log ↑n)) ^ (1 / 3)) ≤ ↑(DFA.separationNumber n) ∧
+            DFA.separationNumber n ≤ DFA.Revision.Rank.atMost n
+'DFA.Revision.Paper.extrema' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.Paper.identity_lengths (h : DFA.Verification.Tables) :
+  ∃ C, 0 < C ∧ ∃ N, ∀ k ≥ N, DFA.hS k ≤ DFA.hT k ∧ ↑(DFA.hT k) ≤ Real.exp (C * Real.log ↑k ^ 3 / Real.log (Real.log ↑k))
+'DFA.Revision.Paper.identity_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.Paper.balanced_identities.{u} (h : DFA.Verification.Tables) :
+  ∃ C,
+    0 < C ∧
+      ∃ N,
+        ∀ k ≥ N,
+          ∃ x y,
+            x ≠ y ∧
+              x.length = y.length ∧
+                (∀ (b : Bool), List.count b x = List.count b y) ∧
+                  ↑x.length ≤ Real.exp (C * Real.log ↑k ^ 3 / Real.log (Real.log ↑k)) ∧
+                    ∀ (σ : Type u) [inst : Fintype σ] (A : DFA Bool σ), Fintype.card σ ≤ k → A.eval x = A.eval y
+'DFA.Revision.Paper.balanced_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.Paper.permutation_bound (h : DFA.Verification.Tables) : DFA.Revision.Short DFA.hS
+'DFA.Revision.Paper.permutation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.Paper.transformation_bound (h : DFA.Verification.Tables) : DFA.Revision.Short fun k => 2 * DFA.hT k
+'DFA.Revision.Paper.transformation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.Paper.integer_separation (h : DFA.Verification.Tables) : DFA.Revision.Inverted DFA.Search.states
+'DFA.Revision.Paper.integer_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.Paper.family_bound (h : DFA.Verification.Tables) :
+  ∃ c,
+    0 < c ∧
+      ∃ N,
+        ∀ n ≥ N,
+          Real.exp (c * (Real.log ↑n * Real.log (Real.log ↑n)) ^ (1 / 3)) ≤ ↑(DFA.Search.states n) ∧
+            DFA.Search.states n ≤ DFA.separationNumber n
+'DFA.Revision.Paper.family_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.Paper.superpolylog (h : DFA.Verification.Tables) (a : ℝ) :
+  Filter.Tendsto (fun n => ↑(DFA.Search.states n) / Real.log ↑n ^ a) Filter.atTop Filter.atTop ∧
+    Filter.Tendsto (fun n => ↑(DFA.separationNumber n) / Real.log ↑n ^ a) Filter.atTop Filter.atTop
+'DFA.Revision.Paper.superpolylog' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.Paper.rank_uniform.{u} (h : DFA.Verification.Tables) :
+  ∃ c,
+    0 < c ∧
+      ∃ B,
+        ∀ (n d : ℕ),
+          ↑B ≤ DFA.Revision.Rank.scale n d →
+            ∃ x y,
+              x ≠ y ∧
+                List.length x = n ∧
+                  List.length y = n ∧
+                    (∀ (b : Bool), List.count b x = List.count b y) ∧
+                      ∀ (σ : Type u) [inst : Fintype σ] (A : DFA Bool σ),
+                        ¬(x ∈ A.accepts ↔ y ∈ A.accepts) →
+                          ∀ (z : DFA.Word),
+                            List.length z ≤ d →
+                              Real.exp
+                                  (c *
+                                    (Real.log (DFA.Revision.Rank.scale n d) *
+                                        Real.log (Real.log (DFA.Revision.Rank.scale n d))) ^
+                                      (1 / 3)) ≤
+                                ↑(A.wordRank z)
+'DFA.Revision.Paper.rank_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.Paper.rank_fraction.{u} (h : DFA.Verification.Tables) (α : ℝ) (lo : 0 ≤ α) (hi : α < 1) :
+  ∃ c,
+    0 < c ∧
+      ∃ N,
+        ∀ n ≥ N,
+          ∃ x y,
+            x ≠ y ∧
+              List.length x = n ∧
+                List.length y = n ∧
+                  (∀ (b : Bool), List.count b x = List.count b y) ∧
+                    ∀ (σ : Type u) [inst : Fintype σ] (A : DFA Bool σ),
+                      ¬(x ∈ A.accepts ↔ y ∈ A.accepts) →
+                        ∀ (z : DFA.Word),
+                          ↑(List.length z) ≤ α * (Real.log ↑n / Real.log 2) →
+                            Real.exp (c * (Real.log ↑n * Real.log (Real.log ↑n)) ^ (1 / 3)) ≤ ↑(A.wordRank z)
+'DFA.Revision.Paper.rank_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.Paper.tips.{u} (h : DFA.Verification.Tables) :
+  ∃ c,
+    0 < c ∧
+      ∃ N,
+        ∀ n ≥ N,
+          ∃ x y,
+            x ≠ y ∧
+              List.length x = n ∧
+                List.length y = n ∧
+                  (∀ (b : Bool), List.count b x = List.count b y) ∧
+                    ∀ (σ : Type u) [inst : Fintype σ] (A : DFA Bool σ) (D : Finset σ),
+                      (∀ (s : σ), A.step s true ∈ D) →
+                        ¬(x ∈ A.accepts ↔ y ∈ A.accepts) →
+                          Real.exp (c * (Real.log ↑n * Real.log (Real.log ↑n)) ^ (1 / 3)) ≤ ↑D.card
+'DFA.Revision.Paper.tips' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.Paper.transitive_diameter (h : DFA.Verification.Coverage) :
+  ∃ C,
+    0 < C ∧
+      ∀ (F : Type) [inst : Fintype F] [inst_1 : DecidableEq F],
+        5 ≤ Fintype.card F →
+          ∀ (S : Set (Equiv.Perm F)),
+            (∀ (x y : F), ∃ g ∈ Subgroup.closure S, g x = y) →
+              ∀ g ∈ Subgroup.closure S,
+                ∃ w,
+                  w.prod = g ∧
+                    ↑w.length ≤ Real.exp (C * Real.log ↑(Fintype.card F) ^ 3 / Real.log (Real.log ↑(Fintype.card F))) ∧
+                      ∀ t ∈ w, t ∈ S ∨ t⁻¹ ∈ S
+'DFA.Revision.Paper.transitive_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.Paper.alternating_diameter (h : DFA.Verification.Coverage) :
+  ∃ C,
+    0 < C ∧
+      ∀ (n : ℕ),
+        5 ≤ n →
+          ∀ (S : Set ↥(alternatingGroup (Fin n))),
+            Subgroup.closure S = ⊤ →
+              ∀ (g : ↥(alternatingGroup (Fin n))),
+                ∃ w,
+                  w.prod = g ∧
+                    ↑w.length ≤ Real.exp (C * Real.log ↑n ^ 3 / Real.log (Real.log ↑n)) ∧ ∀ t ∈ w, t ∈ S ∨ t⁻¹ ∈ S
+'DFA.Revision.Paper.alternating_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.permutation_iff {k : ℕ} {u v : DFA.Word} :
+  DFA.PermutationLaw k u v ↔ ∀ (z : Bool → Equiv.Perm (Fin k)), (List.map z u).prod = (List.map z v).prod
+'DFA.Revision.permutation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.transformation_iff {k : ℕ} {u v : DFA.Word} :
+  DFA.TransformationLaw k u v ↔
+    ∀ (t : Bool → Fin k → Fin k) (x : Fin k), List.foldl (fun s b => t b s) x u = List.foldl (fun s b => t b s) x v
+'DFA.Revision.transformation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.permutation_minimum (k : ℕ) :
+  IsLeast
+    {n |
+      ∃ u v,
+        u ≠ v ∧
+          List.length u = n ∧
+            List.length v = n ∧ ∀ (z : Bool → Equiv.Perm (Fin k)), (List.map z u).prod = (List.map z v).prod}
+    (DFA.hS k)
+'DFA.Revision.permutation_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.transformation_minimum (k : ℕ) :
+  IsLeast
+    {n |
+      ∃ u v,
+        u ≠ v ∧
+          List.length u = n ∧
+            List.length v = n ∧
+              ∀ (t : Bool → Fin k → Fin k) (x : Fin k),
+                List.foldl (fun s b => t b s) x u = List.foldl (fun s b => t b s) x v}
+    (DFA.hT k)
+'DFA.Revision.transformation_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.balanced_permutation (k : ℕ) :
+  ∃ u v,
+    u ≠ v ∧
+      List.length u = 2 * DFA.hS k ∧
+        List.length v = 2 * DFA.hS k ∧ (∀ (a : Bool), List.count a u = List.count a v) ∧ DFA.PermutationLaw k u v
+'DFA.Revision.balanced_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.length_comparison {k : ℕ} (hk : 2 ≤ k) :
+  DFA.hS k ≤ DFA.hT k ∧ ↑(DFA.hT k) ≤ Real.exp (2100 * Real.log ↑k ^ 2) * ↑(DFA.hS k)
+'DFA.Revision.length_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.transfer (h : DFA.Revision.Short DFA.hS) : DFA.Revision.Short fun k => 2 * DFA.hT k
+'DFA.Revision.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.invert (h : DFA.Revision.Short fun k => 2 * DFA.hT k) : DFA.Revision.Inverted DFA.Search.states
+'DFA.Revision.invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.Inverted.real_bound {f : ℕ → ℕ} (h : DFA.Revision.Inverted f) :
+  ∃ c, 0 < c ∧ ∃ N, ∀ n ≥ N, Real.exp (c * (Real.log ↑n * Real.log (Real.log ↑n)) ^ (1 / 3)) ≤ ↑(f n)
+'DFA.Revision.Inverted.real_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.balanced (k : ℕ) :
+  ∃ u v,
+    u ≠ v ∧
+      List.length u = 2 * DFA.hT k ∧
+        List.length v = 2 * DFA.hT k ∧ (∀ (a : Bool), List.count a u = List.count a v) ∧ DFA.TransformationLaw k u v
+'DFA.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.law_iff_automata {k : ℕ} {x y : DFA.Word} :
+  DFA.TransformationLaw k x y ↔ ∀ (M : DFA Bool (Fin k)), x ∈ M.accepts ↔ y ∈ M.accepts
+'DFA.law_iff_automata' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Search.price_automata {x y : DFA.Word} (ne : x ≠ y) (len : List.length x = List.length y) :
+  IsLeast {k | ∃ M, ¬(x ∈ M.accepts ↔ y ∈ M.accepts)} (DFA.Search.price x y)
+'DFA.Search.price_automata' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Search.pair_valid {n : ℕ} (h : 2 ≤ n) :
+  (DFA.Search.pair n).1 ≠ (DFA.Search.pair n).2 ∧
+    List.length (DFA.Search.pair n).1 = n ∧
+      List.length (DFA.Search.pair n).2 = n ∧
+        ∀ (b : Bool), List.count b (DFA.Search.pair n).1 = List.count b (DFA.Search.pair n).2
+'DFA.Search.pair_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Search.bounds {n : ℕ} (h : 2 ≤ n) :
+  DFA.separationNumber (n / 2) ≤ DFA.Search.states n ∧ DFA.Search.states n ≤ DFA.separationNumber n
+'DFA.Search.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.Rank.comparison {n d : ℕ} (pos : 1 ≤ d) (_le : d ≤ n) :
+  (1 ≤ DFA.Revision.Rank.shrink n d →
+      DFA.separationNumber (DFA.Revision.Rank.shrink n d) ≤ DFA.Revision.Rank.maximum false n d) ∧
+    DFA.Revision.Rank.maximum false n d ≤ DFA.Revision.Rank.atMost (1 + 2 * (n + 1 - d) / 2 ^ d) ∧
+      (2 ≤ DFA.Revision.Rank.shrink n d →
+        DFA.Revision.Rank.ordinary true (DFA.Revision.Rank.shrink n d) ≤ DFA.Revision.Rank.maximum true n d)
+'DFA.Revision.Rank.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.Rank.endpoint (b : Bool) (n : ℕ) (hn : 2 ≤ n) : DFA.Revision.Rank.maximum b n (Nat.log 2 n) ≤ 2
+'DFA.Revision.Rank.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.Rank.upto_rank {n d k : ℕ} {b : Bool} :
+  DFA.Revision.Rank.maximum b n d ≤ k ↔
+    ∀ (x y : DFA.Word),
+      DFA.Revision.Rank.Pair b n x y →
+        ∃ σ x_1 A, ¬(x ∈ A.accepts ↔ y ∈ A.accepts) ∧ ∃ z, List.length z ≤ d ∧ A.wordRank z ≤ k
+'DFA.Revision.Rank.upto_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.Rank.ordinary_eq (n : ℕ) : DFA.Revision.Rank.ordinary false n = DFA.separationNumber n
+'DFA.Revision.Rank.ordinary_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.Rank.upper {d : ℕ} (b : Bool) (n : ℕ) (pos : 1 ≤ d) :
+  DFA.Revision.Rank.maximum b n d ≤ DFA.Revision.Rank.atMost (DFA.Revision.Rank.cutBound n d)
+'DFA.Revision.Rank.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.Rank.image {σ : Type} (n : ℕ) (f : DFA.Word → Bool) (A : DFA Bool σ) [Fintype σ] (z : DFA.Word)
+  (pos : 1 ≤ List.length z) : (DFA.Revision.Rank.machine z n f A).wordRank z ≤ Fintype.card σ
+'DFA.Revision.Rank.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.Rank.code.{u} {n m d : ℕ} {b : Bool} {x y : DFA.Word} (p : DFA.Revision.Rank.Pair b m x y) (pos : 1 ≤ d)
+  (room : DFA.Revision.Tour.blockLength d + (1 + DFA.Revision.Tour.blockLength d) * m ≤ n) :
+  ∃ X Y,
+    DFA.Revision.Rank.Pair b n X Y ∧
+      ∀ (σ : Type u) [inst : Fintype σ] (A : DFA Bool σ),
+        ¬(X ∈ A.accepts ↔ Y ∈ A.accepts) → ∀ (z : DFA.Word), List.length z ≤ d → DFA.Search.price x y ≤ A.wordRank z
+'DFA.Revision.Rank.code' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.Rank.uniform.{u} (h : DFA.Revision.Inverted DFA.Search.states) :
+  ∃ c,
+    0 < c ∧
+      ∃ B,
+        ∀ (n d : ℕ),
+          ↑B ≤ DFA.Revision.Rank.scale n d →
+            ∃ x y,
+              DFA.Revision.Rank.Pair true n x y ∧
+                ∀ (σ : Type u) [inst : Fintype σ] (A : DFA Bool σ),
+                  ¬(x ∈ A.accepts ↔ y ∈ A.accepts) →
+                    ∀ (z : DFA.Word),
+                      List.length z ≤ d →
+                        Real.exp
+                            (c *
+                              (Real.log (DFA.Revision.Rank.scale n d) *
+                                  Real.log (Real.log (DFA.Revision.Rank.scale n d))) ^
+                                (1 / 3)) ≤
+                          ↑(A.wordRank z)
+'DFA.Revision.Rank.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.Tour.block {d : ℕ} (pos : 1 ≤ d) :
+  ∃ W, List.length W = DFA.Revision.Tour.blockLength d ∧ ∀ (z : DFA.Word), List.length z ≤ d → ∃ p q, W = p ++ z ++ q
+'DFA.Revision.Tour.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Verification.Tables.blocks (h : DFA.Verification.Tables) : DFA.Verification.Coverage
+'DFA.Verification.Tables.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Verification.Tables.numbers (h : DFA.Verification.Tables) : DFA.Verification.OrderCoverage
+'DFA.Verification.Tables.numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Verification.Coverage.standard (h : DFA.Verification.Coverage) : DFA.Verification.StandardData
+'DFA.Verification.Coverage.standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.Composition.linear_length {n : ℕ} (F : Type) [Field F] [Finite F] (k : DFA.Reference.Kohl)
+  (smaller : DFA.Revision.Composition.Smaller n) (d : ℕ) : DFA.Revision.Composition.LinearGoal F n d
+'DFA.Revision.Composition.linear_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.Composition.primitive_series (k : DFA.Reference.Kohl) (n : ℕ) (U : Subgroup (DFA.Descent.Sym n))
+  (lo : 2 ≤ n) (prim : DFA.Descent.Primitive U.subtype) : ∃ c ≤ 128 * Nat.log 2 n, DFA.Descent.Factors (↥U) c
+'DFA.Revision.Composition.primitive_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.DiameterProof.Packing.one_good {I G T E : Type} [Group G] [Group T] {p : G →* I → T} [IsSimpleGroup T] [Fintype I]
+  [Fintype E] (len : DFA.Descent.CoarseLength) (na : DFA.Sampling.Nonabelian T) (s : Function.Surjective ⇑p)
+  (f : G →* Equiv.Perm E) (pos : 0 < Fintype.card E)
+  (width : 1000 * DFA.DiameterProof.bits (Fintype.card E) ≤ Fintype.card I) :
+  ∃ i U, 50 * Uᶜ.card ≤ 8 * Fintype.card E ∧ ∀ x ∈ U, DFA.DiameterProof.Packing.FixesBlock p f x i
+'DFA.DiameterProof.Packing.one_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.DiameterProof.Packing.many_small_factors {b k : ℕ} {E : Type} [Fintype E] [DecidableEq E] {P : Set (Equiv.Perm E)}
+  (p : 1 ≤ b) (large : 2 ^ (256 * b) ≤ Fintype.card E)
+  (d : (Fintype.card E).factorial ≤ (2 ^ (2 * b)) ^ Fintype.card E * Fintype.card ↑P) (room : 16 * k ≤ Fintype.card E) :
+  ∃ a,
+    Function.Injective ⇑a ∧
+      ∀ (v : Fin k → ↥DFA.DiameterProof.Packing.Eight),
+        DFA.Sampling.Cost P (Fintype.card E * (2 * Fintype.card E ^ 3 + 8)) (a v)
+'DFA.DiameterProof.Packing.many_small_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.DiameterProof.Packing.chosen_chart {E : Type} [Fintype E] [DecidableEq E] {S : Set (Equiv.Perm E)} {l b : ℕ}
+  {A X : Finset E} (len : DFA.Descent.CoarseLength) (h : DFA.DiameterProof.Cubic.Chain S b l A) (pos : 1 ≤ b)
+  (w : DFA.DiameterProof.Packing.Wide (Fintype.card E) b A.card)
+  (limit : X.card * DFA.DiameterProof.bits (Fintype.card E) ≤ b * A.card) :
+  ∃ U Z q,
+    DFA.DiameterProof.Cubic.Chart S (3 * DFA.DiameterProof.layerCost (Fintype.card E) l) U Z q ∧
+      (∀ g ∈ q.ker, DFA.DiameterProof.Fixed (A ∪ X) ↑g) ∧
+        ∃ V, 50 * Vᶜ.card ≤ 8 * Fintype.card E ∧ ∀ x ∈ V, DFA.DiameterProof.Cubic.Correctable q Finset.univ x
+'DFA.DiameterProof.Packing.chosen_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.DiameterProof.Packing.descend {E : Type} {H : Subgroup (Equiv.Perm E)} {S : Set (Equiv.Perm E)} {Y : Set ↥H}
+  {k d b : ℕ} [Fintype E] [DecidableEq E] {q : ↥H →* ↥DFA.DiameterProof.Packing.Eight}
+  (h : DFA.DiameterProof.Cubic.Chart S k H Y q) (V : Finset E) (miss : 50 * Vᶜ.card ≤ 8 * Fintype.card E)
+  (ok : ∀ x ∈ V, DFA.DiameterProof.Cubic.Correctable q Finset.univ x)
+  (price : DFA.DiameterProof.Cubic.LocalBound (Fintype.card E) b d)
+  (small : ∀ (x : E), 2 ^ b * (DFA.DiameterProof.Cubic.orbit q x).card ≤ Fintype.card E) :
+  DFA.DiameterProof.Witness S (4 ^ DFA.DiameterProof.bits (Fintype.card E) * (d * 3 + 3) * k)
+'DFA.DiameterProof.Packing.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.DiameterProof.Packing.Phase.batch {b t u z Z : ℕ} {E : Type} [Fintype E] [DecidableEq E] {S : Set (Equiv.Perm E)}
+  {A : Finset E} (r : DFA.DiameterProof.Packing.Phase S t b z Z) (h : DFA.DiameterProof.Cubic.Chain S b (2 ^ u) A)
+  (w : DFA.DiameterProof.Packing.Wide (Fintype.card E) b A.card)
+  (funds : u + 680 * DFA.DiameterProof.bits (Fintype.card E) + z ≤ Z) (i : ℕ)
+  (limit : i * DFA.DiameterProof.bits (Fintype.card E) ≤ t * A.card) :
+  ∃ X,
+    X.card = i ∧
+      (A ∪ X).card = A.card + i ∧
+        DFA.DiameterProof.Cubic.Chain S b (2 ^ (u + 12 * DFA.DiameterProof.bits (Fintype.card E))) (A ∪ X)
+'DFA.DiameterProof.Packing.Phase.batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.DiameterProof.Packing.Phase.advance_threshold {b t z Z : ℕ} {E : Type} [Fintype E] [DecidableEq E]
+  {S : Set (Equiv.Perm E)} {A : Finset E} (r : DFA.DiameterProof.Packing.Phase S t b z Z)
+  (h : DFA.DiameterProof.Cubic.Chain S b (2 ^ DFA.DiameterProof.Packing.beginTime (Fintype.card E) t b) A)
+  (large : DFA.DiameterProof.Packing.Wide (Fintype.card E) b A.card)
+  (funds : DFA.DiameterProof.Packing.budget (Fintype.card E) t b + z ≤ Z) :
+  ∃ B,
+    DFA.DiameterProof.Cubic.Chain S (b + 1) (2 ^ DFA.DiameterProof.Packing.beginTime (Fintype.card E) t (b + 1)) B ∧
+      DFA.DiameterProof.Packing.Wide (Fintype.card E) (b + 1) B.card
+'DFA.DiameterProof.Packing.Phase.advance_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.DiameterProof.Packing.from_local {n t Z : ℕ} (len : DFA.Descent.CoarseLength) (p : 1 ≤ t) (big : 2 ^ 66 ≤ n)
+  (ready : 2 ^ (256 * t) ≤ DFA.DiameterProof.bits n) (price : DFA.DiameterProof.Packing.Funded n t Z) :
+  DFA.DiameterProof.worst n ≤ 2 ^ Z
+'DFA.DiameterProof.Packing.from_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.DiameterProof.Packing.worst_bound (k : DFA.Reference.Kohl) (data : DFA.Verification.DegreeBound 16)
+  (length : DFA.Descent.CoarseLength) :
+  ∃ c, ∀ t ≥ 1, ∀ n ≥ 5, DFA.DiameterProof.worst n ≤ 2 ^ DFA.DiameterProof.Packing.expense c t (Nat.log 2 n)
+'DFA.DiameterProof.Packing.worst_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.DiameterProof.Packing.alternating (k : DFA.Reference.Kohl) (data : DFA.Verification.DegreeBound 16)
+  (length : DFA.Descent.CoarseLength) :
+  ∃ c,
+    ∀ t ≥ 1,
+      ∀ (j n : ℕ), 5 ≤ n → n ≤ 2 ^ j → DFA.DiameterProof.universal n (2 ^ DFA.DiameterProof.Packing.expense c t j)
+'DFA.DiameterProof.Packing.alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.DiameterProof.Packing.connected (k : DFA.Reference.Kohl) (data : DFA.Verification.DegreeBound 16)
+  (length : DFA.Descent.CoarseLength) :
+  ∃ c,
+    ∀ t ≥ 1,
+      ∀ (F : Type) [inst : Fintype F] [inst_1 : DecidableEq F] (P : Set (Equiv.Perm F)),
+        DFA.DiameterProof.Connects P →
+          DFA.DiameterProof.Within P
+            (2 ^
+              (22300 * DFA.DiameterProof.bits (Fintype.card F) ^ 2 +
+                DFA.DiameterProof.Packing.expense c t (Nat.log 2 (Fintype.card F))))
+'DFA.DiameterProof.Packing.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.Series.Rapid.permutations {P : Type} [Group P] {H : ℕ → Subgroup P} (h : DFA.Revision.Series.Rapid H)
+  (length : DFA.Descent.CoarseLength) (n : ℕ) : DFA.Descent.LongClears H 7 n
+'DFA.Revision.Series.Rapid.permutations' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.Series.cheap_quotient {G H T I : Type} [Group G] [Group H] [Group T] {S : Set H} {M : Subgroup H}
+  [M.Normal] {m r D : ℕ} [Fintype H] [Fintype G] [Fintype I] {p : I → H →* G} [Fintype T] [IsSimpleGroup T]
+  (cap : Fintype.card H ≤ 2 ^ r) (small : DFA.Revision.Series.Small S p D)
+  (gen : Subgroup.closure (DFA.DiameterProof.schreier S M m) = ⊤) (q : ↥M →* T) (onto : Function.Surjective ⇑q)
+  (na : DFA.Sampling.Nonabelian T) :
+  DFA.Sampling.Diameter (⇑q '' DFA.Revision.Series.alphabet S M m) (DFA.Revision.Series.simplePrice r D) ∧
+    DFA.Sampling.ClassDiameter T (DFA.Revision.Series.simplePrice r D)
+'DFA.Revision.Series.cheap_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.Series.diameter {G H I : Type} [Group G] [Group H] [Fintype G] [Fintype H] {S : Set H} {p : I → H →* G}
+  {r D E L : ℕ} [Fintype I] (length : DFA.Descent.CoarseLength) (out : DFA.Assembly.OuterBound)
+  (sol : DFA.Revision.Series.SolubleParts G L) (small : DFA.Revision.Series.Small S p D)
+  (ord : ∀ s ∈ S, ∀ (x : H), orderOf ⁅s, x⁆ ≤ E) (cap : Fintype.card H ≤ 2 ^ r)
+  (wide : DFA.Sampling.Diameter (commutatorSet H) (r + 1)) (coord : Fintype.card G ≤ 2 ^ L) :
+  DFA.Sampling.Diameter S (DFA.Revision.Series.roundCost r D E ^ (645 * DFA.Revision.gain L ^ 2))
+'DFA.Revision.Series.diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.Solvable.length (F : Type) [Field F] [IsAlgClosed F] (len : DFA.Descent.CoarseLength) (k : ℕ) :
+  DFA.Revision.Solvable.Bound F k (512 * k ^ 2)
+'DFA.Revision.Solvable.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.CommWidth.commutator_diameter {H : Type} [Group H] [Fintype H] {r : ℕ} (pf : commutator H = ⊤)
+  (size : Fintype.card H ≤ 2 ^ r) : DFA.Sampling.Diameter (commutatorSet H) (r + 1)
+'DFA.CommWidth.commutator_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.ClassWalk.gap {H : Type} [Group H] [Fintype H] {a : H} {z : ℂ} [IsSimpleGroup H] (na : DFA.Sampling.Nonabelian H)
+  (ne : a ≠ 1) (h : Module.End.HasEigenvalue (DFA.ClassWalk.diff a) z) :
+  ‖z‖ ≤ DFA.ClassWalk.ratio (DFA.ClassWalk.interval a)
+'DFA.ClassWalk.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.ClassWalk.all_classes {H : Type} [Group H] [Fintype H] {a : H} {r D : ℕ} [IsSimpleGroup H]
+  (na : DFA.Sampling.Nonabelian H) (ne : a ≠ 1) (size : Fintype.card H ≤ 2 ^ r)
+  (few : Fintype.card ↑(DFA.Sampling.conjugates a) ≤ D) : DFA.Sampling.ClassDiameter H (DFA.ClassWalk.bound D r)
+'DFA.ClassWalk.all_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Averaging.uniform_bound {H : Type} [Group H] [Fintype H] (pf : commutator H = ⊤) :
+  DFA.Averaging.Bias (DFA.Averaging.braced (DFA.Sampling.flat H)) (17 / 32)
+'DFA.Averaging.uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Averaging.stable {H : Type} [Group H] [Fintype H] {L M : DFA.Law H} (pf : commutator H = ⊤)
+  (a : DFA.Averaging.Close M) (k : DFA.Averaging.Bias L (1 / 64)) :
+  DFA.Averaging.Sym (DFA.Averaging.raised M L) ∧ DFA.Averaging.Bias (DFA.Averaging.raised M L) (1 / 64)
+'DFA.Averaging.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Averaging.regular_diameter {H : Type} [Group H] {r : ℕ} [Fintype H] (pf : commutator H = ⊤)
+  (size : Fintype.card H ≤ 2 ^ r) (n : ℕ) : DFA.Sampling.Diameter {z | (DFA.Averaging.regular H n).ok z} (2 ^ r)
+'DFA.Averaging.regular_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Averaging.switch {X I : Type} {G : I → Type} [(i : I) → Group (G i)] [Fintype X] {a : X → (i : I) → G i}
+  {r q d t : ℕ} {z : (i : I) → G i} {P : I → Prop} [Fintype I] [(i : I) → Fintype (G i)]
+  [∀ (i : I), IsSimpleGroup (G i)] (count : Fintype.card I ≤ 2 ^ q) (size : ∀ (i : I), Fintype.card (G i) ≤ 2 ^ r)
+  (all : DFA.Selector.Enough (fun x => Set.univ) a) (z0 : DFA.Sampling.Cost (Set.range a) t z)
+  (p : DFA.Selector.Depth (DFA.Selector.Atom (Set.range a) t) d P) {v : (i : I) → G i}
+  (ok : (DFA.Averaging.pool a z r (DFA.Uniform.testDepth (2 ^ r) q + d)).ok v) :
+  DFA.Sampling.Cost (Set.range a) (DFA.Averaging.wordCost (Fintype.card X) r q d t) (DFA.Selector.granted P v)
+'DFA.Averaging.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Averaging.universal {X I : Type} {G : I → Type} [(i : I) → Group (G i)] [Fintype X] {a : X → (i : I) → G i}
+  {r q d t : ℕ} {P : I → Prop} [Fintype I] [(i : I) → Fintype (G i)] [∀ (i : I), IsSimpleGroup (G i)]
+  {u : (i : I) → G i} {l : ℕ} (count : Fintype.card I ≤ 2 ^ q) (size : ∀ (i : I), Fintype.card (G i) ≤ 2 ^ r)
+  (na : ∀ (i : I), DFA.Sampling.Nonabelian (G i)) (all : DFA.Selector.Enough (fun x => Set.univ) a)
+  (cost : DFA.Sampling.Cost (Set.range a) t u) (test : DFA.Selector.Depth (DFA.Selector.Atom (Set.range a) t) d P)
+  (few : Fintype.card (DFA.Averaging.Candidates X r q) ≤ 2 ^ l) :
+  DFA.Sampling.Cost (Set.range a) (DFA.Averaging.fee (Fintype.card X) r q l d t) (DFA.Selector.granted P u)
+'DFA.Averaging.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Averaging.gate_charge {r a c d x q t D : ℕ} (u : DFA.Bounds.Upper r c q) (v : DFA.Bounds.Upper r c x)
+  (h : D ≤ d * (r + 1)) (b : DFA.Bounds.Upper r a t) :
+  DFA.Bounds.Upper r (a + DFA.Linear.charge c d) (DFA.Averaging.fee x r q ((2 * c + 3) * (r + 1)) D t)
+'DFA.Averaging.gate_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Splitting.Resilient.tree {P : Finset DFA.Splitting.Resilient.Key} {r E : ℕ}
+  (v : DFA.Splitting.Resilient.Valid r E P) : DFA.Splitting.Resilient.Tree r P (DFA.Splitting.Resilient.depth r E)
+'DFA.Splitting.Resilient.tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Deep.gates {X : Type} {s b D E : ℕ} {i : DFA.Deep.Index D} {A P : (X → DFA.Deep.Model i) → Prop}
+  {B : DFA.Deep.Ban D X} (active : DFA.Deep.Active (DFA.Deep.Model i)) (cap : D.factorial ≤ 2 ^ E)
+  {input : ((X → DFA.Deep.Model i) → Prop) → Prop} (k : DFA.Deep.Gate i A (fun x => True) B b)
+  (atom : ∀ (P : (X → DFA.Deep.Model i) → Prop), input P → DFA.Deep.Gate i A P B b)
+  (test : DFA.Selector.Depth input s P) : DFA.Deep.Gate i A P B (b + 7 * s + E)
+'DFA.Deep.gates' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Deep.signed_requests {D r E : ℕ} {P : Finset DFA.Splitting.Resilient.Key} (c : DFA.Deep.Config D r E)
+  (W : DFA.Deep.Task D r) (legal : DFA.Deep.Legal P W) :
+  ∃ w,
+    List.length w ≤ 2 ^ DFA.Deep.signedBits r E ∧
+      ∀ (t : DFA.Deep.Case D r),
+        t.key ∈ P →
+          ∀ (a : ℕ → t.G),
+            t.Shows a → ∀ (j : Fin t.h), DFA.Deep.eval (DFA.Deep.sample (2 ^ r) (DFA.Deep.turn (↑j) a)) w = ↑(W t j)
+'DFA.Deep.signed_requests' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Deep.full_rows {D r M : ℕ} {P : Finset DFA.Splitting.Resilient.Key} {w : List Bool} (cap : D.factorial ≤ 2 ^ r)
+  (z : DFA.Deep.Zero D.factorial (2 ^ r) w) (cl : DFA.Deep.Closed P) (prev : DFA.Deep.PartialControl D r P M) :
+  DFA.Deep.Solves D r P (DFA.Deep.duration M w * 2 ^ r * (r + 1))
+'DFA.Deep.full_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Deep.solve_tree {D r E d : ℕ} {P : Finset DFA.Splitting.Resilient.Key} (c : DFA.Deep.Config D r E)
+  (tree' : DFA.Splitting.Resilient.Tree r P d) (cl : DFA.Deep.Closed P) :
+  DFA.Deep.Solves D r P (2 ^ (DFA.Deep.leafBits r E + DFA.Deep.joinBits r * d))
+'DFA.Deep.solve_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Deep.root_tape {D r E : ℕ} (c : DFA.Deep.Config D r E) :
+  ∃ w,
+    List.length w = 2 ^ DFA.Deep.periodicBits r E ∧
+      DFA.Deep.Live w ∧
+        ∀ (t : DFA.Deep.Case D r) (a : ℕ → t.G), DFA.Deep.Exact a t.h → DFA.Stream.Full a → DFA.Deep.play a w = 1
+'DFA.Deep.root_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Deep.deep_tape {D r E : ℕ} (c : DFA.Deep.Config D r E) :
+  ∃ w,
+    List.length w ≤ 2 ^ DFA.Deep.deepBits r E ∧
+      DFA.Deep.Live w ∧
+        ∀ (I : Type) [inst : Fintype I],
+          Fintype.card I ≤ 2 ^ r →
+            ∀ (U : Subgroup (Equiv.Perm I)),
+              Fintype.card ↥U ≤ 2 ^ 2 ^ r →
+                ∀ (s : Equiv.Perm I) (hs : s ∈ U.normalizer),
+                  DFA.Phases.Rough (DFA.Deep.cutoff r) (orderOf s) →
+                    ∀ (π : ↥U →* DFA.Descent.Sym D) (y : ↥U), π (DFA.Deep.output (DFA.Delta.act U s hs) w y) = 1
+'DFA.Deep.deep_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Deep.bounded_round {D r E : ℕ} (c : DFA.Deep.Config D (DFA.Assembly.periodLog r) E)
+  (fit : E * E ≤ DFA.Assembly.periodLog r + 1) (C : DFA.Assembly.State r) :
+  DFA.Assembly.Achieve C (5000000000 * (r + 1) ^ 2) (DFA.Deep.AllActions D)
+'DFA.Deep.bounded_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.MatrixGroup.compress {F K I : Type} [Field F] [Group K] [Fintype I] [DecidableEq I]
+  (ρ : K →* DFA.Revision.MatrixGroup.Square I F) (P : K → Prop) (l : List K) (ok : ∀ x ∈ l, P x) :
+  ∃ X x f c,
+    Fintype.card X ≤ Fintype.card I * Fintype.card I ∧
+      (∀ (i : X), (f i).length ≤ Fintype.card I * Fintype.card I) ∧
+        (∀ (i : X), ∀ x ∈ f i, P x) ∧ ∑ i, c i • ρ (f i).prod = ρ l.prod
+'DFA.Revision.MatrixGroup.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.MatrixGroup.Geometry.Frame.generated {F I G Q : Type} [Field F] [Fintype I] [DecidableEq I] [Group G]
+  [Group Q] {τ : G →* DFA.Revision.MatrixGroup.Square I F} {π : G →* Q} {H : DFA.Revision.MatrixGroup.Geometry I F}
+  {D : H.Frame τ π} [Fintype F] (faith : Function.Injective ⇑τ) :
+  DFA.Revision.MatrixGroup.Forces π.ker 11 (DFA.Revision.MatrixGroup.Enough τ)
+'DFA.Revision.MatrixGroup.Geometry.Frame.generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.MatrixGroup.Geometry.Frame.quotient {F I G Q : Type} [Field F] [Fintype I] [DecidableEq I] [Group G]
+  [Group Q] {τ : G →* DFA.Revision.MatrixGroup.Square I F} {π : G →* Q} {H : DFA.Revision.MatrixGroup.Geometry I F}
+  (D : H.Frame τ π) [Fintype F] [Fintype Q] (faith : Function.Injective ⇑τ) (onto : Function.Surjective ⇑π) :
+  Fintype.card Q ≤ Fintype.card F ^ 36
+'DFA.Revision.MatrixGroup.Geometry.Frame.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.MatrixGroup.rows {F I J K G Q C T : Type} [Field F] [Fintype F] [Fintype I] [DecidableEq I] [Fintype J]
+  [DecidableEq J] [Group K] [Group G] [Group Q] [Group C] [Group T] [Fintype K] [Fintype G] [Fintype Q] [Fintype C]
+  [Fintype T] [IsSimpleGroup C] [IsSimpleGroup T] {a : C →* K} {ρ : K →* DFA.Revision.MatrixGroup.Square I F}
+  {τ : G →* DFA.Revision.MatrixGroup.Square I F} {q : G →* Q} {p : K →* T} {l u s w : ℕ}
+  (length : DFA.Descent.CoarseLength) (out : DFA.Assembly.OuterBound) (model : DFA.Revision.MatrixGroup.Projective ρ p)
+  (abs : DFA.Revision.MatrixGroup.Absolute ρ) (full : DFA.Revision.MatrixGroup.Cover ρ τ q)
+  (index : Fintype.card Q ≤ Fintype.card F ^ 36)
+  (R : DFA.Revision.MatrixGroup.Reduction τ l (u * DFA.Revision.Circuit.pace I F)) (steps : l ≤ Fintype.card I)
+  (large : 2 * Fintype.card J < Fintype.card I) (A : DFA.Revision.MatrixGroup.Factors a ρ J)
+  (inj : Function.Injective ⇑(p.comp a)) (na : DFA.Sampling.Nonabelian C) (nt : DFA.Sampling.Nonabelian T)
+  (small : Fintype.card C ≤ s)
+  (limit :
+    DFA.Revision.rowAmount (DFA.Revision.MatrixGroup.rowRate s u (Fintype.card J)) 2
+        (DFA.Revision.weight (Fintype.card F) (Fintype.card I)) ≤
+      w) :
+  Nonempty (DFA.Deep.RowData T w)
+'DFA.Revision.MatrixGroup.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.Orbit.mixed_law {T : Type} [Group T] {n m e : ℕ} [Fintype T] {S : Set T}
+  (s : DFA.Revision.Orbit.Expand S n) (diam : DFA.Sampling.Diameter S m) (read : DFA.Control.ReadCost T e) (L : ℕ)
+  (large : e * (m * n) < L) : ∃ c, c (L - 1) = 1 ∧ ∀ (g : T), DFA.Mixed.evaluate g c L = 1
+'DFA.Revision.Orbit.mixed_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.Orbit.model {C T : Type} [Group C] [Group T] {n m e : ℕ} [Fintype T] [Fintype C] [IsSimpleGroup C]
+  (a : C →* T) (inj : Function.Injective ⇑a) (na : DFA.Sampling.Nonabelian C) (cl : DFA.Sampling.ClassDiameter T m)
+  (read : DFA.Control.ReadCost T e) (expands : DFA.Revision.Orbit.Expand (DFA.Revision.Orbit.letters a) n) :
+  Nonempty (DFA.Rows.Model T (DFA.Revision.Orbit.index (Fintype.card C) e m n) m e)
+'DFA.Revision.Orbit.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.ClassicalData.Quad.Cut.onto {I J F : Type} [Field F] {D : DFA.Revision.ClassicalData.Quad I F}
+  (A : D.Cut J) [Fintype I] [Fintype J] [Fintype F] : Function.Surjective ⇑A.project
+'DFA.Revision.ClassicalData.Quad.Cut.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.ClassicalData.tag_unique {T U : Type} [Group T] [Group U] {q d : ℕ} {j : DFA.Revision.Mark q}
+  (a : DFA.Revision.ClassicalData.tag T q d j) (b : DFA.Revision.ClassicalData.tag U q d j) : Nonempty (T ≃* U)
+'DFA.Revision.ClassicalData.tag_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.High.cover {P : DFA.Revision.Feature} {r g t : ℕ} (E : DFA.Revision.Registry P)
+  (a : DFA.Revision.Range r g t) (T : Type) [Group T] [Fintype T] [IsSimpleGroup T] (na : DFA.Sampling.Nonabelian T)
+  (h : DFA.Revision.Hard r g t T) : ∃ i, Nonempty (DFA.Revision.High.model E i ≃* T)
+'DFA.Revision.High.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.High.comparison {P : DFA.Revision.Feature} {c j : ℕ} (E : DFA.Revision.Registry P)
+  (seed : DFA.Revision.Seeded P) (out : DFA.Assembly.OuterBound) (rows : DFA.Revision.RowEstimates P c j) :
+  DFA.Revision.HighComparison
+'DFA.Revision.High.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.High.shorter {P : DFA.Revision.Feature} {c j : ℕ} (E : DFA.Revision.Registry P)
+  (seed : DFA.Revision.Seeded P) (length : DFA.Descent.CoarseLength) (rows : DFA.Revision.RowEstimates P c j) :
+  DFA.Revision.Short DFA.hS
+'DFA.Revision.High.shorter' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.Schedule.primitive {P : Type} [Group P] {H : ℕ → Subgroup P} {n r t j : ℕ}
+  {U : Subgroup (DFA.Descent.Sym n)} (C : DFA.Revision.Schedule r t H) (len : DFA.Descent.CoarseLength)
+  (out : DFA.Assembly.OuterBound) (prim : DFA.Descent.Primitive U.subtype) (big : 2 * t ≤ Nat.log 2 n) (up : n ≤ 2 ^ r)
+  (ih : ∀ d < n, DFA.Revision.Clears H t d) (f : ↥(H j) →* ↥U) (sub : DFA.Descent.Below ⊤ f.range) :
+  DFA.Descent.Gone H j (DFA.Revision.steps t n) f
+'DFA.Revision.Schedule.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.Schedule.all_actions {P : Type} [Group P] {H : ℕ → Subgroup P} {n r t : ℕ}
+  (C : DFA.Revision.Schedule r t H) (len : DFA.Descent.CoarseLength) (out : DFA.Assembly.OuterBound) (up : n ≤ 2 ^ r) :
+  DFA.Revision.Clears H t n
+'DFA.Revision.Schedule.all_actions' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.natural_seeds : DFA.Revision.Seeded DFA.Revision.Natural
+'DFA.Revision.natural_seeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.natural_rows (length : DFA.Descent.CoarseLength) (out : DFA.Assembly.OuterBound) :
+  DFA.Revision.RowEstimates DFA.Revision.Natural DFA.Revision.naturalRate 2
+'DFA.Revision.natural_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.diameter_price (c j : ℕ) :
+  DFA.Revision.diameterBits c j * DFA.Revision.gain j ≤ (22300 + 100000000 * 512 + c * 2 ^ 512) * (j + 1) ^ 3
+'DFA.Revision.diameter_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.law {r t c : ℕ} (len : DFA.Descent.CoarseLength) (out : DFA.Assembly.OuterBound)
+  (h : DFA.Revision.Settings r t) (can : DFA.Revision.Visits c r t) : DFA.hS (2 ^ r) ≤ 2 ^ DFA.Revision.total c r t
+'DFA.Revision.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.total_price {r t : ℕ} (h : DFA.Revision.Settings r t) (c : ℕ) :
+  DFA.Revision.total c r t * t ≤ 129 * (DFA.Revision.foundation + 10 * c) * (r + 1) ^ 3
+'DFA.Revision.total_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+DFA.Revision.from_high (tables : DFA.Verification.Tables) (length : DFA.Descent.CoarseLength)
+  (high : DFA.Revision.HighComparison) : DFA.Revision.Short DFA.hS
+'DFA.Revision.from_high' depends on axioms: [propext, Classical.choice, Quot.sound]
 DFA.DiameterProof.Cubic.short_section {b M : ℕ} {E : Type} [Fintype E] [DecidableEq E] {P : Set (Equiv.Perm E)}
   (pos : 5 ≤ M) (large : 32 * b ^ 3 * M < Fintype.card E)
   (d : (Fintype.card E).factorial ≤ b ^ Fintype.card E * Fintype.card ↑P) :
@@ -416,24 +1207,24 @@ DFA.DiameterProof.Cubic.series_charge {G : Type} [Group G] {c : ℕ} [fin : Fint
   DFA.DiameterProof.CoordinateBound G r (2 ^ (16 * DFA.DiameterProof.bits r * c + 2 * Nat.log 2 (Fintype.card G)))
 'DFA.DiameterProof.Cubic.series_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
 DFA.DiameterProof.Cubic.transitive {N : ℕ} (k : DFA.Reference.Kohl) (data : DFA.Verification.DegreeBound 16)
-  (length : DFA.Descent.PrimitiveLength) {F : Type} [Fintype F] [DecidableEq F] {P : Set (Equiv.Perm F)}
+  (length : DFA.Descent.CoarseLength) {F : Type} [Fintype F] [DecidableEq F] {P : Set (Equiv.Perm F)}
   (pos : 0 < Fintype.card F) (le : Fintype.card F ≤ N) (tr : DFA.DiameterProof.Connects P) :
   ∃ L,
     (∀ d ∈ L, 5 ≤ d) ∧
       L.prod ≤ Fintype.card F ∧
         DFA.DiameterProof.Within P
-          (2 ^ (20300 * DFA.DiameterProof.bits N ^ 2) * (List.map DFA.DiameterProof.worst L).prod)
+          (2 ^ (22300 * DFA.DiameterProof.bits N ^ 2) * (List.map DFA.DiameterProof.worst L).prod)
 'DFA.DiameterProof.Cubic.transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
 DFA.DiameterProof.Cubic.worst_cubic (k : DFA.Reference.Kohl) (data : DFA.Verification.DegreeBound 16)
-  (length : DFA.Descent.PrimitiveLength) (babai : DFA.DiameterProof.Cubic.AlternatingQuotients) :
+  (length : DFA.Descent.CoarseLength) (babai : DFA.DiameterProof.Cubic.AlternatingQuotients) :
   ∃ c, ∀ n ≥ 5, DFA.DiameterProof.worst n ≤ 2 ^ (c * Nat.log 2 n ^ 3)
 'DFA.DiameterProof.Cubic.worst_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
 DFA.DiameterProof.Cubic.alternating_diameter (k : DFA.Reference.Kohl) (data : DFA.Verification.DegreeBound 16)
-  (length : DFA.Descent.PrimitiveLength) (babai : DFA.DiameterProof.Cubic.AlternatingQuotients) :
+  (length : DFA.Descent.CoarseLength) (babai : DFA.DiameterProof.Cubic.AlternatingQuotients) :
   ∃ c, DFA.DiameterProof.Cubic.AlternatingDiameter c
 'DFA.DiameterProof.Cubic.alternating_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
 DFA.DiameterProof.Cubic.transitive_diameter (k : DFA.Reference.Kohl) (data : DFA.Verification.DegreeBound 16)
-  (length : DFA.Descent.PrimitiveLength) (babai : DFA.DiameterProof.Cubic.AlternatingQuotients) :
+  (length : DFA.Descent.CoarseLength) (babai : DFA.DiameterProof.Cubic.AlternatingQuotients) :
   ∃ C,
     ∀ (F : Type) [inst : Fintype F] [inst_1 : DecidableEq F] (P : Set (Equiv.Perm F)),
       DFA.DiameterProof.Connects P → DFA.DiameterProof.Within P (2 ^ (C * DFA.DiameterProof.bits (Fintype.card F) ^ 3))
@@ -603,7 +1394,7 @@ DFA.Linear.universal_gate {I X : Type} {G : I → Type} [(i : I) → Group (G i)
   DFA.Sampling.Cost (Set.range a) (DFA.Linear.gateCost (Fintype.card X) r q l D t) (DFA.Selector.granted P target)
 'DFA.Linear.universal_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
 DFA.Uniform.open_inverse {I X : Type} {G : I → Type} [(i : I) → Fintype (G i)] {r c u : ℕ} [(i : I) → Group (G i)]
-  [∀ (i : I), IsSimpleGroup (G i)] [Fintype X] [Fact DFA.Linear.TwoClasses] [Nonempty X] (x : (i : I) → X → G i)
+  [∀ (i : I), IsSimpleGroup (G i)] [Fintype X] [Nonempty X] (x : (i : I) → X → G i)
   (gen : ∀ (i : I), Subgroup.closure (Set.range (x i)) = ⊤) (small : DFA.Bounds.Upper r c (Fintype.card X))
   (size : ∀ (i : I), Fintype.card (G i) ≤ 2 ^ r) (nonab : ∀ (i : I), DFA.Sampling.Nonabelian (G i))
   (orders : DFA.Uniform.FewOrders G u) :
@@ -653,10 +1444,9 @@ DFA.Physical.schedule {X T : Type} {D : T → DFA.Physical.Grid X} {r b u R B m 
   ∃ w, List.length w ≤ 2 ^ DFA.Physical.schedulePrice r b f g ∧ ∀ (t : T), (D t).output w = W t
 'DFA.Physical.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
 DFA.Uniform.comparison {I X : Type} [Fintype X] {G : I → Type} [(i : I) → Group (G i)] [(i : I) → Fintype (G i)]
-  [∀ (i : I), IsSimpleGroup (G i)] {R b c r : ℕ} [Fact DFA.Linear.TwoClasses] (pos : 0 < R) (period : R ≤ 2 ^ r)
-  (cut : 64 * (r + 1) ≤ c) (le : r ≤ b) (letters : Fintype.card X ≤ 2 ^ b)
-  (size : ∀ (i : I), Fintype.card (G i) ≤ 2 ^ b) (nonab : ∀ (i : I), DFA.Sampling.Nonabelian (G i))
-  (orders : DFA.Uniform.FewOrders G (DFA.Uniform.orderBits r)) :
+  [∀ (i : I), IsSimpleGroup (G i)] {R b c r : ℕ} (pos : 0 < R) (period : R ≤ 2 ^ r) (cut : 64 * (r + 1) ≤ c)
+  (le : r ≤ b) (letters : Fintype.card X ≤ 2 ^ b) (size : ∀ (i : I), Fintype.card (G i) ≤ 2 ^ b)
+  (nonab : ∀ (i : I), DFA.Sampling.Nonabelian (G i)) (orders : DFA.Uniform.FewOrders G (DFA.Uniform.orderBits r)) :
   DFA.Stream.Comparison X G R c (DFA.Uniform.maskPrice r b)
 'DFA.Uniform.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
 DFA.Assembly.captured {r b : ℕ} {A B : DFA.Assembly.Sub r}
@@ -667,9 +1457,8 @@ DFA.Assembly.direct_cost (a r : ℕ) :
 'DFA.Assembly.direct_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
 DFA.Verification.OrderCoverage.orders (data : DFA.Verification.OrderCoverage) : DFA.Assembly.OrderList
 'DFA.Verification.OrderCoverage.orders' depends on axioms: [propext, Classical.choice, Quot.sound]
-DFA.Verification.scaled_input {a : ℕ} [Fact DFA.Linear.TwoClasses] [Fact DFA.Assembly.OrderList]
-  (data : DFA.Verification.DegreeBound 16) (out : DFA.Assembly.OuterBound) (diam : DFA.Assembly.CubeBound a) :
-  DFA.SharpInput 3
+DFA.Verification.scaled_input {a : ℕ} [Fact DFA.Assembly.OrderList] (data : DFA.Verification.DegreeBound 16)
+  (out : DFA.Assembly.OuterBound) (diam : DFA.Assembly.CubeBound a) : DFA.SharpInput 3
 'DFA.Verification.scaled_input' depends on axioms: [propext, Classical.choice, Quot.sound]
 DFA.SharpInput.witnesses.{u} (h : DFA.SharpInput 3) :
   ∃ c,
@@ -718,7 +1507,27 @@ Project module DFA.Splitting: 43 theorem declarations
 Project module DFA.LinearSignal: 20 theorem declarations
 Project module DFA.LinearCircuit: 31 theorem declarations
 Project module DFA.LinearGate: 10 theorem declarations
-Project module DFA.Costs: 55 theorem declarations
+Project module DFA.ClassAverage: 34 theorem declarations
+Project module DFA.CommSupport: 3 theorem declarations
+Project module DFA.StableSpace: 11 theorem declarations
+Project module DFA.InvariantSpace: 11 theorem declarations
+Project module DFA.ClassProjection: 11 theorem declarations
+Project module DFA.ClassTrace: 7 theorem declarations
+Project module DFA.TraceBound: 3 theorem declarations
+Project module DFA.CommutatorWidth: 5 theorem declarations
+Project module DFA.FiniteAverages: 12 theorem declarations
+Project module DFA.FiniteBias: 22 theorem declarations
+Project module DFA.BiasPowers: 11 theorem declarations
+Project module DFA.BiasAtoms: 9 theorem declarations
+Project module DFA.UniformBrackets: 13 theorem declarations
+Project module DFA.BracketCorrelation: 8 theorem declarations
+Project module DFA.StableBias: 9 theorem declarations
+Project module DFA.BracketTree: 9 theorem declarations
+Project module DFA.BaseWalk: 6 theorem declarations
+Project module DFA.SharedSignal: 9 theorem declarations
+Project module DFA.SignalDepth: 8 theorem declarations
+Project module DFA.WalkGate: 3 theorem declarations
+Project module DFA.Costs: 68 theorem declarations
 Project module DFA.Grid: 85 theorem declarations
 Project module DFA.NaturalProducts: 104 theorem declarations
 Project module DFA.NaturalMixed: 57 theorem declarations
@@ -815,7 +1624,7 @@ Project module DFA.PowerDiameter: 29 theorem declarations
 Project module DFA.PrimitivePrice: 19 theorem declarations
 Project module DFA.DiameterReduction: 46 theorem declarations
 Project module DFA.TransitiveDiameter: 33 theorem declarations
-Project module DFA.CubicLength: 8 theorem declarations
+Project module DFA.CubicLength: 9 theorem declarations
 Project module DFA.CubicTransitive: 23 theorem declarations
 Project module DFA.CubicDense: 21 theorem declarations
 Project module DFA.CubicList: 19 theorem declarations
@@ -843,8 +1652,305 @@ Project module DFA.SmallImage: 25 theorem declarations
 Project module DFA.PrefixImages: 15 theorem declarations
 Project module DFA.CubicPaper: 21 theorem declarations
 Project module DFA.Fractions: 7 theorem declarations
+Project module DFA.IdentityDegrees: 8 theorem declarations
+Project module DFA.QuotientCount: 17 theorem declarations
+Project module DFA.ProductStation: 13 theorem declarations
+Project module DFA.OrbitLoss: 18 theorem declarations
+Project module DFA.SingleChart: 12 theorem declarations
+Project module DFA.PackEight: 24 theorem declarations
+Project module DFA.FactorList: 9 theorem declarations
+Project module DFA.PackedGrowth: 47 theorem declarations
+Project module DFA.GainDiameter: 24 theorem declarations
+Project module DFA.LogGain: 43 theorem declarations
+Project module DFA.DiameterConclusion: 9 theorem declarations
+Project module DFA.PrimeCounts: 8 theorem declarations
+Project module DFA.Monolith: 22 theorem declarations
+Project module DFA.SimplePower: 10 theorem declarations
+Project module DFA.RoughAction: 8 theorem declarations
+Project module DFA.SectionModels: 21 theorem declarations
+Project module DFA.SignalWords: 22 theorem declarations
+Project module DFA.SectionGates: 21 theorem declarations
+Project module DFA.TupleSeparation: 11 theorem declarations
+Project module DFA.TupleGates: 13 theorem declarations
+Project module DFA.CyclicLabels: 27 theorem declarations
+Project module DFA.WindowLabels: 30 theorem declarations
+Project module DFA.WeightedCut: 19 theorem declarations
+Project module DFA.WeightedFork: 30 theorem declarations
+Project module DFA.PeriodMass: 32 theorem declarations
+Project module DFA.ResilientTree: 26 theorem declarations
+Project module DFA.PeriodicCases: 24 theorem declarations
+Project module DFA.PeriodFilter: 13 theorem declarations
+Project module DFA.SignedRequests: 15 theorem declarations
+Project module DFA.PeriodicTapes: 20 theorem declarations
+Project module DFA.SectionLeaf: 18 theorem declarations
+Project module DFA.ProperImages: 9 theorem declarations
+Project module DFA.FiniteControls: 21 theorem declarations
+Project module DFA.MapRows: 15 theorem declarations
+Project module DFA.ProjectRows: 8 theorem declarations
+Project module DFA.BinaryRows: 7 theorem declarations
+Project module DFA.ZeroWindow: 29 theorem declarations
+Project module DFA.CrossTape: 22 theorem declarations
+Project module DFA.UnaryRows: 11 theorem declarations
+Project module DFA.FullRows: 14 theorem declarations
+Project module DFA.SectionTree: 12 theorem declarations
+Project module DFA.LiteralImages: 11 theorem declarations
+Project module DFA.StableOutputs: 6 theorem declarations
+Project module DFA.AllSections: 7 theorem declarations
+Project module DFA.DeepRound: 10 theorem declarations
+Project module DFA.VisitCosts: 17 theorem declarations
+Project module DFA.FirstVisits: 26 theorem declarations
+Project module DFA.SeriesCount: 7 theorem declarations
+Project module DFA.LengthRules: 20 theorem declarations
+Project module DFA.LengthJoint: 8 theorem declarations
+Project module DFA.LengthOuter: 9 theorem declarations
+Project module DFA.LengthOrbit: 9 theorem declarations
+Project module DFA.LengthReduced: 13 theorem declarations
+Project module DFA.LengthPermutation: 22 theorem declarations
+Project module DFA.RadicalSweep: 11 theorem declarations
+Project module DFA.Epochs: 31 theorem declarations
+Project module DFA.CosetStages: 7 theorem declarations
+Project module DFA.SectionIndex: 4 theorem declarations
+Project module DFA.OuterDays: 10 theorem declarations
+Project module DFA.EpochBudget: 18 theorem declarations
+Project module DFA.PrimitiveDays: 9 theorem declarations
+Project module DFA.ActionDays: 7 theorem declarations
+Project module DFA.FrequencyGain: 17 theorem declarations
+Project module DFA.EpochAssembly: 15 theorem declarations
+Project module DFA.LastRange: 13 theorem declarations
+Project module DFA.FastSeries: 15 theorem declarations
+Project module DFA.LayerChain: 25 theorem declarations
+Project module DFA.SolvablePerm: 9 theorem declarations
+Project module DFA.WeightAction: 17 theorem declarations
+Project module DFA.NormalWeights: 8 theorem declarations
+Project module DFA.Constituents: 16 theorem declarations
+Project module DFA.FixedSpaces: 20 theorem declarations
+Project module DFA.KernelLabels: 25 theorem declarations
+Project module DFA.LinearTiling: 11 theorem declarations
+Project module DFA.LengthTiling: 10 theorem declarations
+Project module DFA.NormalConstituent: 11 theorem declarations
+Project module DFA.CentralChanges: 8 theorem declarations
+Project module DFA.SchurEvaluation: 7 theorem declarations
+Project module DFA.CentralWeights: 6 theorem declarations
+Project module DFA.SchurField: 11 theorem declarations
+Project module DFA.CentralLayer: 15 theorem declarations
+Project module DFA.MaximalCenter: 6 theorem declarations
+Project module DFA.ChiefPieces: 6 theorem declarations
+Project module DFA.ChiefAction: 9 theorem declarations
+Project module DFA.PeelComponent: 5 theorem declarations
+Project module DFA.LengthLinear: 10 theorem declarations
+Project module DFA.LengthPrimitive: 7 theorem declarations
+Project module DFA.LogDiameter: 7 theorem declarations
+Project module DFA.SimpleAxes: 6 theorem declarations
+Project module DFA.LazyWalk: 22 theorem declarations
+Project module DFA.WalkEnergy: 11 theorem declarations
+Project module DFA.SmallShift: 8 theorem declarations
+Project module DFA.ClassGap: 7 theorem declarations
+Project module DFA.ClassDiameter: 5 theorem declarations
+Project module DFA.SmallBrackets: 12 theorem declarations
+Project module DFA.AbelianCost: 3 theorem declarations
+Project module DFA.CentralLift: 7 theorem declarations
+Project module DFA.SeriesDiameter: 7 theorem declarations
+Project module DFA.OrbitSystem: 17 theorem declarations
+Project module DFA.OrbitSlots: 10 theorem declarations
+Project module DFA.OrbitLaw: 13 theorem declarations
+Project module DFA.ClassicalRanges: 45 theorem declarations
+Project module DFA.FieldLimit: 15 theorem declarations
+Project module DFA.ExternalRows: 13 theorem declarations
+Project module DFA.SeedList: 0 theorem declarations
+Project module DFA.VisibleModel: 17 theorem declarations
+Project module DFA.RowViews: 12 theorem declarations
+Project module DFA.HighMask: 11 theorem declarations
+Project module DFA.RangePrices: 26 theorem declarations
+Project module DFA.HighVisit: 22 theorem declarations
+Project module DFA.OrbitBudget: 18 theorem declarations
+Project module DFA.RankChange: 11 theorem declarations
+Project module DFA.ShortSpan: 7 theorem declarations
+Project module DFA.OrbitTests: 18 theorem declarations
+Project module DFA.OrbitRecords: 9 theorem declarations
+Project module DFA.UpdateOrder: 9 theorem declarations
+Project module DFA.MatrixSize: 23 theorem declarations
+Project module DFA.MatrixSpan: 17 theorem declarations
+Project module DFA.MatrixUnits: 6 theorem declarations
+Project module DFA.ProjectiveLift: 11 theorem declarations
+Project module DFA.ShortMatrix: 1 theorem declarations
+Project module DFA.VisibleValues: 15 theorem declarations
+Project module DFA.FirstTrial: 7 theorem declarations
+Project module DFA.FieldCircuit: 21 theorem declarations
+Project module DFA.MatrixCircuit: 17 theorem declarations
+Project module DFA.BooleanReader: 10 theorem declarations
+Project module DFA.OutputValues: 6 theorem declarations
+Project module DFA.ObserveMatrix: 11 theorem declarations
+Project module DFA.ScalarCandidates: 6 theorem declarations
+Project module DFA.CosetWords: 24 theorem declarations
+Project module DFA.Reduction: 27 theorem declarations
+Project module DFA.TwoDirections: 13 theorem declarations
+Project module DFA.ColumnPlan: 16 theorem declarations
+Project module DFA.ColumnSteps: 10 theorem declarations
+Project module DFA.RankOneStep: 13 theorem declarations
+Project module DFA.LinearPivots: 14 theorem declarations
+Project module DFA.FormSpace: 19 theorem declarations
+Project module DFA.FormReflection: 10 theorem declarations
+Project module DFA.FormShear: 12 theorem declarations
+Project module DFA.HyperbolicList: 10 theorem declarations
+Project module DFA.ComparisonList: 7 theorem declarations
+Project module DFA.FormCircuit: 9 theorem declarations
+Project module DFA.FirstColumn: 10 theorem declarations
+Project module DFA.SecondColumn: 9 theorem declarations
+Project module DFA.FormReduction: 17 theorem declarations
+Project module DFA.PairedBlock: 22 theorem declarations
+Project module DFA.BlockForm: 19 theorem declarations
+Project module DFA.BlockLift: 9 theorem declarations
+Project module DFA.CoreGenerators: 14 theorem declarations
+Project module DFA.AxisCycles: 37 theorem declarations
+Project module DFA.OneLine: 3 theorem declarations
+Project module DFA.RootMotion: 21 theorem declarations
+Project module DFA.RootBracket: 16 theorem declarations
+Project module DFA.FormFrame: 25 theorem declarations
+Project module DFA.AxisScaling: 13 theorem declarations
+Project module DFA.RootCenter: 7 theorem declarations
+Project module DFA.RootSpan: 11 theorem declarations
+Project module DFA.RootOrbit: 7 theorem declarations
+Project module DFA.FormGenerators: 4 theorem declarations
+Project module DFA.ElementaryCore: 9 theorem declarations
+Project module DFA.ElementarySteps: 8 theorem declarations
+Project module DFA.LinearGenerators: 9 theorem declarations
+Project module DFA.LinearCenter: 21 theorem declarations
+Project module DFA.LastScalar: 6 theorem declarations
+Project module DFA.HalfModule: 5 theorem declarations
+Project module DFA.DifferenceFlag: 16 theorem declarations
+Project module DFA.SimpleSections: 10 theorem declarations
+Project module DFA.LinearParts: 4 theorem declarations
+Project module DFA.MatrixRow: 9 theorem declarations
+Project module DFA.ReadFactors: 10 theorem declarations
+Project module DFA.PrefixLabels: 10 theorem declarations
+Project module DFA.SelectLift: 10 theorem declarations
+Project module DFA.ReaderDepth: 14 theorem declarations
+Project module DFA.ReaderPrice: 11 theorem declarations
+Project module DFA.ReaderRow: 4 theorem declarations
+Project module DFA.NaturalRows: 18 theorem declarations
+Project module DFA.CentralSection: 6 theorem declarations
+Project module DFA.ScalarSection: 5 theorem declarations
+Project module DFA.DeterminantSection: 18 theorem declarations
+Project module DFA.FixedPairs: 22 theorem declarations
+Project module DFA.ClearingPairs: 9 theorem declarations
+Project module DFA.FormIndex: 3 theorem declarations
+Project module DFA.IsometrySection: 10 theorem declarations
+Project module DFA.PairedOrder: 6 theorem declarations
+Project module DFA.GramRealization: 10 theorem declarations
+Project module DFA.StandardForms: 24 theorem declarations
+Project module DFA.PolarForm: 28 theorem declarations
+Project module DFA.ReducedGeometry: 26 theorem declarations
+Project module DFA.RadicalLift: 9 theorem declarations
+Project module DFA.SplitQuadratic: 10 theorem declarations
+Project module DFA.OrthogonalModel: 11 theorem declarations
+Project module DFA.FieldTransport: 10 theorem declarations
+Project module DFA.FieldCodes: 14 theorem declarations
+Project module DFA.ClassicalTags: 6 theorem declarations
+Project module DFA.ClassicalRegistry: 8 theorem declarations
+Project module DFA.LogPaper: 11 theorem declarations
+Project module DFA.JoinCycles: 6 theorem declarations
+Project module DFA.UniversalBlock: 16 theorem declarations
+Project module DFA.RankExtrema: 13 theorem declarations
+Project module DFA.RankPieces: 16 theorem declarations
+Project module DFA.RankMachine: 15 theorem declarations
+Project module DFA.CoveredRank: 9 theorem declarations
+Project module DFA.RankComparison: 10 theorem declarations
+Project module DFA.RankScale: 16 theorem declarations
+Project module DFA.LogResults: 6 theorem declarations
 Project module DFA: 0 theorem declarations
-Excluded 732 unsafe compiler placeholders outside the logical declarations.
+Excluded 1077 unsafe compiler placeholders outside the logical declarations.
+Selected DFA.Revision.Paper.separation_bound
+Selected DFA.Revision.Paper.extrema
+Selected DFA.Revision.Paper.identity_lengths
+Selected DFA.Revision.Paper.balanced_identities
+Selected DFA.Revision.Paper.permutation_bound
+Selected DFA.Revision.Paper.transformation_bound
+Selected DFA.Revision.Paper.integer_separation
+Selected DFA.Revision.Paper.family_bound
+Selected DFA.Revision.Paper.superpolylog
+Selected DFA.Revision.Paper.rank_uniform
+Selected DFA.Revision.Paper.rank_fraction
+Selected DFA.Revision.Paper.tips
+Selected DFA.Revision.Paper.transitive_diameter
+Selected DFA.Revision.Paper.alternating_diameter
+Selected DFA.Revision.permutation_iff
+Selected DFA.Revision.transformation_iff
+Selected DFA.Revision.permutation_minimum
+Selected DFA.Revision.transformation_minimum
+Selected DFA.Revision.balanced_permutation
+Selected DFA.Revision.length_comparison
+Selected DFA.Revision.transfer
+Selected DFA.Revision.invert
+Selected DFA.Revision.Inverted.real_bound
+Selected DFA.balanced
+Selected DFA.law_iff_automata
+Selected DFA.Search.price_automata
+Selected DFA.Search.pair_valid
+Selected DFA.Search.bounds
+Selected DFA.Revision.Rank.comparison
+Selected DFA.Revision.Rank.endpoint
+Selected DFA.Revision.Rank.upto_rank
+Selected DFA.Revision.Rank.ordinary_eq
+Selected DFA.Revision.Rank.upper
+Selected DFA.Revision.Rank.image
+Selected DFA.Revision.Rank.code
+Selected DFA.Revision.Rank.uniform
+Selected DFA.Revision.Tour.block
+Selected DFA.Verification.Tables.blocks
+Selected DFA.Verification.Tables.numbers
+Selected DFA.Verification.Coverage.standard
+Selected DFA.Revision.Composition.linear_length
+Selected DFA.Revision.Composition.primitive_series
+Selected DFA.DiameterProof.Packing.one_good
+Selected DFA.DiameterProof.Packing.many_small_factors
+Selected DFA.DiameterProof.Packing.chosen_chart
+Selected DFA.DiameterProof.Packing.descend
+Selected DFA.DiameterProof.Packing.Phase.batch
+Selected DFA.DiameterProof.Packing.Phase.advance_threshold
+Selected DFA.DiameterProof.Packing.from_local
+Selected DFA.DiameterProof.Packing.worst_bound
+Selected DFA.DiameterProof.Packing.alternating
+Selected DFA.DiameterProof.Packing.connected
+Selected DFA.Revision.Series.Rapid.permutations
+Selected DFA.Revision.Series.cheap_quotient
+Selected DFA.Revision.Series.diameter
+Selected DFA.Revision.Solvable.length
+Selected DFA.CommWidth.commutator_diameter
+Selected DFA.ClassWalk.gap
+Selected DFA.ClassWalk.all_classes
+Selected DFA.Averaging.uniform_bound
+Selected DFA.Averaging.stable
+Selected DFA.Averaging.regular_diameter
+Selected DFA.Averaging.switch
+Selected DFA.Averaging.universal
+Selected DFA.Averaging.gate_charge
+Selected DFA.Splitting.Resilient.tree
+Selected DFA.Deep.gates
+Selected DFA.Deep.signed_requests
+Selected DFA.Deep.full_rows
+Selected DFA.Deep.solve_tree
+Selected DFA.Deep.root_tape
+Selected DFA.Deep.deep_tape
+Selected DFA.Deep.bounded_round
+Selected DFA.Revision.MatrixGroup.compress
+Selected DFA.Revision.MatrixGroup.Geometry.Frame.generated
+Selected DFA.Revision.MatrixGroup.Geometry.Frame.quotient
+Selected DFA.Revision.MatrixGroup.rows
+Selected DFA.Revision.Orbit.mixed_law
+Selected DFA.Revision.Orbit.model
+Selected DFA.Revision.ClassicalData.Quad.Cut.onto
+Selected DFA.Revision.ClassicalData.tag_unique
+Selected DFA.Revision.High.cover
+Selected DFA.Revision.High.comparison
+Selected DFA.Revision.High.shorter
+Selected DFA.Revision.Schedule.primitive
+Selected DFA.Revision.Schedule.all_actions
+Selected DFA.Revision.natural_seeds
+Selected DFA.Revision.natural_rows
+Selected DFA.Revision.diameter_price
+Selected DFA.Revision.law
+Selected DFA.Revision.total_price
+Selected DFA.Revision.from_high
 Selected DFA.DiameterProof.Cubic.short_section
 Selected DFA.DiameterProof.Cubic.Chain.chart
 Selected DFA.DiameterProof.Cubic.station_large
@@ -908,6 +2014,98 @@ Selected DFA.Verification.OrderCoverage.orders
 Selected DFA.Verification.scaled_input
 Selected DFA.SharpInput.witnesses
 All project declarations axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.Paper.separation_bound axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.Paper.extrema axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.Paper.identity_lengths axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.Paper.balanced_identities axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.Paper.permutation_bound axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.Paper.transformation_bound axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.Paper.integer_separation axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.Paper.family_bound axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.Paper.superpolylog axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.Paper.rank_uniform axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.Paper.rank_fraction axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.Paper.tips axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.Paper.transitive_diameter axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.Paper.alternating_diameter axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.permutation_iff axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.transformation_iff axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.permutation_minimum axiom dependencies: #[Quot.sound, propext, Classical.choice]
+Theorem DFA.Revision.transformation_minimum axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.balanced_permutation axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.length_comparison axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.transfer axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.invert axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.Inverted.real_bound axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.balanced axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.law_iff_automata axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Search.price_automata axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Search.pair_valid axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Search.bounds axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.Rank.comparison axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.Rank.endpoint axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.Rank.upto_rank axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.Rank.ordinary_eq axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.Rank.upper axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.Rank.image axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.Rank.code axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.Rank.uniform axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.Tour.block axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Verification.Tables.blocks axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Verification.Tables.numbers axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Verification.Coverage.standard axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.Composition.linear_length axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.Composition.primitive_series axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.DiameterProof.Packing.one_good axiom dependencies: #[Quot.sound, propext, Classical.choice]
+Theorem DFA.DiameterProof.Packing.many_small_factors axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.DiameterProof.Packing.chosen_chart axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.DiameterProof.Packing.descend axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.DiameterProof.Packing.Phase.batch axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.DiameterProof.Packing.Phase.advance_threshold axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.DiameterProof.Packing.from_local axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.DiameterProof.Packing.worst_bound axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.DiameterProof.Packing.alternating axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.DiameterProof.Packing.connected axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.Series.Rapid.permutations axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.Series.cheap_quotient axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.Series.diameter axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.Solvable.length axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.CommWidth.commutator_diameter axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.ClassWalk.gap axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.ClassWalk.all_classes axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Averaging.uniform_bound axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Averaging.stable axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Averaging.regular_diameter axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Averaging.switch axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Averaging.universal axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Averaging.gate_charge axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Splitting.Resilient.tree axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Deep.gates axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Deep.signed_requests axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Deep.full_rows axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Deep.solve_tree axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Deep.root_tape axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Deep.deep_tape axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Deep.bounded_round axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.MatrixGroup.compress axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.MatrixGroup.Geometry.Frame.generated axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.MatrixGroup.Geometry.Frame.quotient axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.MatrixGroup.rows axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.Orbit.mixed_law axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.Orbit.model axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.ClassicalData.Quad.Cut.onto axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.ClassicalData.tag_unique axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.High.cover axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.High.comparison axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.High.shorter axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.Schedule.primitive axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.Schedule.all_actions axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.natural_seeds axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.natural_rows axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.diameter_price axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.law axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.total_price axiom dependencies: #[propext, Quot.sound, Classical.choice]
+Theorem DFA.Revision.from_high axiom dependencies: #[propext, Quot.sound, Classical.choice]
 Theorem DFA.DiameterProof.Cubic.short_section axiom dependencies: #[propext, Quot.sound, Classical.choice]
 Theorem DFA.DiameterProof.Cubic.Chain.chart axiom dependencies: #[propext, Quot.sound, Classical.choice]
 Theorem DFA.DiameterProof.Cubic.station_large axiom dependencies: #[propext, Quot.sound, Classical.choice]
@@ -970,7 +2168,22 @@ Theorem DFA.Assembly.direct_cost axiom dependencies: #[propext, Quot.sound, Clas
 Theorem DFA.Verification.OrderCoverage.orders axiom dependencies: #[propext, Quot.sound, Classical.choice]
 Theorem DFA.Verification.scaled_input axiom dependencies: #[propext, Quot.sound, Classical.choice]
 Theorem DFA.SharpInput.witnesses axiom dependencies: #[propext, Quot.sound, Classical.choice]
-Included 7443 project declarations.
-Replaying 36635 declarations beyond Init.Prelude
-Kernel replay accepted all 5277 theorem declarations in 160 project modules.
+Dependency check passed for the state lower bound
+  Required [DFA.Verification.Tables, DFA.Revision.Composition.primitive_series, DFA.Averaging.gate_charge, DFA.Revision.ClassicalData.registry, DFA.Revision.Paper.permutation_bound, DFA.pair_shortest_transfer]
+  Excluded [DFA.Cubic.Inputs, DFA.Linear.TwoClasses, DFA.Linear.universal_gate, DFA.Descent.PrimitiveLength]
+Dependency check passed for all revision 2 conclusions
+  Required [DFA.Revision.Paper.rank_uniform, DFA.Revision.Paper.transitive_diameter]
+  Excluded [DFA.Cubic.Inputs, DFA.Linear.TwoClasses, DFA.Linear.universal_gate, DFA.Descent.PrimitiveLength]
+Dependency check passed for diameter
+  Required [DFA.Verification.Coverage, DFA.Revision.Composition.primitive_series]
+  Excluded [DFA.Verification.Tables, DFA.Verification.OrderCoverage, DFA.Cubic.Inputs, DFA.Linear.TwoClasses, DFA.Linear.universal_gate, DFA.Descent.PrimitiveLength]
+Dependency check passed for finite rank comparison
+  Required [DFA.Revision.Tour.block, DFA.Revision.Rank.image]
+  Excluded [DFA.Cubic.Inputs, DFA.Linear.TwoClasses, DFA.Linear.universal_gate, DFA.Descent.PrimitiveLength, DFA.Verification.Tables, DFA.Verification.OrderCoverage, DFA.Verification.Coverage, DFA.Reference.Kohl, DFA.Descent.CoarseLength]
+Dependency check passed for finite identity comparison
+  Required [DFA.pair_shortest_transfer]
+  Excluded [DFA.Cubic.Inputs, DFA.Linear.TwoClasses, DFA.Linear.universal_gate, DFA.Descent.PrimitiveLength, DFA.Verification.Tables, DFA.Verification.OrderCoverage, DFA.Verification.Coverage, DFA.Reference.Kohl, DFA.Descent.CoarseLength]
+Included 11712 project declarations.
+Replaying 63068 declarations beyond Init.Prelude
+Kernel replay accepted all 8295 theorem declarations in 385 project modules.
 Clean build and kernel replay passed.

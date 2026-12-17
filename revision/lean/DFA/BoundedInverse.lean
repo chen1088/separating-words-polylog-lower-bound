@@ -198,7 +198,7 @@ lemma Context.probe (ctx : Context A r c) :
     obtain ⟨x,h⟩ := ctx.all j.1 (Set.mem_univ g)
     exact ⟨(x,false),h⟩
 
-theorem Context.recover [Fact Linear.TwoClasses] (ctx : Context A r c) :
+theorem Context.recover (ctx : Context A r c) :
     Cheap (dual A (copy G) (argument G)) r (readCost c) (argument G) := by
   apply ctx.probe.read ctx.width (y:=fun x => copy G (A x))
   · intro j g _
@@ -225,7 +225,7 @@ lemma Kills.reduce {H : Type} [Group H] {m : ℕ} (kill : Kills H m)
 
 def clockSpan (r c : ℕ) := allowance r (readCost c)*2^r*2^r
 
-theorem Context.on_guess [Fact Linear.TwoClasses] (ctx : Context A r c) (j : Guess r) :
+theorem Context.on_guess (ctx : Context A r c) (j : Guess r) :
     ∃ w : ℕ → ∀ i, G i, (∀ l, Cost (Set.range A) 1 (w l)) ∧
       ∀ i, Kills (G i) (multiple j) → ∀ g : G i,
         Mixed.evaluate g (fun l => w l i) (clockSpan r c+1)=1 := by
@@ -261,7 +261,7 @@ open Inverting
 
 def coeffFee (c : ℕ) := 1+(2+charge c (c+3))
 
-theorem Context.recipe [Fact Linear.TwoClasses] (ctx : Context A r c) :
+theorem Context.recipe (ctx : Context A r c) :
     ∃ C : Recipe X, (∀ j, (C j).length≤allowance r (coeffFee c)) ∧
       ∀ i, Valid (atInput A i) C (clockSpan r c) := by
   obtain ⟨m,ok,sh⟩ := ctx.exponent
@@ -367,7 +367,7 @@ variable [∀ i, Group (G i)] [∀ i, IsSimpleGroup (G i)] [Fintype X]
 
 /-- Merge one positive trial per possible order. A trial word repeats the whole
 dictionary, so cutting its first traversal supplies all inverses at once. -/
-theorem open_inverse [Fact Linear.TwoClasses] [Nonempty X] (x : ∀ i, X → G i)
+theorem open_inverse [Nonempty X] (x : ∀ i, X → G i)
     (gen : ∀ i, Subgroup.closure (Set.range (x i))=⊤)
     (small : Upper r c (Fintype.card X)) (size : ∀ i, Fintype.card (G i)≤2^r)
     (nonab : ∀ i, Nonabelian (G i)) (orders : FewOrders G u) :

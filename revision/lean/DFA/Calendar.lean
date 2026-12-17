@@ -138,7 +138,7 @@ def segmentFee (a r t n : ℕ) :=
 def roundFee (a r t : ℕ) := segmentFee a r t (height r+1)
 def runFee (a r n : ℕ) := ∑ t ∈ range n, roundFee a r t
 
-theorem direct_through [Fact Linear.TwoClasses] [Fact OrderList] (out : OuterBound)
+theorem direct_through [Fact OrderList] (out : OuterBound)
     (diam : CubeBound a) (t : ℕ) (C : State r) (le : n≤height r+1) :
     Achieve C (segmentFee a r t n) (Through r t n) := by
   induction n with
@@ -167,13 +167,13 @@ theorem direct_through [Fact Linear.TwoClasses] [Fact OrderList] (out : OuterBou
     have ne : j≠i := by rintro rfl; exact h hj
     exact ready.level _ (by omega) hj
 
-theorem direct_round [Fact Linear.TwoClasses] [Fact OrderList] (out : OuterBound)
+theorem direct_round [Fact OrderList] (out : OuterBound)
     (diam : CubeBound a) (t : ℕ) (C : State r) :
     Achieve C (roundFee a r t) (Descent.Stage r t) :=
   (direct_through out diam t C le_rfl).implies
     (fun _ _ chain p => ⟨chain,p.ab,fun i hi => p.level i (Nat.lt_succ_of_le hi)⟩)
 
-theorem direct_stage [Fact Linear.TwoClasses] [Fact OrderList] (out : OuterBound)
+theorem direct_stage [Fact OrderList] (out : OuterBound)
     (diam : CubeBound a) (t : ℕ) (C : State r) :
     Achieve C (2*roundFee a r t) (StrongStage r t) := by
   have b : fee r 0 ≤ roundFee a r t := Nat.le_add_right _ _
@@ -183,7 +183,7 @@ theorem direct_stage [Fact Linear.TwoClasses] [Fact OrderList] (out : OuterBound
   exact ⟨⟨old.trans le,fun S _ => (level.ab S).earlier old le.le,
     fun i hi p => (level.level i hi p).earlier old le.le⟩,sol.later le.le⟩
 
-theorem direct_calendar [Fact Linear.TwoClasses] [Fact OrderList] (out : OuterBound)
+theorem direct_calendar [Fact OrderList] (out : OuterBound)
     (diam : CubeBound a) (r : ℕ) :
     ∃ W : ℕ → State r, (∀ n, (W n).len≤2^(2*runFee a r n)) ∧
       ∀ z : Tests r, StrongCalendar r (fun n => (W n).diff z) := by

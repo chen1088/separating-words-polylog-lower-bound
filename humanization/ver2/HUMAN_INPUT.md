@@ -41,11 +41,19 @@ The [Lean proof](../../revision/lean/README.md), [group inputs](../../revision/l
 
 **Human input, December 17.** Chen Xu asked whether the lower bound could be strengthened, requested that daily updates stay within revision 2, and asked to publish the update and pause the investigation. He specified that each update should replace the previous revision 2 manuscript at the same paths.
 
-**What changed.** The [revised manuscript](../../revision/superpolylogarithmic_lower_bound.tex) adds a factor of $(\log\log n)^{1/3}$ in the exponent. Codex developed the arguments using products of alternating quotients, period changes and positive mixed identities for classical groups. The [root PDF](../../superpolylogarithmic_lower_bound_revised.pdf) now points readers to this draft. The existing review copy, its comments and the Lean project remain attached to the earlier cube-root proof. The new mathematical claims await independent review and formal verification.
+**What changed.** The [revised manuscript](../../revision/superpolylogarithmic_lower_bound.tex) adds a factor of $(\log\log n)^{1/3}$ in the exponent. Codex developed the arguments using products of alternating quotients, period changes and positive mixed identities for classical groups. The [root PDF](../../superpolylogarithmic_lower_bound_revised.pdf) now points readers to this draft. At the time of that update the review copy and the Lean project still covered the earlier cube-root proof.
+
+### H6. Update the Lean proof of revision 2
+
+**Human input, December 17.** Chen Xu requested that the Lean project also be brought up to date with the stronger result in revision 2.
+
+**Implementation.** Codex added [the stronger state and identity bounds](../../revision/lean/DFA/LogPaper.lean) under the explicit [finite simple group data](../../revision/lean/AXIOMS.md). The [finite rank comparisons](../../revision/lean/DFA/RankComparison.lean) require no such input. The formal argument proves a weaker primitive composition length estimate sufficient for these bounds and uses finite averages for the simultaneous tests. The [proof guide](../../revision/lean/PROOF.md) describes the differences from the paper.
+
+The [revision 2 project](../../revision/lean/README.md) and its [verification transcript](../../revision/lean/verification.txt) remain at the same paths. The review copy and its annotations retain their earlier numbering. The new statements use the numbering of the [revised article](../../revision/pdf/superpolylogarithmic_lower_bound.pdf).
 
 ## Review status
 
-The automated tests check the formal implications, small examples, article links and reader behavior. No independent human sign-off on the cube-root proof is recorded. Particular points for a human review are the translation of the classification tables, the quantifiers in the simultaneous constructions and the cost at each level of the period tree.
+The automated checks cover the formal implications, finite examples and source links. Independent human verification of the paper and its classification input remains open. The record above attributes the request for formalization to Chen Xu and the implementation to Codex.
 
 ## Adding a review entry
 

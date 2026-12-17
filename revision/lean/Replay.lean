@@ -10,7 +10,99 @@ by the construction.
 open Lean
 
 def roots : List Name :=
-  [`DFA.DiameterProof.Cubic.short_section,
+  [`DFA.Revision.Paper.separation_bound,
+   `DFA.Revision.Paper.extrema,
+   `DFA.Revision.Paper.identity_lengths,
+   `DFA.Revision.Paper.balanced_identities,
+   `DFA.Revision.Paper.permutation_bound,
+   `DFA.Revision.Paper.transformation_bound,
+   `DFA.Revision.Paper.integer_separation,
+   `DFA.Revision.Paper.family_bound,
+   `DFA.Revision.Paper.superpolylog,
+   `DFA.Revision.Paper.rank_uniform,
+   `DFA.Revision.Paper.rank_fraction,
+   `DFA.Revision.Paper.tips,
+   `DFA.Revision.Paper.transitive_diameter,
+   `DFA.Revision.Paper.alternating_diameter,
+   `DFA.Revision.permutation_iff,
+   `DFA.Revision.transformation_iff,
+   `DFA.Revision.permutation_minimum,
+   `DFA.Revision.transformation_minimum,
+   `DFA.Revision.balanced_permutation,
+   `DFA.Revision.length_comparison,
+   `DFA.Revision.transfer,
+   `DFA.Revision.invert,
+   `DFA.Revision.Inverted.real_bound,
+   `DFA.balanced,
+   `DFA.law_iff_automata,
+   `DFA.Search.price_automata,
+   `DFA.Search.pair_valid,
+   `DFA.Search.bounds,
+   `DFA.Revision.Rank.comparison,
+   `DFA.Revision.Rank.endpoint,
+   `DFA.Revision.Rank.upto_rank,
+   `DFA.Revision.Rank.ordinary_eq,
+   `DFA.Revision.Rank.upper,
+   `DFA.Revision.Rank.image,
+   `DFA.Revision.Rank.code,
+   `DFA.Revision.Rank.uniform,
+   `DFA.Revision.Tour.block,
+   `DFA.Verification.Tables.blocks,
+   `DFA.Verification.Tables.numbers,
+   `DFA.Verification.Coverage.standard,
+   `DFA.Revision.Composition.linear_length,
+   `DFA.Revision.Composition.primitive_series,
+   `DFA.DiameterProof.Packing.one_good,
+   `DFA.DiameterProof.Packing.many_small_factors,
+   `DFA.DiameterProof.Packing.chosen_chart,
+   `DFA.DiameterProof.Packing.descend,
+   `DFA.DiameterProof.Packing.Phase.batch,
+   `DFA.DiameterProof.Packing.Phase.advance_threshold,
+   `DFA.DiameterProof.Packing.from_local,
+   `DFA.DiameterProof.Packing.worst_bound,
+   `DFA.DiameterProof.Packing.alternating,
+   `DFA.DiameterProof.Packing.connected,
+   `DFA.Revision.Series.Rapid.permutations,
+   `DFA.Revision.Series.cheap_quotient,
+   `DFA.Revision.Series.diameter,
+   `DFA.Revision.Solvable.length,
+   `DFA.CommWidth.commutator_diameter,
+   `DFA.ClassWalk.gap,
+   `DFA.ClassWalk.all_classes,
+   `DFA.Averaging.uniform_bound,
+   `DFA.Averaging.stable,
+   `DFA.Averaging.regular_diameter,
+   `DFA.Averaging.switch,
+   `DFA.Averaging.universal,
+   `DFA.Averaging.gate_charge,
+   `DFA.Splitting.Resilient.tree,
+   `DFA.Deep.gates,
+   `DFA.Deep.signed_requests,
+   `DFA.Deep.full_rows,
+   `DFA.Deep.solve_tree,
+   `DFA.Deep.root_tape,
+   `DFA.Deep.deep_tape,
+   `DFA.Deep.bounded_round,
+   `DFA.Revision.MatrixGroup.compress,
+   `DFA.Revision.MatrixGroup.Geometry.Frame.generated,
+   `DFA.Revision.MatrixGroup.Geometry.Frame.quotient,
+   `DFA.Revision.MatrixGroup.rows,
+   `DFA.Revision.Orbit.mixed_law,
+   `DFA.Revision.Orbit.model,
+   `DFA.Revision.ClassicalData.Quad.Cut.onto,
+   `DFA.Revision.ClassicalData.tag_unique,
+   `DFA.Revision.High.cover,
+   `DFA.Revision.High.comparison,
+   `DFA.Revision.High.shorter,
+   `DFA.Revision.Schedule.primitive,
+   `DFA.Revision.Schedule.all_actions,
+   `DFA.Revision.natural_seeds,
+   `DFA.Revision.natural_rows,
+   `DFA.Revision.diameter_price,
+   `DFA.Revision.law,
+   `DFA.Revision.total_price,
+   `DFA.Revision.from_high,
+   `DFA.DiameterProof.Cubic.short_section,
    `DFA.DiameterProof.Cubic.Chain.chart,
    `DFA.DiameterProof.Cubic.station_large,
    `DFA.DiameterProof.Cubic.orbit_lift,
@@ -99,6 +191,47 @@ partial def gather (src pre : Environment) (n : Name) : StateT Decls IO Unit := 
   if let .inductInfo info := ci then
     for d in info.all do gather src pre d
 
+/-- Check mathematical dependencies separately from foundational axioms.
+Every required or excluded name is first checked for existence. -/
+def checkProof (src pre : Environment) (label : String)
+    (start required excluded : List Name) : IO Unit := do
+  for n in start ++ required ++ excluded do
+    unless src.contains n do throw (IO.userError s!"Unknown audit name {n}")
+  let work : StateT Decls IO Unit := do
+    for n in start do gather src pre n
+  let (_, used) ← work.run {}
+  for n in required do
+    unless used.contains n do throw (IO.userError s!"Missing dependency {n} in {label}")
+  for n in excluded do
+    if used.contains n then throw (IO.userError s!"Unexpected dependency {n} in {label}")
+  IO.println s!"Dependency check passed for {label}"
+  IO.println s!"  Required {required}"
+  IO.println s!"  Excluded {excluded}"
+
+def checkBoundaries (src pre : Environment) : IO Unit := do
+  let legacy := [`DFA.Cubic.Inputs, `DFA.Linear.TwoClasses,
+    `DFA.Linear.universal_gate, `DFA.Descent.PrimitiveLength]
+  let classification := [`DFA.Verification.Tables, `DFA.Verification.OrderCoverage,
+    `DFA.Verification.Coverage, `DFA.Reference.Kohl, `DFA.Descent.CoarseLength]
+  checkProof src pre "the state lower bound" [`DFA.Revision.Paper.separation_bound]
+    [`DFA.Verification.Tables, `DFA.Revision.Composition.primitive_series,
+     `DFA.Averaging.gate_charge, `DFA.Revision.ClassicalData.registry,
+     `DFA.Revision.Paper.permutation_bound, `DFA.pair_shortest_transfer] legacy
+  checkProof src pre "all revision 2 conclusions"
+    (roots.filter fun n => (`DFA.Revision.Paper).isPrefixOf n)
+    [`DFA.Revision.Paper.rank_uniform, `DFA.Revision.Paper.transitive_diameter] legacy
+  checkProof src pre "diameter"
+    [`DFA.Revision.Paper.alternating_diameter, `DFA.Revision.Paper.transitive_diameter]
+    [`DFA.Verification.Coverage, `DFA.Revision.Composition.primitive_series]
+    (`DFA.Verification.Tables :: `DFA.Verification.OrderCoverage :: legacy)
+  checkProof src pre "finite rank comparison"
+    [`DFA.Revision.Rank.comparison, `DFA.Revision.Rank.endpoint, `DFA.Revision.Rank.upto_rank]
+    [`DFA.Revision.Tour.block, `DFA.Revision.Rank.image] (legacy ++ classification)
+  checkProof src pre "finite identity comparison"
+    [`DFA.Revision.length_comparison, `DFA.Revision.permutation_minimum,
+     `DFA.Revision.transformation_minimum, `DFA.Revision.balanced_permutation, `DFA.balanced]
+    [`DFA.pair_shortest_transfer] (legacy ++ classification)
+
 def main : IO Unit := do
   initSearchPath (← findSysroot)
   let src ← importModules #[{module := `DFA}] {}
@@ -146,6 +279,7 @@ def main : IO Unit := do
   inspect src "All project declarations" logical.toList
   for n in roots do
     inspect src s!"Theorem {n}" [n]
+  checkBoundaries src pre
   let gatherAll : StateT Decls IO Unit := do
     for n in logical do gather src pre n
   let (_, declarations) ← gatherAll.run {}

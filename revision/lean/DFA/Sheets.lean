@@ -48,7 +48,7 @@ variable {D} {r N M P p a d : ℕ} {H S L : Finset ℕ} {F : ℕ → ℕ} {V : D
 theorem Known.mono (path : D.Known a V) (le : a≤d) : D.Known d V :=
   fun t => (path t).mono le
 
-theorem left_tasks [Fact Linear.TwoClasses] (ok : D.Ready r N P) (f : Fork r H S L F)
+theorem left_tasks (ok : D.Ready r N P) (f : Fork r H S L F)
     (path : D.Known a V) (p M l : ℕ) :
     ∃ (A : D.Goal) (B : ℕ → D.Goal), D.Known (a+12) A ∧ (∀ j, D.Known (a+12) (B j)) ∧
       ∀ t, D.h t ∈ S → (D.band t).Left (V t) (A t) (fun j => B j t) F p M N l P := by
@@ -63,7 +63,7 @@ theorem left_tasks [Fact Linear.TwoClasses] (ok : D.Ready r N P) (f : Fork r H S
   choose A B x y u using each
   exact ⟨A,fun j t => B t j,x,fun j t => y t j,u⟩
 
-theorem right_tasks [Fact Linear.TwoClasses] (ok : D.Ready r N P) (f : Fork r H S L F)
+theorem right_tasks (ok : D.Ready r N P) (f : Fork r H S L F)
     (path : D.Known a V) (cop : ∀ h, 0<h → h≤2^r → h.Coprime p) (l : ℕ) :
     ∃ Q : ℕ → D.Goal, (∀ j, D.Known (a+12) (Q j)) ∧
       ∀ t, D.h t ∈ L → (D.band t).Right (V t) (fun j => Q j t) F p N l P := by
@@ -122,7 +122,7 @@ theorem solves_le {w : Tape X} (fit : w.length≤M) (hw : D.Delivers H V w) : D.
 
 def charge (r k u : ℕ) := Splitting.width r k+2*r+10+u
 
-theorem merge [Fact Linear.TwoClasses] (ok : D.Ready r N P) (f : Fork r H S L F)
+theorem merge (ok : D.Ready r N P) (f : Fork r H S L F)
     (few : N≤2^k) (small : P≤2^u) (pos : 0<M) (path : D.Known a V)
     (first : ∀ A, D.Known (a+12) A → D.Solves S A M)
     (second : ∀ Q, D.Known (a+12) Q → D.Solves L Q M) :
@@ -151,7 +151,7 @@ variable {l R B : ℕ}
 def Leaves (D : Sheet X T b c) (r a l : ℕ) :=
   ∀ S, Leaf r S → ∀ V, D.Known a V → D.Solves S V (2^l)
 
-theorem assemble [Fact Linear.TwoClasses] (tree : Tree r H d) (ok : D.Ready r N P)
+theorem assemble (tree : Tree r H d) (ok : D.Ready r N P)
     (few : N≤2^k) (small : P≤2^u) (leaves : D.Leaves r a l) :
     ∀ i, i+12*d≤a → ∀ V, D.Known i V → D.Solves H V (2^(l+charge r k u*d)) := by
   induction tree with
@@ -176,7 +176,7 @@ lemma ready_prime (D : Sheet X T b c) (le : r≤b) (small : ∀ t, D.h t ≤ 2^r
     fun t => pulse_price le (D.band t).per (D.band t).small _,
     fun t => (row_price (D.band t).per (D.band t).small _).trans room⟩
 
-theorem one_mask [Fact Linear.TwoClasses] (le : r≤b) (pos : 0<R) (upper : R≤2^r) (cut : 64*(r+1)≤B)
+theorem one_mask (le : r≤b) (pos : 0<R) (upper : R≤2^r) (cut : 64*(r+1)≤B)
     (valid : ∀ t, D.h t ∈ candidates R B) (request : D.Known a W)
     (leaves : D.Leaves r (budgets r a) l) :
     ∃ w : Tape X, w.length=2^(l+splitCost r b c) ∧ D.output w=W := by

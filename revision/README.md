@@ -18,7 +18,7 @@ states for some absolute $c>0$. Theorem 1.2 bounds the log length of positive id
 * **Sections 11–14** turn the group calculations into positive binary words, sum the costs and pass to arbitrary maps.
 * **Section 15** compares the rank forced by every word of length at most $d$ with ordinary separation at lengths of order $n/2^d$.
 
-**Proof status.** Codex developed the new arguments and wrote this research draft. Independent review of the new proof and its use of the group theory inputs remains open. The Lean project and finite tests below apply to the earlier estimate. The logarithmic improvement and the two-sided rank comparison have no accompanying Lean verification yet.
+**Proof status.** Codex developed the new arguments, wrote this research draft and formalized the main results in [Lean](lean/README.md). The [state lower bound](lean/DFA/LogPaper.lean#L50), the [asymptotic identities](lean/DFA/LogPaper.lean#L31), and the [uniform rank bound](lean/DFA/LogResults.lean#L38) take the classification data in [`DFA.Verification.Tables`](lean/AXIOMS.md) as an explicit hypothesis. The [diameter theorem](lean/DFA/LogDiameter.lean#L75) uses the weaker `Coverage` obtained from that hypothesis. The [finite rank comparison](lean/DFA/RankComparison.lean#L71) and the [finite transfer](lean/DFA/IdentityDegrees.lean#L66) need no group input. The mathematical argument and the translation of the group data still require independent review.
 
 To compile the revised paper, run the following from this directory.
 
@@ -28,6 +28,8 @@ latexmk -pdf -halt-on-error -outdir=pdf superpolylogarithmic_lower_bound.tex
 
 ## Verification scope
 
-The [Lean project](lean/README.md), [transcript](lean/verification.txt), [finite tests](verification/README.md) and [annotated reader](../humanization/ver2/README.md) refer to the [earlier proof in Git history](https://github.com/chen1088/separating-words-polylog-lower-bound/blob/f29c728083704e09fe9341cb9a03ec391f8c997c/revision/superpolylogarithmic_lower_bound.tex). Its formal statement takes [three group-theoretic results](lean/AXIOMS.md) as hypotheses.
+The [formal proof guide](lean/PROOF.md) connects the current statements to their Lean declarations and tracks the losses in the exponent. Several intermediate arguments differ. Lean proves a primitive group length estimate and constructs simultaneous tests by finite averaging, removing two inputs used in the earlier formalization.
 
-Run `python3 lean/verify.py` to check that the transcript matches the proof sources. The [build guide](lean/README.md#reproduce-the-verification) explains how to repeat the kernel check.
+Run `python3 lean/verify.py` to check the [transcript](lean/verification.txt) against the sources. The [build guide](lean/README.md#reproduce-the-verification) explains how to repeat the kernel replay. The [finite tests](verification/README.md) include independent checks of the rank constructions and comparisons of group data with GAP.
+
+The [annotated reader](../humanization/ver2/README.md) keeps the numbering and comments for the [earlier cube-root paper](https://github.com/chen1088/separating-words-polylog-lower-bound/blob/f29c728083704e09fe9341cb9a03ec391f8c997c/revision/superpolylogarithmic_lower_bound.tex). Its [declaration index](lean/README.md#guide-to-the-proof) remains available.

@@ -35,7 +35,7 @@ variable [∀ i, IsSimpleGroup (G i)]
 
 def inverseBound (b u : ℕ) := allowance b (inversion 7*(u+1))
 
-lemma entry_inverse [Fact Linear.TwoClasses] {u : ℕ} (orders : FewOrders G u) (z : D.Values c) :
+lemma entry_inverse {u : ℕ} (orders : FewOrders G u) (z : D.Values c) :
     ∃ m ≤ inverseBound b u, ∃ P, Fixed P m ∧ Correct (up (D.entry c) z) P := by
   let a := atInput (up (D.entry c) z)
   have full (p) : Full (a p) := by
@@ -93,7 +93,7 @@ theorem point_block (fit : viewSize R≤l) (w : List (Lifted X (viewSize R)))
   simp only [D.up_entry c]
   rfl
 
-theorem flat [Fact Linear.TwoClasses] {u : ℕ} (orders : FewOrders G u) (fit : viewSize R≤l) (common : ∀ h∈S, h ∣ l)
+theorem flat {u : ℕ} (orders : FewOrders G u) (fit : viewSize R≤l) (common : ∀ h∈S, h ∣ l)
     {W : (D.sheet c).Goal} (known : (D.sheet c).Known a W) (pos : 0<a)
     (large : Physical.budget (allowance b (requested a)) (inverseBound b u)≤n) :
     (D.sheet c).Solves S W (l*n) := by

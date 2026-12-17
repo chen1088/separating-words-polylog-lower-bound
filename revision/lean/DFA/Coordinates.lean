@@ -80,11 +80,11 @@ variable {I X Y : Type} {G : I → Type} [∀ i, Group (G i)]
   [∀ i, Fintype (G i)] [∀ i, IsSimpleGroup (G i)] [Fintype X] [Fintype Y]
   {A : X → ∀ i, G i} {r a b c d t : ℕ} {u v z : ∀ i, G i} {P : I → Prop}
 
-lemma Context.fire [Fact Linear.TwoClasses] (ctx : Context A r c) (h : Cheap A r a u) (g : Shallow A r a d P) :
+lemma Context.fire (ctx : Context A r c) (h : Cheap A r a u) (g : Shallow A r a d P) :
     Cheap A r (a+charge c d) (granted P u) :=
   ctx.gate (fee r a) le_rfl h.cost g
 
-lemma Context.branch [Fact Linear.TwoClasses] (ctx : Context A r c) (s : Upper r b (Fintype.card Y))
+lemma Context.branch (ctx : Context A r c) (s : Upper r b (Fintype.card Y))
     (pick : I → Y) (f : Y → ∀ i, G i)
     (p : ∀ y, Shallow A r a d (fun i => pick i=y)) (l : ∀ y, Cheap A r a (f y))
     (ok : ∀ i, f (pick i) i=z i) :
@@ -111,7 +111,7 @@ lemma shallow_pick {f : Y → I → Prop} (s : Upper r b (Fintype.card Y))
 
 def firstFee (a b c d : ℕ) := b+(a+charge c (d+b+2))
 
-theorem Context.first [Fact Linear.TwoClasses] (ctx : Context A r c) (s : Upper r b (Fintype.card Y))
+theorem Context.first (ctx : Context A r c) (s : Upper r b (Fintype.card Y))
     (f : Y → ∀ i, G i) (test : Y → I → Prop)
     (p : ∀ y, Shallow A r a d (test y)) (l : ∀ y, Cheap A r a (f y))
     (cover : ∀ i, ∃ y, test y i) (ok : ∀ y i, test y i → f y i=z i) :

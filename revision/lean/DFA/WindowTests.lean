@@ -287,7 +287,7 @@ lemma immediate (k : Fin u.val) (x : X) :
 
 variable [∀ i, IsSimpleGroup (G i)]
 
-lemma projected_return [Fact Linear.TwoClasses] :
+lemma projected_return :
     Cheap (D.localLetters u m j) b (readFee 100 100 101) (fun y => y.v) := by
   let y := fun z (p : D.Normalized u.val m) => expand D.words (see p.a R (u.val-1)) z
   have all : Enough (fun _ => Set.univ) y :=
@@ -324,7 +324,7 @@ variable [∀ i, IsSimpleGroup (G i)]
 
 def entryCost := readFee 100 100 101 + 102
 
-lemma public_known [Fact Linear.TwoClasses] (x : D.Public u.val) :
+lemma public_known (x : D.Public u.val) :
     Cheap (D.localLetters u m j) b entryCost (D.data u.val m x) := by
   have cap := (candidate.mp u.property).2.1
   rcases x with z|(_|⟨k,x⟩)
@@ -341,7 +341,7 @@ lemma public_known [Fact Linear.TwoClasses] (x : D.Public u.val) :
   rw [eq] at v
   exact v.mono (by unfold entryCost; omega)
 
-lemma unproject [Fact Linear.TwoClasses] {a : ℕ} {z : ∀ y : D.Normalized u.val m, G y.i}
+lemma unproject {a : ℕ} {z : ∀ y : D.Normalized u.val m, G y.i}
     (known : Cheap (D.data u.val m) b a z) :
     ∃ w, Cheap (D.symbols c) b (a+entryCost) w ∧ D.project u m j w=z := by
   have here := known.bind (D.public_known u m j)
@@ -452,7 +452,7 @@ def result (W : (D.sheet c).Goal) (p : D.Point c) : G p.y.i :=
 
 def requested (a : ℕ) := 3+(a+entryCost+charge 101 611)+100
 
-theorem read_target [Fact Linear.TwoClasses] {W : (D.sheet c).Goal} {a : ℕ} (known : (D.sheet c).Known a W) :
+theorem read_target {W : (D.sheet c).Goal} {a : ℕ} (known : (D.sheet c).Known a W) :
     Cheap (D.entry c) b (requested a) (D.result c W) := by
   have one (e : Focus R b c) :
       ∃ z, Cheap (D.symbols c) b (a+entryCost) z ∧
@@ -493,7 +493,7 @@ lemma twist_at (l n : ℕ) : D.twist c l^n=D.moment c (fun t => l/t.1.val*n) := 
   funext p
   rw [Pi.pow_apply,twist,moment,moment,pow_mul]
 
-lemma moment_known [Fact Linear.TwoClasses] {a : ℕ} (e : Label R b c → ℕ) (pos : 0<a) :
+lemma moment_known {a : ℕ} (e : Label R b c → ℕ) (pos : 0<a) :
     Cheap (D.entry c) b (requested a) (D.moment c e) := by
   let W : (D.sheet c).Goal :=
     fun t => (D.band t).constant ((D.band t).v^(e t))
@@ -503,7 +503,7 @@ lemma moment_known [Fact Linear.TwoClasses] {a : ℕ} (e : Label R b c → ℕ) 
       ((D.band t).power _ (D.band t).known (e t))).mono pos
   exact D.read_target c good
 
-lemma twist_known [Fact Linear.TwoClasses] {a : ℕ} (pos : 0<a) (l n : ℕ) :
+lemma twist_known {a : ℕ} (pos : 0<a) (l n : ℕ) :
     Cheap (D.entry c) b (requested a) (D.twist c l^n) := by
   rw [D.twist_at]
   exact D.moment_known c _ pos

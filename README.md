@@ -12,11 +12,13 @@ $$
 
 states for an absolute constant $c>0$. The extra factor $(\log\log n)^{1/3}$ in the exponent comes from bounding the log length of a positive identity on $k$ points by $O((\log k)^3/\log\log k)$.
 
-**Verification status.** The new argument is a paper proof pending independent review. The [Lean project](revision/lean/README.md), [verification transcript](revision/lean/verification.txt) and [proof reader](https://chen1088.github.io/separating-words/review/ver2/) cover the earlier cube-root estimate $\exp(c(\log n)^{1/3})$. The [three group hypotheses](revision/lean/AXIOMS.md) belong to that formalization. Revision 2 builds on the work of Chen Xu and Kenneth Regan. Codex developed and drafted the additional arguments.
+**Lean verification.** The [revision 2 proof](revision/lean/DFA/LogPaper.lean#L50) includes the logarithmic improvement. Its one explicit hypothesis, [`DFA.Verification.Tables`](revision/lean/AXIOMS.md), collects classification data for finite simple groups. The [two-sided rank comparison](revision/lean/DFA/RankComparison.lean#L71) and the [finite identity comparison](revision/lean/DFA/IdentityDegrees.lean) require no group hypothesis. The [proof guide](revision/lean/PROOF.md) explains where the formal argument differs from the paper. See the [kernel replay](revision/lean/verification.txt) and [reproduction instructions](revision/lean/README.md#reproduce-the-verification).
+
+The research draft builds on work of Chen Xu and Kenneth Regan. Codex developed the additional arguments, wrote the daily update and formalized the results. Independent review of the paper and the translation of the group data remains open.
 
 | Version | Manuscript | Lean project | Proof reader and human input |
 | --- | --- | --- | --- |
-| 2 | [Revised PDF](superpolylogarithmic_lower_bound_revised.pdf) · [TeX](revision/superpolylogarithmic_lower_bound.tex) | [Earlier bound](revision/lean/) | [Reader for the earlier bound](https://chen1088.github.io/separating-words/review/ver2/) · [Record 2](humanization/ver2/HUMAN_INPUT.md) |
+| 2 | [Revised PDF](superpolylogarithmic_lower_bound_revised.pdf) · [TeX](revision/superpolylogarithmic_lower_bound.tex) | [Revision 2](revision/lean/) · [Group data](revision/lean/AXIOMS.md) | [Reader for the earlier bound](https://chen1088.github.io/separating-words/review/ver2/) · [Record 2](humanization/ver2/HUMAN_INPUT.md) |
 | 1 · Fourth root | [Original PDF](pdf/quasipolynomial_identities.pdf) | [Original](lean/) · [Review](humanization/ver1/lean/) | [Reader 1](https://chen1088.github.io/separating-words/review/) · [Record 1](humanization/ver1/HUMAN_INPUT.md) |
 
 [Both review folders](humanization/README.md) contain separate working copies with annotated proofs and diagrams. The rest of this page describes the original preprint and its original proof project.

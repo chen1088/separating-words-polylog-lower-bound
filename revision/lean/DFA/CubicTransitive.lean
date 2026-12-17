@@ -12,7 +12,7 @@ noncomputable section
 open Classical Function Equiv Perm Socle Descent Verification
 variable {N n m d r : ℕ} {U : Subgroup (Perm (Fin n))}
 
-def allowance (N n : ℕ) := 20300*bits N*Nat.log 2 n
+def allowance (N n : ℕ) := 22300*bits N*Nat.log 2 n
 
 def Priced (N n : ℕ) (T : Type) [Group T] (r : ℕ) : Prop :=
   ∃ L : List ℕ, (∀ d ∈ L, 5 ≤ d) ∧ L.prod ≤ n ∧
@@ -25,13 +25,13 @@ lemma combine_allowance (hd : 0 < d) (hm : 0 < m) (N : ℕ) :
   exact Nat.mul_le_mul_left _ (log_product hd hm)
 
 lemma natural_cost (lo : 2 ≤ n) (N : ℕ) :
-    20200*bits N*Nat.log 2 n + 32*bits N ≤ allowance N n := by
+    22200*bits N*Nat.log 2 n + 32*bits N ≤ allowance N n := by
   have e := Nat.le_mul_of_pos_right (bits N) (log_pos lo)
   unfold allowance
   linarith [Nat.zero_le (bits N)]
 
 lemma alternating_price (h : AlternatingPieces U m)
-    (le : n ≤ N) (cap : r*n ≤ N) (length : ∃ c ≤ 4*(Nat.log 2 n+1), Factors U c) :
+    (le : n ≤ N) (cap : r*n ≤ N) (length : ∃ c ≤ 128*Nat.log 2 n, Factors U c) :
     Priced N n U r := by
   refine ⟨[m],by simpa using (le_trans (by decide : 5 ≤ 9) h.lo),by simpa using h.degree,?_⟩
   let q := arrange U
@@ -56,7 +56,7 @@ lemma alternating_price (h : AlternatingPieces U m)
   exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) (natural_cost lo N))
 
 theorem price_primitive (k : Reference.Kohl) (data : DegreeBound 16)
-    (length : PrimitiveLength) (lo : 2 ≤ n) (le : n ≤ N) (cap : r*n ≤ N)
+    (length : CoarseLength) (lo : 2 ≤ n) (le : n ≤ N) (cap : r*n ≤ N)
     (prim : Primitive U.subtype) : Priced N n U r := by
   have short := length n U lo prim
   rcases primitive_orders k data lo prim with small|⟨m,h⟩
@@ -111,7 +111,7 @@ lemma price_blocks (eq : Commutes u p b) (tr : Transitive u) (inj : Injective u)
     rw [List.map_append,List.prod_append,mul_mul_mul_comm,←pow_add]
     exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) (combine_allowance hd hm N))
 
-theorem price_transitive (k : Reference.Kohl) (data : DegreeBound 16) (length : PrimitiveLength) (lo : 1≤n)
+theorem price_transitive (k : Reference.Kohl) (data : DegreeBound 16) (length : CoarseLength) (lo : 1≤n)
     (le : n≤N) (cap : r*n≤N) {U : Subgroup (Perm (Fin n))} (tr : Transitive U.subtype)
     : Priced N n U r := by
   induction n using Nat.strong_induction_on generalizing r with
@@ -139,11 +139,11 @@ theorem price_transitive (k : Reference.Kohl) (data : DegreeBound 16) (length : 
     · exact priced_tiny n lo (by omega) U N r
 
 /-- The exact transitive estimate used by the recursion. -/
-theorem transitive (k : Reference.Kohl) (data : DegreeBound 16) (length : PrimitiveLength)
+theorem transitive (k : Reference.Kohl) (data : DegreeBound 16) (length : CoarseLength)
     {F : Type} [Fintype F] [DecidableEq F] {P : Set (Perm F)}
     (pos : 0 < Fintype.card F) (le : Fintype.card F ≤ N) (tr : Connects P) :
     ∃ L : List ℕ, (∀ d ∈ L, 5 ≤ d) ∧ L.prod ≤ Fintype.card F ∧
-      Within P (2^(20300 * bits N ^ 2)*(L.map worst).prod) := by
+      Within P (2^(22300 * bits N ^ 2)*(L.map worst).prod) := by
   let T := Subgroup.closure P
   let q := rename (Fintype.equivFin F)
   let f := number T.subtype

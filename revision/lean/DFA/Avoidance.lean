@@ -54,7 +54,7 @@ lemma behind_known (z : D.See (a+6) Z) (B : ℕ → D.Value)
   exact ((((z.side F p N j).mul (See.const b)).mul (z.side F p N (j+1)).inv).undo _).mono
     (by omega)
 
-theorem See.left [Fact Linear.TwoClasses] {u : ℕ} (w : D.See a W) (recurs : Splitting.Returns F h u) (hp : h.Coprime P)
+theorem See.left {u : ℕ} (w : D.See a W) (recurs : Splitting.Returns F h u) (hp : h.Coprime P)
     (mp : m.Coprime P) (room : pulseCount r c*(u*m)≤N) (p M l : ℕ) :
     ∃ U B, D.See (a+12) U ∧ (∀ j, D.See (a+12) (B j)) ∧ D.Left W U B F p M N l P := by
   obtain ⟨Z,z,e⟩ := w.root hp mp l
@@ -148,7 +148,7 @@ def signal (F : ∀ i, Space (G i) h → Space (G i) h) (u : I → Fin h)
 
 def isolateFee (c : ℕ) := 2+charge (2*c+3) (0+c+1)
 
-theorem Context.isolate [Fact Linear.TwoClasses] (ctx : Context A r c) (small : h≤2^r)
+theorem Context.isolate (ctx : Context A r c) (small : h≤2^r)
     (u : I → Fin h) (loc : ∀ i, Local (F i)) (v : Fin h) (x : X) :
     Cheap (experiment A u F) r (isolateFee c) (fun i => single v (A x i) (u i)) := by
   let B := experiment A u F
@@ -305,7 +305,7 @@ lemma admissible (ok : Cheap D.A r a z) (p : PairIndex (Option D.X) h) :
 
 def probeFee (r c : ℕ) := allowance r (isolateFee (c+1))
 
-theorem expose [Fact Linear.TwoClasses] (ok : Cheap D.A r a z) (v : Fin h) (cap : a+1≤b) :
+theorem expose (ok : Cheap D.A r a z) (v : Fin h) (cap : a+1≤b) :
     Cost (Set.range (D.reply b)) (probeFee r c) (D.showTo (D.unitAt v z)) := by
   let p := fun k : D.Cell => k.1
   let u := fun k : D.Cell => k.2.2
@@ -328,7 +328,7 @@ variable {r c h m a b P N p M l : ℕ} {F : ℕ → ℕ}
   {D : Band r c h m} {W Z : D.Result}
 open Finset
 
-lemma partial_column [Fact Linear.TwoClasses] (w : D.See a W) (cap : a+1≤b) (s : Finset (Fin h)) :
+lemma partial_column (w : D.See a W) (cap : a+1≤b) (s : Finset (Fin h)) :
     Cost (Set.range (D.reply b)) (s.card*probeFee r c)
       (D.showTo (fun i j => if j∈s then W i j else 1)) := by
   induction s using Finset.induction_on with
@@ -348,7 +348,7 @@ lemma partial_column [Fact Linear.TwoClasses] (w : D.See a W) (cap : a+1≤b) (s
 
 def directFee (h r c : ℕ) := h*probeFee r c
 
-theorem See.direct [Fact Linear.TwoClasses] (w : D.See a W) (cap : a+1≤b) :
+theorem See.direct (w : D.See a W) (cap : a+1≤b) :
     Cost (Set.range (D.reply b)) (directFee h r c) (D.showTo W) := by
   simpa only [card_univ,Fintype.card_fin,mem_univ,↓reduceIte,directFee] using
     partial_column w cap univ
@@ -361,7 +361,7 @@ def public (D : Band r c h m) (x : D.X) : D.Table :=
 lemma public_context (D : Band r c h m) : Context D.public r c :=
   D.ctx.along (fun k : D.Cell => k.1)
 
-lemma window [Fact Linear.TwoClasses] (D : Band r c h m) (cap : 4≤b) (x : D.X) (t : ℕ) :
+lemma window (D : Band r c h m) (cap : 4≤b) (x : D.X) (t : ℕ) :
     Cost (D.Pool b) (directFee h r c) (D.public x) ∧
     Cost (D.Pool b) (directFee h r c) (D.showTo (D.undo t (D.constant (D.A x)))) := by
   have k := See.const (D:=D) (Cheap.letter (r:=r) (A:=D.A) x)

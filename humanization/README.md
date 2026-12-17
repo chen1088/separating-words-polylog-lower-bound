@@ -1,6 +1,6 @@
 # Review copies of the separating words paper
 
-The [current revision 2](../revision/README.md) includes the additional logarithmic factor. The version 2 reader preserves the annotations and Lean links for the earlier cube-root proof.
+The [current revision 2](../revision/README.md) and its [Lean proof](../revision/lean/README.md) include the additional logarithmic factor. The version 2 reader preserves the annotations and [declaration index](../revision/lean/README.md#guide-to-the-proof) for the earlier cube-root proof.
 
 Open the [version selector](index.html) in a browser from a local checkout. Each folder contains a complete article, a proof reader that works offline, its source generator and tests, and a record of human input.
 

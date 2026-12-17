@@ -277,7 +277,7 @@ variable {I X Y : Type} {G : I → Type} [∀ i, Group (G i)]
 
 def readFee (a b c : ℕ) := firstFee (a+3) b c (0+b)
 
-theorem Context.read [Fact Linear.TwoClasses] (ctx : Context A r c) (s : Upper r b (Fintype.card Y))
+theorem Context.read (ctx : Context A r c) (s : Upper r b (Fintype.card Y))
     {y : Y → ∀ i, G i} (all : Enough (fun _ => Set.univ) y)
     (l : ∀ j, Cheap A r a (y j)) (m : ∀ j, Cheap A r a (z*y j*z⁻¹)) :
     Cheap A r (readFee a b c) z := by

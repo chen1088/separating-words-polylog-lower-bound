@@ -56,9 +56,9 @@ lemma scale_down (pos : 1 ≤ b) (size : 2^b*m ≤ n) (lo : 0 < m) : m < n := by
   omega
 
 lemma local_from_smaller (k : Reference.Kohl) (data : DegreeBound 16)
-    (length : PrimitiveLength) (pos : 1 ≤ b)
+    (length : CoarseLength) (pos : 1 ≤ b)
     (ih : ∀ d < n, 5 ≤ d → worst d ≤ 2^(c*(Nat.log 2 d)^3)) :
-    LocalBound n b (2^(20300*bits n^2 + c*(Nat.log 2 n-b)^3)) := by
+    LocalBound n b (2^(22300*bits n^2 + c*(Nat.log 2 n-b)^3)) := by
   intro F _ _ P scale tr
   by_cases zero : Fintype.card F=0
   · intro g _
@@ -85,13 +85,13 @@ lemma save (k b : ℕ) (le : b ≤ k) : b*k^2 + (k-b)^3 ≤ k^3 := by
   rw [←Nat.add_mul,Nat.add_sub_of_le le]
 
 lemma enough (big : 2 ≤ n) (large : 21000000 ≤ c) (pos : 1 ≤ b) (le : 2^b ≤ n) :
-    reserve n b + (20300*bits n^2 + c*(Nat.log 2 n-b)^3) ≤ c*(Nat.log 2 n)^3 := by
+    reserve n b + (22300*bits n^2 + c*(Nat.log 2 n-b)^3) ≤ c*(Nat.log 2 n)^3 := by
   have l := (Nat.pow_le_iff_le_log (by decide : 1<2) (by omega : n ≠ 0)).mp le
   have h : bits n ≤ 2*Nat.log 2 n := by unfold bits; omega
   have e : bits n^2 ≤ 4*(Nat.log 2 n)^2 := by
     apply (Nat.pow_le_pow_left h 2).trans
     rw [mul_pow,show 2^2=4 by decide]
-  have u : 20300*bits n^2 ≤ 20300*bits n^2*b := Nat.le_mul_of_pos_right _ pos
+  have u : 22300*bits n^2 ≤ 22300*bits n^2*b := Nat.le_mul_of_pos_right _ pos
   have q := Nat.mul_le_mul_right b e
   have a := Nat.mul_le_mul_right (b*(Nat.log 2 n)^2) large
   have f := Nat.mul_le_mul_left c (save _ _ l)
@@ -100,7 +100,7 @@ lemma enough (big : 2 ≤ n) (large : 21000000 ≤ c) (pos : 1 ≤ b) (le : 2^b 
 
 /-- This statement concerns all generating sets, with inverses allowed. -/
 theorem worst_cubic (k : Reference.Kohl) (data : DegreeBound 16)
-    (length : PrimitiveLength) (babai : AlternatingQuotients) :
+    (length : CoarseLength) (babai : AlternatingQuotients) :
     ∃ c : ℕ, ∀ n ≥ 5, worst n ≤ 2^(c*(Nat.log 2 n)^3) := by
   suffices h : ∀ N : ℕ, 2^66 ≤ N →
       ∃ c : ℕ, ∀ n ≥ 5, worst n ≤ 2^(c*(Nat.log 2 n)^3) from h _ le_rfl
@@ -126,7 +126,7 @@ def AlternatingDiameter (c : ℕ) :=
   ∀ n j : ℕ, 5 ≤ n → n ≤ 2^j → universal n (2^(c*(j+1)^3))
 
 theorem alternating_diameter (k : Reference.Kohl) (data : DegreeBound 16)
-    (length : PrimitiveLength) (babai : AlternatingQuotients) :
+    (length : CoarseLength) (babai : AlternatingQuotients) :
     ∃ c : ℕ, AlternatingDiameter c := by
   obtain ⟨c,h⟩ := worst_cubic k data length babai
   refine ⟨c,?_⟩
@@ -138,11 +138,11 @@ theorem alternating_diameter (k : Reference.Kohl) (data : DegreeBound 16)
 
 /-- Every transitive permutation group, with an arbitrary generating set. -/
 theorem transitive_diameter (k : Reference.Kohl) (data : DegreeBound 16)
-    (length : PrimitiveLength) (babai : AlternatingQuotients) :
+    (length : CoarseLength) (babai : AlternatingQuotients) :
     ∃ C : ℕ, ∀ (F : Type) [Fintype F] [DecidableEq F] (P : Set (Perm F)),
       Connects P → Within P (2^(C*bits (Fintype.card F)^3)) := by
   obtain ⟨c,h⟩ := worst_cubic k data length babai
-  refine ⟨20300+c,?_⟩
+  refine ⟨22300+c,?_⟩
   intro F _ _ P tr
   by_cases zero : Fintype.card F = 0
   · intro g _

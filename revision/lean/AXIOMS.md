@@ -1,20 +1,20 @@
 # What remains external to Lean
 
-The main result is a Lean theorem with an explicit argument `h : DFA.Cubic.Inputs`. See [the statement](DFA/CubicPaper.lean) and [the audit transcript](verification.txt). The manuscript uses published theorems to supply those inputs. The formal project proves the implications and does not contain a construction of `h` from foundational axioms alone.
+The strongest [state lower bound](DFA/LogPaper.lean#L50) has one mathematical hypothesis, `h : DFA.Verification.Tables`. This is a statement about **all** nonabelian finite simple groups. Its several clauses are listed below. A proof of `Tables` from the foundations of Lean remains outside this project.
 
-The kernel reports `propext`, `Classical.choice` and `Quot.sound`, the three standard Lean foundations used by this project. Hypotheses appear in the **type** of a theorem. The command `#print axioms` reports axioms used in its derivation. Check both the types and the axiom list when reviewing the formal result.
+The distinction matters when reading the [transcript](verification.txt). `#print axioms` reports `propext`, `Classical.choice` and `Quot.sound`. The mathematical inputs occur in the **type**. Kernel replay checks a proof of the implication. A reader must still check that the published group results give the stated hypothesis.
 
-| Formal conclusion | External hypotheses in its statement |
+| Conclusion in revision 2 | Mathematical inputs |
 | --- | --- |
-| [Transfer between shortest identities](DFA/Transfer.lean#L314), [small images](DFA/SmallImage.lean), [prefix automaton](DFA/PrefixImages.lean) | None |
-| [Logarithmic bound for an alternating quotient with transitive kernel](DFA/RankQuotient.lean) | Kohl's bound, derived from the group data in the main proof |
-| [Cubic diameter estimate](DFA/CubicPaper.lean#L31-L46) | `Coverage` and `PrimitiveLength` |
-| [List of possible simple orders](DFA/OrderLists.lean) | `OrderCoverage` |
-| [Positive identities, separation](DFA/CubicPaper.lean) and [simultaneous short-word rank](DFA/Fractions.lean) | `Tables`, `TwoClasses` and `PrimitiveLength` |
+| [Exact minima and transfer](DFA/IdentityDegrees.lean), [finite rank comparison](DFA/RankComparison.lean), [rank endpoint](DFA/CoveredRank.lean#L73) | None |
+| [Composition length of primitive groups](DFA/LengthPrimitive.lean#L92) | `Kohl`, derived from `Coverage` |
+| [Transitive and alternating diameters](DFA/LogDiameter.lean) | `Coverage`, a consequence of `Tables` |
+| [Counting possible orders](DFA/OrderLists.lean#L51) | `OrderCoverage`, another consequence of `Tables` |
+| [Logarithmic saving and state lower bound](DFA/LogPaper.lean), [rank asymptotics and tips](DFA/LogResults.lean) | `Tables` |
 
-## 1. Groups, orders and realizations
+## Groups, orders and realizations
 
-[`DFA.Verification.Tables`](DFA/OrderLists.lean#L67-L72) gives the following alternative for every nonabelian finite simple group $T$. Either $T$ is isomorphic to $A_m$ for some $m\ge 9$, or **a single family label** supplies both the [order and outer index](DFA/Families.lean#L31-L46) and the [realization](DFA/Families.lean#L63-L76). This is the full classification input used in the proof. A bare list of group names would be insufficient.
+[`DFA.Verification.Tables`](DFA/OrderLists.lean#L67-L71) gives the following alternative for every nonabelian finite simple group $T$. Either $T$ is isomorphic to $A_m$ for some $m\ge 9$, or **a single family label** supplies both the [order and outer index](DFA/Families.lean#L31-L46) and the [realization](DFA/Families.lean#L63-L76). This is the full classification input used in the proof. A bare list of group names would be insufficient.
 
 * The [finite table](DFA/ClassicalOrders.lean#L11-L31) contains the order and outer index for $A_5$ through $A_8$, $\mathrm{PSL}_2(7)$, the 26 sporadic groups and the Tits group. A finite-table entry requires no additional model.
 * For the classical groups, check the central divisors, outer factors and restrictions on small ranks against [the order formulas](DFA/Families.lean) and [the matrix models](DFA/ClassicalModels.lean). The project uses scalar kernels for the indicated projective maps.
@@ -29,26 +29,26 @@ Sources and conventions for these data are as follows.
 * [Wilson, 2013](https://doi.org/10.1112/plms/pds091), Sections 4.2, 6.1, 8.1, 9.3 and 9.4, supplies Suzuki matrices and the indicated Ree subgroups.
 * The [earlier note on the group inputs](https://github.com/chen1088/separating-words-polylog-lower-bound/blob/a2a3159e07bc4cfbc7406ddc702e83097f39ac72/verification/group_inputs.tex) discusses the conventions in Sections 2 and 6 and Appendix A. The present proof also needs the full order formulas for the enumeration step.
 
-A [numerical comparison with GAP](../verification/README.md#comparison-with-gap) checks all 32 finite rows and 49 examples from the other families. It checks 81 group orders and 73 outer indices. The other eight outer indices are listed separately with the formulas used. The calculation does not address existence of the models or completeness of the classification.
+A [numerical comparison with GAP](../verification/README.md#comparison-with-gap) checks all 32 finite rows and 49 examples from the other families. It checks 81 group orders and 73 outer indices. For the other eight outer indices the program compares Lean with a separate evaluation of the formulas in the group note. The calculation does not address existence of the models or completeness of the classification.
 
 From these data the proof derives the degree estimate and Kohl's inequality $2^{|\mathrm{Out}(T)|}<|T|$. See [`Coverage.standard`](DFA/Families.lean), [the degree argument](DFA/Catalogue.lean) and [the conversion to an outer bound](DFA/OuterReference.lean). The proof of [the alternating quotient estimate](DFA/RankQuotient.lean) includes [the imprimitive reduction](DFA/QuotientBlocks.lean), [the affine order calculation](DFA/AffineSize.lean) and [the case with trivial solvable radical](DFA/ReducedQuotient.lean). Babai's sharper quotient estimate is mentioned for context in the paper. This Lean derivation uses only the weaker statement proved here.
 
-## 2. Products of conjugacy classes
+## Two inputs removed from the main proof
 
-[`DFA.Linear.TwoClasses`](DFA/LinearSignal.lean#L17-L24) asserts that there are two elements $z_1,z_2$ of any nonabelian finite simple group such that every $g\ne1$ is a product of a conjugate of $z_1$ and a conjugate of $z_2$, in that order. This is the first sentence of [Guralnick and Malle, Theorem 1.4](https://arxiv.org/abs/1005.3756v3). The exceptions about orders prime to 6 concern a subsequent assertion. The proof uses no condition on the orders of these two elements.
+The [older interface](DFA/CubicPaper.lean#L20-L23) accepts `Tables` and two further hypotheses. Both predicates remain available for the [earlier cube-root manuscript](https://github.com/chen1088/separating-words-polylog-lower-bound/blob/f29c728083704e09fe9341cb9a03ec391f8c997c/revision/superpolylogarithmic_lower_bound.tex). The new proof of the logarithmic improvement uses the following replacements.
 
-To pass from the published statement to the predicate, choose representatives of the two classes. A nonidentity element belongs to their setwise product. Writing the two factors as $x z_1 x^{-1}$ and $y z_2 y^{-1}$ gives the witnesses in `Covers`. The same representatives work for every target in that group.
+* **Conjugacy classes.** [Guralnick and Malle, Theorem 1.4](https://arxiv.org/abs/1005.3756v3) supplies [`TwoClasses`](DFA/LinearSignal.lean#L17-L24). The revision 2 proof derives a different [simultaneous test](DFA/WalkGate.lean#L45) by averaging iterated commutators. The [bias estimate](DFA/StableBias.lean) controls its cost under composition. The earlier [gate](DFA/LinearGate.lean) is still checked wherever it is stated with that hypothesis.
+* **Primitive groups.** [Glasby, Praeger, Rosa and Verret, Theorem 1.3](https://arxiv.org/abs/1712.05520v2) implies [`PrimitiveLength`](DFA/CubicLength.lean#L13-L17), a bound of $4(1+\lfloor\log_2 n\rfloor)$. The revision 2 proof establishes [`CoarseLength`](DFA/CubicLength.lean#L141) with $128\lfloor\log_2 n\rfloor$ from the outer automorphism bound. The proof treats the [affine case](DFA/LengthPrimitive.lean) using [irreducible linear groups](DFA/LengthLinear.lean) and the [other case](DFA/LengthReduced.lean) using the socle. See the [proof guide](PROOF.md) for the resulting numerical changes.
 
-The [gate construction](DFA/LinearSignal.lean), [Boolean operations](DFA/LinearCircuit.lean) and [simultaneous tests](DFA/LinearGate.lean) are proved inside the project. They supply the bounded-family comparisons.
+Neither stronger literature theorem is claimed as a conclusion of the project. In particular, changing the proof of the simultaneous test leaves the original class-product assertion open within Lean.
 
-## 3. Length of a primitive group
+## How to audit the dependencies
 
-[`DFA.Descent.PrimitiveLength`](DFA/CubicLength.lean#L13-L17) asserts a composition length at most $4(1+\lfloor\log_2 d\rfloor)$ for a primitive permutation group of degree $d\ge2$. Here [`Factors`](DFA/Stages.lean#L344-L347) peels off one simple quotient at a time with the kernel as its next group. [Glasby, Praeger, Rosa and Verret, Theorem 1.3](https://arxiv.org/abs/1712.05520v2) give the stronger upper bound $(8/3)\log_2 d-4/3$. The definition of [primitivity](DFA/PrimitiveInput.lean#L309-L315) is transitivity together with absence of a nontrivial equivariant system of blocks.
+The [build guide](README.md#reproduce-the-verification) explains how to run [`Audit.lean`](Audit.lean) and [`Replay.lean`](Replay.lean). The audit prints the classification predicates and the theorem statements. The replay checks all project declarations, even those unused by the main proof. It separately traverses the proof terms of the new conclusions.
 
-A block system gives the map to the blocks in `HasBlocks`. Conversely, the fibers of such a map are a block system. For a composition series take the quotient by the first proper term and repeat on the kernel. Each quotient is simple, as required by `Factors.next`, and the trivial last term gives `Factors.trivial`. Finally, for $b=1+\lfloor\log_2 d\rfloor$ we have $\log_2 d<b$, so the published estimate is less than $4b$.
+1. The state theorem must reach `Tables`, the primitive series proof, the finite-average gate estimate, the classical registry, the shorter permutation identities and the finite transfer.
+2. The revision 2 conclusions must avoid `Cubic.Inputs`, `TwoClasses`, the earlier `universal_gate` and `PrimitiveLength`.
+3. The diameter theorems must reach `Coverage` without using the stronger `Tables` or `OrderCoverage`.
+4. The finite rank and identity comparisons must avoid all the named classification and composition length inputs.
 
-The project uses this length bound in [the cost of a simple series](DFA/CubicLength.lean) and [transitive diameter](DFA/CubicTransitive.lean). It does not assume a bound on any Cayley graph diameter or on separating words.
-
-## Checking the boundary
-
-Run the commands in the [build guide](README.md#reproduce-the-verification). [`Audit.lean`](Audit.lean) prints the definitions and all selected theorem statements, with their dependencies. [`Replay.lean`](Replay.lean) checks every project theorem and the dependencies of every logical declaration. It rejects project axioms and proofs using any axiom outside the three standard ones listed above. The proof checker cannot decide whether published group tables have been translated faithfully. That correspondence belongs in the mathematical review.
+These checks identify dependencies in the compiled proof. They cannot establish the correspondence between a reference and its mathematical translation. The [GAP checks](../verification/README.md#comparison-with-gap) cover numerical examples only.

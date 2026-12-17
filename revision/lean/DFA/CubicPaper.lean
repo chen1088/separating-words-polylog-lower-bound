@@ -30,14 +30,14 @@ theorem order_count (h : OrderCoverage) : Assembly.OrderList := h.orders
 
 theorem alternating (h : Coverage) (len : Descent.PrimitiveLength) :
     ∃ c : ℕ, AlternatingDiameter c :=
-  alternating_diameter (kohl h) (simple_degree h) len (alternating_quotients (kohl h))
+  alternating_diameter (kohl h) (simple_degree h) len.weaken (alternating_quotients (kohl h))
 
 /-- The transitive bound needs neither the conjugacy class theorem
 nor the extra order formulas used in the list of inverse candidates. -/
 theorem transitive_groups (h : Coverage) (len : Descent.PrimitiveLength) :
     ∃ C : ℕ, ∀ (F : Type) [Fintype F] [DecidableEq F] (P : Set (Equiv.Perm F)),
       DiameterProof.Connects P → DiameterProof.Within P (2^(C*DiameterProof.bits (Fintype.card F)^3)) :=
-  transitive_diameter (kohl h) (simple_degree h) len (alternating_quotients (kohl h))
+  transitive_diameter (kohl h) (simple_degree h) len.weaken (alternating_quotients (kohl h))
 
 theorem diameter_input (h : Coverage) (len : Descent.PrimitiveLength) :
     ∃ c : ℕ, Assembly.CubeBound c := by
@@ -50,7 +50,7 @@ include h
 /-- Dyadic permutation bound. Word length has a cubic logarithm. -/
 theorem permutation_bound : SharpInput 3 := by
   obtain ⟨c,d⟩ := diameter_input h.tables.blocks h.length
-  letI : Fact Linear.TwoClasses := ⟨h.products⟩
+  -- The revised simultaneous gate also applies to this earlier estimate.
   letI : Fact OrderList := ⟨order_count h.tables.numbers⟩
   exact scaled_input (simple_degree h.tables.blocks)
     (Reference.outer_of_kohl (kohl h.tables.blocks)) d

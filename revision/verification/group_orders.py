@@ -6,6 +6,7 @@ Use GAP to select a GAP executable if the command is not named gap.
 """
 from ast import literal_eval, parse
 import json
+from math import gcd
 import os
 from pathlib import Path
 from subprocess import PIPE, run
@@ -15,6 +16,28 @@ FINITE = """A5 A6 A7 A8 L2(7) M11 M12 M22 M23 M24 J1 J2 J3 J4 Co1 Co2 Co3
 HS McL Suz He HN Th ON Ru Ly Fi22 Fi23 F3+ B M 2F4(2)'""".split()
 # DataAboutSimpleGroup in GAP 4.14 has no outer-order data for these samples.
 ORDER_ONLY = {"2F4(8)", "E6(2)", "E6(4)", "2E6(2)", "2E6(3)", "E7(2)", "E7(3)", "E8(2)"}
+
+
+def formula_index(name):
+    """Evaluate z*g*f from the group note for the eight missing GAP entries.
+
+    Read the Lie type and base parameter from the GAP label, independently
+    of the Lean family constructor. The sampled base fields have q in
+    {2, 3, 4, 8}. The twisted E6 factor already includes the field twist.
+    """
+    family, raw = name.removesuffix(")").split("(")
+    q = int(raw)
+    f = {2: 1, 3: 1, 4: 2, 8: 3}[q]
+    if family == "E6":
+        return 2 * gcd(3, q - 1) * f
+    if family == "2E6":
+        return 2 * gcd(3, q + 1) * f
+    if family == "E7":
+        return gcd(2, q - 1) * f
+    if family in ("E8", "2F4"):
+        return f
+    raise ValueError(f"No outer-index formula for {name}")
+
 
 GAP_TEST = r"""
 if LoadPackage("smallgrp") <> true then Error("Install SmallGrp"); fi;
@@ -70,12 +93,18 @@ def main():
         expected = f"{name} {'-' if name in ORDER_ONLY else b}"
         if observed != expected:
             raise ValueError(f"Expected {expected!r}, GAP returned {observed!r}")
+    # These eight checks use the cited formulas. Keep their results
+    # separate from the comparisons with GAP's own data.
+    computed = {name: formula_index(name) for name in sorted(ORDER_ONLY)}
+    for name, _, b in samples:
+        if name in computed and b != computed[name]:
+            raise ValueError(f"{name} has Lean index {b}, expected {computed[name]} from the note")
     print(json.dumps({
         "finite_table_rows": len(finite),
         "sample_family_rows": len(samples),
         "orders_compared": len(rows),
         "outer_indices_compared": len(rows) - len(ORDER_ONLY),
-        "orders_without_outer_comparison": sorted(ORDER_ONLY),
+        "outer_indices_from_group_note": computed,
     }, indent=2))
 
 

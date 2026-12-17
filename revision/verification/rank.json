@@ -1,0 +1,10 @@
+{
+  "arbitrary_starts": 70860,
+  "balance_checks": 576,
+  "empty_final_pieces": 2589,
+  "exact_pair_prices": 32385,
+  "lower_pair_table_checks": 1203860,
+  "reset_words": 30,
+  "unequal_cut_counts": 3707,
+  "upper_pair_lengths": 15153
+}

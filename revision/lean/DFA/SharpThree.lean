@@ -50,7 +50,7 @@ noncomputable section
 open Classical Descent NormalWords
 variable {a r : ℕ}
 
-theorem direct_agreement [Fact Linear.TwoClasses] [Fact Assembly.OrderList] (mrt : Maroti)
+theorem direct_agreement [Fact Assembly.OrderList] (mrt : Maroti)
     (out : OuterBound) (diam : CubeBound a)
     (big : 64≤r) :
     ∃ u v : Word, u≠v ∧ u.length=v.length ∧ u.length≤2^(2*runFee a r (256*r)) ∧
@@ -63,7 +63,7 @@ theorem direct_agreement [Fact Linear.TwoClasses] [Fact Assembly.OrderList] (mrt
   rw [zero_add] at h
   exact (identical h D.y).symm
 
-theorem direct_bound [Fact Linear.TwoClasses] [Fact Assembly.OrderList] (mrt : Maroti)
+theorem direct_bound [Fact Assembly.OrderList] (mrt : Maroti)
     (out : OuterBound) (diam : CubeBound a)
     (big : 64≤r) :
     hS (2^r) ≤ 2^(2*runFee a r (256*r)) := by
@@ -81,24 +81,24 @@ namespace DFA
 open Descent Assembly
 variable {a : ℕ}
 
-theorem direct_permutations [Fact Linear.TwoClasses] [Fact Assembly.OrderList] (mrt : Maroti)
+theorem direct_permutations [Fact Assembly.OrderList] (mrt : Maroti)
     (out : OuterBound) (diam : CubeBound a)
     (r : ℕ) (big : 64≤r) :
     hS (2^r) ≤ 2^(512*directFee a * DFA.scale 3 r) :=
   (Assembly.direct_bound mrt out diam big).trans
     (Nat.pow_le_pow_right (by decide) (direct_cost _ _))
 
-theorem direct_input [Fact Linear.TwoClasses] [Fact Assembly.OrderList] (mrt : Maroti)
+theorem direct_input [Fact Assembly.OrderList] (mrt : Maroti)
     (out : OuterBound) (diam : CubeBound a) :
     SharpInput 3 :=
   ⟨_,64,direct_permutations mrt out diam⟩
 
-theorem direct_separation [Fact Linear.TwoClasses] [Fact Assembly.OrderList] (mrt : Maroti)
+theorem direct_separation [Fact Assembly.OrderList] (mrt : Maroti)
     (out : OuterBound) (diam : CubeBound a) :
     SharpConclusion 3 :=
   sharp_inverse (by decide) (direct_input mrt out diam)
 
-theorem direct_superpolylog [Fact Linear.TwoClasses] [Fact Assembly.OrderList] (mrt : Maroti)
+theorem direct_superpolylog [Fact Assembly.OrderList] (mrt : Maroti)
     (out : OuterBound) (diam : CubeBound a) :
     SuperPolylog separationNumber :=
   lower_bound_of_permutation_input (direct_input mrt out diam).qualitative

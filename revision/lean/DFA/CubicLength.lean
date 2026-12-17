@@ -114,8 +114,8 @@ variable {N n : ℕ}
 
 lemma small_charge [Finite G] (rn : r ≤ N) (lo : 2 ≤ n) (le : n ≤ N)
     (size : Nat.card G ≤ 2^(10000*(Nat.log 2 n)^2))
-    (short : ∃ c ≤ 4*(Nat.log 2 n+1), Factors G c) :
-    CoordinateBound G r (2^(20200*bits N*Nat.log 2 n)) := by
+    (short : ∃ c ≤ 128*Nat.log 2 n, Factors G c) :
+    CoordinateBound G r (2^(22200*bits N*Nat.log 2 n)) := by
   letI := Fintype.ofFinite G
   rw [Nat.card_eq_fintype_card] at size
   have lg := log_cap size
@@ -124,7 +124,7 @@ lemma small_charge [Finite G] (rn : r ≤ N) (lo : 2 ≤ n) (le : n ≤ N)
   apply (series_charge s r).weaken
   apply Nat.pow_le_pow_right (by decide)
   have a := Nat.mul_le_mul (Nat.mul_le_mul_left 16 (bits_mono rn))
-    (show c ≤ 8*Nat.log 2 n by omega)
+    cost
   have b : Nat.log 2 n ≤ bits N := (Nat.le_succ _).trans (bits_mono le)
   have u : (Nat.log 2 n)^2 ≤ bits N * Nat.log 2 n := by
     rw [sq]
@@ -133,3 +133,19 @@ lemma small_charge [Finite G] (rn : r ≤ N) (lo : 2 ≤ n) (le : n ≤ N)
 
 end
 end DFA.DiameterProof.Cubic
+
+namespace DFA.Descent
+
+/-- A weaker estimate established in LengthPrimitive from the outer index
+bound. The stronger estimate above is retained for the earlier API. -/
+def CoarseLength :=
+  ∀ (n : ℕ) (U : Subgroup (Sym n)), 2 ≤ n → Primitive U.subtype →
+    ∃ c ≤ 128*Nat.log 2 n, Factors U c
+
+lemma PrimitiveLength.weaken (p : PrimitiveLength) : CoarseLength := by
+  intro n U lo prim
+  obtain ⟨c,le,s⟩ := p n U lo prim
+  have pos : 1 ≤ Nat.log 2 n := Nat.le_log_of_pow_le (by decide) lo
+  exact ⟨c,by omega,s⟩
+
+end DFA.Descent

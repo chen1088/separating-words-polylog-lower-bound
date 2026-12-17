@@ -166,7 +166,7 @@ def substitute (z : ∀ i, G i) : (∀ j, Nearby G j) →* (∀ i, G i) where
   map_one' := rfl
   map_mul' _ _ := rfl
 
-lemma Context.prefix_word [Fact Linear.TwoClasses] (ctx : Context A r c) (V : ℕ → ∀ i, G i) (l : ℕ) :
+lemma Context.prefix_word (ctx : Context A r c) (V : ℕ → ∀ i, G i) (l : ℕ) :
     Cost (probes (product V) (Set.range A)) (allowance r (readCost c)) (product V l) := by
   apply (ctx.recover.cost.project (substitute (product V l))).mono
   rintro _ ⟨_,⟨⟨x,b⟩,rfl⟩,rfl⟩
@@ -178,7 +178,7 @@ lemma Context.prefix_word [Fact Linear.TwoClasses] (ctx : Context A r c) (V : �
 
 def pulseCount (r c : ℕ) := 3*allowance r (readCost c)
 
-lemma Context.correction [Fact Linear.TwoClasses] (ctx : Context A r c) (V : ℕ → ∀ i, G i) (j N : ℕ) :
+lemma Context.correction (ctx : Context A r c) (V : ℕ → ∀ i, G i) (j N : ℕ) :
     Cost (probes (product V) (Set.range A)) (pulseCount r c)
       ((V j)⁻¹*(product V N)⁻¹) := by
   have a := fun l => ctx.prefix_word V l
@@ -186,7 +186,7 @@ lemma Context.correction [Fact Linear.TwoClasses] (ctx : Context A r c) (V : ℕ
   rw [product_next V j,inv_mul_cancel_left] at b
   exact b.weaken (by unfold pulseCount; omega)
 
-theorem Context.recurring [Fact Linear.TwoClasses] {h m N : ℕ} (ctx : Context A r c)
+theorem Context.recurring {h m N : ℕ} (ctx : Context A r c)
     (V : ℕ → ∀ i, G i) (per : ∀ i, V (h+i)=V i) (ex : ∀ i, Kills (G i) m)
     (pos : 0<h) (live : 0<m) (j : ℕ) (room : pulseCount r c*(h*m)≤N) :
     ∃ B : ℕ → ∀ i, G i, (∀ l, Cost (Set.range A) 1 (B l)) ∧
@@ -237,7 +237,7 @@ lemma product_apply (V : ℕ → ∀ i, G i) (n : ℕ) (i : I) :
   | zero => rfl
   | succ n ih => rw [product_next,product_next,Pi.mul_apply,ih]
 
-theorem Context.gaps [Fact Linear.TwoClasses] {h u m N : ℕ} {F : ℕ → ℕ} (ctx : Context A r c)
+theorem Context.gaps {h u m N : ℕ} {F : ℕ → ℕ} (ctx : Context A r c)
     (recurs : Splitting.Returns F h u) (live : 0<m) (ex : ∀ i, Kills (G i) m)
     (room : pulseCount r c*(u*m)≤N) :
     ∃ B : ℕ → ∀ i, G i, (∀ l, Cost (Set.range A) 1 (B l)) ∧

@@ -62,7 +62,7 @@ lemma scaled_cost (r : ℕ) :
   rw [← mul_pow]
   exact Nat.pow_le_pow_left (by omega) _
 
-theorem scaled_input [Fact Linear.TwoClasses] [Fact OrderList]
+theorem scaled_input [Fact OrderList]
     (data : DegreeBound 16) (out : OuterBound) (diam : CubeBound a) :
     SharpInput 3 := by
   refine ⟨512*directFee a*16^3,64,?_⟩

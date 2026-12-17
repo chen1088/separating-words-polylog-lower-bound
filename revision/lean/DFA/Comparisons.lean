@@ -214,7 +214,7 @@ lemma captured {b : ℕ} {A B : Sub r} (ok : ∀ i : Eligible r b, Peels A B (Mo
 
 def listPrice (r g : ℕ) := Uniform.maskPrice (periodLog r) (modelLog r g) + surcharge r g
 
-theorem uniform_step [Fact Linear.TwoClasses] [Fact OrderList] (out : OuterBound)
+theorem uniform_step [Fact OrderList] (out : OuterBound)
     (cap : g≤2*(r+1)) (C : State r) :
     Achieve C (fee r (listPrice r g)) (fun A B => Bounded A B (modelLog r g)) := by
   have b : modelLog r g ≤ 68*(r+1)^2 := by
@@ -241,7 +241,7 @@ theorem uniform_step [Fact Linear.TwoClasses] [Fact OrderList] (out : OuterBound
   apply (simple_round (F:=F) g C (fun i => i.val.nonab) outer masks).implies
   exact fun _ _ _ h => captured h
 
-theorem uniform_both [Fact Linear.TwoClasses] [Fact OrderList]
+theorem uniform_both [Fact OrderList]
     (out : OuterBound) (diam : CubeBound a) (cap : g≤2*(r+1)) (C : State r) :
     Achieve C (levelFee a r g + listPrice r g) (fun A B => Level A B r g) := by
   unfold levelFee

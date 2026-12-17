@@ -206,14 +206,17 @@ the period comparisons and the one from the alternating
 diameter of the same order.
 
 \paragraph{Status of this revision.}
-This is a research draft based on the work of Chen Xu and
-Kenneth Regan. Codex developed the new arguments and wrote this
-daily update. It uses established results on finite groups,
-including consequences of the classification. The proof below
-is a mathematical argument subject to independent review.
-The Lean verification in \cite{Revision} covers the earlier
-cube-root estimate. The additional logarithmic saving and
-the two-sided rank comparison here await formal verification.
+This research draft builds on work of Chen Xu and Kenneth Regan.
+Codex developed the new arguments, wrote this revision and
+formalized a proof in
+\href{https://github.com/chen1088/separating-words-polylog-lower-bound/tree/main/revision/lean}{Lean}.
+The formal proof of the asymptotic bounds takes classification
+data for finite simple groups as an explicit hypothesis.
+The finite comparisons in Theorems~\ref{th:bounds} and
+\ref{th:rank} require no such hypothesis.
+Some intermediate arguments differ in Lean. The proof below
+and the translation of the group data still require
+independent review.
 
 \section{A normal chain of groups of differences}\label{sec:chain}
 

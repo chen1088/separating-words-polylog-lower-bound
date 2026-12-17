@@ -1,49 +1,93 @@
-# A cube-root lower bound for separating words
+# Lean verification of revision 2
 
-This Lean 4 project proves the [earlier cube-root estimate](https://github.com/chen1088/separating-words-polylog-lower-bound/blob/f29c728083704e09fe9341cb9a03ec391f8c997c/revision/superpolylogarithmic_lower_bound.tex) under the hypotheses below. The additional logarithmic factor in [revision 2](../README.md) remains outside this formalization. It can be built from this directory alone. The [version 2 reader](../../humanization/ver2/index.html) uses the links below to connect claims to declarations.
+[Paper](../pdf/superpolylogarithmic_lower_bound.pdf) · [Proof guide](PROOF.md) · [Group data](AXIOMS.md) · [Verification transcript](verification.txt) · [Finite checks](../verification/README.md)
 
-**What is proved.** [`DFA.Cubic.separation_bound`](DFA/CubicPaper.lean#L79) states that for some real $c>0$ and every sufficiently large integer $n$, two distinct binary words of length exactly $n$ have the same letter counts and require at least
+The main declaration is [`separation_bound`](DFA/LogPaper.lean#L50) in the namespace `DFA.Revision.Paper`. Given [`h : DFA.Verification.Tables`](DFA/OrderLists.lean#L67-L71), it gives an absolute $c>0$ and, for every sufficiently large $n$, two distinct binary words of length exactly $n$ with equal letter counts. Every complete DFA separating them has at least
 
 $$
-\exp\big(c(\log n)^{1/3}\big)
+\exp\!\left(c(\log n\,\log\log n)^{1/3}\right)
 $$
 
-states to separate. Acceptance is membership in `A.accepts` for a Mathlib `DFA Bool σ` with any finite state type. Both rank and state statements quantify over the separator **after** choosing the pair.
+states. **One pair works simultaneously for all separators.** Acceptance is Mathlib's `A.accepts` for `A : DFA Bool σ`, where the finite type `σ` can be in any universe.
 
-The proof takes [three literature inputs](AXIOMS.md) as ordinary hypotheses. [`Inputs`](DFA/CubicPaper.lean#L20-L23) states them. No project axiom supplies them. A successful kernel replay verifies the asserted implications and their dependencies. Checking the mathematical literature against the input types remains a separate task.
+**Scope.** `Tables` specifies classification, order, outer automorphism and realization data for nonabelian finite simple groups. It is an explicit hypothesis. The project does not prove this classification input or introduce it as an axiom. The formal proof derives the primitive composition length estimate and replaces the earlier two-class argument by a proof using finite averages. The [proof guide](PROOF.md) explains other differences from the mathematical manuscript. The paper and the translation of the classification data still need independent review.
 
-| Start here | Declaration | What to check |
+## Main declarations
+
+The first column uses the numbering of the [current TeX](../superpolylogarithmic_lower_bound.tex). The finite comparisons and the two balancing arguments are independent of all group classification data.
+
+| Result | Where to read it | What the statement gives |
 | --- | --- | --- |
-| [Diameter](DFA/CubicPaper.lean#L31-L46) | `DFA.Cubic.transitive_groups` | Only the model data and the primitive length estimate enter here. The generating set is arbitrary and distances allow inverses. |
-| [Alternating quotient](DFA/RankQuotient.lean) | `DFA.DiameterProof.Cubic.alternating_quotients` | The kernel acts transitively. The proof uses an order comparison in the affine case. |
-| [Positive identities](DFA/CubicPaper.lean#L49-L75) | `DFA.Cubic.identity_lengths`, `DFA.Cubic.balanced_identities` | The logarithm of the length is $O((\log k)^3)$ for both shortest lengths. A single balanced pair works on all tables of size at most $k$. |
-| [Transfer](DFA/Transfer.lean#L314) | `DFA.pair_shortest_transfer` | The factor at every $k\ge2$ is $k^{460\lceil\log_2 k\rceil+126}$. No literature input occurs in the transfer. |
-| [One computable sequence](DFA/CubicPaper.lean#L87-L106) | `DFA.Cubic.family_bound`, `DFA.Cubic.family_superpolylog` | The same sequence works for each fixed real power of $\log n$. The search requires no efficiency hypothesis. |
-| [All short words](DFA/Fractions.lean) | `DFA.Cubic.rank_fraction` | For each real $0\le\alpha<1$, every word of length $\le\alpha\log_2 n$ has rank at least $\exp(c_\alpha(\log n)^{1/3})$ in every separating automaton. The pair may depend on $\alpha$. |
-| [Endpoint](DFA/PrefixImages.lean) | `DFA.prefix_rank_log` | A prefix automaton supplies a rank at most two at the logarithmic endpoint, so the leading constant cannot reach one. |
+| Theorem 1.1 | [`separation_bound`](DFA/LogPaper.lean#L50) and [`extrema`](DFA/LogResults.lean#L27) | Balanced witnesses and a lower bound for both the exact and at-most length conventions. |
+| Computable witnesses | [`family_bound` and `superpolylog`](DFA/LogPaper.lean#L59-L77) | The same finite search works for every fixed real power of $\log n$. No efficiency claim is made. |
+| Theorem 1.2, finite part | [Exact minima and comparison](DFA/IdentityDegrees.lean), [integer transfer](DFA/Transfer.lean#L314), [balancing for maps](DFA/Inversion.lean#L165) | For $k\ge2$ the transfer costs at most $k^{460\lceil\log_2 k\rceil+126}$. Balancing costs a factor of two in each monoid. |
+| Theorem 1.2, asymptotic part | [`identity_lengths` and `balanced_identities`](DFA/LogPaper.lean#L31-L44) | Log length $O((\log k)^3/\log\log k)$ for permutations and maps. The witness pair agrees from every start on every machine with at most $k$ states. |
+| Theorem 15.1 | [`Rank.comparison`](DFA/RankComparison.lean#L71), [`Rank.upto_rank`](DFA/RankExtrema.lean#L101) | Both finite inequalities, the balanced lower comparison, and equivalence of the two conventions for the length of the rank witness. |
+| Corollary 15.2 | [`rank_uniform`](DFA/LogResults.lean#L38), [`rank_fraction`](DFA/LogPaper.lean#L79) | The bound at the real scale $w=n/2^d$ holds for all words of length at most $d$ and every separator at once. |
+| Tips and endpoint | [`tips`](DFA/LogResults.lean#L52), [`Rank.endpoint`](DFA/CoveredRank.lean#L73) | The tips bound assumes every 1-transition lands at a tip. The unconditional endpoint supplies rank at most two at $d=\lfloor\log_2 n\rfloor$ for $n\ge2$. |
+| Theorem A.1 | [`transitive_diameter`](DFA/LogDiameter.lean#L75) and [`alternating_diameter`](DFA/LogDiameter.lean#L58) | For degree $n\ge5$ a word in the generating set and its inverses has length at most $\exp(C(\log n)^3/\log\log n)$. These statements need only `Coverage`, which follows from `Tables`. |
+
+## Using the state bound
+
+Here is how to recover the statement for transition tables without choosing an accepting set in advance. Fix any start state and accept just the endpoint of the first word. If the two endpoints differ, this DFA separates the pair, contradicting the strict size bound. The same words work for every table and every start.
+
+Save this example as `Use.lean` in this directory and run `lake env lean Use.lean` after the [build](#reproduce-the-verification).
+
+```lean
+import DFA
+open Real
+
+example (h : DFA.Verification.Tables) :
+    ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ n ≥ N, ∃ x y : List Bool,
+      x ≠ y ∧ x.length = n ∧ y.length = n ∧ (∀ b, x.count b = y.count b) ∧
+      ∀ (σ : Type) [Fintype σ] (step : σ → Bool → σ) (s : σ),
+        (Fintype.card σ : ℝ) < exp (c * (log n * log (log n))^(1/3 : ℝ)) →
+        x.foldl step s = y.foldl step s := by
+  obtain ⟨c, pos, N, pairs⟩ := DFA.Revision.Paper.separation_bound.{0} h
+  refine ⟨c, pos, N, ?_⟩
+  intro n hn
+  obtain ⟨x, y, ne, lx, ly, counts, bound⟩ := pairs n hn
+  refine ⟨x, y, ne, lx, ly, counts, ?_⟩
+  intro σ fin step s small
+  let A : DFA Bool σ := { step, start := s, accept := {x.foldl step s} }
+  have same : x ∈ A.accepts ↔ y ∈ A.accepts := by
+    by_contra separates
+    exact (not_le_of_gt small) (bound σ A separates)
+  have eq : y.foldl step s = x.foldl step s := same.mp rfl
+  exact eq.symm
+```
 
 ## Reproduce the verification
 
-Use Lean and Lake from the included [toolchain](lean-toolchain), Git, and Python 3.10 or later. The [manifest](lake-manifest.json) pins Mathlib v4.19.0 and its dependencies. From this directory, the quick consistency check needs only Python.
+The [recorded run](verification.txt) rebuilt 385 project modules and replayed 63,068 declarations beyond `Init.Prelude`, including 8,295 project theorems. All five mathematical dependency checks passed. The only foundational axioms reported for the project were `propext`, `Classical.choice` and `Quot.sound`. The explicit hypothesis `Tables` appears in the type of the state bound.
+
+Lean 4.19.0 and Mathlib v4.19.0 are pinned in [lean-toolchain](lean-toolchain) and [lake-manifest.json](lake-manifest.json). Use Git, Lake and Python 3.10 or later. Run these commands in `revision/lean`.
 
 ```sh
 python3 verify.py
 ```
 
-It compares file digests, the module and theorem lists, the three input fields, the dependency reports and the final replay counts in [verification.txt](verification.txt). For an independent proof check use Lean itself.
+This quick check uses Python alone. It compares the saved transcript with the source digest, imported modules, selected declarations, hypotheses, dependency checks and kernel replay counts. It does not execute Lean. For an independent rebuild, use the following commands.
 
 ```sh
 lake exe cache get
 lake build DFA
-lake env lean Audit.lean
-lake env python3 rebuild.py
+lake env python3 rebuild.py > /tmp/dfa-revision-2.txt
+python3 verify.py /tmp/dfa-revision-2.txt
 ```
 
-If the Mathlib cache cannot be reached, use `MATHLIB_NO_CACHE_ON_UPDATE=1 lake build DFA` to build the pinned dependencies from source. The project is also suitable for an existing environment with the pinned dependencies already built. In that case `lake env python3 rebuild.py` suffices. It builds all project modules into a fresh temporary directory with implicit variables disabled and warnings treated as errors. Set `DFA_JOBS=2` to compile up to two independent modules at once.
+If the cache is unavailable, `MATHLIB_NO_CACHE_ON_UPDATE=1 lake build DFA` builds the dependencies from source. With the pinned dependencies already built, the last two commands suffice. To compile independent modules concurrently, set `DFA_JOBS=2` or another positive worker count. Check the return status of the rebuild before using its transcript.
 
-[Audit.lean](Audit.lean) prints definitions, checks 62 selected declarations and asks Lean for the axioms of each. [Replay.lean](Replay.lean) checks the dependencies of all logical project declarations, including private theorems. It gathers the transitive dependencies and asks the Lean kernel to replay them starting from `Init.Prelude`. It rejects additional axioms and unsafe proof dependencies. The [saved transcript](verification.txt) records the exact source digest and counts. Re-running can change the order of independent jobs.
+* [`rebuild.py`](rebuild.py) checks that `DFA.lean` imports every project module directly or indirectly. It excludes existing DFA builds from the search path and compiles into a fresh temporary directory. It disables implicit variables and treats warnings as errors.
+* [`Audit.lean`](Audit.lean) prints the definitions, types and axiom dependencies of 154 selected results. It also checks direct reformulations of the bounds on states, lengths and ranks. Run `lake env lean Audit.lean` to inspect them separately.
+* [`Replay.lean`](Replay.lean) selects declarations by defining module, including private theorems. It checks the dependencies of every logical declaration, rejects additional axioms and unsafe proof dependencies, and replays the proofs in Lean's kernel starting from `Init.Prelude`. Separate checks track the group assumptions actually used by the new proofs.
+* [`verification.txt`](verification.txt) records the run. Independent builds can vary in the order of parallel jobs. The digest covers all project Lean files, both audit programs, both Python scripts and the pinned build configuration.
 
-## How the formal proof relates to the article
+## Earlier cube-root manuscript
+
+The [annotated version 2 reader](../../humanization/ver2/README.md) preserves its original theorem numbering, examples and comments. The following notes and table belong to the [earlier manuscript](https://github.com/chen1088/separating-words-polylog-lower-bound/blob/f29c728083704e09fe9341cb9a03ec391f8c997c/revision/superpolylogarithmic_lower_bound.tex). Its [original Lean snapshot](https://github.com/chen1088/separating-words-polylog-lower-bound/blob/f29c728083704e09fe9341cb9a03ec391f8c997c/revision/lean) remains in Git history. The current code retains `DFA.Cubic.Inputs` for compatibility and shares some newer proofs with that older interface.
+
+### How the earlier formal proof relates to its article
 
 * **Words and tables.** The paper writes actions on the right. The Lean development uses inverse permutations when converting right actions to group homomorphisms. The transfer uses the projection to the first coordinate of a pair of runs. Its word has length at most $k^{460\lceil\log_2 k\rceil+124}$. Encoding and padding give the extra two powers of $k$. The larger, older numerical estimate remains as `shortest_transfer`.
 * **Primitive actions.** The article uses Maróti's theorem for the primitive alternatives. The [formal argument](DFA/PrimitiveCheck.lean) derives alternatives from the simple degree estimate and actions on the socle. It scales the bit parameter by 16. The [final calculation](DFA/ScaledCalendar.lean) charges the factor $16^3$ in the constant.
@@ -55,7 +99,7 @@ If the Mathlib cache cannot be reached, use `MATHLIB_NO_CACHE_ON_UPDATE=1 lake b
 
 ## Guide to the proof
 
-The table follows the numbered results of the article. Links point to the declarations that prove a statement, a component, or the version used by the formal argument. The scope notes above explain changes in constants and intermediate formulations. Each link is checked against its source line when generating the version 2 reader. The new statements in Appendix A through F have their own entries.
+This table follows the **earlier cube-root article** used by the annotated reader. For the current results, use the [revision 2 proof guide](PROOF.md). Links point to the declarations that prove a statement, a component, or the version used by the formal argument. The scope notes above explain changes in constants and intermediate formulations. Each link is checked against its source line when generating the version 2 reader. Appendices A through F have their own entries.
 
 | Result | Title | Lean declarations |
 | --- | --- | --- |
