@@ -19,7 +19,7 @@ The kernel reports `propext`, `Classical.choice` and `Quot.sound`, the three sta
 * The [finite table](DFA/ClassicalOrders.lean#L11-L31) contains the order and outer index for $A_5$ through $A_8$, $\mathrm{PSL}_2(7)$, the 26 sporadic groups and the Tits group. A finite-table entry requires no additional model.
 * For the classical groups, check the central divisors, outer factors and restrictions on small ranks against [the order formulas](DFA/Families.lean) and [the matrix models](DFA/ClassicalModels.lean). The project uses scalar kernels for the indicated projective maps.
 * For the exceptional families check the field conventions, [root group action and Ree subgroup data](DFA/ExceptionalModels.lean) and [Suzuki model](DFA/SuzukiModel.lean). Twisted field parameters are particularly important.
-* [`Tables.blocks` and `Tables.numbers`](DFA/OrderLists.lean#L73-L98) project the common data to [`Coverage`](DFA/Families.lean#L80-L84) and [`OrderCoverage`](DFA/OrderCodes.lean#L15-L19). The former only uses the order data needed by the permutation degree argument. The latter includes the classical and Suzuki orders to count inverse candidates. The project derives the count. It does not take a bound on the number of orders as an additional hypothesis.
+* [`Tables.blocks` and `Tables.numbers`](DFA/OrderLists.lean#L73-L93) project the common data to [`Coverage`](DFA/Families.lean#L80-L84) and [`OrderCoverage`](DFA/OrderCodes.lean#L15-L19). The former only uses the order data needed by the permutation degree argument. The latter includes the classical and Suzuki orders to count inverse candidates. The project derives the count. It does not take a bound on the number of orders as an additional hypothesis.
 
 Sources and conventions for these data are as follows.
 
@@ -29,17 +29,23 @@ Sources and conventions for these data are as follows.
 * [Wilson, 2013](https://doi.org/10.1112/plms/pds091), Sections 4.2, 6.1, 8.1, 9.3 and 9.4, supplies Suzuki matrices and the indicated Ree subgroups.
 * The [earlier note on the group inputs](https://github.com/chen1088/separating-words-polylog-lower-bound/blob/a2a3159e07bc4cfbc7406ddc702e83097f39ac72/verification/group_inputs.tex) discusses the conventions in Sections 2 and 6 and Appendix A. The present proof also needs the full order formulas for the enumeration step.
 
+A [numerical comparison with GAP](../verification/README.md#comparison-with-gap) checks all 32 finite rows and 49 examples from the other families. It checks 81 group orders and 73 outer indices. The other eight outer indices are listed separately with the formulas used. The calculation does not address existence of the models or completeness of the classification.
+
 From these data the proof derives the degree estimate and Kohl's inequality $2^{|\mathrm{Out}(T)|}<|T|$. See [`Coverage.standard`](DFA/Families.lean), [the degree argument](DFA/Catalogue.lean) and [the conversion to an outer bound](DFA/OuterReference.lean). The proof of [the alternating quotient estimate](DFA/RankQuotient.lean) includes [the imprimitive reduction](DFA/QuotientBlocks.lean), [the affine order calculation](DFA/AffineSize.lean) and [the case with trivial solvable radical](DFA/ReducedQuotient.lean). Babai's sharper quotient estimate is mentioned for context in the paper. This Lean derivation uses only the weaker statement proved here.
 
 ## 2. Products of conjugacy classes
 
-[`DFA.Linear.TwoClasses`](DFA/LinearSignal.lean#L16-L23) asserts that there are two elements $z_1,z_2$ of any nonabelian finite simple group such that every $g\ne1$ is a product of a conjugate of $z_1$ and a conjugate of $z_2$, in that order. This is the first sentence of [Guralnick and Malle, Theorem 1.4](https://arxiv.org/abs/1005.3756v3). The exceptions about orders prime to 6 concern a subsequent assertion. The proof uses no condition on the orders of these two elements.
+[`DFA.Linear.TwoClasses`](DFA/LinearSignal.lean#L17-L24) asserts that there are two elements $z_1,z_2$ of any nonabelian finite simple group such that every $g\ne1$ is a product of a conjugate of $z_1$ and a conjugate of $z_2$, in that order. This is the first sentence of [Guralnick and Malle, Theorem 1.4](https://arxiv.org/abs/1005.3756v3). The exceptions about orders prime to 6 concern a subsequent assertion. The proof uses no condition on the orders of these two elements.
+
+To pass from the published statement to the predicate, choose representatives of the two classes. A nonidentity element belongs to their setwise product. Writing the two factors as $x z_1 x^{-1}$ and $y z_2 y^{-1}$ gives the witnesses in `Covers`. The same representatives work for every target in that group.
 
 The [gate construction](DFA/LinearSignal.lean), [Boolean operations](DFA/LinearCircuit.lean) and [simultaneous tests](DFA/LinearGate.lean) are proved inside the project. They supply the bounded-family comparisons.
 
 ## 3. Length of a primitive group
 
-[`DFA.Descent.PrimitiveLength`](DFA/CubicLength.lean#L11-L18) asserts a composition length at most $4(1+\lfloor\log_2 d\rfloor)$ for a primitive permutation group of degree $d\ge2$. Here [`Factors`](DFA/Stages.lean#L344-L347) peels off one simple quotient at a time with the kernel as its next group. [Glasby, Praeger, Rosa and Verret, Theorem 1.3](https://arxiv.org/abs/1712.05520v2) give the stronger upper bound $(8/3)\log_2 d-4/3$. The definition of [primitivity](DFA/PrimitiveInput.lean#L309-L315) is transitivity together with absence of a nontrivial equivariant system of blocks.
+[`DFA.Descent.PrimitiveLength`](DFA/CubicLength.lean#L13-L17) asserts a composition length at most $4(1+\lfloor\log_2 d\rfloor)$ for a primitive permutation group of degree $d\ge2$. Here [`Factors`](DFA/Stages.lean#L344-L347) peels off one simple quotient at a time with the kernel as its next group. [Glasby, Praeger, Rosa and Verret, Theorem 1.3](https://arxiv.org/abs/1712.05520v2) give the stronger upper bound $(8/3)\log_2 d-4/3$. The definition of [primitivity](DFA/PrimitiveInput.lean#L309-L315) is transitivity together with absence of a nontrivial equivariant system of blocks.
+
+A block system gives the map to the blocks in `HasBlocks`. Conversely, the fibers of such a map are a block system. For a composition series take the quotient by the first proper term and repeat on the kernel. Each quotient is simple, as required by `Factors.next`, and the trivial last term gives `Factors.trivial`. Finally, for $b=1+\lfloor\log_2 d\rfloor$ we have $\log_2 d<b$, so the published estimate is less than $4b$.
 
 The project uses this length bound in [the cost of a simple series](DFA/CubicLength.lean) and [transitive diameter](DFA/CubicTransitive.lean). It does not assume a bound on any Cayley graph diameter or on separating words.
 

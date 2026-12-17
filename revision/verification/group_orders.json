@@ -1,0 +1,16 @@
+{
+  "finite_table_rows": 32,
+  "sample_family_rows": 49,
+  "orders_compared": 81,
+  "outer_indices_compared": 73,
+  "orders_without_outer_comparison": [
+    "2E6(2)",
+    "2E6(3)",
+    "2F4(8)",
+    "E6(2)",
+    "E6(4)",
+    "E7(2)",
+    "E7(3)",
+    "E8(2)"
+  ]
+}
