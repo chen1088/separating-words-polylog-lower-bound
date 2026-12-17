@@ -1,8 +1,8 @@
 # Superpolylogarithmic Lower Bound For the Separating Words Problem
 
-## Revision 2 · Daily update · December 17, 2026
+## Revision 2 · December 17, 2026
 
-[**Latest PDF**](superpolylogarithmic_lower_bound_revised.pdf) · [Standalone TeX](revision/superpolylogarithmic_lower_bound_daily.tex) · [Proof overview](revision/README.md) · [Human input](humanization/ver2/HUMAN_INPUT.md)
+[**Revised PDF**](superpolylogarithmic_lower_bound_revised.pdf) · [Standalone TeX](revision/superpolylogarithmic_lower_bound.tex) · [Proof overview](revision/README.md) · [Human input](humanization/ver2/HUMAN_INPUT.md)
 
 For every sufficiently large $n$, the new research draft gives two distinct binary words of length $n$ with the same letter counts such that every separating deterministic finite automaton needs at least
 
@@ -12,12 +12,11 @@ $$
 
 states for an absolute constant $c>0$. The extra factor $(\log\log n)^{1/3}$ in the exponent comes from bounding the log length of a positive identity on $k$ points by $O((\log k)^3/\log\log k)$.
 
-**Verification status.** The new argument is a paper proof pending independent review. The [Lean project](revision/lean/README.md), [verification transcript](revision/lean/verification.txt) and [proof reader](https://chen1088.github.io/separating-words/review/ver2/) cover the earlier cube-root estimate $\exp(c(\log n)^{1/3})$. The [three group hypotheses](revision/lean/AXIOMS.md) belong to that formalization. The daily update builds on the work of Chen Xu and Kenneth Regan. Codex developed and drafted the additional arguments.
+**Verification status.** The new argument is a paper proof pending independent review. The [Lean project](revision/lean/README.md), [verification transcript](revision/lean/verification.txt) and [proof reader](https://chen1088.github.io/separating-words/review/ver2/) cover the earlier cube-root estimate $\exp(c(\log n)^{1/3})$. The [three group hypotheses](revision/lean/AXIOMS.md) belong to that formalization. Revision 2 builds on the work of Chen Xu and Kenneth Regan. Codex developed and drafted the additional arguments.
 
 | Version | Manuscript | Lean project | Proof reader and human input |
 | --- | --- | --- | --- |
-| 2 · Daily update | [Latest PDF](superpolylogarithmic_lower_bound_revised.pdf) · [TeX](revision/superpolylogarithmic_lower_bound_daily.tex) | Paper proof | [Record 2](humanization/ver2/HUMAN_INPUT.md) |
-| 2 · Earlier cube-root estimate | [PDF](revision/pdf/superpolylogarithmic_lower_bound.pdf) · [TeX](revision/superpolylogarithmic_lower_bound.tex) | [Revision](revision/lean/) | [Reader 2](https://chen1088.github.io/separating-words/review/ver2/) · [Record 2](humanization/ver2/HUMAN_INPUT.md) |
+| 2 | [Revised PDF](superpolylogarithmic_lower_bound_revised.pdf) · [TeX](revision/superpolylogarithmic_lower_bound.tex) | [Earlier bound](revision/lean/) | [Reader for the earlier bound](https://chen1088.github.io/separating-words/review/ver2/) · [Record 2](humanization/ver2/HUMAN_INPUT.md) |
 | 1 · Fourth root | [Original PDF](pdf/quasipolynomial_identities.pdf) | [Original](lean/) · [Review](humanization/ver1/lean/) | [Reader 1](https://chen1088.github.io/separating-words/review/) · [Record 1](humanization/ver1/HUMAN_INPUT.md) |
 
 [Both review folders](humanization/README.md) contain separate working copies with annotated proofs and diagrams. The rest of this page describes the original preprint and its original proof project.

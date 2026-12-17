@@ -1,6 +1,6 @@
 # A cube-root lower bound for separating words
 
-This is the independent Lean 4 project for the [revised paper](../superpolylogarithmic_lower_bound.tex). It can be built from this directory alone. The [version 2 reader](../../humanization/ver2/index.html) uses the links below to connect claims to declarations.
+This Lean 4 project proves the [earlier cube-root estimate](https://github.com/chen1088/separating-words-polylog-lower-bound/blob/f29c728083704e09fe9341cb9a03ec391f8c997c/revision/superpolylogarithmic_lower_bound.tex) under the hypotheses below. The additional logarithmic factor in [revision 2](../README.md) remains outside this formalization. It can be built from this directory alone. The [version 2 reader](../../humanization/ver2/index.html) uses the links below to connect claims to declarations.
 
 **What is proved.** [`DFA.Cubic.separation_bound`](DFA/CubicPaper.lean#L79) states that for some real $c>0$ and every sufficiently large integer $n$, two distinct binary words of length exactly $n$ have the same letter counts and require at least
 

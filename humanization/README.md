@@ -1,6 +1,6 @@
 # Review copies of the separating words paper
 
-The [December 17 daily update](../revision/README.md) is part of revision 2. The version 2 reader, annotations and Lean links on this page refer to the earlier cube-root estimate.
+The [current revision 2](../revision/README.md) includes the additional logarithmic factor. The version 2 reader preserves the annotations and Lean links for the earlier cube-root proof.
 
 Open the [version selector](index.html) in a browser from a local checkout. Each folder contains a complete article, a proof reader that works offline, its source generator and tests, and a record of human input.
 

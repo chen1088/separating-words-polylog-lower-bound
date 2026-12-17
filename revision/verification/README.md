@@ -1,4 +1,6 @@
-# Finite checks for the revision
+# Finite checks for the earlier cube-root estimate
+
+These tests accompany the [formalized proof](https://github.com/chen1088/separating-words-polylog-lower-bound/blob/f29c728083704e09fe9341cb9a03ec391f8c997c/revision/superpolylogarithmic_lower_bound.tex). See [revision 2](../README.md) for the current manuscript and its verification status.
 
 With Python 3.10 or later, from this directory run
 

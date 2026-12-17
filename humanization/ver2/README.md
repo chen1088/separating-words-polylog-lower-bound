@@ -1,6 +1,6 @@
 # Version 2 · A stronger superpolylogarithmic lower bound
 
-The [December 17 daily update](../../revision/README.md) is part of revision 2. The version 2 reader, annotations and Lean links on this page refer to the earlier cube-root estimate.
+The [current revision 2](../../revision/README.md) includes the additional logarithmic factor. The version 2 reader preserves the annotations and Lean links for the earlier cube-root proof.
 
 [Open the reader](https://chen1088.github.io/separating-words/review/ver2/) · [Review PDF](superpolylogarithmic_lower_bound.pdf) · [Review TeX](superpolylogarithmic_lower_bound.tex) · [Human input](HUMAN_INPUT.md) · [Lean guide](../../revision/lean/README.md) · [Both versions](../README.md)
 
