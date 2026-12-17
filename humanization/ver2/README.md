@@ -1,5 +1,7 @@
 # Version 2 · A stronger superpolylogarithmic lower bound
 
+The [December 17 daily update](../../revision/README.md) is part of revision 2. The version 2 reader, annotations and Lean links on this page refer to the earlier cube-root estimate.
+
 [Open the reader](https://chen1088.github.io/separating-words/review/ver2/) · [Review PDF](superpolylogarithmic_lower_bound.pdf) · [Review TeX](superpolylogarithmic_lower_bound.tex) · [Human input](HUMAN_INPUT.md) · [Lean guide](../../revision/lean/README.md) · [Both versions](../README.md)
 
 The review copy adds a worked five-position example to Lemma 13.3 and a discussion of why the kernel orbit corrections must preserve all the good orbits. It has its own TeX, figures, proof graph and review history. The [revised article](../../revision/README.md) and [Lean source](../../revision/lean/) are together under `revision/`.

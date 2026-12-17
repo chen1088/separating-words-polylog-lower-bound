@@ -35,7 +35,13 @@ The [Lean proof](../../revision/lean/README.md), [group inputs](../../revision/l
 
 **Human input, December 17.** Chen Xu asked to retain “superpolylogarithmic” for the state lower bound, announce the new estimate on the repository front page and make the revised PDF available at the root.
 
-**Implementation.** The [front page](../../README.md) states the cube-root estimate. The [root PDF](../../superpolylogarithmic_lower_bound_revised.pdf) is a copy of the [revision PDF](../../revision/pdf/superpolylogarithmic_lower_bound.pdf). The original preprint keeps its existing links.
+**Implementation.** The [front page](../../README.md) initially announced the cube-root estimate. The [earlier PDF](../../revision/pdf/superpolylogarithmic_lower_bound.pdf) remains available. The original preprint keeps its existing links.
+
+### H5. Keep daily progress in revision 2
+
+**Human input, December 17.** Chen Xu asked whether the lower bound could be strengthened, requested that daily updates stay within revision 2, and asked to publish this update and pause the investigation.
+
+**What changed.** The [daily manuscript](../../revision/superpolylogarithmic_lower_bound_daily.tex) adds a factor of $(\log\log n)^{1/3}$ in the exponent. Codex developed the arguments using products of alternating quotients, period changes and positive mixed identities for classical groups. The [root PDF](../../superpolylogarithmic_lower_bound_revised.pdf) now points readers to this draft. The existing review copy, its comments and the Lean project remain attached to the earlier cube-root proof. The new mathematical claims await independent review and formal verification.
 
 ## Review status
 

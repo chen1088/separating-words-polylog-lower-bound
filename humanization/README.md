@@ -1,5 +1,7 @@
 # Review copies of the separating words paper
 
+The [December 17 daily update](../revision/README.md) is part of revision 2. The version 2 reader, annotations and Lean links on this page refer to the earlier cube-root estimate.
+
 Open the [version selector](index.html) in a browser from a local checkout. Each folder contains a complete article, a proof reader that works offline, its source generator and tests, and a record of human input.
 
 | Review | Working copy | Human input | Formal proof |
