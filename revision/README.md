@@ -6,13 +6,15 @@
 
 For every sufficiently large $n$ there are two distinct binary words of length exactly $n$, with identical letter counts, such that every separating DFA has at least
 
-$$\exp\!\big(c(\log n)^{1/3}\big)$$
+$$
+\exp\!\big(c(\log n)^{1/3}\big)
+$$
 
 states for some absolute $c>0$. The result applies to all complete deterministic finite automata. This improves the fourth-root exponent of the [December 13 preprint](https://arxiv.org/abs/2612.21244v1).
 
 ## What changed
 
-* **Diameter.** Appendix A–F bounds the logarithm of the diameter of every transitive permutation group of degree $k$ by $O((\log k)^3)$. Proposition E.1 corrects a lift separately on many kernel orbits. A common alternating group on eight letters lets the corrections be combined.
+* **Diameter.** Appendices A–F bound the logarithm of the diameter of every transitive permutation group of degree $k$ by $O((\log k)^3)$. Proposition E.1 corrects a lift separately on many kernel orbits. A common alternating group on eight letters lets the corrections be combined.
 * **Positive words.** Lemmas 8.3–8.4 use two conjugacy classes to test equalities. Lemma 8.8 counts candidate orders. Corollary 10.5 and Lemma 13.3 use additional progressions and three colors. The comparison cost stays within the cubic budget after summing over all stages.
 * **All DFAs.** Theorem 1.2 gives $\log h_T(k),\log h_S(k)=O((\log k)^3)$. The transfer costs a factor $k^{460\lceil\log_2 k\rceil+126}$, and balancing costs at most a factor of two. Inverting the length estimate gives Theorem 1.1.
 * **Ranks.** For each fixed $0<\alpha<1$, Theorem 15.2 gives a pair forcing the same order of lower bound on the rank of every word through length $\alpha\log_2 n$, simultaneously in every separator. Proposition 15.3 explains the endpoint.

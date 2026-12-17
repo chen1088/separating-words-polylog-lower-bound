@@ -10,3 +10,5 @@ Open the [version selector](index.html) in a browser from a local checkout. Each
 The [original paper](../quasipolynomial_identities.tex) and its [formalization](../lean/) remain at the root. The [new paper and proof](../revision/README.md) are in `revision/`. Each review has its own TeX, PDF, figures, dependency graph, comments and verification marks. Editing a review does not edit either paper. Version 2 links to the Lean project next to the revised paper so its formal references have a single source.
 
 The readers keep notes in browser storage. Export comments before moving files or clearing storage. The old reader’s URL fragments still identify version 1 entries. A checkmark means that the reader marked an entry. See the Lean reports for the automated checks and the input records for any human review.
+
+From the repository root, run `python3 humanization/test_versions.py` with Python Playwright and Chromium to check the version switch, old entry links, separate comments and marks, and the three-color diagram. The test uses a temporary browser profile and a local server. Each version also has tests for its own proofs and diagrams.

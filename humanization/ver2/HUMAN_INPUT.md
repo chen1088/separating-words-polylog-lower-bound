@@ -31,6 +31,12 @@ The [Lean proof](../../revision/lean/README.md), [group inputs](../../revision/l
 
 **Implementation.** The [revised article](../../revision/superpolylogarithmic_lower_bound.tex) and [Lean project](../../revision/lean/) share the new directory. This [review copy](superpolylogarithmic_lower_bound.tex) adds a worked example to the three-color lemma and explains why the orbit corrections use the same eight letters. Its proof graph and PDF come from this copy. The reader keeps its own comments, stars and checkmarks. The original root paper stays separate.
 
+### H4. Name and publish the revision
+
+**Human input, December 17.** Chen Xu asked to retain “superpolylogarithmic” for the state lower bound, announce the new estimate on the repository front page and make the revised PDF available at the root.
+
+**Implementation.** The [front page](../../README.md) states the cube-root estimate. The [root PDF](../../superpolylogarithmic_lower_bound_revised.pdf) is a copy of the [revision PDF](../../revision/pdf/superpolylogarithmic_lower_bound.pdf). The original preprint keeps its existing links.
+
 ## Review status
 
 The automated tests check the formal implications, small examples, article links and reader behavior. No independent human sign-off on the cube-root proof is recorded. Particular points for a human review are the translation of the classification tables, the quantifiers in the simultaneous constructions and the cost at each level of the period tree.

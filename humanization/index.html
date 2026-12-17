@@ -6,7 +6,11 @@
 <title>Separating words · Proof reviews</title>
 <script>
   // The original fourth-root reader used this address for all entry links.
-  if (location.hash.length > 1) location.replace("ver1/index.html" + location.search + location.hash);
+  function openLegacyEntry() {
+    if (location.hash.length > 1) location.replace("ver1/index.html" + location.search + location.hash);
+  }
+  window.addEventListener("hashchange", openLegacyEntry);
+  openLegacyEntry();
 </script>
 <style>
   *{box-sizing:border-box}

@@ -6,7 +6,9 @@
 
 For every sufficiently large $n$, there are two distinct binary words of length $n$ with the same letter counts such that every separating deterministic finite automaton requires at least
 
-$$\exp\!\left(c(\log n)^{1/3}\right)$$
+$$
+\exp\!\left(c(\log n)^{1/3}\right)
+$$
 
 states for an absolute constant $c>0$. This superpolylogarithmic bound improves the earlier fourth-root estimate. The revision also bounds the ranks of all short words in every separating automaton.
 

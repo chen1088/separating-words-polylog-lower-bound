@@ -4,7 +4,9 @@ This is the independent Lean 4 project for the [revised paper](../superpolylogar
 
 **What is proved.** [`DFA.Cubic.separation_bound`](DFA/CubicPaper.lean#L79) states that for some real $c>0$ and every sufficiently large integer $n$, two distinct binary words of length exactly $n$ have the same letter counts and require at least
 
-$$\exp\big(c(\log n)^{1/3}\big)$$
+$$
+\exp\big(c(\log n)^{1/3}\big)
+$$
 
 states to separate. Acceptance is membership in `A.accepts` for a Mathlib `DFA Bool σ` with any finite state type. Both rank and state statements quantify over the separator **after** choosing the pair.
 
