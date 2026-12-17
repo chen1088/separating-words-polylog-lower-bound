@@ -1,0 +1,16 @@
+{
+  "absorbing_pair_checks": 720000,
+  "and_not_pairs": 400,
+  "arbitrary_failed_candidates": 239,
+  "arbitrary_formula_checks": 200,
+  "bad_color_control_detected": 1530,
+  "bad_merge_control_detected": 25,
+  "class_product_targets": 59,
+  "cyclic_row_roots": 70,
+  "explicit_mixed_law": 60,
+  "merged_three_color_inverses": 7200,
+  "nontrivial_normal_closures": 59,
+  "one_good_template_checks": 3000,
+  "signed_isolation_leaves": 1200,
+  "twisted_response_checks": 91800
+}

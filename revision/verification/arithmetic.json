@@ -1,0 +1,17 @@
+{
+  "exhaustive_subsets": 1001,
+  "explicit_roots": 35894,
+  "frequent_splits": 272,
+  "full_cutoff_splits": 1,
+  "leaf_checks": 51,
+  "maximum_tree_depth": 18,
+  "missing_roots_and_constant_shift": 39600,
+  "monotonicity_and_size": 50151,
+  "periodicity": 143432,
+  "quadratic_splits": 898,
+  "random_subsets": 120,
+  "splits": 1170,
+  "splits_with_residual_prime_power": 939,
+  "whole_period_avoidance": 42,
+  "zero_mod_excluded_prime": 474
+}

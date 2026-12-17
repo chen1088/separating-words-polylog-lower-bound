@@ -1,5 +1,29 @@
 # Superpolylogarithmic Lower Bound For the Separating Words Problem
 
+## Revised lower bound · December 17, 2026
+
+[**Revised PDF**](superpolylogarithmic_lower_bound_revised.pdf) · [TeX and proof overview](revision/README.md) · [Lean 4](revision/lean/README.md) · [Verification report](revision/lean/verification.txt) · [Version 2 reader](https://chen1088.github.io/separating-words/review/ver2/)
+
+For every sufficiently large $n$, there are two distinct binary words of length $n$ with the same letter counts such that every separating deterministic finite automaton requires at least
+
+$$\exp\!\left(c(\log n)^{1/3}\right)$$
+
+states for an absolute constant $c>0$. This superpolylogarithmic bound improves the earlier fourth-root estimate. The revision also bounds the ranks of all short words in every separating automaton.
+
+The [revision](revision/) is a research draft based on the work of Chen Xu and Kenneth Regan. Its [formal proof](revision/lean/DFA/CubicPaper.lean) takes three [published group-theoretic inputs](revision/lean/AXIOMS.md) as hypotheses. Codex drafted the new arguments and formalization. Independent mathematical review remains open.
+
+| Version | Manuscript | Lean project | Proof reader and human input |
+| --- | --- | --- | --- |
+| 2 · Cube root | [Revised PDF](superpolylogarithmic_lower_bound_revised.pdf) | [Revision](revision/lean/) | [Reader 2](https://chen1088.github.io/separating-words/review/ver2/) · [Record 2](humanization/ver2/HUMAN_INPUT.md) |
+| 1 · Fourth root | [Original PDF](pdf/quasipolynomial_identities.pdf) | [Original](lean/) · [Review](humanization/ver1/lean/) | [Reader 1](https://chen1088.github.io/separating-words/review/) · [Record 1](humanization/ver1/HUMAN_INPUT.md) |
+
+[Both review folders](humanization/README.md) contain separate working copies with annotated proofs and diagrams. The rest of this page describes the original preprint and its original proof project.
+
+---
+
+## Original preprint
+
+
 **Chen Xu and Kenneth Regan · December 13, 2026**
 
 [Read the paper](pdf/quasipolynomial_identities.pdf) · [TeX source](quasipolynomial_identities.tex) · [Lean proof](lean/README.md) · [Axioms](lean/AXIOMS.md)
