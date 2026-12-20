@@ -38,7 +38,7 @@ def check_reader(browser, root, base, shots=None):
     expect(at("#entry-number")).to_have_text("Lemma 2.8")
     assert at('#proof img[src="pair-return.svg"]').evaluate("img => img.complete && img.naturalWidth > 0")
     assert "/main/humanization/ver1/lean" in at("#lean-link").get_attribute("href")
-    assert "/main/humanization/ver1/HUMAN_INPUT.md" in at("#input-link").get_attribute("href")
+    assert at("#history-link").get_attribute("href") == "https://github.com/chen1088/separating-words-polylog-lower-bound/commits/main/"
     assert "/main/humanization/ver1/quasipolynomial_identities.tex#L" in at("#entry-line").get_attribute("href")
     at("#mode-focus").click()
     expect(at('[data-node-id="def:pair-table"]')).to_have_count(1)
@@ -95,7 +95,7 @@ def check_reader(browser, root, base, shots=None):
         page.set_viewport_size({"width": w, "height": h})
         assert page.evaluate("""() => {
           const header = document.querySelector('.masthead');
-          const last = document.getElementById('input-link').getBoundingClientRect();
+          const last = document.getElementById('history-link').getBoundingClientRect();
           return header.scrollWidth <= innerWidth + 1 && last.right <= innerWidth
             && document.documentElement.scrollWidth <= innerWidth + 1;
         }"""), f"Overflow at {w}px"

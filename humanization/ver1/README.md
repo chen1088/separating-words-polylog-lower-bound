@@ -9,7 +9,7 @@ The explorer takes its proof text, definitions and numbered statements from **[h
 ## December 16 review
 
 * Read the [working PDF](quasipolynomial_identities.pdf) or open the [hosted explorer](https://chen1088.github.io/separating-words/review/). The submitted paper is unchanged.
-* See the [human input log](HUMAN_INPUT.md) for the suggestions behind the revision, what changed and which checks are recorded. Append future contributions there.
+* See the [commit history](https://github.com/chen1088/separating-words-polylog-lower-bound/commits/main/) for changes to the review.
 * Build the [separate Lean 4 project](lean/README.md) from `humanization/ver1/lean/`. The [verification report](lean/verification.txt) and [axiom list](lean/AXIOMS.md) describe the checks and the external group facts.
 
 To see the shorter transfer, open [Lemma 2.8](https://chen1088.github.io/separating-words/review/#lem:pair-return) and follow **Used by** to Theorem 2.1. The diagram follows both runs along the same return path. Theorem 2.1 applies the entry lemma to ordered pairs. For the consequence about small images, start at [Lemma 2.10](https://chen1088.github.io/separating-words/review/#lem:small-image) and continue to [Theorem 15.2](https://chen1088.github.io/separating-words/review/#th:short-ranks).

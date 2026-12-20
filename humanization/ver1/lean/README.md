@@ -14,8 +14,7 @@ The accompanying documents are the
 [manuscript](../quasipolynomial_identities.tex) and the
 [group verification note](https://github.com/chen1088/separating-words-polylog-lower-bound/blob/a2a3159e07bc4cfbc7406ddc702e83097f39ac72/verification/group_inputs.tex).
 
-The [human input log](../HUMAN_INPUT.md) explains the two changes.
-The [proof guide](#guide-to-the-proof) gives the corresponding source lines.
+The [proof guide](#guide-to-the-proof) links the statements to their Lean source lines.
 
 ## The statements
 

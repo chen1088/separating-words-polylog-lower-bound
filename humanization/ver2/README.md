@@ -2,7 +2,7 @@
 
 The [current revision 2](../../revision/README.md) and its [Lean proof](../../revision/lean/README.md) include the additional logarithmic factor. The version 2 reader preserves the annotations and [declaration index](../../revision/lean/README.md#guide-to-the-proof) for the earlier cube-root proof.
 
-[Open the reader](https://chen1088.github.io/separating-words/review/ver2/) · [Review PDF](superpolylogarithmic_lower_bound.pdf) · [Review TeX](superpolylogarithmic_lower_bound.tex) · [Human input](HUMAN_INPUT.md) · [Lean guide](../../revision/lean/README.md) · [Both versions](../README.md)
+[Open the reader](https://chen1088.github.io/separating-words/review/ver2/) · [Review PDF](superpolylogarithmic_lower_bound.pdf) · [Review TeX](superpolylogarithmic_lower_bound.tex) · [Commit history](https://github.com/chen1088/separating-words-polylog-lower-bound/commits/main/) · [Lean guide](../../revision/lean/README.md) · [Both versions](../README.md)
 
 The review copy adds a worked five-position example to Lemma 13.3 and a discussion of why the kernel orbit corrections must preserve all the good orbits. It has its own TeX, figures, proof graph and review history. The [revised article](../../revision/README.md) and [Lean source](../../revision/lean/) are together under `revision/`.
 

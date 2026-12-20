@@ -2,7 +2,7 @@
 
 ## Revision 2 · December 17, 2026
 
-[**Read the revised paper**](pdf/superpolylogarithmic_lower_bound.pdf) · [Standalone TeX](superpolylogarithmic_lower_bound.tex) · [Root PDF](../superpolylogarithmic_lower_bound_revised.pdf) · [Human input](../humanization/ver2/HUMAN_INPUT.md)
+[**Read the revised paper**](pdf/superpolylogarithmic_lower_bound.pdf) · [Standalone TeX](superpolylogarithmic_lower_bound.tex) · [Root PDF](../superpolylogarithmic_lower_bound_revised.pdf) · [Commit history](https://github.com/chen1088/separating-words-polylog-lower-bound/commits/main/)
 
 Theorem 1.1 in this 43-page draft gives a balanced pair at every sufficiently large length $n$ requiring at least
 

@@ -85,7 +85,7 @@ class ExplorerTest(unittest.TestCase):
         stamp = "<!-- " + hashlib.sha256(picture.encode()).hexdigest() + " -->"
         self.assertTrue((HERE / "pair-return.svg").read_text(encoding="utf-8").startswith(stamp))
         page = (HERE / "index.html").read_text(encoding="utf-8")
-        for link in ("/tree/main/revision/lean", "/blob/main/humanization/ver2/HUMAN_INPUT.md"):
+        for link in ("/tree/main/revision/lean", "/commits/main/"):
             self.assertIn(link, page)
 
     def test_lean_guide(self):
@@ -102,7 +102,6 @@ class ExplorerTest(unittest.TestCase):
                           "lem:small-image": "two_letter_images", "th:short-ranks": "short_word_ranks",
                           "prop:rank-limit": "prefix_rank_log"}.items():
             self.assertIn(name, {x["name"] for x in self.items[key]["lean"]})
-        self.assertTrue((HERE / "HUMAN_INPUT.md").is_file())
 
     def test_revision(self):
         # The diagram is regenerated only if its actual TikZ source changes.

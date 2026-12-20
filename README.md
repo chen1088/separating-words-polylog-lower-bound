@@ -2,7 +2,7 @@
 
 ## Revision 2 · December 17, 2026
 
-[**Revised PDF**](superpolylogarithmic_lower_bound_revised.pdf) · [Standalone TeX](revision/superpolylogarithmic_lower_bound.tex) · [Proof overview](revision/README.md) · [Human input](humanization/ver2/HUMAN_INPUT.md)
+[**Revised PDF**](superpolylogarithmic_lower_bound_revised.pdf) · [Standalone TeX](revision/superpolylogarithmic_lower_bound.tex) · [Proof overview](revision/README.md) · [Commit history](https://github.com/chen1088/separating-words-polylog-lower-bound/commits/main/)
 
 For every sufficiently large $n$, the new research draft gives two distinct binary words of length $n$ with the same letter counts such that every separating deterministic finite automaton needs at least
 
@@ -16,10 +16,10 @@ states for an absolute constant $c>0$. The extra factor $(\log\log n)^{1/3}$ in 
 
 The research draft builds on work of Chen Xu and Kenneth Regan. Codex developed the additional arguments, wrote the daily update and formalized the results. Independent review of the paper and the translation of the group data remains open.
 
-| Version | Manuscript | Lean project | Proof reader and human input |
+| Version | Manuscript | Lean project | Proof reader |
 | --- | --- | --- | --- |
-| 2 | [Revised PDF](superpolylogarithmic_lower_bound_revised.pdf) · [TeX](revision/superpolylogarithmic_lower_bound.tex) | [Revision 2](revision/lean/) · [Group data](revision/lean/AXIOMS.md) | [Reader for the earlier bound](https://chen1088.github.io/separating-words/review/ver2/) · [Record 2](humanization/ver2/HUMAN_INPUT.md) |
-| 1 · Fourth root | [Original PDF](pdf/quasipolynomial_identities.pdf) | [Original](lean/) · [Review](humanization/ver1/lean/) | [Reader 1](https://chen1088.github.io/separating-words/review/) · [Record 1](humanization/ver1/HUMAN_INPUT.md) |
+| 2 | [Revised PDF](superpolylogarithmic_lower_bound_revised.pdf) · [TeX](revision/superpolylogarithmic_lower_bound.tex) | [Revision 2](revision/lean/) · [Group data](revision/lean/AXIOMS.md) | [Reader for the earlier bound](https://chen1088.github.io/separating-words/review/ver2/) |
+| 1 · Fourth root | [Original PDF](pdf/quasipolynomial_identities.pdf) | [Original](lean/) · [Review](humanization/ver1/lean/) | [Reader 1](https://chen1088.github.io/separating-words/review/) |
 
 [Both review folders](humanization/README.md) contain separate working copies with annotated proofs and diagrams. The rest of this page describes the original preprint and its original proof project.
 
