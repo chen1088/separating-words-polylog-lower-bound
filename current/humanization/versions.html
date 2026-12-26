@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Separating words · Proof reviews</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0 auto;max-width:59rem;padding:clamp(1.2rem,5vw,4rem);font:1rem/1.6 system-ui,sans-serif;color:#21362d;background:#fbfcf9}
+  header{border-top:3px solid #185841;padding:1.4rem 0 1rem}
+  h1,h2{line-height:1.1;font-family:Georgia,serif;font-weight:500;letter-spacing:-.03em;margin:.45rem 0}
+  h1{font-size:clamp(2.3rem,6vw,3.7rem)}h2{font-size:1.8rem}
+  header p,footer{color:#536159;max-width:43rem}
+  small{font-size:.77rem;letter-spacing:.11em;text-transform:uppercase;font-weight:650;color:#185841}
+  main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(19rem,100%),1fr));gap:1.25rem}
+  article{padding:1.5rem 1.4rem;background:#fff;border:1px solid #cad6cd;display:flex;flex-direction:column;border-radius:.4rem}
+  .current{grid-column:1/-1;border-color:#83af98;background:#f0f7f2}
+  .current h2{font-size:clamp(2rem,5vw,2.45rem)}
+  .current p{max-width:46rem}
+  .current math{white-space:nowrap;font-size:1.1em}
+  article p{margin:1rem 0 1.4rem}article nav{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-top:auto}
+  a{color:#13533e;text-underline-offset:.2em}nav a:first-child{padding:.55rem 1rem;border-radius:.25rem;background:#17563f;color:white;text-decoration:none;font-weight:600}
+  a:hover{text-decoration-thickness:2px}nav a:first-child:hover{background:#0c3727}
+  a:focus-visible{outline:3px solid #ac5d16;outline-offset:4px}footer{font-size:.93rem;margin:1.7rem 0 0}
+</style>
+</head>
+<body>
+<header>
+  <small>Proof reviews</small>
+  <h1>Separating words</h1>
+  <p>How many states does a deterministic automaton need to tell two binary words apart? Explore the proofs and trace each bound back to the results it uses.</p>
+</header>
+<main>
+  <article class="current">
+    <small>Version 3 · December 26, 2026</small>
+    <h2>Square-root bound</h2>
+    <p>For every sufficiently large <i>n</i>, some pair of binary words of length <i>n</i> with matching letter counts requires at least <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>exp</mi><mo>(</mo><mi>c</mi><msqrt><mrow><mi>log</mi><mo>&#x2061;</mo><mi>n</mi></mrow></msqrt><mo>)</mo></math> states to separate. Trace Theorem 1.1 back to short identities and the diameter of alternating groups.</p>
+    <nav aria-label="Version 3"><a href="index.html">Open reader</a><a href="review.pdf">PDF</a><a href="index.html#reading-guide">Proof tree</a><a href="index.html#lem:orbit-root-solution">Lemma 8.24</a></nav>
+  </article>
+  <article>
+    <small>Version 1</small>
+    <h2>Fourth-root bound</h2>
+    <p>Follow the two runs on the pair table. Then see why a separator must have a large image after every sufficiently short word.</p>
+    <nav aria-label="Version 1"><a href="../../rev1/humanization/index.html">Open reader</a><a href="../../rev1/humanization/quasipolynomial_identities.pdf">PDF</a><a href="../../rev1/humanization/index.html#lem:pair-return">Pair table</a></nav>
+  </article>
+  <article>
+    <small>Version 2</small>
+    <h2>Cube-root bound</h2>
+    <p>Trace the sharper diameter estimate through the construction of positive identities. See how the cost of the comparisons stays within the new bound.</p>
+    <nav aria-label="Version 2"><a href="../../rev2/humanization/index.html">Open reader</a><a href="../../rev2/humanization/superpolylogarithmic_lower_bound.pdf">PDF</a><a href="../../rev2/humanization/index.html#ap:th:diam">Diameter</a></nav>
+  </article>
+</main>
+<footer>Each reader stores comments and checkmarks separately in this browser. Choose the version number in any reader to return here.</footer>
+</body>
+</html>
